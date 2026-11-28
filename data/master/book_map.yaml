@@ -865,6 +865,8 @@ chapters:
   kind: 数値表
   themes:
   - 作業環境測定を行う者
+  points:
+  - pt-hourei-0179
   status: written
   part: law
 - id: bk-hourei-th05
@@ -873,6 +875,18 @@ chapters:
   kind: 数値表
   themes:
   - 作業環境測定基準
+  points:
+  - pt-hourei-0231
+  - pt-hourei-0034
+  - pt-hourei-0074
+  - pt-hourei-0083
+  - pt-hourei-0109
+  - pt-hourei-0114
+  - pt-hourei-0146
+  - pt-hourei-0191
+  - pt-hourei-0195
+  - pt-hourei-0236
+  - pt-hourei-0271
   status: written
   part: law
 - id: bk-hourei-th06
@@ -881,6 +895,14 @@ chapters:
   kind: 数値表
   themes:
   - 作業環境評価と管理区分
+  points:
+  - pt-hourei-0266
+  - pt-hourei-0272
+  - pt-hourei-0048
+  - pt-hourei-0103
+  - pt-hourei-0110
+  - pt-hourei-0137
+  - pt-hourei-0245
   status: written
   part: law
 - id: bk-hourei-th07
@@ -889,6 +911,15 @@ chapters:
   kind: 数値表
   themes:
   - 健康診断
+  points:
+  - pt-hourei-0079
+  - pt-hourei-0128
+  - pt-hourei-0131
+  - pt-hourei-0160
+  - pt-hourei-0225
+  - pt-hourei-0394
+  - pt-hourei-0410
+  - pt-hourei-0554
   status: written
   part: law
 - id: bk-hourei-th08
@@ -3413,15 +3444,7 @@ chapters:
   subject: hourei
   title: 一般健康診断（雇入時・特定業務・海外派遣・結果の通知）
   kind: 論点
-  points:
-  - pt-hourei-0079
-  - pt-hourei-0128
-  - pt-hourei-0131
-  - pt-hourei-0160
-  - pt-hourei-0225
-  - pt-hourei-0394
-  - pt-hourei-0410
-  - pt-hourei-0554
+  points: []
   status: written
   part: law
 - id: bk-hourei-tp02
@@ -3460,28 +3483,7 @@ chapters:
   subject: hourei
   title: 作業環境測定の方法（測定基準・評価）
   kind: 論点
-  points:
-  - pt-hourei-0231
-  - pt-hourei-0034
-  - pt-hourei-0048
-  - pt-hourei-0074
-  - pt-hourei-0083
-  - pt-hourei-0103
-  - pt-hourei-0109
-  - pt-hourei-0110
-  - pt-hourei-0114
-  - pt-hourei-0137
-  - pt-hourei-0146
-  - pt-hourei-0179
-  - pt-hourei-0191
-  - pt-hourei-0195
-  - pt-hourei-0266
-  - pt-hourei-0216
-  - pt-hourei-0230
-  - pt-hourei-0236
-  - pt-hourei-0245
-  - pt-hourei-0271
-  - pt-hourei-0272
+  points: []
   status: written
   part: law
 - id: bk-hourei-tp06
@@ -3616,6 +3618,8 @@ chapters:
   title: 石綿障害予防規則
   kind: 論点
   points:
+  - pt-hourei-0216
+  - pt-hourei-0230
   - pt-hourei-0459
   - pt-hourei-0319
   - pt-hourei-0414

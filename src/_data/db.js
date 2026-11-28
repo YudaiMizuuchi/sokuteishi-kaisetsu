@@ -589,6 +589,8 @@ export default {
   exams,
   parts,
   chapters: usedChapters,
+  // 章のページを作る章。問がなくなっても、参考書のページがある章は、URL を残す
+  chapterPages: chapters.filter((c) => c.questions.length || c.bookUrl),
   traps: traps.filter((t) => t.questions.length && t.url),
   principles,
   substances,

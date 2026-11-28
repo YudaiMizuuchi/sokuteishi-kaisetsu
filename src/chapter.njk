@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 pagination:
-  data: db.chapters
+  data: db.chapterPages
   size: 1
   alias: c
 permalink: "{{ c.url }}"
@@ -13,8 +13,8 @@ eleventyComputed:
 {{ crumbs([{name: "ホーム", url: "/"}, {name: "章から探す", url: "/chapter/"}, {name: c.label}]) }}
 <h1>{{ c.label }}</h1>
 {% if c.bookUrl %}<p><a class="book-link" href="{{ c.bookUrl }}" target="_blank" rel="noopener">参考書「{{ c.label }}」を読む<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>{% endif %}
-{{ c.descriptionHtml | safe }}
-<p class="lead">この章に関わる過去問は {{ c.questions.length }} 問です。{% if c.traps.length %}繰り返し出るひっかけパターンは次のとおりです。{% endif %}</p>
+{% if c.questions.length %}{{ c.descriptionHtml | safe }}{% endif %}
+{% if c.questions.length %}<p class="lead">この章に関わる過去問は {{ c.questions.length }} 問です。{% if c.traps.length %}繰り返し出るひっかけパターンは次のとおりです。{% endif %}</p>{% else %}<p class="lead">この章は、規則ごとの章へ送る索引です。過去問は、参考書の表にある、くわしい章から見られます。</p>{% endif %}
 {% if c.questions.length %}<section class="trapblock">
   <h2>この章に関わる過去問</h2>
   <ul class="qlinks">{% for q in c.questions %}<li><a href="{{ q.url }}">{{ q.exam.label }} 問{{ q.num }}</a></li>{% endfor %}</ul>
@@ -26,4 +26,4 @@ eleventyComputed:
   <ul class="qlinks">{% for q in t.qs %}<li><a href="{{ q.url }}">{{ q.exam.label }} 問{{ q.num }}</a></li>{% endfor %}</ul>
 </section>
 {% endfor %}
-<p><a class="button" href="/#chapter={{ c.id }}">この章の問題をまとめて解く</a></p>
+{% if c.questions.length %}<p><a class="button" href="/#chapter={{ c.id }}">この章の問題をまとめて解く</a></p>{% endif %}
