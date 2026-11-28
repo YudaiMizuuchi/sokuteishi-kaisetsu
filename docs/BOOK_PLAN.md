@@ -286,3 +286,4 @@
 - （追記・2026年11月28日）`-forms` 第1回（fm01 `bk-hourei-forms`・fm02 `bk-design-forms`・fm03 `bk-funjin-forms`）を取り込んだ。第2回のパック（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を渡した。残りは、`bk-tokka-forms`・`bk-bunseki-forms`。
 - （追記・2026年11月28日）`-forms` 第2回（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を取り込んだ。第3回のパック（fm07 `bk-tokka-forms`・fm08 `bk-bunseki-forms`）を渡した。これで `-forms` は終わり。
 - （追記・2026年11月28日）`-forms` 第3回（fm07 `bk-tokka-forms`・fm08 `bk-bunseki-forms`）を取り込んだ。**`-forms` の8章の作り替えは、これで終わり。古い形の章は、なくなった**。次は、労働衛生一般の有害性の章の見直し。
+- （追記・2026年11月28日）労働衛生一般の有害性の章の見直しを始めた。書き直しではなく、『化学物質等のリスクアセスメント・リスクマネジメントハンドブック』の要点との突き合わせ（食いちがい・しくみの補い・根拠の行）。第1回のパック（hz01〜hz09：`bk-ippan-0001`・`0004`・`0008`・`0021`・`0030`・`fr05`・`fr06`・`fr08`・`fr04`。第1巻の要点2ファイル）を渡した。第2回は、第2巻・第3巻の要点と、`bk-ippan-0033`・`0034`・`0026`・`0029`・`fr15`・`fr16` など。
