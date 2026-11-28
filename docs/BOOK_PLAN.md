@@ -283,3 +283,5 @@
 - （追記・2026年11月28日）法令の第5回（lw16 `bk-hourei-tp08`・lw17 `tp06`・lw18 `tp03`・lw19 `th08`）を取り込んだ。`tp06` を「鉛中毒予防規則」、`tp03` を「労働安全衛生規則の衛生基準」に改題し、論点 38件を、最も多く出た問の章へ付けかえた。第6回のパック（lw20〜lw24。索引にする5章）を渡した。
 - （追記・2026年11月28日）法令の第6回（lw20〜lw24。`bk-hourei-th10`・`th11`・`tp01`・`tp02`・`tp05`）を、短い索引として取り込んだ。`tp01`・`tp05` の論点 29件は、規則ごとの章へ移した。**法令の章の書き直しは、これで終わり**。次は、`-forms` の8章。
 - （追記・2026年11月28日）運営者の決定：`-forms` の8章は、索引にするが、**この章にしか解説がない問（8章で 157問。分析概論 89・特化物 26・有機溶剤 19 など）の式と解き方は、短く残す**（本文 6,000字まで。ほかの章で解ける問は、送るだけ）。第1回のパック（fm01 `bk-hourei-forms`・fm02 `bk-design-forms`・fm03 `bk-funjin-forms`）を渡した。素材は `tools/forms_index_pack.py`。
+- （追記・2026年11月28日）`-forms` 第1回（fm01 `bk-hourei-forms`・fm02 `bk-design-forms`・fm03 `bk-funjin-forms`）を取り込んだ。第2回のパック（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を渡した。残りは、`bk-tokka-forms`・`bk-bunseki-forms`。
+- （追記・2026年11月28日）`-forms` 第2回（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を取り込んだ。第3回のパック（fm07 `bk-tokka-forms`・fm08 `bk-bunseki-forms`）を渡した。これで `-forms` は終わり。
