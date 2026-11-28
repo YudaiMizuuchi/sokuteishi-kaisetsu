@@ -143,6 +143,23 @@ const scenarios = {
     p.$("#p-delacc").click(); await sleep(200);
     ok(p.log.rpc.includes("delete_my_account") && /Google でログイン/.test(p.text("#p-auth-box")), "アカウント削除：関数を呼び、ログイン前の表示に戻る");
   },
+  async "間引き：読み込んだときに、10件を超えた古い記録を消す（端末／ログイン時の取り込み）"() {
+    const qs = loadJson("data/hourei.json"); const q0 = qs.find((q) => !q.id.startsWith("2023-02-")); const dq = qs.find((q) => q.drill && !q.id.startsWith("2023-02-"));
+    // 端末だけ：同じ問題が13件、同じ選択肢が12件、別の選択肢が2件 → 10件・10件・2件に
+    const local = [...Array.from({ length: 13 }, (_, i) => ({ ...A(q0.id, false, 40 - i), id: "L" + i })),
+      ...Array.from({ length: 12 }, (_, i) => ({ ...A(dq.id, true, 40 - i, { choice_n: 1, mode: "drill", selected: "true" }), id: "D" + i })),
+      ...Array.from({ length: 2 }, (_, i) => ({ ...A(dq.id, true, 40 - i, { choice_n: 2, mode: "drill", selected: "true" }), id: "E" + i }))];
+    const p = await boot({ local });
+    const st = p.stored();
+    ok(st.length === 22 && !st.some((r) => ["L0", "L1", "L2", "D0", "D1"].includes(r.id)) && st.some((r) => r.id === "L3") && st.filter((r) => r.id.startsWith("E")).length === 2, "端末：開いたときに、古い順に消えて、10件・10件・2件になる");
+    ok(/22 件/.test(p.text("#p-record")), "端末：記録の件数の表示も、間引いたあとの数");
+    // ログイン：クラウドに8件、端末に6件（同じ問題）→ 取り込みで14件 → 新しい10件だけ残る
+    const cloud = Array.from({ length: 8 }, (_, i) => ({ ...A(q0.id, false, 30 - i), id: "C" + i }));
+    const mine = Array.from({ length: 6 }, (_, i) => ({ ...A(q0.id, true, 10 - i), id: "M" + i }));
+    const p2 = await boot({ signedIn: true, cloud, local: mine });
+    const left = p2.rows.filter((r) => r.question_id === q0.id).map((r) => r.id).sort();
+    ok(left.length === 10 && !left.some((id) => ["C0", "C1", "C2", "C3"].includes(id)) && left.filter((id) => id.startsWith("M")).length === 6, "ログイン：端末の6件を取り込んだあと、クラウドの古い4件が消えて、10件になる");
+  },
 };
 
 (async () => {

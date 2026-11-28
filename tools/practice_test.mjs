@@ -1,6 +1,6 @@
 // 演習機能のテスト（node tools/practice_test.mjs）。ビルド後（_site/data があるとき）は、全問題の描画も走査する。
 import fs from "node:fs";
-import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED } from "../src/assets/practice/logic.js";
+import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, overflowIds, minNew, drillPointStats, WRONG_COOLDOWN_MIN, DRILL_FALSE_SHARE, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED } from "../src/assets/practice/logic.js";
 import { renderQuestion, renderResult, fixLinks, renderDrill, renderDrillResult, esc } from "../src/assets/practice/render.js";
 import { createLocalStore, createStore } from "../src/assets/practice/store.js";
 import { fetchAll, insertMany, deleteAll, deleteByIds, PAGE } from "../src/assets/practice/cloud.js";
@@ -64,13 +64,26 @@ eq(at, { id: "uuid-1", question_id: "q1", choice_n: null, mode: "exam", selected
   eq(r1.counts, { wrong: 2, due: 1, unsolved: 4 }, "分類の件数");
   eq(selectReview(items, st2, { now: NOW, includeD: true }).picked.map((q) => q.id).includes("n-D"), true, "D を含める切り替え");
   eq(selectReview(items, st2, { now: NOW, includeC: false }).picked.map((q) => q.id).includes("n-C"), false, "C を除く切り替え");
-  eq(selectReview(items, st2, { now: NOW, size: 3 }).picked.map((q) => q.id), ["w-S", "w-B", "d-S"], "件数の上限");
+  eq(selectReview(items, st2, { now: NOW, size: 3 }).picked.map((q) => q.id), ["w-S", "n-S", "n-A"], "件数の上限（3問のうち、未解答の下限は2問）");
+  eq([minNew(5), minNew(10), minNew(20), minNew(1)], [2, 3, 6, 1], "未解答の下限：5問→2、10問→3、20問→6");
   // 間違えた問題が多いときも、未解答を最低2問混ぜる
   const many = Array.from({ length: 12 }, (_, i) => Q("m" + i, "S"));
   const stMany = statsByQuestion(many.map((q, i) => at(q.id, false, 1 + i)));
   const r2 = selectReview([...many, Q("x1", "A"), Q("x2", "B"), Q("x3", "S")], stMany, { now: NOW });
-  eq([r2.picked.length, r2.picked.filter((q) => q.id.startsWith("x")).length], [SESSION_SIZE, 2], "未解答を2問混ぜる");
-  eq(r2.picked.filter((q) => q.id.startsWith("x")).map((q) => q.id), ["x3", "x1"], "混ぜるのは区分の高い順");
+  eq([r2.picked.length, r2.picked.filter((q) => q.id.startsWith("x")).length], [SESSION_SIZE, 3], "間違えた問題が多いときも、未解答を3問混ぜる");
+  eq(r2.picked.filter((q) => q.id.startsWith("x")).map((q) => q.id), ["x3", "x1", "x2"], "混ぜるのは区分の高い順");
+  // 日がたった問題が多いときも、未解答を混ぜる（前は、間違えた問題が多いときだけだった）
+  const dueMany = Array.from({ length: 12 }, (_, i) => Q("u" + i, "S"));
+  const r3 = selectReview([...dueMany, Q("x1", "A"), Q("x2", "B"), Q("x3", "S"), Q("x4", "S")], statsByQuestion(dueMany.map((q, i) => at(q.id, true, 40 + i))), { now: NOW });
+  eq([r3.picked.length, r3.picked.filter((q) => q.id.startsWith("x")).length], [SESSION_SIZE, 3], "日がたった問題が多いときも、未解答を3問混ぜる");
+  // 間違えた直後の問題は、ほかに出せる問題があれば、後に回す
+  const mins = (m) => m / 1440;
+  const cool = [Q("c-now", "S"), Q("c-old", "B"), Q("c-new", "C")];
+  const stCool = statsByQuestion([at("c-now", false, mins(1)), at("c-old", false, mins(WRONG_COOLDOWN_MIN + 1))]);
+  eq(selectReview(cool, stCool, { now: NOW }).picked.map((q) => q.id), ["c-old", "c-new", "c-now"], "間違えた直後の問題は、最後に回す");
+  eq(selectReview(cool, stCool, { now: NOW, size: 2 }).picked.map((q) => q.id), ["c-old", "c-new"], "ほかに出せる問題があれば、間違えた直後の問題は出さない");
+  eq(selectReview(cool, stCool, { now: NOW }).counts, { wrong: 2, due: 0, unsolved: 1 }, "件数には、間違えた直後の問題も数える");
+  eq(selectReview([cool[0]], stCool, { now: NOW }).picked.map((q) => q.id), ["c-now"], "ほかに出せる問題がなければ、間違えた直後でも出す");
   // 間違えた中では、正答率の低いもの→古いものを先に
   const att3 = [at("p", true, 9), at("p", true, 8), at("p", false, 7), at("r", false, 5), at("r", false, 4), at("r", false, 3)];
   eq(selectReview([Q("p", "S"), Q("r", "S")], statsByQuestion(att3), { now: NOW }).picked.map((q) => q.id), ["r", "p"], "正答率の低い問題を先に");
@@ -124,7 +137,21 @@ eq(at, { id: "uuid-1", question_id: "q1", choice_n: null, mode: "exam", selected
   const stw = drillStats(wrongQs.map((q, i) => da(q.id, 1, false, 1 + i)));
   const freshQ = [mkq("f1", "S", [it(1, true, "pf1", 9)]), mkq("f2", "S", [it(1, true, "pf2", 8)]), mkq("f3", "S", [it(1, true, "pf3", 1)])];
   const rw2 = selectDrill([...wrongQs, ...freshQ], stw, { now: NOW });
-  eq([rw2.picked.length, rw2.picked.filter((x) => x.q.id.startsWith("f")).length], [SESSION_SIZE, 2], "未解答を2問混ぜる");
+  eq([rw2.picked.length, rw2.picked.filter((x) => x.q.id.startsWith("f")).length], [SESSION_SIZE, 3], "未解答を3問混ぜる");
+  // まだ見ていない論点を先に：同じ論点の別の選択肢を解いて（正解して）いれば、下げる
+  const seenA = mkq("seenA", "S", [it(1, true, "big", 20), it(2, true, "big", 20), it(3, true, "mid", 15)]);
+  const stSeen = drillStats([da("seenA", 1, true, 0.2)]);
+  eq(drillPointStats([seenA], stSeen).get("big"), { n: 1, lastAt: day(0.2), lastOk: true }, "論点ごとの、解いた選択肢の数");
+  eq(selectDrill([seenA], stSeen, { now: NOW }).picked.map((x) => x.item.n), [3, 2], "解いた論点の別の選択肢より、まだ見ていない論点を先に");
+  // 同じ論点の別の選択肢を、直近で間違えているときは、上げる（別の言い回しで確かめ直す）。間違えた選択肢そのものは、10分たつまで後に回る
+  const stMiss = drillStats([da("seenA", 1, false, 1 / 1440)]);
+  eq(selectDrill([seenA, mkq("oth", "S", [it(1, true, "oth", 21)])], stMiss, { now: NOW, size: 2 }).picked.map((x) => `${x.q.id}#${x.item.n}`), ["seenA#2", "oth#1"], "間違えた論点は、別の選択肢で確かめ直す");
+  // まだ解いていない選択肢のうち、「誤り」が答えのものを、一定の割合まで先に取る（もとの問題は、正しい記述が約8割）
+  const tf = Array.from({ length: 30 }, (_, i) => mkq("tf" + String(i).padStart(2, "0"), "S", [it(1, i >= 20, "tf" + i, 5)]));   // 先頭の20問は「誤り」が答えだが、優先度は同じ
+  const tfTrueFirst = [...tf.slice(20), ...tf.slice(0, 20)].map((q, i) => ({ ...q, num: i + 1 }));
+  const pickedTf = selectDrill(tfTrueFirst, new Map(), { now: NOW }).picked;
+  eq(pickedTf.filter((x) => x.item.truth === false).length, Math.round(SESSION_SIZE * DRILL_FALSE_SHARE), "「誤り」が答えの選択肢を、4割まで先に取る");
+  eq(selectDrill(tf.slice(20), new Map(), { now: NOW }).picked.length, SESSION_SIZE, "「誤り」が答えの選択肢がなくても、落ちずに埋める");
   const sm = drillSummary([da("a", 1, true, 3), da("a", 1, false, 2), da("a", 2, true, 1), { ...da("b", null, true, 1), choice_n: null, mode: "exam" }]);
   eq([sm.solved, sm.n, sm.correct], [2, 3, 2], "一問一答の集計（通常の記録は数えない）");
 }
@@ -306,6 +333,11 @@ const A = (id, t = "2026-11-01T00:00:00.000Z") => ({ id, question_id: "q", choic
   eq(pruneIds(mix, Dr(10, "q", 1)), ["q#1-0"], "一問一答は、同じ選択肢だけ");
   eq(pruneIds(mix, Dr(2, "q", 2)), [], "別の選択肢は、数えない");
   eq(pruneIds(eleven, eleven[10], 3).length, 8, "残す件数を変えられる");
+  // 読み込んだときの間引き（全体から、キーごとに 10 件を超えた古い分）
+  eq(overflowIds(ten), [], "読み込み時：10件までは消さない");
+  eq(overflowIds(many).sort(), ["q-exam-0", "q-exam-1", "q-exam-2", "q-exam-3"], "読み込み時：14件あれば、古い4件を消す");
+  eq(overflowIds(mix).sort(), ["other-exam-0", "q#1-0", "q-exam-0"], "読み込み時：通常の記録と、一問一答の選択肢ごとに、別々に数える");
+  eq(overflowIds(many, 3).length, 11, "読み込み時：残す件数を変えられる");
   // 保存層：端末の記録から消す／クラウドから消す／上限のとき
   const mem3 = new Map(); const st3 = { getItem: (k) => (mem3.has(k) ? mem3.get(k) : null), setItem: (k, v) => mem3.set(k, v), removeItem: (k) => mem3.delete(k) };
   const s3 = createStore(createLocalStore(st3));
