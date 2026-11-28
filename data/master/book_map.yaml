@@ -837,6 +837,10 @@ chapters:
   kind: 数値表
   themes:
   - 事務所の衛生基準（空気環境）
+  points:
+  - pt-hourei-0038
+  - pt-hourei-0101
+  - pt-hourei-0167
   status: written
   part: law
 - id: bk-hourei-th02
@@ -925,6 +929,11 @@ chapters:
   kind: 数値表
   themes:
   - 有機溶剤中毒予防規則
+  points:
+  - pt-hourei-0063
+  - pt-hourei-0174
+  - pt-hourei-0182
+  - pt-hourei-0224
   status: written
   part: law
 - id: bk-hourei-th13
@@ -933,6 +942,14 @@ chapters:
   kind: 数値表
   themes:
   - 特定化学物質障害予防規則
+  points:
+  - pt-hourei-0412
+  - pt-hourei-0376
+  - pt-hourei-0415
+  - pt-hourei-0327
+  - pt-hourei-0383
+  - pt-hourei-0384
+  - pt-hourei-0438
   status: written
   part: law
 - id: bk-hourei-th14
@@ -957,6 +974,21 @@ chapters:
   kind: 数値表
   themes:
   - 酸素欠乏危険作業
+  points:
+  - pt-hourei-0067
+  - pt-hourei-0107
+  - pt-hourei-0122
+  - pt-hourei-0171
+  - pt-hourei-0178
+  - pt-hourei-0218
+  - pt-hourei-0220
+  - pt-hourei-0227
+  - pt-hourei-0454
+  - pt-hourei-0446
+  - pt-hourei-0311
+  - pt-hourei-0304
+  - pt-hourei-0314
+  - pt-hourei-0364
   status: written
   part: law
 - id: bk-hourei-th17
@@ -3406,24 +3438,22 @@ chapters:
   part: law
 - id: bk-hourei-tp03
   subject: hourei
-  title: 事務所則・換気・衛生基準
+  title: 労働安全衛生規則の衛生基準
   kind: 論点
   points:
   - pt-hourei-0036
-  - pt-hourei-0038
   - pt-hourei-0046
   - pt-hourei-0070
-  - pt-hourei-0071
-  - pt-hourei-0063
-  - pt-hourei-0101
   - pt-hourei-0102
   - pt-hourei-0111
-  - pt-hourei-0123
-  - pt-hourei-0167
-  - pt-hourei-0174
-  - pt-hourei-0182
-  - pt-hourei-0222
-  - pt-hourei-0224
+  - pt-hourei-0521
+  - pt-hourei-0134
+  - pt-hourei-0141
+  - pt-hourei-0159
+  - pt-hourei-0425
+  - pt-hourei-0347
+  - pt-hourei-0406
+  - pt-hourei-0464
   status: written
   part: law
 - id: bk-hourei-tp05
@@ -3456,41 +3486,14 @@ chapters:
   part: law
 - id: bk-hourei-tp06
   subject: hourei
-  title: 酸欠則（定義・換気・保護具など）、安衛則の立入禁止、特化則の設備、鉛則の定義
+  title: 鉛中毒予防規則
   kind: 論点
   points:
-  - pt-hourei-0067
-  - pt-hourei-0107
-  - pt-hourei-0521
-  - pt-hourei-0122
-  - pt-hourei-0134
-  - pt-hourei-0141
   - pt-hourei-0142
-  - pt-hourei-0159
-  - pt-hourei-0171
   - pt-hourei-0172
-  - pt-hourei-0178
-  - pt-hourei-0218
-  - pt-hourei-0220
-  - pt-hourei-0227
-  - pt-hourei-0454
-  - pt-hourei-0446
-  - pt-hourei-0311
-  - pt-hourei-0304
-  - pt-hourei-0314
-  - pt-hourei-0364
-  - pt-hourei-0412
-  - pt-hourei-0376
-  - pt-hourei-0415
-  - pt-hourei-0327
-  - pt-hourei-0383
-  - pt-hourei-0384
-  - pt-hourei-0438
   - pt-hourei-0441
-  - pt-hourei-0425
-  - pt-hourei-0347
-  - pt-hourei-0406
-  - pt-hourei-0464
+  - pt-hourei-0071
+  - pt-hourei-0123
   status: written
   part: law
 - id: bk-design-tp14
@@ -3599,6 +3602,7 @@ chapters:
   title: 譲渡・貸与の制限（厚生労働大臣の規格）と防毒マスク・送気マスク・相対濃度計
   kind: 論点
   points:
+  - pt-hourei-0222
   - pt-hourei-0269
   - pt-hourei-0395
   - pt-hourei-0416
