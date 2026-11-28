@@ -285,3 +285,4 @@
 - （追記・2026年11月28日）運営者の決定：`-forms` の8章は、索引にするが、**この章にしか解説がない問（8章で 157問。分析概論 89・特化物 26・有機溶剤 19 など）の式と解き方は、短く残す**（本文 6,000字まで。ほかの章で解ける問は、送るだけ）。第1回のパック（fm01 `bk-hourei-forms`・fm02 `bk-design-forms`・fm03 `bk-funjin-forms`）を渡した。素材は `tools/forms_index_pack.py`。
 - （追記・2026年11月28日）`-forms` 第1回（fm01 `bk-hourei-forms`・fm02 `bk-design-forms`・fm03 `bk-funjin-forms`）を取り込んだ。第2回のパック（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を渡した。残りは、`bk-tokka-forms`・`bk-bunseki-forms`。
 - （追記・2026年11月28日）`-forms` 第2回（fm04 `bk-ippan-forms`・fm05 `bk-kinzoku-forms`・fm06 `bk-yuki-forms`）を取り込んだ。第3回のパック（fm07 `bk-tokka-forms`・fm08 `bk-bunseki-forms`）を渡した。これで `-forms` は終わり。
+- （追記・2026年11月28日）`-forms` 第3回（fm07 `bk-tokka-forms`・fm08 `bk-bunseki-forms`）を取り込んだ。**`-forms` の8章の作り替えは、これで終わり。古い形の章は、なくなった**。次は、労働衛生一般の有害性の章の見直し。
