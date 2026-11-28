@@ -2,13 +2,16 @@
 表の行は、論点のランクではなく、「その規則から毎回出る問」で決める（BOOK_PLAN.md の 7）。
 
 使い方（リポジトリのルートで）:
-    python3 tools/law_pack.py <番号> <章ID> '<問の文の正規表現>' ['<正規表現2>' …] [--min 3] [--group '名前=論点名の正規表現'] [--q 4]
+    python3 tools/law_pack.py <番号> <章ID> '<問の文の正規表現>' ['<正規表現2>' …] [--min 3] [--group '名前=論点名の正規表現'] [--q 4] [--choices]
     例) python3 tools/law_pack.py lw01 bk-hourei-th12 '^有機溶剤中毒予防規則(等)?に関する' '有機溶剤等の区分|有機溶剤等に該当|有機溶剤を次に示す重量'
 - 正規表現ごとに「毎回出る問」の束を作り、束ごとに、選択肢の論点を「その問に出た回の数」で数える。
 - 表に入れる論点＝その問に --min 回以上出た論点（足りなければ2回以上を、多い順に3つまで）。
   回数・ランクは「23回のうち、その問にその論点が出た回の数」（法令の論点には、規則をまたいで混ざったものがあるため）。
   選択肢も、その問の束に出たものだけを並べる。参考に、科目全体で出た回の数を添える。
 - --group は、論点名が正規表現に合う論点を1行にまとめる（物質の区分など）。回数は、まとめた論点の出た回の和集合。
+  1つの論点は、先に書いた --group の行にだけ入る。
+- --choices を付けると、まとめた行の論点ごとに、選択肢の文も並べる（話題でまとめたとき）。
+- 組合せ・該当するもの選びの問（論点が問題単位のもの）は、選択肢の文を畳んで並べ、正答になった回数を添える。
 - 束ごとに、正答の内訳（正答の選択肢の論点と、その回数）を付ける。
 - 章の論点（chids）で、表に入らないものは「表に入れない論点」（名前と回数だけ）。
 出力は packs/<番号>_<章ID>.md。標準エラーに、表の行（話題｜論点｜回数｜ランク｜この問での回数）を出す。
@@ -58,11 +61,25 @@ def tally(qs):
     return here, ans
 
 
+def combos(qs):
+    """選択肢ごとの問（組合せ・該当するもの選び）の選択肢を、同じ文で畳む → [(文, 回数, 正答になった回数, 例の参照)]"""
+    g = collections.OrderedDict()
+    for e, n, x in qs:
+        fr = x.get('freq') or {}
+        if fr.get('kind') == 'choice' and fr.get('points'): continue
+        for i, c in enumerate(x.get('choices') or [], 1):
+            k = re.sub(r'\s+', '', str(c))
+            v = g.setdefault(k, [str(c).strip(), 0, 0, ''])
+            v[1] += 1; v[3] = f"{e}|{S}|{n}"
+            if x.get('answer') == i: v[2] += 1
+    return sorted([tuple(v) for v in g.values()], key=lambda v: (-v[2], -v[1]))
+
+
 def name(p):
     return pts[p]['name'] if p in pts else ('問題単位（計算・穴埋め・組合せ）' if p.startswith('Q:') else p)
 
 
-def mk(no, ch, pats, mn=3, groups=(), nq=4):
+def mk(no, ch, pats, mn=3, groups=(), nq=4, choices_in_groups=False):
     chs = load('data/master/book_map.yaml', 'chapters')
     c = [x for x in chs if x['id'] == ch][0]
     o = [f"# 素材：{ch} {c['title']}（法令の章の書き直し）", '',
@@ -79,7 +96,8 @@ def mk(no, ch, pats, mn=3, groups=(), nq=4):
         gmap = {}
         for g in groups:
             gname, gre = g.split('=', 1)
-            mem = [p for p in here if not p.startswith('Q:') and re.search(gre, name(p))]
+            taken = {q for m in gmap.values() for q in m}  # 先に書いた --group が優先（1つの論点は1行だけ）
+            mem = [p for p in here if not p.startswith('Q:') and p not in taken and re.search(gre, name(p))]
             if mem: gmap[gname] = mem
         grouped = {p for m in gmap.values() for p in m}
         cand = sorted([p for p in here if p not in grouped], key=lambda p: -len(here[p]))
@@ -101,8 +119,12 @@ def mk(no, ch, pats, mn=3, groups=(), nq=4):
         o += ['', '### 各論点の選択肢（同じ文は畳んである。×n は、その文が出た回数。参照は、例の1つ）', '']
         for a, b, n, r, h in rows:
             if ',' in b:
-                o.append(f"- **{a}**　〔この問に {n}回・{r}。科目全体では {h}回〕。まとめた論点（名前と回数だけ。物質ごとの行は作らない）：")
-                o += [f"    - {name(p)}（{len(kai(p))}回）" for p in sorted(b.split(','), key=lambda p: -len(kai(p)))]
+                o.append(f"- **{a}**　〔この問に {n}回・{r}。科目全体では {h}回〕。まとめた論点（物質ごとの行は作らない）：")
+                for p in sorted(b.split(','), key=lambda p: -len(here[p])):
+                    o.append(f"    - {p}　{name(p)}（この問に {len(here[p])}回）")
+                    if not choices_in_groups: continue
+                    for tf, tx, k, ref in sorted(choices(S, p, keys), key=lambda x: (x[0] != '正', -x[2])):
+                        o.append(f"        - {'正しい形' if tf == '正' else '誤りの形' if tf == '誤' else tf}×{k}（{ref}）：{tx}")
                 continue
             for p in b.split(','):
                 if p not in pts:
@@ -115,6 +137,10 @@ def mk(no, ch, pats, mn=3, groups=(), nq=4):
                     o.append(f"    - {'正しい形' if tf == '正' else '誤りの形' if tf == '誤' else tf}×{k}（{ref}）：{tx}")
                 if not cs:
                     o.append('    - 問題単位の論点。問：' + '、'.join(f"{e}|{S}|{m}" for e, m in qrefs(S, p)[-6:]))
+        cb = combos(qs)
+        if cb:
+            o += ['', f"### 問題単位の問の選択肢（同じ文は畳んである。{len(cb)}件。×n は出た回数、★は正答になった回数（問の文が「誤っているもの」なら誤りの組合せ））", '']
+            o += [f"- ×{k}{'　★' + str(a) if a else ''}（{ref}）：{tx}" for tx, k, a, ref in cb]
         rest = [p for p in cand if p not in inc and p in pts]
         o += ['', f"### この問に出たが、表に入れない論点（{len(rest)}件。名前と、この問に出た回数だけ。行にしない）", '']
         o += [f"- {name(p)}（{len(here[p])}回）" for p in rest]
@@ -139,5 +165,6 @@ if __name__ == '__main__':
         return a[a.index(k) + 1] if k in a else d
     groups = [a[i + 1] for i, v in enumerate(a) if v == '--group']
     flags = {'--min', '--group', '--q'}
+    cig = '--choices' in a; a[:] = [v for v in a if v != '--choices']
     pos = [v for i, v in enumerate(a) if v not in flags and (i == 0 or a[i - 1] not in flags)]
-    mk(pos[0], pos[1], pos[2:], mn=int(opt('--min', 3)), groups=groups, nq=int(opt('--q', 4)))
+    mk(pos[0], pos[1], pos[2:], mn=int(opt('--min', 3)), groups=groups, nq=int(opt('--q', 4)), choices_in_groups=cig)
