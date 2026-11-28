@@ -19,7 +19,11 @@ MARK={"強調 **":r"\*\*","リンク記法 [..](..)":r"\]\((/|https?:)","バッ�
 PRIV={"提供者の表現":r"本人提供|ご提供|提供者|提供元|運営者から提供","内部の資料番号":r"(?<![A-Za-z0-9\-])J-?\d{2,3}(?![0-9])|J11-2021"}
 _refs=yaml.safe_load(open("data/master/references.yaml",encoding="utf-8"))["references"]
 for _r in _refs:
-    for _v in _r.get("variants",[]): PRIV.setdefault("書名のゆれ",""); PRIV["書名のゆれ"]+=("|" if PRIV["書名のゆれ"] else "")+re.escape(_v)
+    for _v in _r.get("variants",[]):
+        # 短縮形が正式な書名の一部のときは、正式な書名の中の出現を数えない
+        _c=_r.get("canonical",""); _i=_c.find(_v)
+        _p=(f"(?<!{re.escape(_c[:_i])})" if _i>0 else "")+re.escape(_v)
+        PRIV.setdefault("書名のゆれ",""); PRIV["書名のゆれ"]+=("|" if PRIV["書名のゆれ"] else "")+_p
 _pt=os.path.join(os.getcwd(),".private_terms")
 if os.path.exists(_pt):
     _terms=[l.strip() for l in open(_pt,encoding="utf-8") if l.strip() and not l.startswith("#")]
