@@ -7,7 +7,9 @@ export const RANK_ORDER = ["S", "A", "B", "C", "D"];
 export const INTERVAL_DAYS = [1, 3, 7, 14, 30];       // 連続正解が 1〜5回以上のとき、次に出すまでの間隔（日）
 export const RANK_WEIGHT = { S: 5, A: 4, B: 3, C: 2, D: 1 };
 export const SESSION_SIZE = 10;                       // 1回の復習の問題数（画面で 5／10／20 を選べる）
-export const MIN_NEW_IN_SESSION = 2;                  // 間違えた問題が多いときも、まだ解いていない問題を最低これだけ混ぜる
+export const MIN_NEW_IN_SESSION = 2;                  // 間違えた問題・日がたった問題が多いときも、まだ解いていない問題を最低これだけ混ぜる
+export const NEW_SHARE_MIN = 0.3;                     // 〃（1回の問題数に対する割合。5問→2、10問→3、20問→6。上の数と、大きいほうを使う）
+export const WRONG_COOLDOWN_MIN = 10;                 // 間違えた直後（この分数以内）の問題は、ほかに出せる問題があれば、後に回す（答えを覚えているうちに、出し直さない）
 export const INCLUDE_RANK_C = true;                   // 未解答の問題に、区分 C を含めるか（既定）
 export const INCLUDE_RANK_D = false;                  // 未解答の問題に、区分 D を含めるか（既定）
 export const KEEP_PER_KEY = 10;                       // 同じ問題（一問一答は、同じ選択肢）の記録を、最新の何件まで残すか
@@ -16,6 +18,10 @@ export const MIN_SOLVED_FOR_WEAK_DRILL = 10;          // 〃（一問一答。�
 export const WEAK_CHAPTERS_SHOWN = 10;
 export const DRILL_RECENT_BONUS = 2;                  // 一問一答：直近の回に出た論点への加点（1回あたり）
 export const DRILL_RECENT_CAP = 3;                    // 〃（数える回数の上限）
+export const DRILL_POINT_SEEN_PENALTY = 30;           // 一問一答：まだ解いていない選択肢でも、同じ論点の別の選択肢を解いていれば、1肢につきこれだけ下げる（まだ見ていない論点を先に）
+export const DRILL_POINT_SEEN_CAP = 3;                // 〃（数える肢の数の上限）
+export const DRILL_POINT_WRONG_BONUS = 15;            // 一問一答：同じ論点の別の選択肢を、直近で間違えているときの加点（別の言い回しで、確かめ直す）
+export const DRILL_FALSE_SHARE = 0.4;                 // 一問一答：まだ解いていない選択肢のうち、「誤り」が答えのものを、最低この割合にする（もとの問題は、正しい記述が約8割）
 const DAY = 86400000;
 
 /** 選んだ番号（配列）が正答か。正答が ["all"] なら、どれを選んでも正解。正答が未掲載なら null（採点しない）。 */
@@ -118,25 +124,51 @@ function classifySeen(q, s, now) {
   return { bucket: 2, score: 500 + Math.min(elapsed / iv, 5) * 20 + rw(q) };
 }
 
+/** 1回の出題に混ぜる、まだ解いていない問題の数の下限 */
+export const minNew = (size) => Math.min(size, Math.max(MIN_NEW_IN_SESSION, Math.ceil(size * NEW_SHARE_MIN)));
+
+/** 間違えた直後か（後に回す対象） */
+const isCooling = (s, now) => !!s && s.lastOk === false && now.getTime() - Date.parse(s.lastAt) < WRONG_COOLDOWN_MIN * 60000;
+
+/**
+ * 1回分を組む。b：{1:間違えた, 2:日がたった, 3:まだ解いていない, 4:間違えた直後}（それぞれ、優先度の順）。
+ * ①②で (size − 未解答の下限) まで → ③を下限まで → 余りを ①②③ の順 → それでも足りなければ ④。
+ * takeNew(n)：③から n 件まで取る関数（一問一答は、正誤の割合をそろえるので、別に渡す）。
+ */
+function fillSession(b, size, take, takeNew = (n) => take(b[3], n)) {
+  const newN = Math.min(minNew(size), b[3].length);
+  const head = size - newN;
+  const n1 = take(b[1], head);
+  take(b[2], head - n1);
+  takeNew(newN);
+  take(b[1], size); take(b[2], size); takeNew(size); take(b[4], size);
+}
+
 /**
  * 復習する問題を選ぶ。items は絞り込み済みの問題。
  * 戻り値：{ picked, counts:{wrong, due, unsolved}（選べる問題の総数）}
  */
 export function selectReview(items, stats, { now = new Date(), size = SESSION_SIZE, includeC, includeD } = {}) {
-  const b = { 1: [], 2: [], 3: [] };
+  const b = { 1: [], 2: [], 3: [], 4: [] };
   for (const q of items) {
     const s = stats.get(q.id);
     const c = classify(q, s, now, { includeC, includeD });
-    if (c.bucket) b[c.bucket].push({ q, score: c.score, lastAt: s ? s.lastAt : "" });
+    if (c.bucket) b[c.bucket === 1 && isCooling(s, now) ? 4 : c.bucket].push({ q, score: c.score, lastAt: s ? s.lastAt : "" });
   }
   const bySc = (x, y) => y.score - x.score || x.lastAt.localeCompare(y.lastAt) || y.q.exam.localeCompare(x.q.exam) || x.q.num - y.q.num;
-  for (const k of [1, 2, 3]) b[k].sort(bySc);
-  let picked;
-  if (b[1].length >= size && b[3].length) {
-    const newN = Math.min(MIN_NEW_IN_SESSION, b[3].length, size);
-    picked = [...b[1].slice(0, size - newN), ...b[3].slice(0, newN)];
-  } else picked = [...b[1], ...b[2], ...b[3]].slice(0, size);
-  return { picked: picked.map((x) => x.q), counts: { wrong: b[1].length, due: b[2].length, unsolved: b[3].length } };
+  for (const k of [1, 2, 3, 4]) b[k].sort(bySc);
+  const out = [], used = new Set();
+  const take = (list, n) => {
+    let k = 0;
+    for (const x of list) {
+      if (k >= n || out.length >= size) break;
+      if (used.has(x)) continue;
+      used.add(x); out.push(x); k += 1;
+    }
+    return k;
+  };
+  fillSession(b, size, take);
+  return { picked: out.map((x) => x.q), counts: { wrong: b[1].length + b[4].length, due: b[2].length, unsolved: b[3].length } };
 }
 
 // =====================================================================
@@ -206,48 +238,85 @@ export function makeDrillAttempt(q, item, judged, now = new Date(), uuid = () =>
   };
 }
 
-/** 選択肢の分類と優先度。まだ解いていないものは、よく出る論点（count/denom）・区分・直近の出題を優先する。 */
+/**
+ * 選択肢の分類と優先度。まだ解いていないものは、よく出る論点（count/denom）・区分・直近の出題を優先する。
+ * opts.pointSeen：同じ論点の、解いたことのある選択肢の状況 { n, lastOk }（あれば、まだ見ていない論点を先にする）。
+ */
 export function classifyDrill(q, item, s, now = new Date(), opts = {}) {
   if (s) return classifySeen(q, s, now);
   const includeC = opts.includeC ?? INCLUDE_RANK_C, includeD = opts.includeD ?? INCLUDE_RANK_D;
   if (q.rank === "D" && !includeD) return { bucket: 0, score: 0 };
   if (q.rank === "C" && !includeC) return { bucket: 0, score: 0 };
   const freq = (item.count ?? 0) / ((q.drill && q.drill.denom) || 1);
-  return { bucket: 3, score: 100 * freq + rw(q) * 5 + Math.min(item.recent ?? 0, DRILL_RECENT_CAP) * DRILL_RECENT_BONUS };
+  let score = 100 * freq + rw(q) * 5 + Math.min(item.recent ?? 0, DRILL_RECENT_CAP) * DRILL_RECENT_BONUS;
+  const ps = opts.pointSeen;
+  if (ps && ps.n) score += ps.lastOk === false ? DRILL_POINT_WRONG_BONUS : -DRILL_POINT_SEEN_PENALTY * Math.min(ps.n, DRILL_POINT_SEEN_CAP);
+  return { bucket: 3, score };
+}
+
+/** 論点ごとの、解いたことのある選択肢の数と、いちばん新しい解答の正誤 */
+export function drillPointStats(questions, stats) {
+  const m = new Map();
+  for (const q of questions) {
+    if (!q.drill) continue;
+    for (const item of q.drill.items) {
+      const s = item.point && stats.get(drillKey(q.id, item.n));
+      if (!s) continue;
+      const p = m.get(item.point) || { n: 0, lastAt: "", lastOk: null };
+      p.n += 1;
+      if (s.lastAt > p.lastAt) { p.lastAt = s.lastAt; p.lastOk = s.lastOk; }
+      m.set(item.point, p);
+    }
+  }
+  return m;
 }
 
 /**
  * 一問一答で出す選択肢を選ぶ。questions は絞り込み済みの問題。
- * 同じ論点（item.point）は、1回に1問まで。戻り値：{ picked:[{q,item}], counts }
+ * 同じ論点（item.point）は、1回に1問まで。まだ解いていない選択肢は、「誤り」が答えのものを、一定の割合まで先に取る。
+ * 戻り値：{ picked:[{q,item}], counts }
  */
 export function selectDrill(questions, stats, { now = new Date(), size = SESSION_SIZE, includeC, includeD } = {}) {
-  const b = { 1: [], 2: [], 3: [] };
+  const b = { 1: [], 2: [], 3: [], 4: [] };
+  const pstats = drillPointStats(questions, stats);
   for (const q of questions) {
     if (!q.drill) continue;
     for (const item of q.drill.items) {
       const s = stats.get(drillKey(q.id, item.n));
-      const c = classifyDrill(q, item, s, now, { includeC, includeD });
-      if (c.bucket) b[c.bucket].push({ q, item, score: c.score, lastAt: s ? s.lastAt : "" });
+      const c = classifyDrill(q, item, s, now, { includeC, includeD, pointSeen: item.point ? pstats.get(item.point) : null });
+      if (c.bucket) b[c.bucket === 1 && isCooling(s, now) ? 4 : c.bucket].push({ q, item, score: c.score, lastAt: s ? s.lastAt : "" });
     }
   }
   const cmp = (x, y) => y.score - x.score || x.lastAt.localeCompare(y.lastAt) || y.q.exam.localeCompare(x.q.exam) || x.q.num - y.q.num || x.item.n - y.item.n;
-  for (const k of [1, 2, 3]) b[k].sort(cmp);
-  const out = [], used = new Set();
+  for (const k of [1, 2, 3, 4]) b[k].sort(cmp);
+  const out = [], used = new Set(), points = new Set();
+  const ok = (x) => !used.has(x) && !(x.item.point && points.has(x.item.point));
+  const push = (x) => { used.add(x); if (x.item.point) points.add(x.item.point); out.push(x); };
   const take = (list, n) => {
     let k = 0;
     for (const x of list) {
       if (k >= n || out.length >= size) break;
-      if (x.item.point && used.has(x.item.point)) continue;
-      if (x.item.point) used.add(x.item.point);
-      out.push(x); k += 1;
+      if (!ok(x)) continue;
+      push(x); k += 1;
     }
+    return k;
   };
-  if (b[1].length >= size && b[3].length) {
-    const newN = Math.min(MIN_NEW_IN_SESSION, size);
-    take(b[1], size - newN); take(b[3], newN);
-  }
-  take(b[1], size); take(b[2], size); take(b[3], size);
-  return { picked: out.map((x) => ({ q: x.q, item: x.item })), counts: { wrong: b[1].length, due: b[2].length, unsolved: b[3].length } };
+  // まだ解いていない選択肢：優先度の順に取るが、「誤り」が答えのものが DRILL_FALSE_SHARE に足りない間は、それを先に取る
+  const falses = b[3].filter((x) => drillExpected(x.q, x.item) === false);
+  let iAll = 0, iFalse = 0, newN = 0, newFalse = 0;
+  const nextOf = (list, i) => { while (i < list.length && !ok(list[i])) i += 1; return i; };
+  const takeNew = (n) => {
+    let k = 0;
+    while (k < n && out.length < size) {
+      iAll = nextOf(b[3], iAll); iFalse = nextOf(falses, iFalse);
+      const x = (newFalse < Math.round((newN + 1) * DRILL_FALSE_SHARE) && falses[iFalse]) || b[3][iAll];
+      if (!x) break;
+      push(x); k += 1; newN += 1; if (drillExpected(x.q, x.item) === false) newFalse += 1;
+    }
+    return k;
+  };
+  fillSession(b, size, take, takeNew);
+  return { picked: out.map((x) => ({ q: x.q, item: x.item })), counts: { wrong: b[1].length + b[4].length, due: b[2].length, unsolved: b[3].length } };
 }
 
 /** 一問一答の成績（解いた選択肢の数・延べ回数・正解数） */
@@ -270,6 +339,26 @@ export function pruneIds(attempts, added, keep = KEEP_PER_KEY) {
   const same = attempts.filter((a) => (a.mode === "drill" && a.choice_n != null) === drill && attemptKey(a) === key)
     .sort((x, y) => y.answered_at.localeCompare(x.answered_at));
   return same.slice(keep).map((a) => a.id);
+}
+
+/**
+ * 記録の全体から、キーごとに keep 件を超えた古い分の id を返す（読み込んだときの間引き）。
+ * 解答のたびの間引き（pruneIds）で消しそこねた分や、ログイン時に端末の記録とクラウドの記録が合わさって増えた分を、ここで片づける。
+ */
+export function overflowIds(attempts, keep = KEEP_PER_KEY) {
+  const groups = new Map();
+  for (const a of attempts) {
+    const k = (a.mode === "drill" && a.choice_n != null ? "d:" : "q:") + attemptKey(a);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(a);
+  }
+  const out = [];
+  for (const g of groups.values()) {
+    if (g.length <= keep) continue;
+    g.sort((x, y) => y.answered_at.localeCompare(x.answered_at));
+    out.push(...g.slice(keep).map((a) => a.id));
+  }
+  return out;
 }
 
 

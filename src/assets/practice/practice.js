@@ -1,6 +1,6 @@
 import { createLocalStore, createStore } from "./store.js";
 import { SUPABASE } from "./config.js";
-import { gradeAnswer, makeAttempt, pruneIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, RANK_ORDER } from "./logic.js";
+import { gradeAnswer, makeAttempt, pruneIds, overflowIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, RANK_ORDER } from "./logic.js";
 import { esc, withBase, renderQuestion, renderResult, renderDrill, renderDrillResult, isMulti } from "./render.js";
 
 const cfg = window.PRACTICE_CONFIG;
@@ -103,6 +103,18 @@ async function dropInvalidated(list) {
   invalidNote = `問題を差し替えた回（${INVALIDATED.map((r) => r.label).join("、")}）の、以前の記録 ${invalidCount} 件を、成績と復習から外しました。`;
   try { await store.remove(drop.map((a) => a.id)); } catch { /* 消せなくても、集計からは外れている。次に開いたときに、また試す */ }
   return keep;
+}
+
+// ---- 読み込んだ記録の後始末：差し替え前の記録を外し、同じ問題（選択肢）の記録を、最新10件までに間引く
+async function tidy(list) {
+  let out = await dropInvalidated(list);
+  const extra = overflowIds(out);
+  if (extra.length) {
+    const gone = new Set(extra);
+    out = out.filter((a) => !gone.has(a.id));
+    try { await store.remove(extra); } catch { /* 消せなくても、演習は続ける。次に開いたときに、また試す */ }
+  }
+  return out;
 }
 
 // ---- 出題
@@ -272,8 +284,8 @@ async function answerDrill(judged) {
   document.querySelectorAll("#p-stage [data-judge]").forEach((b) => {
     b.disabled = true;
     const right = (b.dataset.judge === "true") === expected;
-    if (right) b.insertAdjacentHTML("beforeend", " ✓ こちらが正解");
-    else if ((b.dataset.judge === "true") === judged) b.insertAdjacentHTML("beforeend", " ✗ あなたの答え");
+    if (right) { b.classList.add("pj-right"); b.insertAdjacentHTML("beforeend", " ✓ こちらが正解"); }
+    else if ((b.dataset.judge === "true") === judged) { b.classList.add("pj-wrong"); b.insertAdjacentHTML("beforeend", " ✗ あなたの答え"); }
   });
   const last = pos + 1 >= queue.length;
   $("#p-result").innerHTML = renderDrillResult(q, item, { base: cfg.base, ok, judged, expected })
@@ -437,7 +449,7 @@ async function applySession(session) {
     else authMsg(r.imported ? `この端末の ${r.imported} 件の記録を、クラウドに保存しました。` : "");
   }
   renderAuth();
-  try { attempts = await dropInvalidated(await store.load()); }
+  try { attempts = await tidy(await store.load()); }
   catch (e) { attempts = splitInvalidated(e.fallback || []).keep; authMsg("クラウドの記録を読み込めませんでした。この端末の分だけで続けます（つながったら、再読み込みしてください）。", true); }
   await updateRecord();
   if (state.tab === "stats") renderStats();
@@ -502,7 +514,7 @@ document.addEventListener("keydown", (e) => {
   }
   buildFilters();
   readHash();
-  attempts = await dropInvalidated(await store.load());
+  attempts = await tidy(await store.load());
   await updateRecord();
   if (state.tab === "stats") renderStats();
   document.querySelectorAll('input[name="subject"], input[name="rank"]').forEach((i) => i.addEventListener("change", () => {
