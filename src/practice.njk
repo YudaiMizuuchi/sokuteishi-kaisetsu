@@ -7,7 +7,7 @@ description: 作業環境測定士試験の過去問を、科目・年度・参�
 <link rel="stylesheet" href="/assets/practice/practice.css">
 <div class="intro">
   <h1>過去問演習</h1>
-  <p>作業環境測定士試験の過去問を、1問ずつ解けます。科目・年度・参考書の章・区分で絞り込めます。ログインは要りません。解いた記録は、この端末のブラウザに残ります。ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</p>
+  <p>作業環境測定士試験の過去問を、1問ずつ解けます。科目・年度・参考書の章・区分で絞り込めます。ログインは要りません。解いた記録は、この端末のブラウザに残ります。途中で閉じても、次に開いたときに、続きから解けます。ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</p>
 </div>
 <div class="pauth" id="p-auth">
   <div id="p-auth-box"></div>
@@ -15,6 +15,7 @@ description: 作業環境測定士試験の過去問を、科目・年度・参�
   <p class="hint" id="p-auth-msg" aria-live="polite"></p>
   <p class="hint"><a href="/practice/privacy/">プライバシーの案内</a>（集める情報・目的・保存先・削除の方法）</p>
 </div>
+<div id="p-resume-slot"></div>
 <div class="ptabs" role="tablist" aria-label="解き方の種類">
   <button type="button" role="tab" id="tab-exam" data-tab="exam" aria-selected="true" aria-controls="p-main">五肢択一</button>
   <button type="button" role="tab" id="tab-review" data-tab="review" aria-selected="false" aria-controls="p-main" tabindex="-1">復習</button>
@@ -71,12 +72,13 @@ description: 作業環境測定士試験の過去問を、科目・年度・参�
       </select>
     </fieldset>
     <button type="button" class="more pstart" id="p-start">この条件で始める</button>
+    <p class="hint warn" id="p-start-msg" aria-live="polite"></p>
     <p><button type="button" class="reset" id="reset">条件をすべて解除</button></p>
     <p class="hint" id="p-record"></p>
     <p><button type="button" class="reset" id="p-wipe">解答の記録をすべて消す</button></p>
   </aside>
   <section id="p-main" role="tabpanel">
-    <div class="listhead"><div class="count" id="p-status" aria-live="polite"></div></div>
+    <div class="listhead"><div class="count" id="p-status" aria-live="polite"></div><button type="button" class="toggle-all pcond" id="p-cond" aria-controls="p-filters" aria-expanded="false" hidden>条件を変える</button></div>
     <div id="p-stage"><div class="empty">読み込み中…</div></div>
     <noscript><p>演習にはJavaScriptが必要です。<a href="/">問題を探す</a>ページもご利用ください。</p></noscript>
   </section>

@@ -15,6 +15,18 @@ const state = { tab: "exam", view: "exam", subjects: new Set(), exam: "", chapte
 let invalidCount = 0, invalidNote = "";   // 差し替えた回の記録を外したときの案内（このページを開いている間だけ出す）
 let runMode = "exam";   // いま解いている回の種類（記録の mode）
 
+// ---- この端末に覚えておくもの（解答の記録とは別）：前回の条件と、解きかけの位置。使えない端末では、覚えないだけ。
+const UI_KEY = "sokuteishi.practice.ui.v1", RUN_KEY = "sokuteishi.practice.run.v1";
+const RUN_KEEP_DAYS = 14;   // 解きかけを覚えておく日数
+const MISS_SHOWN = 20;      // おわりの画面に並べる、間違えた問題の数の上限
+const mem = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 覚えられなくても、演習は続ける */ } },
+  del(k) { try { localStorage.removeItem(k); } catch { /* 同上 */ } },
+};
+const keyOf = (e) => (e.item ? `${e.q.id}#${e.item.n}` : e.id);   // 出題の並びの1件（五肢択一は問題、一問一答は {q, item}）
+const TAB_NAME = { exam: "五肢択一", review: "復習", drill: "一問一答" };
+
 async function getJson(path, bust) {
   const url = withBase(cfg.base, path) + (bust ? `?v=${encodeURIComponent(bust)}` : "");
   const r = await fetch(url, bust ? undefined : { cache: "no-store" });
@@ -54,6 +66,20 @@ function writeHash() {
   if (state.scope !== "all") p.set("scope", state.scope);
   if (state.order !== "new") p.set("order", state.order);
   history.replaceState(null, "", p.toString() ? "#" + p : location.pathname);
+  saveUi();
+}
+function saveUi() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("tab") === "stats") { p.delete("tab"); p.delete("view"); }   // 次に開いたとき、成績からは始めない
+  mem.set(UI_KEY, { hash: p.toString(), size: $("#f-size").value, incC: $("#f-incC").checked, incD: $("#f-incD").checked });
+}
+function restoreUi() {
+  const u = mem.get(UI_KEY);
+  if (!u || typeof u !== "object") return;
+  if (["5", "10", "20"].includes(u.size)) $("#f-size").value = u.size;
+  if (typeof u.incC === "boolean") $("#f-incC").checked = u.incC;
+  if (typeof u.incD === "boolean") $("#f-incD").checked = u.incD;
+  if (!location.hash && typeof u.hash === "string" && u.hash) history.replaceState(null, "", "#" + u.hash);
 }
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -86,13 +112,100 @@ function applyTab() {
   $("#p-filters").hidden = state.tab === "stats";
   $("#p-layout").classList.toggle("nofilter", state.tab === "stats");
   $("#p-start").textContent = { review: "復習を始める", drill: "一問一答を始める" }[state.tab] || "この条件で始める";
-  queue = []; say("");
+  queue = []; say(""); startMsg(""); setRunning(false);
+  $("#p-resume-slot").innerHTML = resumeHtml(); wireResume();   // 解きかけの知らせは、タブの上に出す（スマートフォンの幅でも、開いてすぐ見える）
   if (state.tab === "stats") renderStats();
-  else $("#p-stage").innerHTML = `<div class="empty">${{
-    review: "左の欄で科目などを選んで、「復習を始める」を押してください。間違えた問題・日がたった問題・まだ解いていない問題から、自動で選びます。",
-    drill: "左の欄で科目などを選んで、「一問一答を始める」を押してください。選択肢を1つずつ出します。「正しい」か「誤り」かを答えてください。",
-  }[state.tab] || "左の欄で科目などを選んで、「この条件で始める」を押してください。"}</div>`;
+  else {
+    $("#p-stage").innerHTML = `<div class="empty">${{
+      review: "条件の欄で科目などを選んで、「復習を始める」を押してください。間違えた問題・日がたった問題・まだ解いていない問題から、自動で選びます。",
+      drill: "条件の欄で科目などを選んで、「一問一答を始める」を押してください。選択肢を1つずつ出します。「正しい」か「誤り」かを答えてください。",
+    }[state.tab] || "条件の欄で科目などを選んで、「この条件で始める」を押してください。"}</div>`;
+  }
 }
+
+// ---- 解いている間は、スマートフォンの幅では、条件の欄をたたむ（問題までの距離を短くする）。「条件を変える」で開く。
+function setRunning(on) {
+  const lay = $("#p-layout");
+  lay.classList.toggle("prun", on);
+  lay.classList.remove("pshowf");
+  if (on) $("#p-resume-slot").innerHTML = "";
+  const b = $("#p-cond"); if (b) { b.hidden = !on; b.setAttribute("aria-expanded", "false"); b.textContent = "条件を変える"; }
+}
+function toggleFilters() {
+  const open = $("#p-layout").classList.toggle("pshowf");
+  const b = $("#p-cond"); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "条件の欄を閉じる" : "条件を変える";
+  if (open) $("#p-filters").scrollIntoView({ block: "start", behavior: "smooth" });
+}
+/** 始められないときの知らせ。スマートフォンの幅では、ボタンと問題の欄が離れているので、ボタンのすぐ下にも出す。 */
+function startMsg(text) { const el = $("#p-start-msg"); if (el) el.textContent = text; }
+function needSubject() {
+  if (state.subjects.size) { startMsg(""); return false; }
+  say(`<span class="warn">科目を1つ以上、選んでください。</span>`); startMsg("科目を1つ以上、選んでください。");
+  if ($("#p-layout").classList.contains("prun") && !$("#p-layout").classList.contains("pshowf")) toggleFilters();   // たたんであれば、開く
+  return true;
+}
+
+// ---- 解きかけ（途中でページを閉じても、続きから解ける）
+function saveRun() {
+  if (!queue.length) return;
+  const at = checked ? pos + 1 : pos;   // 答え合わせまで済んだ問題は、済んだものとして数える
+  if (at >= queue.length) { mem.del(RUN_KEY); return; }
+  mem.set(RUN_KEY, { mode: runMode, keys: queue.map(keyOf), pos: at, results: results.map((r) => ({ id: r.id, ok: r.ok })), at: Date.now() });
+}
+function savedRun() {
+  const r = mem.get(RUN_KEY);
+  if (!r || !Array.isArray(r.keys) || !TAB_NAME[r.mode] || !(r.pos >= 0) || r.pos >= r.keys.length) return null;
+  if (!(Date.now() - r.at < RUN_KEEP_DAYS * 86400000)) { mem.del(RUN_KEY); return null; }
+  return r;
+}
+function resumeHtml() {
+  const r = savedRun();
+  if (!r) return "";
+  const subs = [...new Set(r.keys.map((k) => subjectOfId(k.split("#")[0])))].map((id) => meta.subjects.find((s) => s.id === id)?.name).filter(Boolean);
+  return `<div class="presume" id="p-resume"><p><strong>前回の続きがあります。</strong>${TAB_NAME[r.mode]}（${esc(subs.join("・"))}）の ${r.keys.length} 問のうち、${r.pos} 問まで済んでいます。</p>
+    <p class="pactions"><button type="button" class="reveal-like" id="p-resume-go">続きから解く</button><button type="button" class="reset" id="p-resume-drop">続きを消す</button></p></div>`;
+}
+function wireResume() {
+  $("#p-resume-go")?.addEventListener("click", resumeRun);
+  $("#p-resume-drop")?.addEventListener("click", () => { mem.del(RUN_KEY); $("#p-resume")?.remove(); });
+}
+async function resumeRun() {
+  const r = savedRun();
+  if (!r) { $("#p-resume")?.remove(); return; }
+  const btn = $("#p-resume-go"); if (btn) btn.disabled = true;
+  say("読み込み中…");
+  let items;
+  try {
+    const ids = [...new Set(r.keys.map((k) => subjectOfId(k.split("#")[0])))].filter((id) => meta.subjects.some((s) => s.id === id));
+    items = (await Promise.all(ids.map(loadSubject))).flat();
+  } catch (e) { say(`<span class="warn">${esc(e.message)}。ページを再読み込みしてください。</span>`); if (btn) btn.disabled = false; return; }
+  const byId = new Map(items.map((q) => [q.id, q]));
+  // 問題が差し替わって、なくなったものは、飛ばす（済んだ数は、その分だけ詰める）
+  const list = []; let done = 0;
+  r.keys.forEach((k, i) => {
+    const [id, n] = k.split("#"); const q = byId.get(id);
+    const e = !q ? null : r.mode !== "drill" ? q : (() => { const item = q.drill?.items.find((it) => String(it.n) === n); return item ? { q, item } : null; })();
+    if (e) { list.push(e); if (i < r.pos) done += 1; }
+  });
+  if (done >= list.length) { mem.del(RUN_KEY); applyTab(); return; }
+  if (state.tab !== r.mode) { state.tab = r.mode; writeHash(); applyTab(); }
+  const have = new Set(list.map(keyOf));
+  runMode = r.mode; queue = list; pos = done; results = (r.results || []).filter((x) => have.has(x.id));
+  setRunning(true);
+  say(`続きから解きます。${score()}`);
+  runMode === "drill" ? showDrill() : show();
+}
+/** 並びを指定して、解き始める（間違えた問題の解き直し） */
+function startWith(list) {
+  queue = list; pos = 0; results = [];
+  setRunning(true);
+  say(`間違えた <strong>${queue.length}</strong> 問を、もう一度解きます。`);
+  runMode === "drill" ? showDrill() : show();
+}
+const score = () => {
+  const g = results.filter((r) => r.ok !== null);
+  return g.length ? `ここまで ${g.length} 問のうち、<strong>${g.filter((r) => r.ok).length}</strong> 問正解。` : "";
+};
 function setTab(tab) { state.tab = tab; writeHash(); applyTab(); }
 
 // ---- 差し替えのあった回の、以前の記録を外す（集計・復習に入れない。保存先からも消す）
@@ -120,11 +233,11 @@ async function tidy(list) {
 // ---- 出題
 const say = (html) => { $("#p-status").innerHTML = html; };
 
-async function begin() { return state.tab === "review" ? startReview() : state.tab === "drill" ? startDrill() : start(); }
+async function begin() { saveUi(); return state.tab === "review" ? startReview() : state.tab === "drill" ? startDrill() : start(); }
 
 async function start() {
   runMode = "exam";
-  if (!state.subjects.size) { say(`<span class="warn">科目を1つ以上、選んでください。</span>`); return; }
+  if (needSubject()) return;
   say("読み込み中…");
   $("#p-start").disabled = true;
   let items;
@@ -142,17 +255,18 @@ async function start() {
   pos = 0; results = [];
   if (!queue.length) {
     $("#p-stage").innerHTML = `<div class="empty">条件に合う問題がありません。条件をゆるめてください。</div>`;
-    say("");
+    say(""); startMsg("条件に合う問題がありません。条件をゆるめてください。");
     return;
   }
   say(`<strong>${queue.length}</strong> 問から始めます。`);
+  setRunning(true);
   show();
 }
 
 // ---- 復習：間違えた問題・日がたった問題・まだ解いていない問題を、自動で選ぶ
 async function startReview() {
   runMode = "review";
-  if (!state.subjects.size) { say(`<span class="warn">科目を1つ以上、選んでください。</span>`); return; }
+  if (needSubject()) return;
   say("読み込み中…");
   $("#p-start").disabled = true;
   let items;
@@ -168,10 +282,11 @@ async function startReview() {
   const summary = `復習の対象：<b>${counts.wrong}</b> 問（直近で間違えた）・<b>${counts.due}</b> 問（日がたった）・<b>${counts.unsolved}</b> 問（まだ解いていない）`;
   if (!queue.length) {
     $("#p-stage").innerHTML = `<div class="empty">いま復習する問題はありません。<br>間違えた問題も、日がたった問題も、まだ解いていない問題（設定に合うもの）もありません。条件をゆるめるか、日をおいて、また開いてください。</div>`;
-    say(summary);
+    say(summary); startMsg("いま復習する問題はありません。条件をゆるめてください。");
     return;
   }
   say(`${summary}。このうち <strong>${queue.length}</strong> 問を出します。`);
+  setRunning(true);
   show();
 }
 
@@ -244,7 +359,7 @@ async function renderStats() {
 // ---- 一問一答：選択肢を1つずつ「正しい／誤り」で判定する
 async function startDrill() {
   runMode = "drill";
-  if (!state.subjects.size) { say(`<span class="warn">科目を1つ以上、選んでください。</span>`); return; }
+  if (needSubject()) return;
   say("読み込み中…");
   $("#p-start").disabled = true;
   let items;
@@ -260,10 +375,11 @@ async function startDrill() {
   const summary = `一問一答の対象：<b>${counts.wrong}</b> 肢（直近で間違えた）・<b>${counts.due}</b> 肢（日がたった）・<b>${counts.unsolved}</b> 肢（まだ解いていない）`;
   if (!queue.length) {
     $("#p-stage").innerHTML = `<div class="empty">いま出せる選択肢がありません。条件をゆるめるか、日をおいて、また開いてください。<br>（穴埋め・組合せ・計算の問題は、一問一答の対象外です。）</div>`;
-    say(summary);
+    say(summary); startMsg("いま出せる選択肢がありません。条件をゆるめてください。");
     return;
   }
   say(`${summary}。このうち <strong>${queue.length}</strong> 問を出します（同じ論点は、1回に1問まで）。`);
+  setRunning(true);
   showDrill();
 }
 
@@ -272,6 +388,7 @@ function showDrill() {
   checked = false;
   $("#p-stage").innerHTML = renderDrill(q, item, { base: cfg.base, index: pos + 1, total: queue.length });
   document.querySelectorAll("#p-stage [data-judge]").forEach((b) => b.addEventListener("click", () => answerDrill(b.dataset.judge === "true")));
+  addQuit(); saveRun();
   $("#p-stage").scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
@@ -292,6 +409,7 @@ async function answerDrill(judged) {
     + `<div class="pactions"><button type="button" class="reveal-like" id="p-next">${last ? "結果を見る" : "次の問題へ"}</button><span class="hint" id="p-hint"></span></div>`;
   $("#p-next").addEventListener("click", next);
   results.push({ id: `${q.id}#${item.n}`, ok });
+  say(score()); saveRun();
   await record(makeDrillAttempt(q, item, judged));
   const v = $("#p-result").querySelector(".pverdict"); v?.setAttribute("tabindex", "-1"); v?.focus({ preventScroll: false });
 }
@@ -311,6 +429,7 @@ function show() {
   if (!q.stemHtml) { // 問題文が載せられない問題は、採点せず、次へ進める
     chk.textContent = "次の問題へ"; chk.disabled = false; chk.onclick = next; $("#p-hint").textContent = "";
   }
+  addQuit(); saveRun();
   $("#p-stage").scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
@@ -328,9 +447,13 @@ async function check() {
     if (right) { el.classList.add("p-correct"); el.querySelector("label")?.insertAdjacentHTML("beforeend", `<span class="p-mark">✓ 正答</span>`); }
     else if (picked) { el.classList.add("p-wrong"); el.querySelector("label")?.insertAdjacentHTML("beforeend", `<span class="p-mark">✗ あなたの選択</span>`); }
   });
-  $("#p-result").innerHTML = renderResult(q, { base: cfg.base, ok });
-  results.push({ id: q.id, ok });
   const last = pos + 1 >= queue.length;
+  // 解説が長いと、「次の問題へ」まで戻るのが遠いので、解説の下にも、同じボタンを出す
+  $("#p-result").innerHTML = renderResult(q, { base: cfg.base, ok })
+    + `<div class="pactions"><button type="button" class="reveal-like" id="p-next2">${last ? "結果を見る" : "次の問題へ"}</button></div>`;
+  $("#p-next2").addEventListener("click", next);
+  results.push({ id: q.id, ok });
+  say(score()); saveRun();
   $("#p-check").textContent = last ? "結果を見る" : "次の問題へ";
   $("#p-hint").textContent = "";
   if (ok !== null) {
@@ -358,6 +481,13 @@ async function record(a) {
   } catch { hint("この解答は、記録できませんでした（保存領域がいっぱいか、使えません）。"); }
 }
 
+/** 途中で終えて、ここまでの結果を見るためのボタン（最後の問題には、出さない） */
+function addQuit() {
+  if (pos + 1 >= queue.length) return;
+  $("#p-stage .pq")?.insertAdjacentHTML("beforeend", `<p class="pquit"><button type="button" class="reset" id="p-quit">ここで終える（ここまでの結果を見る）</button></p>`);
+  $("#p-quit")?.addEventListener("click", finish);
+}
+
 function next() {
   pos += 1;
   if (pos >= queue.length) return finish();
@@ -366,12 +496,24 @@ function next() {
 
 function finish() {
   const s = summarize(results);
+  const left = queue.length - results.length;
+  const byKey = new Map(queue.map((e) => [keyOf(e), e]));
+  const missed = results.filter((r) => r.ok === false).map((r) => byKey.get(r.id)).filter(Boolean);
+  const label = (e) => { const q = e.q || e; return `${esc(q.examLabel)}　${esc(q.subjectName)}　問${q.num}${e.item ? `　選択肢(${e.item.n})` : ""}`; };
+  const missHtml = missed.length ? `<h3 class="pmiss-h">間違えた${runMode === "drill" ? "選択肢" : "問題"}（${missed.length}）</h3>
+    <ul class="pmiss">${missed.slice(0, MISS_SHOWN).map((e) => `<li><a href="${withBase(cfg.base, (e.q || e).url)}" target="_blank" rel="noopener">${label(e)}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></li>`).join("")}</ul>
+    ${missed.length > MISS_SHOWN ? `<p class="hint">ほか ${missed.length - MISS_SHOWN} 問。</p>` : ""}
+    <p><button type="button" class="reveal-like" id="p-retry">間違えた ${missed.length} 問を、もう一度解く</button></p>` : "";
+  mem.del(RUN_KEY);
   $("#p-stage").innerHTML = `<div class="q pq"><h2 class="qtitle">おつかれさまでした</h2>
-    <p>${s.answered} 問を解きました。${s.graded ? `正解は <strong>${s.correct}</strong> 問（${Math.round((s.correct / s.graded) * 100)}%）でした。` : ""}</p>
-    <p><button type="button" class="reveal-like" id="p-again">${runMode === "review" ? "続けて復習する（次の問題を選び直します）" : runMode === "drill" ? "続けて一問一答（次の選択肢を選び直します）" : "同じ条件でもう一度"}</button></p>
-    <p class="hint">${runMode === "review" ? "解いた結果をもとに、次に復習する問題を選び直します。「成績」のタブで、科目別・区分別・章別の正答率を見られます。" : runMode === "drill" ? "間違えた選択肢は、あとでもう一度出ます。正解した選択肢は、日をおいて出ます。「成績」のタブで、一問一答の正答率も見られます。" : "条件（左の欄）を変えて、「この条件で始める」を押すと、別の問題を解けます。「まだ解いていない問題」「間違えた問題」だけに絞ることもできます。"}</p></div>`;
+    <p>${s.answered} 問を解きました。${s.graded ? `正解は <strong>${s.correct}</strong> 問（${Math.round((s.correct / s.graded) * 100)}%）でした。` : ""}${left > 0 ? `（残りの ${left} 問は、解いていません。）` : ""}</p>
+    ${missHtml}
+    <p><button type="button" class="${missed.length ? "more pagain" : "reveal-like"}" id="p-again">${runMode === "review" ? "続けて復習する（次の問題を選び直します）" : runMode === "drill" ? "続けて一問一答（次の選択肢を選び直します）" : "同じ条件でもう一度"}</button></p>
+    <p class="hint">${runMode === "review" ? "解いた結果をもとに、次に復習する問題を選び直します。「成績」のタブで、科目別・区分別・章別の正答率を見られます。" : runMode === "drill" ? "間違えた選択肢は、あとでもう一度出ます。正解した選択肢は、日をおいて出ます。「成績」のタブで、一問一答の正答率も見られます。" : "条件を変えて、「この条件で始める」を押すと、別の問題を解けます。「まだ解いていない問題」「間違えた問題」だけに絞ることもできます。"}</p></div>`;
   $("#p-again").addEventListener("click", begin);
+  $("#p-retry")?.addEventListener("click", () => startWith(missed));
   say("");
+  $("#p-stage").scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
 async function updateRecord() {
@@ -513,6 +655,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   buildFilters();
+  restoreUi();
   readHash();
   attempts = await tidy(await store.load());
   await updateRecord();
@@ -527,6 +670,10 @@ document.addEventListener("keydown", (e) => {
   $("#f-chapter").addEventListener("change", (e) => { state.chapter = e.target.value; writeHash(); });
   $("#f-scope").addEventListener("change", (e) => { state.scope = e.target.value; writeHash(); });
   $("#f-order").addEventListener("change", (e) => { state.order = e.target.value; writeHash(); });
+  $("#f-size").addEventListener("change", saveUi);
+  $("#f-incC").addEventListener("change", saveUi);
+  $("#f-incD").addEventListener("change", saveUi);
+  $("#p-cond").addEventListener("click", toggleFilters);
   $("#p-start").addEventListener("click", begin);
   document.querySelectorAll(".ptabs [role=tab]").forEach((b, i, all) => {
     b.addEventListener("click", () => setTab(b.dataset.tab));
@@ -538,10 +685,10 @@ document.addEventListener("keydown", (e) => {
   $("#p-wipe").addEventListener("click", async () => {
     const where = store.signedIn ? "クラウドに保存した" : "この端末に保存した";
     if (!confirm(`${where}解答の記録を、すべて消します。元に戻せません。よろしいですか？`)) return;
-    try { await store.removeAll(); attempts = []; await updateRecord(); if (state.tab === "stats") renderStats(); say("解答の記録を消しました。"); }
+    try { await store.removeAll(); attempts = []; mem.del(RUN_KEY); $("#p-resume")?.remove(); await updateRecord(); if (state.tab === "stats") renderStats(); say("解答の記録を消しました。"); }
     catch { say(`<span class="warn">記録を消せませんでした。通信を確かめて、もう一度お試しください。</span>`); }
   });
-  $("#reset").addEventListener("click", () => { history.replaceState(null, "", location.pathname); readHash(); say(""); });
+  $("#reset").addEventListener("click", () => { history.replaceState(null, "", location.pathname); readHash(); saveUi(); say(""); });
   window.addEventListener("hashchange", readHash);
   initAuth();   // ログインの準備は、演習の表示をじゃましないよう、あとから行う
 })();

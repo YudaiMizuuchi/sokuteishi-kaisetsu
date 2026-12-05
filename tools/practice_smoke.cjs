@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const day = (d) => new Date(Date.now() - d * 86400000).toISOString();
 const loadJson = (rel) => JSON.parse(fs.readFileSync(path.join(root, "_site", rel), "utf8"));
 
-async function boot({ hash = "", local = [], cloud = null, signedIn = false, patchData = null, rpcFails = false } = {}) {
+async function boot({ hash = "", local = [], cloud = null, signedIn = false, patchData = null, rpcFails = false, storage = {} } = {}) {
   const html = fs.readFileSync(path.join(root, "_site/practice/index.html"), "utf8").replace(/<script type="module"[^>]*><\/script>/, "");
   const strip = (f) => fs.readFileSync(path.join(root, "src/assets/practice", f), "utf8").replace(/^import [^;]*;\s*$/gm, "").replace(/^export /gm, "");
   const code = ["logic.js", "config.js", "cloud.js", "store.js", "render.js", "practice.js"].map(strip).join("\n")
@@ -60,6 +60,7 @@ async function boot({ hash = "", local = [], cloud = null, signedIn = false, pat
   });
   w.PRACTICE_CONFIG = { base: "/sokuteishi/", contact: "https://forms.example/x" };
   w.localStorage.setItem(KEY, JSON.stringify(local));
+  for (const [k, v] of Object.entries(storage)) w.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
   w.eval(code);
   await sleep(600);
   const $ = (s) => w.document.querySelector(s);
@@ -68,7 +69,8 @@ async function boot({ hash = "", local = [], cloud = null, signedIn = false, pat
   const change = (el) => el.dispatchEvent(new w.Event("change", { bubbles: true }));
   const key = (k) => w.document.dispatchEvent(new w.KeyboardEvent("keydown", { key: k, bubbles: true }));
   const stored = () => JSON.parse(w.localStorage.getItem(KEY) || "[]");
-  return { w, $, $$, text, change, key, rows, log, stored };
+  const item = (k) => JSON.parse(w.localStorage.getItem(k) || "null");
+  return { w, $, $$, text, change, key, rows, log, stored, item };
 }
 
 let fail = 0;
@@ -159,6 +161,64 @@ const scenarios = {
     const p2 = await boot({ signedIn: true, cloud, local: mine });
     const left = p2.rows.filter((r) => r.question_id === q0.id).map((r) => r.id).sort();
     ok(left.length === 10 && !left.some((id) => ["C0", "C1", "C2", "C3"].includes(id)) && left.filter((id) => id.startsWith("M")).length === 6, "ログイン：端末の6件を取り込んだあと、クラウドの古い4件が消えて、10件になる");
+  },
+  async "使い勝手：科目を選ばずに始めると、ボタンのすぐ下にも知らせが出る"() {
+    const p = await boot();
+    p.$("#p-start").click(); await sleep(100);
+    ok(/科目を1つ以上/.test(p.text("#p-start-msg")) && /科目を1つ以上/.test(p.text("#p-status")), "ボタンの下と、問題の欄の両方に出る");
+    const c = p.$('input[name=subject][value=hourei]'); c.checked = true; p.change(c);
+    p.$("#p-start").click(); await sleep(500);
+    ok(p.text("#p-start-msg") === "" && p.$("#p-layout").classList.contains("prun") && !p.$("#p-cond").hidden, "始めると、知らせが消え、条件の欄をたたむ印（prun）と「条件を変える」が付く");
+    p.$("#p-cond").click();
+    ok(p.$("#p-layout").classList.contains("pshowf") && p.$("#p-cond").getAttribute("aria-expanded") === "true", "「条件を変える」で、条件の欄が開く");
+  },
+  async "使い勝手：途中で終える→間違えた問題の一覧→解き直し"() {
+    const qs = loadJson("data/hourei.json"); const exam = qs[0].exam;
+    const p = await boot({ hash: `#subject=hourei&exam=${exam}` });
+    p.$("#p-start").click(); await sleep(500);
+    const q0 = qs.find((q) => q.id === p.$(".pq").dataset.id);
+    const wrong = [1, 2, 3, 4, 5].find((n) => !q0.answer.includes(n));
+    const el = p.$(`#c-${wrong}`); el.checked = true; p.change(el);
+    p.$("#p-check").click(); await sleep(100);
+    ok(!!p.$("#p-next2") && /ここまで 1 問のうち、0 問正解/.test(p.text("#p-status")), "解説の下にも「次の問題へ」。ここまでの正解数が出る：" + p.text("#p-status"));
+    p.$("#p-next2").click(); await sleep(50);
+    ok(/^2 \//.test(p.text(".pprog")) && !!p.$("#p-quit"), "下のボタンで2問目へ。「ここで終える」がある");
+    p.$("#p-quit").click(); await sleep(50);
+    ok(/1 問を解きました/.test(p.text("#p-stage")) && /残りの \d+ 問は、解いていません/.test(p.text("#p-stage")), "途中で終えて、結果が出る");
+    const links = p.$$(".pmiss a");
+    ok(links.length === 1 && links[0].getAttribute("href") === "/sokuteishi" + q0.url && links[0].target === "_blank", "間違えた問題の一覧（解説ページへ、新しいタブ）");
+    ok(p.item("sokuteishi.practice.run.v1") === null, "終えたら、解きかけは消える");
+    p.$("#p-retry").click(); await sleep(50);
+    ok(p.$(".pq").dataset.id === q0.id && /^1 \/ 1/.test(p.text(".pprog")) && !p.$("#p-quit"), "「もう一度解く」で、間違えた1問だけが出る（最後の問題には「ここで終える」を出さない）");
+  },
+  async "使い勝手：解きかけを覚えて、続きから解ける（五肢択一・一問一答）"() {
+    const qs = loadJson("data/hourei.json"); const exam = qs[0].exam;
+    const p = await boot({ hash: `#subject=hourei&exam=${exam}` });
+    p.$("#p-start").click(); await sleep(500);
+    const first = p.$(".pq").dataset.id;
+    const el = p.$("#c-1"); el.checked = true; p.change(el); p.$("#p-check").click(); await sleep(100);
+    const run = p.item("sokuteishi.practice.run.v1");
+    ok(run && run.mode === "exam" && run.pos === 1 && run.keys[0] === first && run.results.length === 1, "答え合わせのあと、位置は次の問題（pos=1）");
+    // 開き直す（端末の保存の中身を、引き継ぐ）
+    const p2 = await boot({ local: p.stored(), storage: { "sokuteishi.practice.run.v1": run, "sokuteishi.practice.ui.v1": p.item("sokuteishi.practice.ui.v1") } });
+    ok(p2.w.location.hash.includes("subject=hourei") && p2.$('input[name=subject][value=hourei]').checked, "前回の条件が戻る：" + p2.w.location.hash);
+    ok(/前回の続きがあります/.test(p2.text("#p-resume")) && /1 問まで済んでいます/.test(p2.text("#p-resume")), p2.text("#p-resume"));
+    p2.$("#p-resume-go").click(); await sleep(500);
+    ok(p2.$(".pq").dataset.id === run.keys[1] && /^2 \//.test(p2.text(".pprog")), "続きの2問目から出る");
+    // 一問一答の解きかけ（別のタブを開いていても、続きの解き方に切り替わる）
+    const dq = qs.filter((q) => q.drill && !q.drill.phrase).slice(0, 3);
+    const keys = dq.map((q) => `${q.id}#${q.drill.items[0].n}`).concat(["2000-08-hourei-99#1"]);
+    const p3 = await boot({ storage: { "sokuteishi.practice.run.v1": { mode: "drill", keys, pos: 2, results: [{ id: keys[0], ok: true }, { id: keys[1], ok: false }], at: Date.now() } } });
+    p3.$("#p-resume-go").click(); await sleep(500);
+    ok(p3.$(".pdrill").dataset.id === dq[2].id && /^3 \/ 3/.test(p3.text(".pprog")) && p3.$("#tab-drill").getAttribute("aria-selected") === "true", "一問一答の3肢目から（なくなった問題は飛ばす）");
+    p3.$("#p-true").click(); await sleep(100); p3.$("#p-next").click(); await sleep(50);
+    ok(/3 問を解きました/.test(p3.text("#p-stage")) && p3.$$(".pmiss li").length >= 1 && /選択肢\(/.test(p3.text(".pmiss")), "おわりの画面に、前回の分も合わせた結果と、間違えた選択肢");
+    // 古い解きかけ（15日前）は、出さない
+    const p4 = await boot({ storage: { "sokuteishi.practice.run.v1": { mode: "exam", keys: [qs[0].id, qs[1].id], pos: 1, results: [], at: Date.now() - 15 * 86400000 } } });
+    ok(!p4.$("#p-resume") && p4.item("sokuteishi.practice.run.v1") === null, "14日を過ぎた解きかけは、出さずに消す");
+    const p5 = await boot({ storage: { "sokuteishi.practice.run.v1": { mode: "exam", keys: [qs[0].id, qs[1].id], pos: 1, results: [], at: Date.now() } } });
+    p5.$("#p-resume-drop").click();
+    ok(!p5.$("#p-resume") && p5.item("sokuteishi.practice.run.v1") === null, "「続きを消す」で消える");
   },
 };
 
