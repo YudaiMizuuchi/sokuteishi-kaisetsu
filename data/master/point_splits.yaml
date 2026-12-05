@@ -720,3 +720,26 @@ declined2: pt-hourei-0207・0213・0293・0309・0337・0361（特化・石綿�
 - {op: rename, subject: hourei, id: pt-hourei-0011・0179・0002, note: 名前が誤りの形だった。正しい形（評価は測定士でない者に行わせることができる／取消しから2年。作環法第6条／定期は50人以上で報告、雇入時は報告不要。安衛則第52条）に改名（0011 は執筆側の指摘）}
 - {op: rename, subject: hourei, id: pt-hourei-0041, note: 名前が中身と合っていなかった（個人票の作成と保存期間）。中身（異常の所見がある者について、3か月以内に医師の意見聴取。安衛則第51条の2）に改名（執筆側の指摘）}
 - {op: rename, subject: hourei, id: pt-hourei-0036, note: 名前が誤りの形（1年以内ごと）だった。正しい形（6か月以内ごと。安衛則第619条）に改名}
+
+# 2026-12-05（続き115）：混ざった論点（0007・0023・0175・0156）の分割と、分類名のままの論点名の直し（関係法令）
+- {op: split, subject: hourei, from: pt-hourei-0007, note: 名前は「鉛業務従事者の健康診断」だったが、6つの規則の健康診断が入っていた（15回）。深夜業の4件 → 0077（特定業務従事者。10回）／定期健康診断は1年以内ごと 2件 → 新設 0555／有機則の問の1件 → 0023／コールタールの2件 → 0040／配置転換後の健康診断 1件 → 新設 0556（特化則第39条第2項）／放射線業務の3件 → 0175／一時的に立ち入る労働者 1件 → 新設 0557／酸素欠乏危険作業 1件 → 新設 0559。0007 に残るのは鉛健康診断（鉛則第53条。0156 から移した鉛ライニングの2件を合わせて9回）}
+- {op: move, subject: hourei, from: pt-hourei-0156, into: pt-hourei-0007, note: 鉛ライニングの業務の健康診断（6か月以内ごと）2件。0156 に残るのは「鉛ライニングの業務を行う屋内作業場は、指定作業場」の1件（テーマを「作業環境測定を行う者」に）}
+- {op: move, subject: hourei, from: pt-hourei-0023, into: pt-hourei-0499, note: 第2種有機溶剤等の洗浄の業務の測定（6か月以内ごと）3件。0023 は有機溶剤等健康診断だけ（11回）}
+- {op: split, subject: hourei, from: pt-hourei-0175, note: 一時的に立ち入る労働者は健康診断の対象でない 1件 → 0557（2回）／「放射線業務従事者以外の者を立ち入らせてはならない」〔誤〕1件 → 新設 0558（電離則第3条第4項）。0175 は放射線業務従事者の健康診断（6か月以内ごと。4回）}
+- {op: split, subject: hourei, from: pt-hourei-0052, note: 衛生委員会の議長 2件 → 新設 0560。0052 は総括安全衛生管理者に充てる者（9回）}
+- {op: split, subject: hourei, from: pt-hourei-0005, note: 事務室の一酸化炭素・二酸化炭素の測定は測定士でなくてよい 1件 → 新設 0561}
+- {op: move, subject: hourei, from: pt-hourei-0019, into: pt-hourei-0149, note: 常時1,000人以上は専属の産業医 4件。0019 は常時50人以上で選任（10回）、0149 は専属（10回）}
+- {op: move, subject: hourei, from: pt-hourei-0104, into: pt-hourei-0188, note: 塩化水素の1件。0469（硫化水素は第3類〔誤〕）は 0104 に統合}
+- {op: merge, subject: hourei, from: pt-hourei-0452, into: pt-hourei-0477, note: 第3類物質等の定義（0452 は誤りの形）}
+- {op: move, subject: hourei, from: pt-hourei-0208, into: pt-hourei-0534, note: 第3種は測定不要 1件。0405（第3種は場所にかかわらず健康診断不要〔誤〕）は 0208 に統合}
+- {op: move, subject: hourei, from: pt-hourei-0215, into: pt-hourei-0299, note: 屋外作業場の第2種は健康診断不要 1件。0215 に残るのは、屋外作業場は作業主任者不要}
+- {op: move, subject: hourei, from: pt-hourei-0018, into: pt-hourei-0274, note: 電離放射線健康診断個人票を5年〔誤〕1件（30年が正しい）}
+- {op: move, subject: hourei, from: pt-hourei-0097, into: pt-hourei-0047, note: 室の二酸化炭素（5,000 ppm）の2件。0458 も 0047 に統合（13回）。0371 は 0097（供給空気 1,000 ppm）に、0173 は 0072（室の一酸化炭素 50 ppm）に統合}
+- {op: merge, subject: hourei, from: pt-hourei-0426・0373・0306, into: pt-hourei-0060・0130・0214, note: 気流 1.0 m/s〔誤〕→ 0060／気温18℃以上 → 0130／酸素濃度の測定の記録5年〔誤〕→ 0214}
+- {op: move, subject: hourei, from: pt-hourei-0112・0106, into: pt-hourei-0073・0391, note: 専任の衛生管理者の選択肢を、専任の論点へ（1件ずつ）。0471・0476 は 0419（衛生管理者の選任数の表）に統合}
+- {op: move, subject: hourei, from: pt-hourei-0165・0204, into: pt-hourei-0150・0380, note: 低管理濃度特定化学物質の1件／坑内作業場の粉じんの測定の1件}
+- {op: rename, subject: hourei, id: 分類名・まとめ書きのままだった論点 約100件, note: 選択肢の正しい形で、条番号つきの名前に直した（誤りの形は、かっこの中に）。「第1種・第2種酸素欠乏危険作業の範囲」15件、「個人サンプリング法の登録と第1種作業環境測定士の業務範囲」19件、「空気調和設備の供給空気の基準」9件、衛生管理者・健康診断など。物質の区分（「○○の区分（第○類物質など）」41件）は、物質名で見分けが付くので、そのまま}
+- {op: rename, subject: hourei, id: pt-hourei-0483, note: 名前が選択肢の文のまま（著しい騒音を発する屋内作業場）だった。「指定作業場に該当しない」を足した}
+- {op: rename, subject: funjin, id: pt-funjin-0041・0093, note: 名前が誤りの形・選択肢の文のままだった。正しい形に改名}
+- {op: rename, subject: ippan, id: pt-ippan-0349, note: 名前が誤りの形（5分間の作業休止時間）だった。正しい形（10分〜15分）に改名}
+- {op: rename, subject: design, id: pt-design-0037・0177・0206, note: 名前が誤りの形だった。正しい形に改名}
