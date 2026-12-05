@@ -6,8 +6,8 @@ pagination:
   alias: sb
 permalink: "{{ sb.url }}"
 eleventyComputed:
-  title: "{{ sb.name }}の測定方法｜{{ sb.subjectName }}の物質別まとめ"
-  description: "作業環境測定士試験 {{ sb.subjectName }}：{{ sb.name }}の捕集法・分析法の一覧と、過去{{ sb.denom }}回中{{ sb.examCount }}回出題された過去問。"
+  title: "{{ sb.name | safe }}の測定方法｜{{ sb.subjectName }}の物質別まとめ"
+  description: "作業環境測定士試験 {{ sb.subjectName }}：{{ sb.name | safe }}の捕集法・分析法の一覧と、過去{{ sb.denom }}回中{{ sb.examCount }}回出題された過去問。"
 ---
 {% from "card.njk" import card %}
 {% from "crumbs.njk" import crumbs %}
