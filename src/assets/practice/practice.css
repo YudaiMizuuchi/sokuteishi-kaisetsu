@@ -104,3 +104,21 @@
 /* 長い式・英数字が、画面の右へはみ出さないように（選択肢の本文は折り返す。数式は、その場で横に送る） */
 .pchoices .ctext { min-width: 0; overflow-wrap: anywhere; }
 .pq .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+
+/* 使い勝手の見直し（2026年12月5日）
+   解いている間は、幅のせまい画面で、条件の欄をたたむ（「条件を変える」で開く）。広い画面では、いつも左に出ているので、ボタンは出さない。 */
+.pcond { display: none; }
+@media (max-width: 820px) {
+  .layout.prun .filters { display: none; }
+  .layout.prun.pshowf .filters { display: block; }
+  .layout.prun .pcond { display: inline-block; }
+}
+#p-start-msg { margin: 0 0 8px; }
+#p-start-msg:empty { display: none; }
+.presume { margin: 16px 0 0; padding: 12px 16px; border: 2px solid var(--amber); border-radius: 8px; background: var(--amber-soft); max-width: 52em; }
+.presume p { margin: 0 0 6px; }
+.pquit { margin: 14px 0 0; text-align: right; }
+.pmiss-h { font-size: 1rem; margin: 16px 0 4px; }
+.pmiss { margin: 0 0 12px; padding-left: 1.2em; max-width: 46em; }
+.pmiss li { padding: 3px 0; }
+.pagain { margin: 0; }
