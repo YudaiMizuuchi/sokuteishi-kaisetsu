@@ -6,8 +6,8 @@ pagination:
   alias: c
 permalink: "{{ c.url }}"
 eleventyComputed:
-  title: "{{ c.label }}の過去問"
-  description: "作業環境測定士試験の過去問のうち、参考書の章「{{ c.title }}（{{ c.subjectName }}）」に関わる{{ c.questions.length }}問と、繰り返し出るひっかけパターン。"
+  title: "{{ c.label | safe }}の過去問"
+  description: "作業環境測定士試験の過去問のうち、参考書の章「{{ c.title | safe }}（{{ c.subjectName | safe }}）」に関わる{{ c.questions.length }}問と、繰り返し出るひっかけパターン。"
 ---
 {% from "crumbs.njk" import crumbs %}
 {{ crumbs([{name: "ホーム", url: "/"}, {name: "章から探す", url: "/chapter/"}, {name: c.label}]) }}

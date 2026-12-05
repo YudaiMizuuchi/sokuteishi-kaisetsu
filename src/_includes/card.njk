@@ -1,5 +1,5 @@
 {# 問題カード。q（db.questions の1件）と link（一覧から使うとき true）を受け取る #}
-{% macro card(q, site, link=false) %}
+{% macro card(q, site, link=false, main=false) %}
 <article class="q" id="{{ q.id }}">
   <div class="qmeta">
     <span>{{ q.exam.label }}（{{ q.exam.held }}）</span>
@@ -7,7 +7,7 @@
     {% if q.rank %}<span class="rank rank-{{ q.rank }}" title="過去の出題頻度から見た、この問題の区分">{{ q.rankLabel }}</span>{% if q.method %}<span class="method">{{ q.method }}</span>{% endif %}{% endif %}
     {% if not q.published %}<span class="draft">下書き</span>{% endif %}
   </div>
-  <h2 class="qtitle">{% if link %}<a href="{{ q.url }}">問{{ q.num }}</a>{% else %}問{{ q.num }}{% endif %}</h2>
+  {% if main %}<h1 class="qtitle">{{ q.heading }}</h1>{% else %}<h2 class="qtitle">{% if link %}<a href="{{ q.url }}">問{{ q.num }}</a>{% else %}問{{ q.num }}{% endif %}</h2>{% endif %}
   {% if q.stemHtml %}
     <div class="qtext">{{ q.stemHtml | safe }}</div>
     {% for f in q.figures %}<figure class="fig"><img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy"></figure>{% endfor %}

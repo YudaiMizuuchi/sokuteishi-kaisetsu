@@ -7,12 +7,23 @@
 <meta name="description" content="{{ description or site.description }}">
 {% if site.showDrafts or noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ page.url | absUrl }}">
+{%- set pageTitle %}{% if fulltitle %}{{ fulltitle }}{% elif title %}{{ title }}｜{{ site.title }}{% else %}{{ site.title }}{% endif %}{% endset %}
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ page.url | absUrl }}">
+<meta property="og:image" content="{{ '/assets/ogp.png' | absUrl }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld | json | safe }}</script>{% endif %}
-<link rel="stylesheet" href="/assets/katex/katex.min.css">
+{% if katex or 'class="katex' in content %}<link rel="stylesheet" href="/assets/katex/katex.min.css">{% endif %}
 </head>
 <body>
 <header class="site">

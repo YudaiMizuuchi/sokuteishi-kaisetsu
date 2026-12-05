@@ -573,6 +573,37 @@ const practiceMeta = {
   ranks: ["S", "A", "B", "C", "D"],
 };
 
+// ---- 検索エンジン向けの題名と説明文（ページごとに固有にする。テンプレートでは | safe で受け、base.njk で1回だけエスケープする）
+const plainText = (html) => String(html || "").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const cut = (s, n) => (s.length > n ? s.slice(0, n) + "…" : s);
+for (const q of questions) {
+  const t = q.traps.find((x) => !x.misc);
+  const head = `${q.exam.label} ${q.subjectName} 問${q.num}`;
+  q.heading = head;
+  q.pageTitle = t ? `${head}（${t.name}）` : `${head}の${q.hasExplanation ? "過去問と解説" : "過去問と正答"}`;
+  q.pageDesc = `作業環境測定士試験 ${head}の${q.hasExplanation ? "過去問と解説" : "過去問と正答"}。${cut(plainText(q.stemPlain || q.summary || ""), 70)}`;
+}
+{
+  // 同じ科目に、同じ名前のひっかけパターンが2つ以上あるときは、問題のいちばん多いものを代表にする。
+  // ほかのページは、検索エンジンに登録せず（noindex）、サイトマップからも外し、代表のページへ案内する
+  const byName = new Map();
+  for (const t of traps) if (t.url) { const k = `${t.subject}|${t.name}`; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(t); }
+  for (const g of byName.values()) {
+    const main = [...g].sort((x, y) => y.questions.length - x.questions.length || (x.id < y.id ? -1 : 1))[0];
+    for (const t of g) t.dupOf = t === main ? null : { url: main.url, name: main.name };
+  }
+  for (const t of traps) {
+    t.pageTitle = `${t.name}｜${t.subjectName}のひっかけパターン`;
+    t.pageDesc = `作業環境測定士試験 ${t.subjectName}で${t.count}回出題されたひっかけパターン「${t.name}」の正しい理解と理由。${cut(plainText(t.understandingHtml), 50)}`;
+  }
+}
+for (const c of bookChapters) {
+  // 参考書の章は、章の導入（最初の段落）を説明文にする
+  const m = /<p>([\s\S]*?)<\/p>/.exec(c.bookHtml || "");
+  const intro = m ? plainText(m[1]) : "";
+  c.bookDesc = `作業環境測定士試験の参考書「${c.label.split("｜")[0]}」。${intro ? cut(intro, 80) : "過去問の出題実績にもとづいて、理由から理解できるように解説します。"}`;
+}
+
 export default {
   practiceMeta,
   stats,

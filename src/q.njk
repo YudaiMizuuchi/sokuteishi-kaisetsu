@@ -6,17 +6,19 @@ pagination:
   alias: q
 permalink: "{{ q.url }}"
 eleventyComputed:
-  title: "{{ q.exam.label }} {{ q.subjectName }} 問{{ q.num }}{% if q.traps.length %}（{{ q.traps[0].name }}）{% endif %}"
-  description: "{{ q.exam.label }} {{ q.subjectName }} 問{{ q.num }}の解説。{{ (q.stemPlain or q.summary or '') | truncate(80) }}"
+  title: "{{ q.pageTitle | safe }}"
+  description: "{{ q.pageDesc | safe }}"
+  ogType: article
 ---
 {% from "card.njk" import card %}
 {% from "crumbs.njk" import crumbs %}
 {{ crumbs([{name: "ホーム", url: "/"}, {name: q.exam.label, url: q.examUrl}, {name: q.subjectName, url: q.examUrl + "#" + q.subject}, {name: "問" + q.num}]) }}
-{{ card(q, site) }}
+{{ card(q, site, false, true) }}
 <nav class="pager" aria-label="同じ回の前後の問題">
   {% if q.prev %}<a href="{{ q.prev.url }}" rel="prev">問{{ q.prev.num }}へ戻る</a>{% else %}<span></span>{% endif %}
   {% if q.next %}<a href="{{ q.next.url }}" rel="next">問{{ q.next.num }}へ進む</a>{% endif %}
 </nav>
+<p class="more-link"><a href="{{ q.examUrl }}#{{ q.subject }}">{{ q.exam.label }}の{{ q.subjectName }}の問題一覧</a> ／ <a href="/subject/{{ q.subject }}/">{{ q.subjectName }}の過去問を他の回も見る</a></p>
 {% from "practice-cta.njk" import practiceCta %}
 {{ practiceCta("slim") }}
 {% if q.traps.length and q.traps[0].url and q.traps[0].questions.length > 1 %}
