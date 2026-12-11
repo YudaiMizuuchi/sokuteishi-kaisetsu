@@ -1,6 +1,6 @@
 import { createLocalStore, createStore } from "./store.js";
 import { SUPABASE } from "./config.js";
-import { gradeAnswer, makeAttempt, pruneIds, overflowIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, RANK_ORDER } from "./logic.js";
+import { gradeAnswer, makeAttempt, pruneIds, overflowIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, withTableDrill, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, RANK_ORDER } from "./logic.js";
 import { esc, withBase, renderQuestion, renderResult, renderDrill, renderDrillResult, isMulti } from "./render.js";
 
 const cfg = window.PRACTICE_CONFIG;
@@ -33,7 +33,7 @@ async function getJson(path, bust) {
   if (!r.ok) throw new Error(`${path} を読み込めませんでした（${r.status}）`);
   return r.json();
 }
-const loadSubject = (id) => (cache[id] ||= getJson(`/data/${id}.json`, meta.generated).catch((e) => { delete cache[id]; throw e; }));
+const loadSubject = (id) => (cache[id] ||= getJson(`/data/${id}.json`, meta.generated).then(withTableDrill).catch((e) => { delete cache[id]; throw e; }));
 
 // ---- 絞り込みの部品
 function buildFilters() {
@@ -340,7 +340,7 @@ async function renderStats() {
   stage.innerHTML = `<div class="pstats">
     ${toggle}
     <p class="hint">${store.signedIn ? "ログイン中の記録（クラウド）" : "この端末の記録"}から集計しています。${drill
-      ? "一問一答の記録です（選択肢1つを、1問と数えます。穴埋め・組合せ・計算の問題は、一問一答の対象外です）。"
+      ? "一問一答の記録です（選択肢1つを、1問と数えます。表の「組合せ」の問は、1行を1問と数えます。穴埋め・計算の問題と、正しい組合せを選ぶ問題は、一問一答の対象外です）。"
       : "五肢択一の記録です（「五肢択一」と「復習」のタブで解いた分）。"}解いたことのある科目だけが対象です。章は、問題の決め手の章（先頭の章）に数えます。</p>
     <h2>全体</h2>
     <p>解いた${what} <strong>${tot.solved}</strong> / ${tot.total} ${unit}　通算の正答率 <strong>${pct(tot.n ? tot.correct / tot.n : null)}</strong>（延べ ${tot.n} 回）</p>
@@ -374,7 +374,7 @@ async function startDrill() {
   queue = picked; pos = 0; results = [];
   const summary = `一問一答の対象：<b>${counts.wrong}</b> 肢（直近で間違えた）・<b>${counts.due}</b> 肢（日がたった）・<b>${counts.unsolved}</b> 肢（まだ解いていない）`;
   if (!queue.length) {
-    $("#p-stage").innerHTML = `<div class="empty">いま出せる選択肢がありません。条件をゆるめるか、日をおいて、また開いてください。<br>（穴埋め・組合せ・計算の問題は、一問一答の対象外です。）</div>`;
+    $("#p-stage").innerHTML = `<div class="empty">いま出せる選択肢がありません。条件をゆるめるか、日をおいて、また開いてください。<br>（穴埋め・計算の問題と、正しい組合せを選ぶ問題は、一問一答の対象外です。）</div>`;
     say(summary); startMsg("いま出せる選択肢がありません。条件をゆるめてください。");
     return;
   }
@@ -516,7 +516,16 @@ function finish() {
   $("#p-stage").scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
+/** 復習のタブに、直近で間違えたままの問題の数を出す（復習のタブが、あまり使われていないため。数は、五肢択一・復習の記録から） */
+function updateBadge() {
+  const tab = $("#tab-review"); if (!tab) return;
+  let wrong = 0;
+  for (const s of statsByQuestion(attempts).values()) if (s.lastOk === false) wrong += 1;
+  tab.innerHTML = wrong ? `復習<span class="pbadge" aria-label="（直近で間違えた問題 ${wrong} 問）">${wrong}</span>` : "復習";
+}
+
 async function updateRecord() {
+  updateBadge();
   const n = attempts.length;
   if (store.signedIn) {
     const pend = await store.pendingCount();

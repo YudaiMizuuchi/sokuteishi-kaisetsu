@@ -162,6 +162,26 @@ const scenarios = {
     const left = p2.rows.filter((r) => r.question_id === q0.id).map((r) => r.id).sort();
     ok(left.length === 10 && !left.some((id) => ["C0", "C1", "C2", "C3"].includes(id)) && left.filter((id) => id.startsWith("M")).length === 6, "ログイン：端末の6件を取り込んだあと、クラウドの古い4件が消えて、10件になる");
   },
+  async "一問一答：表の「組合せ」の問の行が出る。復習のタブに、間違えたままの問題の数"() {
+    const qs = loadJson("data/ippan.json");
+    const tq = qs.find((q) => q.columns && !q.drill && q.answer.length === 1 && /誤っているもの/.test(q.stemHtml) && q.chapters.length);
+    // その問のある回・章だけに絞り、ほかの選択肢は解いたことにして、表の行が出るようにする
+    const p = await boot({ hash: `#tab=drill&subject=ippan&exam=${tq.exam}&chapter=${tq.chapters[0]}`, local: [A(qs[0].id, false, 1), A(qs[1].id, false, 2), A(qs[2].id, true, 2)] });
+    ok(/復習\s*2/.test(p.text("#tab-review")) && !!p.$("#tab-review .pbadge"), "復習のタブに 2：" + p.text("#tab-review"));
+    p.$("#f-size").value = "20"; p.$("#p-start").click(); await sleep(600);
+    let seen = null;
+    for (let i = 0; i < 20 && !seen; i++) {
+      if (p.$(".pdrill").dataset.id === tq.id) { seen = p.$(".pdrill"); break; }
+      p.$("#p-true").click(); await sleep(60); if (!p.$("#p-next")) break; p.$("#p-next").click(); await sleep(40); if (!p.$(".pdrill")) break;
+    }
+    ok(!!seen && !!p.$(".ppair") && p.$$(".ppair dt").length === tq.columns.length && /次の組合せは、正しいでしょうか/.test(p.text(".qtitle")), "表の問の1行が、見出しつきで出る");
+    if (seen) {
+      const n = Number(seen.dataset.n), isAns = tq.answer.includes(n);
+      p.$("#p-true").click(); await sleep(100);
+      const rec = p.stored().find((a) => a.question_id === tq.id && a.mode === "drill");
+      ok(rec && rec.choice_n === n && rec.is_correct === !isAns && /組合せ<\/b>です|組合せです/.test(p.$(".pverdict").innerHTML.replace(/<\/?b>/g, "")), "「正しい」と答えた記録（正答の行なら不正解）と、結果の文");
+    }
+  },
   async "使い勝手：科目を選ばずに始めると、ボタンのすぐ下にも知らせが出る"() {
     const p = await boot();
     p.$("#p-start").click(); await sleep(100);
