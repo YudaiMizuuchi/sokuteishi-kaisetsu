@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1C2B30"/></marker></defs>
+<rect width="440" height="400" fill="#fff"/>
+<text x="250" y="22" font-size="15" font-weight="bold" fill="#1C2B30">単位作業場所（上から見た図）</text>
+<rect x="70" y="60" width="350" height="250" fill="#F3F6F7" stroke="#1C2B30" stroke-width="2"/>
+<g stroke="#8A9A9F" stroke-width="1.5">
+<path d="M135 60V310M245 60V310M355 60V310"/>
+<path d="M70 105H420M70 185H420M70 265H420"/>
+</g>
+<g fill="#2F6FD6">
+<circle cx="135" cy="105" r="8"/><circle cx="245" cy="105" r="8"/><circle cx="355" cy="105" r="8"/>
+<circle cx="135" cy="185" r="8"/><circle cx="245" cy="185" r="8"/><circle cx="355" cy="185" r="8"/>
+<circle cx="135" cy="265" r="8"/><circle cx="245" cy="265" r="8"/><circle cx="355" cy="265" r="8"/>
+</g>
+<g stroke="#1C2B30" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)">
+<path d="M137 44H243"/><path d="M54 107V183"/>
+</g>
+<g stroke="#1C2B30" stroke-width="1" stroke-dasharray="3 3"><path d="M135 38V60M245 38V60M48 105H70M48 185H70"/></g>
+<g font-size="15" font-weight="bold" fill="#1C2B30">
+<text x="190" y="38">a ≦ 6 m</text>
+<text x="26" y="142">b</text><text x="26" y="160">≦</text><text x="26" y="178">6 m</text>
+</g>
+<g font-size="15" fill="#1C2B30" text-anchor="start">
+<circle cx="30" cy="338" r="7" fill="#2F6FD6"/><text x="44" y="343">＝測定点（縦の線と横の線の交点）</text>
+<text x="22" y="368">a と b は違ってもよい（どちらも等間隔）</text>
+<text x="22" y="392">測定点は5以上</text>
+</g>
+</svg>

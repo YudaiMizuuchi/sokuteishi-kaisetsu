@@ -2168,3 +2168,11 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
   - 捕集器具：`2020-02|design|8`（測定基準 別表第一・第二・第10条の2、ガイドブック1・3・4・5。コールタールはフッ素樹脂バインダーのグラスファイバーろ紙）。
   - 試薬の使用例：`2026-08|bunseki|9`。法令の空欄：`2026-08|hourei|2`（安衛則 第34条の2の10、特化則 第2条の3）。
 - 空欄補充の `2026-08|design|20`・`2026-08|bunseki|2`・`2025-02|design|16` は、解説が空欄ごとに説明済みなので、今回は直していない。
+
+### 続き143（2026年12月11日）参考書に図解を入れる（SVG）
+- 図解は、**サイトに直接描く SVG** にする（Yudai 決定）。Canva のコネクタもためしたが、自動生成が中身を誤り（判定表の ≦ が ≧、高さの帯の範囲）、このクラウド環境から書き出しファイル（export-download.canva.com）を取れないので、使わない。
+- 入れた図（`src/assets/figures/book/`、1枚 2 KB 前後）：
+  - `bk-design-tp01`「管理区分の決め方」：判定表（`bk-design-tp01-kanri-kubun.svg`）。本文の表は残す（図は色分けの補助）。
+  - `bk-design-tp04`：測定点＝格子の交点（`bk-design-tp04-sokuteiten.svg`。「図で描くなら…」の文を図に置き換えた）、測定点の高さ（`bk-design-tp04-takasa.svg`。作業者と捕集器具の簡単な線画つき）。
+- 書き方：章の md に `<figure class="fig book-fig"><img src="/assets/figures/book/….svg" width=… height=… loading="lazy" decoding="async" alt="…"><figcaption>図　…</figcaption></figure>` を直接書く。CSS は `.book-fig`（最大幅 480px）。SVG は viewBox 幅 440、文字は 13〜15 以上（スマホ幅 340px で読める大きさ）、フォントは端末の日本語ゴシック、背景は白。
+- 図の文字は、章の本文と照合してから入れる。イラストは、線と単純な形のものだけにする。

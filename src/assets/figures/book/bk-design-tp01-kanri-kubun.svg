@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 386" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="386" fill="#fff"/>
+<g font-size="14" fill="#1C2B30">
+<text x="52" y="30" font-weight="bold">A測定 →</text>
+<text x="52" y="52" font-weight="bold">B測定値 ↓</text>
+<text x="160" y="30">第1評価値</text><text x="160" y="50">＜管理濃度</text>
+<text x="272" y="22">第2評価値≦</text><text x="272" y="41">管理濃度≦</text><text x="272" y="60">第1評価値</text>
+<text x="384" y="30">第2評価値</text><text x="384" y="50">＞管理濃度</text>
+<text x="52" y="113">B＜</text><text x="52" y="133">管理濃度</text>
+<text x="52" y="200">管理濃度</text><text x="52" y="219">≦B≦</text><text x="52" y="238">管理濃度×1.5</text>
+<text x="52" y="321">B＞</text><text x="52" y="341">管理濃度×1.5</text>
+</g>
+<g font-size="26" font-weight="bold">
+<rect x="104" y="72" width="112" height="104" fill="#2F6FD6"/><text x="160" y="133" fill="#fff">第1</text>
+<rect x="216" y="72" width="112" height="104" fill="#F2C14E"/><text x="272" y="133" fill="#1C2B30">第2</text>
+<rect x="328" y="72" width="112" height="104" fill="#D9483B"/><text x="384" y="133" fill="#fff">第3</text>
+<rect x="104" y="176" width="112" height="104" fill="#F2C14E"/><text x="160" y="237" fill="#1C2B30">第2</text>
+<rect x="216" y="176" width="112" height="104" fill="#F2C14E"/><text x="272" y="237" fill="#1C2B30">第2</text>
+<rect x="328" y="176" width="112" height="104" fill="#D9483B"/><text x="384" y="237" fill="#fff">第3</text>
+<rect x="104" y="280" width="112" height="104" fill="#D9483B"/><text x="160" y="341" fill="#fff">第3</text>
+<rect x="216" y="280" width="112" height="104" fill="#D9483B"/><text x="272" y="341" fill="#fff">第3</text>
+<rect x="328" y="280" width="112" height="104" fill="#D9483B"/><text x="384" y="341" fill="#fff">第3</text>
+</g>
+<g stroke="#1C2B30" stroke-width="1.5" fill="none">
+<rect x="0.75" y="0.75" width="438.5" height="383.25"/>
+<path d="M104 0.75V384M216 0.75V384M328 0.75V384M0.75 72H439.25M0.75 176H439.25M0.75 280H439.25"/>
+</g>
+</svg>
