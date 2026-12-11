@@ -116,6 +116,9 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .qtext th, .qtext td { border: 1px solid var(--line); padding: 4px 10px; }
 .fig { margin: 8px 0 12px; }
 .fig img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.book-fig { margin: 12px 0 16px; text-align: center; }
+.book-fig img { width: 100%; max-width: 480px; }
+.book-fig figcaption { font-size: .85em; color: var(--muted, #555); margin-top: 4px; }
 .notes { list-style: none; padding: 0; margin: 10px 0 0; }
 .notes li { display: grid; grid-template-columns: 2em 1fr; padding: 3px 0; }
 .notes .n { font-weight: 700; color: var(--deep); }
