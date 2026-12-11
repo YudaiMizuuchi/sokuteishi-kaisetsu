@@ -1,0 +1,30 @@
+# 試験ガイド（/shiken/）のデータ。数字は、公益財団法人 安全衛生技術試験協会の公表資料で確かめたもの。
+# 次の回が公表されたら、next を書きかえ、checked（確かめた日）を直す。
+checked: 2026-12-11
+next:
+  label: 令和8年度第2回
+  kind: 第二種のみ
+  date: 2027-02-16
+  date_ja: 令和9年2月16日（火）
+  apply_paper: 令和8年11月2日（月）〜11月16日（月）
+  apply_online: 令和8年11月2日（月）〜11月30日（月）
+  apply_end: 2026-11-30
+  result_ja: 令和9年3月23日（火）
+  places: 北海道、宮城県、千葉県、東京都、愛知県、大阪府、兵庫県、広島県、福岡県
+  source: https://www.exam.or.jp/schedule/h_nitteisakan02/
+fees:
+  source: https://www.exam.or.jp/h_tesuryo/
+  as_of: 令和5年6月1日現在
+  second: 11,800円（共通科目の数によらず同じ）
+  first: 13,900円（選択科目1科目）〜27,100円（5科目）。共通科目がすべて免除のときは 10,600円〜23,800円
+# 受験者数・合格者数・合格率（第一種・第二種を申請して受験した人の数）
+results:
+  source_r7: https://www.exam.or.jp/h_gokakuritsu/
+  source_r6: https://www.exam.or.jp/wp-content/uploads/2025/08/%E4%BB%A4%E5%92%8C6%E5%B9%B4%E5%BA%A6%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf
+  source_r5: https://www.exam.or.jp/wp-content/uploads/2024/08/jigyohokokusho_fuzokumeisaisho.pdf
+  rows:
+    - { label: 令和7年度（年度計）, first: [953, 441, "46.3"], second: [1832, 262, "14.3"] }
+    - { label: 令和6年度第2回（令和7年2月）, first: null, second: [870, 165, "19.0"] }
+    - { label: 令和6年度第1回（令和6年8月）, first: [1001, 585, "58.4"], second: [774, 95, "12.3"] }
+    - { label: 令和5年度第2回（令和6年2月）, first: null, second: [714, 220, "30.8"] }
+    - { label: 令和5年度第1回（令和5年8月）, first: [1026, 574, "55.9"], second: [712, 148, "20.8"] }

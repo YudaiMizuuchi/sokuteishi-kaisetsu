@@ -10,6 +10,8 @@ eleventyComputed:
   <p>作業環境測定士試験の過去問を、{{ db.stats.firstLabel }}から{{ db.stats.lastLabel }}までの{{ db.stats.exams }}回分掲載しています。第2種の共通科目「労働衛生一般」「労働衛生関係法令」「デザイン・サンプリング」「分析に関する概論」の計{{ db.stats.common | num }}問と、第1種の選択科目（有機溶剤・鉱物性粉じん・特定化学物質・金属類の計{{ db.stats.selective | num }}問）のうち、{{ db.stats.explained | num }}問に解説を付けています。</p>
   <p>解説では、正答の理由だけでなく、過去の試験で繰り返し出てきた「ひっかけパターン」と、関係する法令の条文も示しています。法改正で扱いが変わった問題には、注意書きを付けています。</p>
 </div>
+<p class="exam-next" data-exam="{{ db.examGuide.next.dateIso }}">次の試験：<a href="/shiken/">{{ db.examGuide.next.label }}（{{ db.examGuide.next.kind }}）は {{ db.examGuide.next.date_ja }}</a><span class="cd-days"></span>　<a href="/shiken/">日程・合格率・合格基準・科目免除</a></p>
+<script>(function(){var e=document.querySelector(".exam-next");if(!e)return;var p=e.dataset.exam.split("-"),t=new Date();t.setHours(0,0,0,0);var n=Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5);if(n>0)e.querySelector(".cd-days").textContent="（あと "+n+" 日）";else if(n<0)e.hidden=true;})();</script>
 {% from "practice-cta.njk" import practiceCta %}
 {{ practiceCta("big") }}
 <section class="about" aria-labelledby="about-title">

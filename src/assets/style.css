@@ -333,3 +333,14 @@ table.thr { min-width: 520px; }
 .pcta-btn-s { padding: 10px 20px; font-size: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .pcta-btn { transition: none; } .pcta-btn:hover, .pcta-btn:focus-visible { transform: none; } }
 @media print { .pcta, .pcta-slim { display: none; } }
+
+/* 試験ガイド */
+.countdown { background: #f3f6fa; border: 1px solid #d9e1ea; border-radius: 10px; padding: .4rem 1rem 1rem; margin: 1rem 0 1.5rem; }
+.cd-main { font-size: 1.1rem; }
+.cd-days { font-weight: 700; color: #a12a2a; }
+.cd-table th { white-space: nowrap; text-align: left; padding-right: 1rem; }
+.cd-apply { color: #5c6670; }
+.table-wrap { overflow-x: auto; }
+table.goukaku td, table.goukaku th { white-space: nowrap; }
+.exam-next { background: #f3f6fa; border-left: 4px solid #33486f; padding: .5rem .8rem; margin: .8rem 0; }
+.exam-next .cd-days { margin-right: .3rem; }

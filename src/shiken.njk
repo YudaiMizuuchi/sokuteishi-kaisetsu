@@ -1,0 +1,95 @@
+---
+layout: base.njk
+permalink: "/shiken/"
+title: 作業環境測定士試験の日程・合格率・合格基準・科目免除
+description: 作業環境測定士試験（第一種・第二種）の次の試験日と申込期間、試験日までの日数、科目と出題数、合格基準（科目ごとに60％）、科目免除、受験手数料、合格率の推移を、安全衛生技術試験協会の公表資料をもとにまとめました。
+---
+{% from "crumbs.njk" import crumbs %}
+{% set g = db.examGuide %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "試験ガイド"}]) }}
+<article class="book shiken">
+  <h1>作業環境測定士試験ガイド</h1>
+  <p class="lastmod">数字は、<time datetime="{{ g.checkedIso }}">{{ g.checkedJa }}</time> に、公益財団法人 安全衛生技術試験協会の公表資料で確かめたものです。申込の前に、必ず<a href="{{ g.next.source }}">試験協会の案内</a>をご確認ください。</p>
+
+  <section class="countdown" id="next" aria-labelledby="next-title">
+    <h2 id="next-title">次の試験：{{ g.next.label }}（{{ g.next.kind }}）</h2>
+    <p class="cd-main" data-exam="{{ g.next.dateIso }}" data-apply-end="{{ g.next.applyEndIso }}">試験日は <strong>{{ g.next.date_ja }}</strong><span class="cd-days"></span></p>
+    <table class="cd-table">
+      <tr><th>試験日</th><td>{{ g.next.date_ja }}</td></tr>
+      <tr><th>申込（書面）</th><td>{{ g.next.apply_paper }}</td></tr>
+      <tr><th>申込（オンライン）</th><td>{{ g.next.apply_online }}<span class="cd-apply"></span></td></tr>
+      <tr><th>合格発表</th><td>{{ g.next.result_ja }}</td></tr>
+      <tr><th>試験地</th><td>{{ g.next.places }}</td></tr>
+    </table>
+    <p>試験日から逆算した学習には、<a href="/practice/">過去問演習</a>と、<a href="/keisan/">計算問題の解き方</a>をどうぞ。</p>
+  </section>
+
+  <h2 id="kamoku">科目と出題数</h2>
+  <table>
+    <tr><th>区分</th><th>科目</th><th>出題</th></tr>
+    <tr><td>共通科目（第一種・第二種）</td><td><a href="/subject/ippan/">労働衛生一般</a>、<a href="/subject/hourei/">労働衛生関係法令</a>、<a href="/subject/design/">デザイン・サンプリング</a>、<a href="/subject/bunseki/">分析に関する概論</a></td><td>各科目20問・五肢択一、各60分</td></tr>
+    <tr><td>選択科目（第一種）</td><td><a href="/subject/yuki/">有機溶剤</a>、<a href="/subject/funjin/">鉱物性粉じん</a>、<a href="/subject/tokka/">特定化学物質</a>、<a href="/subject/kinzoku/">金属類</a>、放射性物質</td><td>各科目20問・五肢択一、各60分</td></tr>
+  </table>
+  <ul>
+    <li>共通科目は1日目、選択科目は2日目に行われます（第一種）。</li>
+    <li>これまでの実施では、第1回（8月）が第一種と第二種、第2回（2月）が第二種だけです。</li>
+  </ul>
+
+  <h2 id="kijun">合格基準</h2>
+  <ul>
+    <li><strong>第二種</strong>：共通科目の4科目すべてで、<strong>科目ごとに60％以上</strong>（20問中12問以上）。合計点ではなく、1科目でも下回ると不合格です。</li>
+    <li><strong>第一種</strong>：共通科目のすべてと、受けた選択科目のそれぞれで60％以上。選択科目が届かなくても、共通科目がすべて合格なら、第二種の合格になります。</li>
+    <li>共通科目で合格点に達した科目は、<strong>2年間</strong>、免除を受けられます。選択科目には、科目合格の扱いがありません。</li>
+  </ul>
+
+  <h2 id="menjo">科目免除</h2>
+  <p>資格によって、共通科目の一部または全部が免除されます。主なものは次のとおりです（条件や必要な証明書は、区分ごとに違います）。</p>
+  <ul>
+    <li>衛生工学衛生管理者、第一種衛生管理者（実務経験などの条件あり）、労働衛生コンサルタントなど：労働衛生一般と労働衛生関係法令。</li>
+    <li>技術士（化学・金属・応用理学部門）：分析に関する概論。</li>
+    <li>作業環境測定士試験の合格者・登録者など：共通科目の4科目すべて。</li>
+    <li>過去の試験で合格点に達した共通科目：2年間。</li>
+  </ul>
+  <p>免除の科目が多い人ほど、残った科目に時間を回せます。たとえば、労働衛生一般と関係法令が免除なら、<a href="/subject/design/">デザイン・サンプリング</a>と<a href="/subject/bunseki/">分析に関する概論</a>の2科目に集中できます。</p>
+
+  <h2 id="tesuryo">受験手数料（{{ g.fees.as_of }}）</h2>
+  <ul>
+    <li>第二種：{{ g.fees.second }}</li>
+    <li>第一種：{{ g.fees.first }}</li>
+  </ul>
+
+  <h2 id="goukaku">合格率の推移</h2>
+  <p>第一種・第二種を申請して受験した人の数です（第一種を受けて第二種だけに合格した人などは、第二種の合格者数に含めていません）。</p>
+  <div class="table-wrap"><table class="goukaku">
+    <tr><th>回</th><th>第一種<br>受験者／合格者</th><th>第一種<br>合格率</th><th>第二種<br>受験者／合格者</th><th>第二種<br>合格率</th></tr>
+    {% for r in g.results.rows %}<tr><td>{{ r.label }}</td>
+      {% if r.first %}<td>{{ r.first[0] | num }}／{{ r.first[1] | num }}</td><td><strong>{{ r.first[2] }}％</strong></td>{% else %}<td colspan="2">（第二種のみ）</td>{% endif %}
+      <td>{{ r.second[0] | num }}／{{ r.second[1] | num }}</td><td><strong>{{ r.second[2] }}％</strong></td></tr>
+    {% endfor %}
+  </table></div>
+  <ul>
+    <li>第二種の合格率は、おおむね1〜3割です。科目ごとの足切りがあるので、苦手な1科目をつくらないことが大切です。</li>
+  </ul>
+  <p class="small">出典：安全衛生技術試験協会「<a href="{{ g.results.source_r7 }}">統計</a>」（令和7年度）、「<a href="{{ g.results.source_r6 }}">令和6年度 事業報告書</a>」、「<a href="{{ g.results.source_r5 }}">令和5年度 事業報告書</a>」</p>
+
+  <h2 id="benkyo">このサイトでの勉強の進め方</h2>
+  <ol>
+    <li><a href="/chapter/">参考書の章</a>で、出題頻度の高い（S・A）テーマのしくみをつかむ。</li>
+    <li><a href="/practice/">過去問演習</a>で、科目ごとに20問ずつ解き、60％を超えるかを確かめる。</li>
+    <li>間違えた問題は、解説の「ひっかけパターン」と章で見直す。計算問題は<a href="/keisan/">計算問題の解き方</a>で。</li>
+  </ol>
+</article>
+<script>
+(function(){
+  var el=document.querySelector(".cd-main"); if(!el) return;
+  var today=new Date(); today.setHours(0,0,0,0);
+  var d=function(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);};
+  var days=Math.round((d(el.dataset.exam)-today)/86400000);
+  var out=el.querySelector(".cd-days");
+  if(days>0) out.textContent="。試験日まで、あと "+days+" 日です。";
+  else if(days===0) out.textContent="。今日が試験日です。";
+  else out.textContent="。この回の試験は終わりました。";
+  var ap=document.querySelector(".cd-apply");
+  if(ap && (d(el.dataset.applyEnd)-today)<0) ap.textContent="（受付は終了しました）";
+})();
+</script>
