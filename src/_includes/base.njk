@@ -33,14 +33,14 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/">{{ site.title }}</a>
-    <nav aria-label="サイト内"><a href="/">問題を探す</a><a href="/exam/">年度・回から</a><a href="/chapter/">章から探す</a><a href="/practice/">演習</a><a href="/book/">参考書</a><a href="{{ site.origin }}/">実務ツール</a></nav>
+    <nav aria-label="サイト内"><a href="/">問題を探す</a><a href="/exam/">年度・回から</a><a href="/chapter/">章から探す</a><a href="/practice/">演習</a><a href="/book/">参考書</a><a href="/shiken/">試験ガイド</a><a href="{{ site.origin }}/">実務ツール</a></nav>
     {% if site.showDrafts %}<p class="notice">プレビュー表示：下書きの問題も表示しています（検索エンジンには登録されません）</p>{% endif %}
   </div>
 </header>
 <main class="wrap page">
 {{ content | safe }}
 </main>
-<footer><div class="wrap">{{ site.author }}　｜　<a href="{{ site.contactUrl }}">お問い合わせ</a>　｜　試験問題の出典：<a href="{{ site.officialIndex }}">{{ site.sourceName }}</a></div></footer>
+<footer><div class="wrap">{{ site.author }}　｜　<a href="/policy/">編集方針</a>　｜　<a href="/koushin/">更新履歴・正誤表</a>　｜　<a href="{{ site.contactUrl }}">お問い合わせ</a>　｜　試験問題の出典：<a href="{{ site.officialIndex }}">{{ site.sourceName }}</a></div></footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

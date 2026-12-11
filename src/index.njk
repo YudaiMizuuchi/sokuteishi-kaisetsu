@@ -10,6 +10,8 @@ eleventyComputed:
   <p>作業環境測定士試験の過去問を、{{ db.stats.firstLabel }}から{{ db.stats.lastLabel }}までの{{ db.stats.exams }}回分掲載しています。第2種の共通科目「労働衛生一般」「労働衛生関係法令」「デザイン・サンプリング」「分析に関する概論」の計{{ db.stats.common | num }}問と、第1種の選択科目（有機溶剤・鉱物性粉じん・特定化学物質・金属類の計{{ db.stats.selective | num }}問）のうち、{{ db.stats.explained | num }}問に解説を付けています。</p>
   <p>解説では、正答の理由だけでなく、過去の試験で繰り返し出てきた「ひっかけパターン」と、関係する法令の条文も示しています。法改正で扱いが変わった問題には、注意書きを付けています。</p>
 </div>
+<p class="exam-next" data-exam="{{ db.examGuide.next.dateIso }}">次の試験：<a href="/shiken/">{{ db.examGuide.next.label }}（{{ db.examGuide.next.kind }}）は {{ db.examGuide.next.date_ja }}</a><span class="cd-days"></span>　<a href="/shiken/">日程・合格率・合格基準・科目免除</a></p>
+<script>(function(){var e=document.querySelector(".exam-next");if(!e)return;var p=e.dataset.exam.split("-"),t=new Date();t.setHours(0,0,0,0);var n=Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5);if(n>0)e.querySelector(".cd-days").textContent="（あと "+n+" 日）";else if(n<0)e.hidden=true;})();</script>
 {% from "practice-cta.njk" import practiceCta %}
 {{ practiceCta("big") }}
 <section class="about" aria-labelledby="about-title">
@@ -19,7 +21,7 @@ eleventyComputed:
     <span class="support-text">応援してくださる方は、こちらからどうぞ。</span>
     <a class="support-btn" href="{{ site.supportUrl }}" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 7h-2.2c.1-.3.2-.6.2-1 0-1.7-1.3-3-3-3-1.3 0-2.4.7-3 1.8C11.4 3.7 10.3 3 9 3 7.3 3 6 4.3 6 6c0 .4.1.7.2 1H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h8V7h2v5h8a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zM9 5c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1zm6 2c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zM4 14v6a2 2 0 0 0 2 2h5v-8H4zm9 8h5a2 2 0 0 0 2-2v-6h-7v8z"/></svg><span>管理人を応援する</span><span class="support-sub">Amazon 欲しいものリスト</span><svg class="ico ico-ext" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 3v2h3.6l-9.3 9.3 1.4 1.4L19 6.4V10h2V3h-7zM5 5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5h-2v5H5V7h5V5H5z"/></svg></a>
   </p>
-  <p>誤りや不備に気づかれたときは、<a href="{{ site.contactUrl }}">お問い合わせフォーム</a>よりご連絡ください。確認のうえ、すみやかに直します。</p>
+  <p>誤りや不備に気づかれたときは、<a href="{{ site.contactUrl }}">お問い合わせフォーム</a>よりご連絡ください。確認のうえ、すみやかに直します。解説の書き方と根拠の考え方は<a href="/policy/">編集方針</a>に、直した記録は<a href="/koushin/">更新履歴・正誤表</a>に載せています。</p>
   <h3>掲載の範囲</h3>
   <ul>
     <li><strong>対象</strong>：{{ db.stats.firstLabel }}から{{ db.stats.lastLabel }}までの{{ db.stats.exams }}回分です。{% if site.missingExams | length %}{{ site.missingExams | join("と") }}は、まだ掲載できていません。{% endif %}令和8年度第2回（2027年2月実施）は、問題が公表されしだい追加する予定です。</li>

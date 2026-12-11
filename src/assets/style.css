@@ -333,3 +333,21 @@ table.thr { min-width: 520px; }
 .pcta-btn-s { padding: 10px 20px; font-size: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .pcta-btn { transition: none; } .pcta-btn:hover, .pcta-btn:focus-visible { transform: none; } }
 @media print { .pcta, .pcta-slim { display: none; } }
+
+/* 最終更新日・更新履歴 */
+.lastmod { font-size: .85rem; color: var(--muted); margin: .2rem 0 1rem; }
+.changelog { list-style: none; padding: 0; }
+.changelog li { padding: .6rem 0; border-bottom: 1px solid var(--line); line-height: 1.7; }
+.changelog time { font-weight: 700; margin-right: .4rem; white-space: nowrap; }
+.cl-kind { display: inline-block; font-size: .78rem; padding: 0 .5rem; border-radius: 999px; background: var(--deep-soft); color: var(--deep); margin-right: .3rem; }
+.cl-kind.cl-fix { background: var(--amber-soft); color: var(--rank-s); }
+/* 試験ガイド */
+.countdown { background: var(--deep-soft); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: .4rem 1rem 1rem; margin: 1rem 0 1.5rem; }
+.cd-main { font-size: 1.1rem; }
+.cd-days { font-weight: 700; color: var(--rank-s); }
+.cd-table th { white-space: nowrap; text-align: left; padding-right: 1rem; }
+.cd-apply { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table.goukaku td, table.goukaku th { white-space: nowrap; }
+.exam-next { background: var(--deep-soft); color: var(--ink); border-left: 4px solid var(--deep); padding: .5rem .8rem; margin: .8rem 0; }
+.exam-next .cd-days { margin-right: .3rem; }
