@@ -1,6 +1,6 @@
 // 演習機能のテスト（node tools/practice_test.mjs）。ビルド後（_site/data があるとき）は、全問題の描画も走査する。
 import fs from "node:fs";
-import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, overflowIds, minNew, drillPointStats, WRONG_COOLDOWN_MIN, DRILL_FALSE_SHARE, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED } from "../src/assets/practice/logic.js";
+import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, overflowIds, minNew, drillPointStats, WRONG_COOLDOWN_MIN, DRILL_FALSE_SHARE, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED, tableDrill, withTableDrill, isTableDrill, DRILL_TABLE_BONUS } from "../src/assets/practice/logic.js";
 import { renderQuestion, renderResult, fixLinks, renderDrill, renderDrillResult, esc } from "../src/assets/practice/render.js";
 import { createLocalStore, createStore } from "../src/assets/practice/store.js";
 import { fetchAll, insertMany, deleteAll, deleteByIds, PAGE } from "../src/assets/practice/cloud.js";
@@ -378,11 +378,38 @@ const A = (id, t = "2026-11-01T00:00:00.000Z") => ({ id, question_id: "q", choic
 // --- リンク
 eq(fixLinks('<a href="/q/x/">a</a>', "/sokuteishi/"), '<a target="_blank" rel="noopener" href="/sokuteishi/q/x/">a</a>', "リンクの書き換え");
 
+// --- 一問一答：表の「組合せ」の問（誤っている組合せを選ぶ問）を、行ごとに出す
+{
+  const tq = { id: "2026-08-ippan-07", exam: "2026-08", subject: "ippan", subjectName: "労働衛生一般", examLabel: "令和8年度 第1回", num: 7, rank: "S", url: "/q/2026-08-ippan-07/",
+    stemHtml: "<p>化学物質Ⓐとがん<b>Ⓑ</b>との次の組合せのうち、誤っているものはどれか。</p>", columns: ["Ⓐ", "Ⓑ"],
+    choiceCells: [["カドミウム", "肺がん"], ["ヨウ化メチル", "甲状腺がん"], ["オーラミン", "膀胱がん"]], answer: [2], drill: null, hasExplanation: true, explanationHtml: "<p>解説の文</p>", books: [] };
+  const d = tableDrill(tq);
+  eq([d.table, d.items.map((i) => i.truth), d.items.map((i) => i.isAnswer), d.items[0].point], [true, [true, false, true], [false, true, false], "tbl:2026-08-ippan-07"], "正答の行だけが「誤り」。論点は、問ごとに1つ");
+  eq([tableDrill({ ...tq, stemHtml: "次の組合せのうち、正しいものはどれか。" }), tableDrill({ ...tq, answer: [1, 2] }), tableDrill({ ...tq, answer: ["all"] }), tableDrill({ ...tq, columns: null }), tableDrill({ ...tq, answer: [9] })],
+    [null, null, null, null, null], "正しい組合せを選ぶ問・正答が複数・全員正解・表でない問・正答が範囲外は、対象にしない");
+  const keep = { ...tq, drill: { denom: 23, items: [] } };
+  ok(tableDrill(keep) === null && withTableDrill([keep])[0] === keep, "サイトのデータに drill がある問は、そのまま");
+  const [wq] = withTableDrill([tq]);
+  ok(isTableDrill(wq) && tq.drill === null, "もとの問題は変えない");
+  eq(wq.drill.items.map((it) => drillExpected(wq, it)), [true, false, true], "判定は truth");
+  eq(makeDrillAttempt(wq, wq.drill.items[1], false, new Date("2026-12-11T00:00:00Z"), () => "u"), { id: "u", question_id: tq.id, choice_n: 2, mode: "drill", selected: "false", is_correct: true, answered_at: "2026-12-11T00:00:00.000Z" }, "記録の形は、ふつうの一問一答と同じ");
+  const h = renderDrill(wq, wq.drill.items[1], { base: "/sokuteishi/", index: 1, total: 1 });
+  ok(h.includes("次の組合せは、正しいでしょうか？") && h.includes("ヨウ化メチル") && h.includes("甲状腺がん") && !h.includes("カドミウム") && h.includes("誤っているものはどれか"), "出すのは1行だけ。問題文も出す");
+  ok(!h.includes("解説の文"), "答える前に、解説を出さない");
+  const r = renderDrillResult(wq, wq.drill.items[1], { base: "/sokuteishi/", ok: true, judged: false, expected: false });
+  ok(r.includes("この組合せは<b>誤った組合せ</b>です") && r.includes("解説の文") && !r.includes("論点："), "結果：誤った組合せ。もとの問題の解説を出す");
+  // 出す順：同じ問の行は、1回に1つ。まだ解いていない行は、加点で、出題回数の少ない論点より先
+  const nq2 = { id: "n1", exam: "2026-08", subject: "ippan", num: 1, rank: "S", drill: { denom: 23, items: [{ n: 1, truth: true, point: "p1", pointName: "x", count: 2, recent: 0 }] } };
+  const sel = selectDrill([nq2, wq], new Map(), { now: new Date("2026-12-11T00:00:00Z"), size: 5 });
+  eq([sel.picked.length, sel.picked.filter((x) => x.q.id === tq.id).length], [2, 1], "同じ問の行は、1回に1つ");
+  ok(classifyDrill(wq, wq.drill.items[0], null).score - classifyDrill({ ...wq, drill: { ...wq.drill, table: false } }, wq.drill.items[0], null).score === DRILL_TABLE_BONUS, "表の問の加点");
+}
+
 // --- 全問題の走査（_site/data があるとき）
 const dir = new URL("../_site/data/", import.meta.url);
 if (fs.existsSync(new URL("meta.json", dir))) {
   const meta = JSON.parse(fs.readFileSync(new URL("meta.json", dir)));
-  const c = { q: 0, table: 0, fig: 0, math: 0, all: 0, multi: 0, drillNull: 0, drill: 0, phrase: 0, isAnswer: 0 };
+  const c = { q: 0, table: 0, fig: 0, math: 0, all: 0, multi: 0, drillNull: 0, drill: 0, phrase: 0, isAnswer: 0, tableDrill: 0, tableRows: 0 };
   for (const s of meta.subjects) {
     for (const q of JSON.parse(fs.readFileSync(new URL(`${s.id}.json`, dir)))) {
       c.q++;
@@ -436,6 +463,19 @@ if (fs.existsSync(new URL("meta.json", dir))) {
             ok(r.includes("論点："), `${q.id}#${item.n}：答えたあとに論点がない`);
           }
           ok(typeof item.truth === "boolean" && q.choices[item.n - 1] !== undefined, `${q.id}#${item.n}：選択肢の本文がない`);
+        }
+      }
+      const td = tableDrill(q);
+      if (td) {
+        c.tableDrill++;
+        const wq = { ...q, drill: td };
+        ok(td.items.filter((it) => !it.truth).length === 1 && td.items.length === q.choiceCells.length, `${q.id}：表の問の行（誤りは1つ）`);
+        for (const item of td.items) {
+          c.tableRows++;
+          const h = renderDrill(wq, item, { base: "/sokuteishi/", index: 1, total: 1 });
+          ok(h.includes('class="ppair"') && (h.match(/<dt>/g) || []).length === q.columns.length && h.includes('id="p-true"'), `${q.id}#${item.n}：表の行の描画`);
+          const r = renderDrillResult(wq, item, { base: "/sokuteishi/", ok: true, judged: item.truth, expected: item.truth });
+          ok(r.includes(item.truth ? "正しい組合せ" : "誤った組合せ"), `${q.id}#${item.n}：表の行の結果`);
         }
       }
       if (q.columns) c.table++; if ((q.figures || []).length) c.fig++; if (/katex/.test(html)) c.math++;

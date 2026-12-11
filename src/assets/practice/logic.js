@@ -21,6 +21,7 @@ export const DRILL_RECENT_CAP = 3;                    // 〃（数える回数�
 export const DRILL_POINT_SEEN_PENALTY = 30;           // 一問一答：まだ解いていない選択肢でも、同じ論点の別の選択肢を解いていれば、1肢につきこれだけ下げる（まだ見ていない論点を先に）
 export const DRILL_POINT_SEEN_CAP = 3;                // 〃（数える肢の数の上限）
 export const DRILL_POINT_WRONG_BONUS = 15;            // 一問一答：同じ論点の別の選択肢を、直近で間違えているときの加点（別の言い回しで、確かめ直す）
+export const DRILL_TABLE_BONUS = 40;                  // 一問一答：表の「組合せ」の問の行への加点（論点の出題回数がないので、その代わり。組合せの問は、五肢択一でよく間違えられている）
 export const DRILL_FALSE_SHARE = 0.4;                 // 一問一答：まだ解いていない選択肢のうち、「誤り」が答えのものを、最低この割合にする（もとの問題は、正しい記述が約8割）
 const DAY = 86400000;
 
@@ -215,6 +216,30 @@ export function drillStats(attempts) {
   return fold(attempts.filter((a) => a.mode === "drill" && a.choice_n != null), (a) => drillKey(a.question_id, a.choice_n));
 }
 
+/**
+ * 表の「組合せ」の問（Ⓐ｜Ⓑ の表から、誤っている・不適当な組合せを1つ選ぶ問）を、一問一答で出せる形にする。
+ * サイトのデータでは、表の問は drill が null。正答でない行は「正しい組合せ」、正答の行は「誤った組合せ」と決まるので、画面側で作る。
+ * 「正しい組合せはどれか」の問は、対象にしない（正答でない行の、どこが誤りかが、データから分からないため）。
+ * 論点は、問ごとに1つ（同じ問の行は、1回に1つまで）。出題回数（count）は、ない。
+ */
+const NEG_STEM = /(誤っている|不適当な|適切でない|正しくない)(もの|組合せ)/, POS_STEM = /正しい(もの|組合せ)/;
+export function tableDrill(q) {
+  if (!q || q.drill || !Array.isArray(q.columns) || !Array.isArray(q.choiceCells) || !q.choiceCells.length) return null;
+  const ans = q.answer || [];
+  if (ans.length !== 1 || ans[0] === "all") return null;
+  const stem = String(q.stemHtml || "").replace(/<[^>]+>/g, "");
+  if (!NEG_STEM.test(stem) || POS_STEM.test(stem)) return null;
+  const a = Number(ans[0]);
+  if (!(a >= 1 && a <= q.choiceCells.length)) return null;
+  return {
+    denom: null, phrase: false, table: true,
+    items: q.choiceCells.map((_, i) => ({ n: i + 1, truth: i + 1 !== a, isAnswer: i + 1 === a, point: `tbl:${q.id}`, pointName: null, count: null, recent: null, principle: null, principleName: null })),
+  };
+}
+/** 読み込んだ問題に、表の問の一問一答を足す（もとの配列は変えない） */
+export const withTableDrill = (items) => items.map((q) => { const d = tableDrill(q); return d ? { ...q, drill: d } : q; });
+export const isTableDrill = (q) => !!(q.drill && q.drill.table === true);
+
 /** 選択肢が語句・式だけの問か（サイト側のデータ drill.phrase）。この問では、問題文を出し、「この問の正答か」を聞く。 */
 export const isPhraseDrill = (q) => !!(q.drill && q.drill.phrase === true);
 
@@ -248,7 +273,7 @@ export function classifyDrill(q, item, s, now = new Date(), opts = {}) {
   if (q.rank === "D" && !includeD) return { bucket: 0, score: 0 };
   if (q.rank === "C" && !includeC) return { bucket: 0, score: 0 };
   const freq = (item.count ?? 0) / ((q.drill && q.drill.denom) || 1);
-  let score = 100 * freq + rw(q) * 5 + Math.min(item.recent ?? 0, DRILL_RECENT_CAP) * DRILL_RECENT_BONUS;
+  let score = 100 * freq + rw(q) * 5 + Math.min(item.recent ?? 0, DRILL_RECENT_CAP) * DRILL_RECENT_BONUS + (isTableDrill(q) ? DRILL_TABLE_BONUS : 0);
   const ps = opts.pointSeen;
   if (ps && ps.n) score += ps.lastOk === false ? DRILL_POINT_WRONG_BONUS : -DRILL_POINT_SEEN_PENALTY * Math.min(ps.n, DRILL_POINT_SEEN_CAP);
   return { bucket: 3, score };

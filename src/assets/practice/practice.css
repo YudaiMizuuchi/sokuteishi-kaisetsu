@@ -122,3 +122,11 @@
 .pmiss { margin: 0 0 12px; padding-left: 1.2em; max-width: 46em; }
 .pmiss li { padding: 3px 0; }
 .pagain { margin: 0; }
+
+/* 集計の結果を受けた見直し（2026年12月11日） */
+.pbadge { display: inline-block; min-width: 1.5em; margin-left: .4em; padding: 0 .4em; border-radius: 999px; background: var(--rank-a); color: var(--paper); font-size: .78rem; line-height: 1.5; text-align: center; vertical-align: .08em; }
+.ppair { margin: 0; display: grid; gap: 6px; }
+.ppair > div { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 6px; align-items: baseline; }
+.ppair dt { font-weight: 700; color: var(--deep); }
+.ppair dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ppair img { max-width: 100%; height: auto; }

@@ -67,13 +67,26 @@ export function renderResult(q, { base, ok }) {
 // 選択肢が語句・式だけの問（q.drill.phrase）では、問題文を出して、「この問の正答か」を答える。
 // =====================================================================
 const isPhrase = (q) => !!(q.drill && q.drill.phrase === true);
+const isTable = (q) => !!(q.drill && q.drill.table === true);
+/** 表の「組合せ」の問の1行を、見出しつきで出す（Ⓐ：…／Ⓑ：…） */
+const pairHtml = (q, n) => `<dl class="ppair">${q.columns.map((h, i) => `<div><dt>${esc(h)}</dt><dd>${(q.choiceCells[n - 1] || [])[i] ?? ""}</dd></div>`).join("")}</dl>`;
 
 /** 答える前の表示。論点の名前は出さない（正誤が読めてしまうため）。 */
 export function renderDrill(q, item, { base, index, total }) {
   const figs = (q.figures || []).map((f) => `<figure class="fig"><img src="${withBase(base, f.src)}" alt="${esc(f.alt)}" loading="lazy"></figure>`).join("");
   const phrase = isPhrase(q);
   const meta = `<div class="qmeta"><span class="pprog">${index} / ${total}</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank rank-${q.rank}" title="過去の出題頻度から見た、この問題の区分">${esc(q.rankLabel || "")}</span>` : ""}</div>`;
-  const body = phrase
+  const body = isTable(q)
+    // 表の「組合せ」の問：問題文（何と何の組合せか）を上に出し、1行だけを出す
+    ? `<h2 class="qtitle">次の組合せは、正しいでしょうか？</h2>
+    <div class="qtext pstem-open">${q.stemHtml || ""}</div>${figs}
+    <p class="pstatement-label">組合せ</p>
+    <div class="pstatement">${pairHtml(q, item.n)}</div>
+    <div class="pjudge" role="group" aria-label="この組合せは、正しいか、誤りか">
+      <button type="button" id="p-true" data-judge="true">正しい（1）</button>
+      <button type="button" id="p-false" data-judge="false">誤り（2）</button>
+    </div>`
+    : phrase
     // 語句だけの選択肢：問題文がないと答えられないので、問題文を上に出す
     ? `<h2 class="qtitle">次の問題で、下の選択肢は、正答でしょうか？</h2>
     <div class="qtext pstem-open">${q.stemHtml || ""}</div>${figs}
@@ -90,7 +103,7 @@ export function renderDrill(q, item, { base, index, total }) {
       <button type="button" id="p-true" data-judge="true">正しい（1）</button>
       <button type="button" id="p-false" data-judge="false">誤り（2）</button>
     </div>`;
-  return `<article class="q pq pdrill${phrase ? " pdrill-phrase" : ""}" data-id="${esc(q.id)}" data-n="${item.n}">
+  return `<article class="q pq pdrill${phrase || isTable(q) ? " pdrill-phrase" : ""}" data-id="${esc(q.id)}" data-n="${item.n}">
     ${meta}
     ${body}
     <div id="p-result" aria-live="polite"></div>
@@ -100,8 +113,9 @@ export function renderDrill(q, item, { base, index, total }) {
 /** 答えたあとの表示：正誤、論点の名前、出題回数、もとの問題、参考書の章。expected は、「はい」（1番目のボタン）が正解かどうか。 */
 export function renderDrillResult(q, item, { base, ok, judged, expected = item.truth }) {
   const phrase = isPhrase(q);
-  const truthText = phrase ? (expected ? "この問題の正答" : "この問題の正答ではない選択肢") : (expected ? "正しい記述" : "誤った記述");
-  const subject = phrase ? "この選択肢は" : "この記述は";
+  const table = isTable(q);
+  const truthText = phrase ? (expected ? "この問題の正答" : "この問題の正答ではない選択肢") : table ? (expected ? "正しい組合せ" : "誤った組合せ") : (expected ? "正しい記述" : "誤った記述");
+  const subject = phrase ? "この選択肢は" : table ? "この組合せは" : "この記述は";
   const yours = phrase ? (judged ? "正答" : "正答ではない") : (judged ? "正しい" : "誤り");
   const verdict = ok
     ? `<p class="pverdict pv-ok">✓ 正解です。${subject}<b>${truthText}</b>です。</p>`
@@ -116,6 +130,7 @@ export function renderDrillResult(q, item, { base, ok, judged, expected = item.t
     ${item.principleName ? `<p class="ppoint"><b>原理：</b>${esc(item.principleName)}</p>` : ""}
     ${freq}
     ${note && note.html ? `<p class="ppoint"><b>この選択肢の解説：</b>${fixLinks(note.html, base)}</p>` : ""}
+    ${table && !(note && note.html) && q.hasExplanation ? `<div class="ppoint"><b>もとの問題（誤っている組合せは (${q.answer[0]})）の解説：</b>${fixLinks(q.explanationHtml, base)}</div>` : ""}
     <p class="plink"><a href="${withBase(base, q.url)}" target="_blank" rel="noopener">もとの問題（${esc(q.examLabel)} 問${q.num}）を開く<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>
     ${books}
   </div>`;
