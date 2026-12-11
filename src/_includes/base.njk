@@ -6,6 +6,10 @@
 <title>{% if fulltitle %}{{ fulltitle }}{% elif title %}{{ title }}｜{{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ description or site.description }}">
 {% if site.showDrafts or noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="canonical" href="{{ page.url | absUrl }}">
 {%- set pageTitle %}{% if fulltitle %}{{ fulltitle }}{% elif title %}{{ title }}｜{{ site.title }}{% else %}{{ site.title }}{% endif %}{% endset %}
 <meta property="og:type" content="{{ ogType or 'website' }}">
