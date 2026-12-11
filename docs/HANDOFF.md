@@ -2182,3 +2182,8 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 - 置き場所：`src/icons/`（`favicon.svg` が元の絵。ほかは、それから作った `favicon.ico`〔16・32・48〕、`icon-48/96/192/512.png`、`apple-touch-icon.png`〔180、角丸なし〕、`site.webmanifest`）。`eleventy.config.js` のパススルーで、出力の直下（`/sokuteishi/favicon.ico` など）に置く。`base.njk` の head に `<link rel="icon">` などを足した。
 - **Google の検索結果のアイコンは、ホスト名（aoi-s-office.jp）ごとに1つで、ドメイン直下のトップページから読まれる**。ドメイン直下は別リポジトリ `YudaiMizuuchi/My_space`（Netlify サイト aoi-s-office）なので、同じアイコンを、そちらの直下にも入れた（別の PR）。
 - 反映には、Google の再クロールが要る（数日〜数週間）。Search Console で、`https://aoi-s-office.jp/` の URL 検査 →「インデックス登録をリクエスト」。
+
+### 続き145（2026年12月11日）計算問題の解き方のページと、実務ツールとのリンク
+- 競合との差別化の案③。新しいページ `/keisan/`（`src/keisan.njk`。本文は `data/pages/keisan.md`、`db.keisanPage` で描画。見出しの `{#id}` がアンカー）。計算の種類ごとに、式・ひっかけパターン・例題・くわしい章・ツールへのリンクを並べた。式は、各科目の `bk-*-forms` と原理の章から取った（新しい事実は足していない）。
+- トップの「参考書の章から探す」とサイトマップに追加。章 `bk-design-tp01`・`bk-hourei-th06`・`bk-design-0001`・`bk-yuki-0024`（book と book_src）の根拠の前に「ツールで確かめる」の1行。
+- ツールはドメイン直下（別リポジトリ My_space）：管理区分の判定（/kanrikubun）に「計算の途中」を追加、単位換算（/tanikansan）を新設。どちらも `/sokuteishi/keisan/` へリンクする。

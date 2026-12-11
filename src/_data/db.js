@@ -604,7 +604,20 @@ for (const c of bookChapters) {
   c.bookDesc = `作業環境測定士試験の参考書「${c.label.split("｜")[0]}」。${intro ? cut(intro, 80) : "過去問の出題実績にもとづいて、理由から理解できるように解説します。"}`;
 }
 
+// ---- 計算問題の解き方（data/pages/keisan.md）。見出しの {#id} を、そのままアンカーにする
+const keisanPage = (() => {
+  const f = path.join(process.cwd(), "data/pages/keisan.md");
+  if (!fs.existsSync(f)) return null;
+  const toc = [];
+  const html = md.render(boldOutsideCode(linkExamRefs(fs.readFileSync(f, "utf8")))).replace(/<h2>(.*?)\s*\{#([a-z0-9-]+)\}<\/h2>/g, (m, inner, id) => {
+    toc.push({ id, title: inner.replace(/<[^>]+>/g, "") });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html, toc };
+})();
+
 export default {
+  keisanPage,
   practiceMeta,
   stats,
   examPages,
