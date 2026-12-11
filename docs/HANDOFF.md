@@ -2176,3 +2176,9 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
   - `bk-design-tp04`：測定点＝格子の交点（`bk-design-tp04-sokuteiten.svg`。「図で描くなら…」の文を図に置き換えた）、測定点の高さ（`bk-design-tp04-takasa.svg`。作業者と捕集器具の簡単な線画つき）。
 - 書き方：章の md に `<figure class="fig book-fig"><img src="/assets/figures/book/….svg" width=… height=… loading="lazy" decoding="async" alt="…"><figcaption>図　…</figcaption></figure>` を直接書く。CSS は `.book-fig`（最大幅 480px）。SVG は viewBox 幅 440、文字は 13〜15 以上（スマホ幅 340px で読める大きさ）、フォントは端末の日本語ゴシック、背景は白。
 - 図の文字は、章の本文と照合してから入れる。イラストは、線と単純な形のものだけにする。
+
+### 続き144（2026年12月11日）サイトのアイコン（favicon）
+- 案H「aoi」（青のグラデーションに白の aoi、黄色の下線）に決めた（Yudai 決定。9案の比較画像はプロジェクトファイルの `favicon/`）。字は BIZ UDPGothic（OFL）の輪郭を、パスにして埋め込んだ（端末のフォントに依らない）。
+- 置き場所：`src/icons/`（`favicon.svg` が元の絵。ほかは、それから作った `favicon.ico`〔16・32・48〕、`icon-48/96/192/512.png`、`apple-touch-icon.png`〔180、角丸なし〕、`site.webmanifest`）。`eleventy.config.js` のパススルーで、出力の直下（`/sokuteishi/favicon.ico` など）に置く。`base.njk` の head に `<link rel="icon">` などを足した。
+- **Google の検索結果のアイコンは、ホスト名（aoi-s-office.jp）ごとに1つで、ドメイン直下のトップページから読まれる**。ドメイン直下は別リポジトリ `YudaiMizuuchi/My_space`（Netlify サイト aoi-s-office）なので、同じアイコンを、そちらの直下にも入れた（別の PR）。
+- 反映には、Google の再クロールが要る（数日〜数週間）。Search Console で、`https://aoi-s-office.jp/` の URL 検査 →「インデックス登録をリクエスト」。

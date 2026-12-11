@@ -5,6 +5,8 @@ export default function (eleventyConfig) {
   // "/q/..." のようなルート相対リンクを、自動で "/sokuteishi/q/..." に書き換える
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // サイトのアイコン（favicon.ico など）を、出力の直下（/sokuteishi/ の直下）に置く
+  eleventyConfig.addPassthroughCopy({ "src/icons": "." });
   eleventyConfig.addWatchTarget("./data/");
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("pluck", (arr, key) => arr.map((x) => x[key]));
