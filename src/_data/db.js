@@ -3,11 +3,29 @@
 import katex from "katex";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import yaml from "js-yaml";
 import MarkdownIt from "markdown-it";
 import site from "./site.js";
 
 const ROOT = path.join(process.cwd(), "data");
+// ---- 最終更新日（git の履歴から。ファイルごとに、最後に変えたコミットの日付）
+// 履歴が浅い（shallow）クローンや git がない環境では、日付を出さない（誤った日付を出さないため）
+const lastmodByFile = (() => {
+  const m = new Map();
+  try {
+    if (execFileSync("git", ["rev-parse", "--is-shallow-repository"], { encoding: "utf8" }).trim() !== "false") return m;
+    const out = execFileSync("git", ["log", "--format=@%cs", "--name-only", "--", "book", "data/exams", "data/pages"], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });
+    let d = null;
+    for (const line of out.split("\n")) {
+      if (line.startsWith("@")) d = line.slice(1);
+      else if (line && d && !m.has(line)) m.set(line, d);
+    }
+  } catch { /* 日付なし */ }
+  return m;
+})();
+const jaDate = (iso) => (iso ? iso.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, "$1年$2月$3日") : null);
+const lastmodOf = (rel) => { const iso = lastmodByFile.get(rel) || null; return iso ? { iso, ja: jaDate(iso) } : null; };
 const md = new MarkdownIt({ html: true, breaks: true });
 const load = (p) => yaml.load(fs.readFileSync(p, "utf8"));
 // 「に**コック（活栓）**が」のように、太字の記号が括弧や句読点に接していると markdown-it が太字にしないので、先に <strong> に直す
@@ -134,7 +152,7 @@ const chapters = bookMap.map((c) => ({
     const f = path.join(BOOK_DIR, `${c.id}.md`);
     if (c.status !== "written" || !fs.existsSync(f)) return { bookUrl: null };
     const { html, toc } = renderBook(fs.readFileSync(f, "utf8"));
-    return { bookUrl: `/book/${c.id}/`, bookHtml: html, bookToc: toc };
+    return { bookUrl: `/book/${c.id}/`, bookHtml: html, bookToc: toc, lastmod: lastmodOf(`book/${c.id}.md`) };
   })(),
 }));
 // 書き直し前の旧原稿（book/<旧章ID>.md）。URLを変えずに残す
@@ -254,6 +272,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true) {
     prCountMap: Object.fromEntries([...(f.principles || []).map((id, i) => [id, (f.prcounts || [])[i] || 0]), ...(f.prid ? [[f.prid, f.prcount || 0]] : [])].filter(([id]) => id)) };   // 原理ページ（/principle/<id>/）の元になる。正答の選択肢が、その原理に紐づく問題
 }
 
+
 const questions = [];
 const examsDir = path.join(ROOT, "exams");
 for (const exam of fs.readdirSync(examsDir).sort()) {
@@ -292,6 +311,7 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
       questions.push({
         id,
         url: `/q/${id}/`,
+        lastmod: lastmodOf(`data/exams/${exam}/${file}`),
         exam: examInfo(exam),
         subject: doc.subject,
         subjectName: subjectById[doc.subject]?.name,
@@ -368,6 +388,7 @@ for (const q of questions) {
     name: `${q.exam.label} ${q.subjectName} 問${q.num}`,
     about: { "@type": "Thing", name: q.subjectName },
     educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalSubject", targetName: "作業環境測定士試験" },
+    ...(q.lastmod ? { dateModified: q.lastmod.iso } : {}),
     hasPart: [{
       "@type": "Question",
       eduQuestionType: "Multiple choice",
@@ -448,6 +469,23 @@ const parts = book.parts
 
 // 参考書のページがある章（目次の順）と前後のつながり
 const writtenChapters = chapters.filter((c) => c.bookUrl);
+// 参考書のページの構造化データ（Article。最終更新日つき）
+const absUrl = (p) => site.origin + site.pathPrefix.replace(/\/$/, "") + p;
+for (const c of chapters) {
+  if (!c.bookUrl) continue;
+  const org = { "@type": "Organization", name: site.author, url: site.origin + "/" };
+  c.bookJsonld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: c.label,
+    inLanguage: "ja",
+    url: absUrl(c.bookUrl),
+    ...(c.lastmod ? { dateModified: c.lastmod.iso } : {}),
+    author: org,
+    publisher: org,
+    isPartOf: { "@type": "WebSite", name: site.title, url: absUrl("/") },
+  };
+}
 writtenChapters.forEach((c, i) => {
   c.bookPrev = writtenChapters[i - 1] ? { label: writtenChapters[i - 1].label, url: writtenChapters[i - 1].bookUrl } : null;
   c.bookNext = writtenChapters[i + 1] ? { label: writtenChapters[i + 1].label, url: writtenChapters[i + 1].bookUrl } : null;
@@ -604,20 +642,29 @@ for (const c of bookChapters) {
   c.bookDesc = `作業環境測定士試験の参考書「${c.label.split("｜")[0]}」。${intro ? cut(intro, 80) : "過去問の出題実績にもとづいて、理由から理解できるように解説します。"}`;
 }
 
-// ---- 計算問題の解き方（data/pages/keisan.md）。見出しの {#id} を、そのままアンカーにする
-const keisanPage = (() => {
-  const f = path.join(process.cwd(), "data/pages/keisan.md");
+// ---- 単独のページ（data/pages/*.md）。見出しの {#id} を、そのままアンカーにする
+function renderPage(name) {
+  const f = path.join(process.cwd(), `data/pages/${name}.md`);
   if (!fs.existsSync(f)) return null;
   const toc = [];
   const html = md.render(boldOutsideCode(linkExamRefs(fs.readFileSync(f, "utf8")))).replace(/<h2>(.*?)\s*\{#([a-z0-9-]+)\}<\/h2>/g, (m, inner, id) => {
     toc.push({ id, title: inner.replace(/<[^>]+>/g, "") });
     return `<h2 id="${id}">${inner}</h2>`;
   });
-  return { html, toc };
-})();
+  return { html, toc, lastmod: lastmodOf(`data/pages/${name}.md`) };
+}
+const keisanPage = renderPage("keisan");
+const policyPage = renderPage("policy");
+// 更新履歴・正誤表（data/master/changelog.yaml）
+const changelog = (yaml.load(fs.readFileSync(path.join(ROOT, "master/changelog.yaml"), "utf8")) || []).map((e) => {
+  const iso = e.date instanceof Date ? e.date.toISOString().slice(0, 10) : String(e.date);
+  return { iso, ja: jaDate(iso), kind: e.kind, html: md.renderInline(linkExamRefs(String(e.text))) };
+});
 
 export default {
   keisanPage,
+  policyPage,
+  changelog,
   practiceMeta,
   stats,
   examPages,
