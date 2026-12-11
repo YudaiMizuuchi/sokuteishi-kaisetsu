@@ -56,7 +56,7 @@ export function renderResult(q, { base, ok }) {
   const pageLink = `<p class="plink"><a href="${withBase(base, q.url)}" target="_blank" rel="noopener">この問題の解説ページを開く<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>`;
   return `${verdict}<div class="answer">
     ${q.textNote ? `<p class="lawnote">原文について：${esc(q.textNote)}</p>` : ""}${q.examNote ? `<p class="lawnote">協会の注記：${esc(q.examNote)}</p>` : ""}${q.lawNote ? `<p class="lawnote">法改正に関する注意：${esc(q.lawNote)}</p>` : ""}
-    ${q.hasExplanation ? q.explanationHtml : `<p class="hint">この問題には、まだ解説がありません。</p>`}
+    ${q.hasExplanation ? q.explanationHtml : `<p class="hint">この問題には、まだ解説がありません。</p>`}${q.noteHtml || ""}
     ${q.reviewNote ? `<p class="review-note"><b>現在、管理者にて確認中</b>${esc(q.reviewNote)}</p>` : ""}${q.minorNote ? `<p class="minor-note"><b>細かい論点なので、深追いは禁物です。</b>${esc(q.minorNote)}</p>` : ""}
     ${notes}${q.freqHtml ? fixLinks(q.freqHtml, base) : ""}${tags}${books}${pageLink}
   </div>`;
@@ -131,6 +131,7 @@ export function renderDrillResult(q, item, { base, ok, judged, expected = item.t
     ${freq}
     ${note && note.html ? `<p class="ppoint"><b>この選択肢の解説：</b>${fixLinks(note.html, base)}</p>` : ""}
     ${table && !(note && note.html) && q.hasExplanation ? `<div class="ppoint"><b>もとの問題（誤っている組合せは (${q.answer[0]})）の解説：</b>${fixLinks(q.explanationHtml, base)}</div>` : ""}
+    ${q.noteHtml || ""}
     <p class="plink"><a href="${withBase(base, q.url)}" target="_blank" rel="noopener">もとの問題（${esc(q.examLabel)} 問${q.num}）を開く<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>
     ${books}
   </div>`;
