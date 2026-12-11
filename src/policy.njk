@@ -1,0 +1,17 @@
+---
+layout: base.njk
+permalink: "/policy/"
+title: 編集方針（正答の扱い・根拠の資料・誤りの訂正）
+description: 作業環境測定士試験 過去問解説の編集方針。公表正答の扱い、根拠にする資料の順番（法令・登録講習テキスト・JIS・過去の正答）、法改正の扱い、誤りを見つけたときの連絡と訂正の記録。
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "編集方針"}]) }}
+<article class="book">
+  <h1>編集方針</h1>
+  {% if db.policyPage.lastmod %}<p class="lastmod">最終更新：<time datetime="{{ db.policyPage.lastmod.iso }}">{{ db.policyPage.lastmod.ja }}</time></p>{% endif %}
+  <nav class="toc" aria-label="このページの内容">
+    <p class="toc-title">このページの内容</p>
+    <ol>{% for t in db.policyPage.toc %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol>
+  </nav>
+  <div class="book-body">{{ db.policyPage.html | safe }}</div>
+</article>

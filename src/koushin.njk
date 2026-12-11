@@ -1,0 +1,20 @@
+---
+layout: base.njk
+permalink: "/koushin/"
+title: 更新履歴・正誤表
+description: 作業環境測定士試験 過去問解説の更新履歴と正誤表。解説・参考書の章の誤りを直した記録（訂正）と、追加・改善の記録を、日付の新しい順に載せています。
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "更新履歴・正誤表"}]) }}
+<article class="book koushin">
+  <h1>更新履歴・正誤表</h1>
+  <p>解説・参考書の章の誤りを直したときは「訂正」として、ここに日付と内容を残します。正答にかかわる訂正は、必ず載せます。書き方の考え方は、<a href="/policy/">編集方針</a>をご覧ください。誤りに気づかれたときは、<a href="{{ site.contactUrl }}">お問い合わせフォーム</a>からお知らせください。</p>
+  <h2 id="seigo">正誤表（訂正の一覧）</h2>
+  <ul class="changelog">
+  {% for e in db.changelog %}{% if e.kind == "訂正" %}<li><time datetime="{{ e.iso }}">{{ e.ja }}</time> <span class="cl-kind cl-fix">訂正</span> {{ e.html | safe }}</li>{% endif %}{% endfor %}
+  </ul>
+  <h2 id="rireki">更新履歴（すべて）</h2>
+  <ul class="changelog">
+  {% for e in db.changelog %}<li><time datetime="{{ e.iso }}">{{ e.ja }}</time> <span class="cl-kind{% if e.kind == '訂正' %} cl-fix{% endif %}">{{ e.kind }}</span> {{ e.html | safe }}</li>{% endfor %}
+  </ul>
+</article>
