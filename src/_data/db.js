@@ -331,6 +331,8 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
         traps: qTraps.map((t) => trapOut[t.id]),
         summary: q.summary || null,
         _text: [q.stem, ...(q.choices || [])].join(" "),   // 物質などの照合用（サイトには出さない）
+        _tags: q.chapters || [],   // 計算の種類などのタグ（note の記事と類似問題の照合用。サイトには出さない）
+        _stem: q.stem || "",
         stemHtml: site.showStem ? render(q.stem) : "",
         stemPlain: site.showStem ? plainTex(q.stem || "").replace(/\s+/g, " ").trim() : "",
         choices: site.showStem ? (q.choices || []).map(renderInline) : [],
@@ -421,6 +423,39 @@ for (const t of traps) {
   if (top) { t.chapterLabel = chapterOut[top[0]].label; t.chapterUrl = `/chapter/${top[0]}/`; }
 }
 
+// ---- note の記事（data/master/note_articles.yaml）。取り上げた問・類似問題・参考書の章・/keisan/ の項目に、記事への案内を出す
+// url が空の記事（公開前）は、どこにも出さない
+const noteArticles = (() => {
+  const f = path.join(ROOT, "master/note_articles.yaml");
+  const list = fs.existsSync(f) ? (load(f) || []) : [];
+  const qById = new Map(questions.map((q) => [q.id, q]));
+  const out = [];
+  for (const a of list) {
+    for (const id of [a.question, ...(a.add || []), ...(a.exclude || [])].filter(Boolean))
+      if (!qById.has(id)) errors.push(`note_articles.yaml「${a.id}」: 問題 ${id} がない`);
+    for (const c of a.chapters || []) if (!chapterById[c]) errors.push(`note_articles.yaml「${a.id}」: 章 ${c} がない`);
+    if (!a.url) continue;
+    const m = a.match || {};
+    const re = m.stem ? new RegExp(m.stem) : null;
+    const similar = questions.filter((q) => q.id !== a.question && !(a.exclude || []).includes(q.id) && (
+      (a.add || []).includes(q.id) ||
+      ((!m.subject || q.subject === m.subject) && (m.tags_all || []).length && m.tags_all.every((t) => q._tags.includes(t)) && (!re || re.test(q._stem)))));
+    out.push({ ...a, similar });
+  }
+  return out;
+})();
+if (errors.length) throw new Error("データの不整合があります:\n  " + errors.join("\n  "));
+const escH = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const noteBox = (a, lead) => `<div class="note-article"><span class="note-article-l">${lead}</span><a href="${escH(a.url)}" target="_blank" rel="noopener">${escH(a.title)}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a>${a.blurb ? `<span class="note-article-d">${escH(a.blurb)}</span>` : ""}</div>`;
+for (const q of questions) {
+  const html = [];
+  for (const a of noteArticles) {
+    if (a.question === q.id) html.push(noteBox(a, "この問題を、ゼロから図でくわしく（note）"));
+    else if (a.similar.includes(q)) html.push(noteBox(a, "同じ種類の問題を、ゼロから図でくわしく（note）"));
+  }
+  q.noteHtml = html.join("");
+}
+
 // 一覧ページ用の軽いデータ（科目ごとに /data/<科目>.json として書き出す）
 const listItem = (q) => ({
   id: q.id, url: q.url, exam: q.exam.key, examLabel: q.exam.label, held: q.exam.held,
@@ -428,7 +463,7 @@ const listItem = (q) => ({
   chapters: q.chapters.map((c) => c.id), chapterLabels: q.chapters.map((c) => c.label),
   books: q.books,
   summary: q.summary, stemHtml: q.stemHtml, choices: q.choices, columns: q.columns, choiceCells: q.choiceCells, choiceNotes: q.choiceNotes, answer: q.answer,
-  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, lawNote: q.lawNote, examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
+  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, noteHtml: q.noteHtml || "", lawNote: q.lawNote, examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
   figures: q.figures,
   // 演習機能用：選択肢ごとの正誤・論点・出題回数・原理（選択肢を1つずつ判定できる問題だけ。穴埋め・組合せ・計算は null）
   drill: drillOf(q),
@@ -491,6 +526,7 @@ writtenChapters.forEach((c, i) => {
   c.bookNext = writtenChapters[i + 1] ? { label: writtenChapters[i + 1].label, url: writtenChapters[i + 1].bookUrl } : null;
 });
 const bookChapters = [...writtenChapters, ...legacyBook];   // 参考書のページを作る章（新しい章＋旧原稿）
+for (const c of bookChapters) c.noteHtml = noteArticles.filter((a) => (a.chapters || []).includes(c.id)).map((a) => noteBox(a, "この章の計算を、1問でゼロから図でくわしく（note）")).join("");
 const bookParts = book.parts
   .map((p) => ({ ...p, chapters: writtenChapters.filter((c) => c.part === p.id) }))
   .filter((p) => p.chapters.length);
@@ -654,6 +690,14 @@ function renderPage(name) {
   return { html, toc, lastmod: lastmodOf(`data/pages/${name}.md`) };
 }
 const keisanPage = renderPage("keisan");
+// 各項目（{#id}）の終わり（次の h2 の前）に、note の記事への案内を入れる
+if (keisanPage) for (const a of noteArticles) if (a.keisan) {
+  const h = `<h2 id="${a.keisan}">`, i = keisanPage.html.indexOf(h);
+  if (i < 0) throw new Error(`note_articles.yaml「${a.id}」: /keisan/ に #${a.keisan} がない`);
+  const j = keisanPage.html.indexOf("<h2", i + h.length);
+  const at = j < 0 ? keisanPage.html.length : j;
+  keisanPage.html = keisanPage.html.slice(0, at) + noteBox(a, "この種類の1問を、ゼロから図でくわしく（note）") + keisanPage.html.slice(at);
+}
 const policyPage = renderPage("policy");
 // 更新履歴・正誤表（data/master/changelog.yaml）
 const changelog = (yaml.load(fs.readFileSync(path.join(ROOT, "master/changelog.yaml"), "utf8")) || []).map((e) => {

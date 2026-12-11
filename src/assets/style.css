@@ -351,3 +351,9 @@ table.thr { min-width: 520px; }
 table.goukaku td, table.goukaku th { white-space: nowrap; }
 .exam-next { background: var(--deep-soft); color: var(--ink); border-left: 4px solid var(--deep); padding: .5rem .8rem; margin: .8rem 0; }
 .exam-next .cd-days { margin-right: .3rem; }
+
+/* note の記事への案内（data/master/note_articles.yaml） */
+.note-article { margin: 14px 0; padding: 10px 14px; border-left: 4px solid #2CB696; background: #F1FAF7; border-radius: 4px; display: flex; flex-direction: column; gap: 2px; }
+.note-article-l { font-size: .82rem; color: #4A6B62; font-weight: 700; }
+.note-article a { font-weight: 700; }
+.note-article-d { font-size: .88rem; color: #4A5A60; }

@@ -22,6 +22,7 @@ eleventyComputed:
   </nav>
   {% endif %}
   <div class="book-body">{{ c.bookHtml | safe }}</div>
+  {% if c.noteHtml %}{{ c.noteHtml | safe }}{% endif %}
   <div class="book-actions">
     {% if c.questions.length %}<a class="button" href="/#chapter={{ c.id }}">この章の過去問を解く（{{ c.questions.length }}問）</a>{% endif %}
     {% if not c.legacy %}<a class="button ghost" href="{{ c.url }}">この章の過去問とひっかけパターン</a>{% endif %}

@@ -1,0 +1,20 @@
+# note の記事（事務所の note アカウント）。ビルドで、次の場所に記事への案内を出す。
+#   question：取り上げた問の解説（サイトの問題ページ・一覧・演習の答え合わせ）
+#   類似問題：match（科目・タグ・問題文）に当てはまる問と、add の問。exclude の問は外す
+#   chapters：参考書の章の本文の終わり
+#   keisan：/keisan/ の項目（{#id}）の終わり
+# url が空のあいだ（公開前）は、どこにも出さない。公開したら url を入れる。
+- id: keisan-01
+  series: ゼロからわかる計算問題
+  title: 質量パーセント濃度と mol/L を行き来する　「1 L を取り出す」だけで解ける
+  blurb: mol・密度の意味から、誤りの選択肢の出どころ、逆向き・うすめる問まで、図で通して説明しています。
+  url: null
+  question: 2026-08-bunseki-05
+  match:
+    subject: bunseki
+    tags_all: [solution-chem, solution]
+    stem: 密度|質量パーセント
+  add: [2018-08-bunseki-06, 2022-08-bunseki-06]
+  exclude: []
+  chapters: [bk-bunseki-forms, bk-bunseki-0019]
+  keisan: yoeki
