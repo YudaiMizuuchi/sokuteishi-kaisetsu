@@ -1,0 +1,21 @@
+---
+layout: base.njk
+permalink: "/keisan/"
+title: 計算問題の解き方（式・ひっかけパターン・例題）
+description: 作業環境測定士試験の計算問題を、濃度の換算、評価値と管理区分、吸光度、理論段数・分離度、溶液、放射能、粉じんの種類ごとにまとめました。式の意味、間違えやすい点、過去問の例題、管理区分の判定と単位換算のツールへのリンク付き。
+ogType: article
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "計算問題の解き方"}]) }}
+<article class="book keisan">
+  <h1>計算問題の解き方</h1>
+  {% if db.keisanPage.toc.length %}
+  <nav class="toc" aria-label="このページの内容">
+    <p class="toc-title">このページの内容</p>
+    <ol>{% for t in db.keisanPage.toc %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+  <div class="book-body">{{ db.keisanPage.html | safe }}</div>
+</article>
+{% from "practice-cta.njk" import practiceCta %}
+{{ practiceCta("slim") }}
