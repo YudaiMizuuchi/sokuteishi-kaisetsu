@@ -2161,8 +2161,10 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 - 検知管の3章（`bk-design-0010`・`bk-yuki-0022`・`bk-design-tp08`。book と book_src）の根拠・執筆メモと、`2015-08|bunseki|10` の解説の参照を 2022年版に直した（3.6 注釈1、4.2.11 i)）。
 - JIS K 0102 は分冊（-1:2021、-2:2022、-3:2022〔金属〕、-4:2024）、JIS K 0133 は 2022年版がある。どちらも閲覧サイトに本文がなく未確認。要点に注記し、ふっ化物の解説2問（`2016-08|tokka|4`・`2020-08|tokka|1`）の参考に、2016年版の箇条であることを書いた。JIS K 0131:1996 は現行版と確認できた。ほかの規格は現行版のまま。
 
-### 続き142（2026年12月11日）参考書に図解を入れる（ためし）
-- Canva のコネクタで、図解を2枚作った（判定表、A測定の測定点と高さ）。Canva の自動生成は、判定表の不等号の向き（≦ が ≧ になる）、高さの帯（有害物質の 50〜150 cm が 50〜120 cm に見える）を誤ったので、手で直した。**図の文字は、必ず章の本文と照合してから使う**。
-- `bk-design-tp01` の「管理区分の決め方」に、判定表の図を入れた（`src/assets/figures/book/bk-design-tp01-kanri-kubun.webp`、600×600、約32 KB、`loading="lazy"`）。本文の表は残す（図は色分けの補助）。章の md には、`<figure class="fig book-fig">` の HTML を直接書く（`alt` と `figcaption` を付ける）。CSS は `.book-fig`（幅は最大 480px）。
-- 置き場所は `src/assets/figures/book/`。1枚 150 KB 以下、WebP（品質 80 前後）を目安にする。
-- このクラウド環境からは、Canva の書き出しファイル（export-download.canva.com）を取りに行けない（ネットワークの許可リストにない）。今回の判定表は、編集の確認用の画像（600px）を使った。測定点の図（16:9）は、600px では文字が小さすぎるので、まだ入れていない。
+### 続き142（2026年12月11日）参考書に図解を入れる（SVG）
+- 図解は、**サイトに直接描く SVG** にする（Yudai 決定）。Canva のコネクタもためしたが、自動生成が中身を誤り（判定表の ≦ が ≧、高さの帯の範囲）、このクラウド環境から書き出しファイル（export-download.canva.com）を取れないので、使わない。
+- 入れた図（`src/assets/figures/book/`、1枚 2 KB 前後）：
+  - `bk-design-tp01`「管理区分の決め方」：判定表（`bk-design-tp01-kanri-kubun.svg`）。本文の表は残す（図は色分けの補助）。
+  - `bk-design-tp04`：測定点＝格子の交点（`bk-design-tp04-sokuteiten.svg`。「図で描くなら…」の文を図に置き換えた）、測定点の高さ（`bk-design-tp04-takasa.svg`。作業者と捕集器具の簡単な線画つき）。
+- 書き方：章の md に `<figure class="fig book-fig"><img src="/assets/figures/book/….svg" width=… height=… loading="lazy" decoding="async" alt="…"><figcaption>図　…</figcaption></figure>` を直接書く。CSS は `.book-fig`（最大幅 480px）。SVG は viewBox 幅 440、文字は 13〜15 以上（スマホ幅 340px で読める大きさ）、フォントは端末の日本語ゴシック、背景は白。
+- 図の文字は、章の本文と照合してから入れる。イラストは、線と単純な形のものだけにする。
