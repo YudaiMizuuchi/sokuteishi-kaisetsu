@@ -333,3 +333,11 @@ table.thr { min-width: 520px; }
 .pcta-btn-s { padding: 10px 20px; font-size: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce) { .pcta-btn { transition: none; } .pcta-btn:hover, .pcta-btn:focus-visible { transform: none; } }
 @media print { .pcta, .pcta-slim { display: none; } }
+
+/* 最終更新日・更新履歴 */
+.lastmod { font-size: .85rem; color: #5c6670; margin: .2rem 0 1rem; }
+.changelog { list-style: none; padding: 0; }
+.changelog li { padding: .6rem 0; border-bottom: 1px solid #e3e6ea; line-height: 1.7; }
+.changelog time { font-weight: 700; margin-right: .4rem; white-space: nowrap; }
+.cl-kind { display: inline-block; font-size: .78rem; padding: 0 .5rem; border-radius: 999px; background: #eef2f6; color: #33486f; margin-right: .3rem; }
+.cl-kind.cl-fix { background: #fce9e7; color: #a12a2a; }

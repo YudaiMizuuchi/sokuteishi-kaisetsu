@@ -14,6 +14,7 @@ eleventyComputed:
 {% from "crumbs.njk" import crumbs %}
 {{ crumbs([{name: "ホーム", url: "/"}, {name: q.exam.label, url: q.examUrl}, {name: q.subjectName, url: q.examUrl + "#" + q.subject}, {name: "問" + q.num}]) }}
 {{ card(q, site, false, true) }}
+{% if q.lastmod %}<p class="lastmod">解説の最終更新：<time datetime="{{ q.lastmod.iso }}">{{ q.lastmod.ja }}</time>（<a href="/policy/">編集方針</a>・<a href="/koushin/">更新履歴・正誤表</a>）</p>{% endif %}
 <nav class="pager" aria-label="同じ回の前後の問題">
   {% if q.prev %}<a href="{{ q.prev.url }}" rel="prev">問{{ q.prev.num }}へ戻る</a>{% else %}<span></span>{% endif %}
   {% if q.next %}<a href="{{ q.next.url }}" rel="next">問{{ q.next.num }}へ進む</a>{% endif %}
