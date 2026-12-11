@@ -661,7 +661,19 @@ const changelog = (yaml.load(fs.readFileSync(path.join(ROOT, "master/changelog.y
   return { iso, ja: jaDate(iso), kind: e.kind, html: md.renderInline(linkExamRefs(String(e.text))) };
 });
 
+// ---- 試験ガイド（data/master/exam_info.yaml）
+const examGuide = (() => {
+  const d = yaml.load(fs.readFileSync(path.join(ROOT, "master/exam_info.yaml"), "utf8"));
+  const iso = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v));
+  d.checkedIso = iso(d.checked);
+  d.checkedJa = d.checkedIso.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, "$1年$2月$3日");
+  d.next.dateIso = iso(d.next.date);
+  d.next.applyEndIso = iso(d.next.apply_end);
+  return d;
+})();
+
 export default {
+  examGuide,
   keisanPage,
   policyPage,
   changelog,

@@ -341,3 +341,13 @@ table.thr { min-width: 520px; }
 .changelog time { font-weight: 700; margin-right: .4rem; white-space: nowrap; }
 .cl-kind { display: inline-block; font-size: .78rem; padding: 0 .5rem; border-radius: 999px; background: #eef2f6; color: #33486f; margin-right: .3rem; }
 .cl-kind.cl-fix { background: #fce9e7; color: #a12a2a; }
+/* 試験ガイド */
+.countdown { background: #f3f6fa; border: 1px solid #d9e1ea; border-radius: 10px; padding: .4rem 1rem 1rem; margin: 1rem 0 1.5rem; }
+.cd-main { font-size: 1.1rem; }
+.cd-days { font-weight: 700; color: #a12a2a; }
+.cd-table th { white-space: nowrap; text-align: left; padding-right: 1rem; }
+.cd-apply { color: #5c6670; }
+.table-wrap { overflow-x: auto; }
+table.goukaku td, table.goukaku th { white-space: nowrap; }
+.exam-next { background: #f3f6fa; border-left: 4px solid #33486f; padding: .5rem .8rem; margin: .8rem 0; }
+.exam-next .cd-days { margin-right: .3rem; }
