@@ -1,0 +1,22 @@
+---
+layout: base.njk
+permalink: "/kaisei/"
+title: 令和8年10月改正の早見表（個人ばく露測定・だれが何をできるか・経過の扱い）
+description: 令和8年10月1日施行の作業環境測定の改正を、現役の作業環境測定士向けに1ページで。個人ばく露測定の対象の判定、デザイン・サンプリングと分析をだれが行えるか、C・D測定の登録者や旧講習の修了者の扱い、測定基準の条番号の対照。
+ogType: article
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "令和8年10月改正の早見表"}]) }}
+<article class="book kaisei">
+  <h1>令和8年10月改正の早見表</h1>
+  <p class="lastmod">法令の確認：2026年12月12日（令和8年10月1日施行の版）{% if db.kaiseiPage.lastmod %}・最終更新：<time datetime="{{ db.kaiseiPage.lastmod.iso }}">{{ db.kaiseiPage.lastmod.ja }}</time>{% endif %}（<a href="/policy/">編集方針</a>・<a href="/koushin/">更新履歴</a>）</p>
+  {% if db.kaiseiPage.toc.length %}
+  <nav class="toc" aria-label="このページの内容">
+    <p class="toc-title">このページの内容</p>
+    <ol>{% for t in db.kaiseiPage.toc %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+  <div class="book-body">{{ db.kaiseiPage.html | safe }}</div>
+</article>
+{% from "practice-cta.njk" import practiceCta %}
+{{ practiceCta("slim") }}

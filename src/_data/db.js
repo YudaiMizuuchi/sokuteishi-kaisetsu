@@ -701,6 +701,7 @@ if (keisanPage) for (const a of noteArticles) if (a.keisan) {
   keisanPage.html = keisanPage.html.slice(0, at) + noteBox(a, a.leads.keisan) + keisanPage.html.slice(at);
 }
 const policyPage = renderPage("policy");
+const kaiseiPage = renderPage("kaisei");
 // 更新履歴・正誤表（data/master/changelog.yaml）
 const changelog = (yaml.load(fs.readFileSync(path.join(ROOT, "master/changelog.yaml"), "utf8")) || []).map((e) => {
   const iso = e.date instanceof Date ? e.date.toISOString().slice(0, 10) : String(e.date);
@@ -722,6 +723,7 @@ export default {
   examGuide,
   keisanPage,
   policyPage,
+  kaiseiPage,
   changelog,
   practiceMeta,
   stats,
