@@ -1,6 +1,7 @@
 # note の記事（事務所の note アカウント）。ビルドで、次の場所に記事への案内を出す。
-#   question：取り上げた問の解説（サイトの問題ページ・一覧・演習の答え合わせ）
-#   類似問題：match（科目・タグ・問題文）に当てはまる問と、add の問。exclude の問は外す
+#   question：取り上げた問（1つかリスト）の解説（サイトの問題ページ・一覧・演習の答え合わせ）
+#   類似問題：match（科目・タグ・問題文。リストならどれか）に当てはまる問と、add の問。exclude の問は外す
+#   leads：案内の文（question・similar・chapter・keisan）。ないときは計算シリーズの文
 #   chapters：参考書の章の本文の終わり
 #   keisan：/keisan/ の項目（{#id}）の終わり
 # url が空のあいだ（公開前）は、どこにも出さない。公開したら url を入れる。
@@ -18,3 +19,22 @@
   exclude: []
   chapters: [bk-bunseki-forms, bk-bunseki-0019]
   keisan: yoeki
+- id: sochi-01
+  series: 図でわかる 分析の装置と器具
+  title: ガスクロマトグラフの中を、試料と一緒に旅する　注入口・カラム・検出器を絵で見る
+  blurb: 装置の外観・注入口・カラム・FID を実物に近い絵で見ながら、カラムの長さと検出器の組合せの問を通して説明しています。
+  url: https://note.com/aoi_s_office/n/nfd0055b7527f
+  question: [2025-08-bunseki-17, 2025-08-bunseki-18]
+  match:
+    - subject: bunseki
+      tags_all: [gc]
+    - tags_all: [sel-gc]
+  add: []
+  exclude: []
+  chapters: [bk-bunseki-0031, bk-bunseki-0028]
+  keisan: gc
+  leads:
+    question: この問題の装置を、実物に近い絵でくわしく（note）
+    similar: ガスクロマトグラフのしくみを、実物に近い絵でくわしく（note）
+    chapter: この章の装置を、実物に近い絵でくわしく（note）
+    keisan: カラムの長さを変える問を、絵でくわしく（note）

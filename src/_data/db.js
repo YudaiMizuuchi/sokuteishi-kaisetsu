@@ -431,16 +431,18 @@ const noteArticles = (() => {
   const qById = new Map(questions.map((q) => [q.id, q]));
   const out = [];
   for (const a of list) {
-    for (const id of [a.question, ...(a.add || []), ...(a.exclude || [])].filter(Boolean))
+    for (const id of [...[].concat(a.question || []), ...(a.add || []), ...(a.exclude || [])].filter(Boolean))
       if (!qById.has(id)) errors.push(`note_articles.yaml「${a.id}」: 問題 ${id} がない`);
     for (const c of a.chapters || []) if (!chapterById[c]) errors.push(`note_articles.yaml「${a.id}」: 章 ${c} がない`);
     if (!a.url) continue;
-    const m = a.match || {};
-    const re = m.stem ? new RegExp(m.stem) : null;
-    const similar = questions.filter((q) => q.id !== a.question && !(a.exclude || []).includes(q.id) && (
-      (a.add || []).includes(q.id) ||
-      ((!m.subject || q.subject === m.subject) && (m.tags_all || []).length && m.tags_all.every((t) => q._tags.includes(t)) && (!re || re.test(q._stem)))));
-    out.push({ ...a, similar });
+    const qids = [].concat(a.question || []);   // 取り上げた問（1つでもリストでもよい）
+    // match は1つでも、リスト（どれかに当てはまれば類似問題）でもよい
+    const ms = (Array.isArray(a.match) ? a.match : [a.match || {}]).map((m) => ({ ...m, re: m.stem ? new RegExp(m.stem) : null }));
+    const hit = (q) => ms.some((m) => (!m.subject || q.subject === m.subject) && (m.tags_all || []).length && m.tags_all.every((t) => q._tags.includes(t)) && (!m.re || m.re.test(q._stem)));
+    const similar = questions.filter((q) => !qids.includes(q.id) && !(a.exclude || []).includes(q.id) && ((a.add || []).includes(q.id) || hit(q)));
+    // 案内の文は、記事ごとに leads で変えられる（ないときは計算シリーズの文）
+    const leads = { question: "この問題を、ゼロから図でくわしく（note）", similar: "同じ種類の問題を、ゼロから図でくわしく（note）", chapter: "この章の計算を、1問でゼロから図でくわしく（note）", keisan: "この種類の1問を、ゼロから図でくわしく（note）", ...(a.leads || {}) };
+    out.push({ ...a, qids, similar, leads });
   }
   return out;
 })();
@@ -450,8 +452,8 @@ const noteBox = (a, lead) => `<div class="note-article"><span class="note-articl
 for (const q of questions) {
   const html = [];
   for (const a of noteArticles) {
-    if (a.question === q.id) html.push(noteBox(a, "この問題を、ゼロから図でくわしく（note）"));
-    else if (a.similar.includes(q)) html.push(noteBox(a, "同じ種類の問題を、ゼロから図でくわしく（note）"));
+    if (a.qids.includes(q.id)) html.push(noteBox(a, a.leads.question));
+    else if (a.similar.includes(q)) html.push(noteBox(a, a.leads.similar));
   }
   q.noteHtml = html.join("");
 }
@@ -526,7 +528,7 @@ writtenChapters.forEach((c, i) => {
   c.bookNext = writtenChapters[i + 1] ? { label: writtenChapters[i + 1].label, url: writtenChapters[i + 1].bookUrl } : null;
 });
 const bookChapters = [...writtenChapters, ...legacyBook];   // 参考書のページを作る章（新しい章＋旧原稿）
-for (const c of bookChapters) c.noteHtml = noteArticles.filter((a) => (a.chapters || []).includes(c.id)).map((a) => noteBox(a, "この章の計算を、1問でゼロから図でくわしく（note）")).join("");
+for (const c of bookChapters) c.noteHtml = noteArticles.filter((a) => (a.chapters || []).includes(c.id)).map((a) => noteBox(a, a.leads.chapter)).join("");
 const bookParts = book.parts
   .map((p) => ({ ...p, chapters: writtenChapters.filter((c) => c.part === p.id) }))
   .filter((p) => p.chapters.length);
@@ -696,7 +698,7 @@ if (keisanPage) for (const a of noteArticles) if (a.keisan) {
   if (i < 0) throw new Error(`note_articles.yaml「${a.id}」: /keisan/ に #${a.keisan} がない`);
   const j = keisanPage.html.indexOf("<h2", i + h.length);
   const at = j < 0 ? keisanPage.html.length : j;
-  keisanPage.html = keisanPage.html.slice(0, at) + noteBox(a, "この種類の1問を、ゼロから図でくわしく（note）") + keisanPage.html.slice(at);
+  keisanPage.html = keisanPage.html.slice(0, at) + noteBox(a, a.leads.keisan) + keisanPage.html.slice(at);
 }
 const policyPage = renderPage("policy");
 // 更新履歴・正誤表（data/master/changelog.yaml）

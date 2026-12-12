@@ -2222,3 +2222,9 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 - 仕組み：`data/master/note_articles.yaml` に記事を1件ずつ書くと、ビルドで「ゼロから図でくわしく（note）」の枠を出す。出す場所は、取り上げた問と類似問題の解説（問題ページ・トップの一覧・演習の答え合わせ・一問一答）、`chapters` の参考書の章の本文の終わり、`/keisan/` の `keisan` の項目の終わり。類似問題は `match`（科目・タグ〔問題データの chapters〕・問題文の正規表現）と `add`・`exclude`。**url が空のあいだは出さない**（公開したら url を入れる）。
 - 第1回の類似問題は14問（密度・質量パーセントを含む溶液の濃度の問と、濃硝酸・濃硫酸の希釈2問）。
 - 記事 https://note.com/aoi_s_office/n/n1914a0c38eda （下書き保存とハッシュタグ10個まで。公開は Yudai）。note に画像を入れるため一時的に置いた `tmp_note04/` は、このPRで消した。
+
+### 続き152（2026年12月12日）note「図でわかる 分析の装置と器具 ①」ガスクロマトグラフと、案内の仕組みの拡張
+- 新シリーズ「図でわかる 分析の装置と器具」：装置・器具を実物に近い絵で見せる。第1回はガスクロマトグラフ（`2025-08|bunseki|17`・`2025-08|bunseki|18` を通しで解く）。原稿・図・生成スクリプトはプロジェクトファイルの `note/05_*` と `note/src/gen5.py`・`shot5.cjs`。
+- `note_articles.yaml` の拡張：`question` はリストでもよい。`match` もリストでもよい（どれかに当てはまれば類似問題）。`leads`（question・similar・chapter・keisan）で案内の文を記事ごとに変えられる（ないときは計算シリーズの文）。
+- 記事 sochi-01：類似問題は分析概論の `gc` タグと、選択科目の `sel-gc` タグの問。章は bk-bunseki-0031・bk-bunseki-0028、`/keisan/#gc`。url を仮に入れたビルドで、179ページに案内が出た。
+- 記事 https://note.com/aoi_s_office/n/nfd0055b7527f （下書き保存とハッシュタグ10個まで。公開は Yudai）。note に画像を入れるため一時的に置いた `tmp_note05/` は、このPRで消した。
