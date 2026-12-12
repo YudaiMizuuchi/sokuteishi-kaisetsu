@@ -2227,4 +2227,4 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 - 新シリーズ「図でわかる 分析の装置と器具」：装置・器具を実物に近い絵で見せる。第1回はガスクロマトグラフ（`2025-08|bunseki|17`・`2025-08|bunseki|18` を通しで解く）。原稿・図・生成スクリプトはプロジェクトファイルの `note/05_*` と `note/src/gen5.py`・`shot5.cjs`。
 - `note_articles.yaml` の拡張：`question` はリストでもよい。`match` もリストでもよい（どれかに当てはまれば類似問題）。`leads`（question・similar・chapter・keisan）で案内の文を記事ごとに変えられる（ないときは計算シリーズの文）。
 - 記事 sochi-01：類似問題は分析概論の `gc` タグと、選択科目の `sel-gc` タグの問。章は bk-bunseki-0031・bk-bunseki-0028、`/keisan/#gc`。url を仮に入れたビルドで、179ページに案内が出た。
-- `tmp_note05/` は note に画像と本文を入れるための一時置き場。公開後に url を入れ、`tmp_note05/` を消してからマージする。
+- 記事 https://note.com/aoi_s_office/n/nfd0055b7527f （下書き保存とハッシュタグ10個まで。公開は Yudai）。note に画像を入れるため一時的に置いた `tmp_note05/` は、このPRで消した。
