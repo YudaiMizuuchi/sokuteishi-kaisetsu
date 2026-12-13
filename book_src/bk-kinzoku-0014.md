@@ -55,9 +55,13 @@
 - 酸化マンガン(Ⅳ)は、すでに酸化された状態なので、酸化力の硝酸では**溶けません**。塩酸（酸化物を還元して溶かす）に溶けます。
 - 酸化クロム(Ⅲ)は、安定で、塩酸に**溶けません**。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-0014-yoko.svg" width="440" height="294" loading="lazy" decoding="async" alt="酸化物と酸の表。鉛・酸化鉛(Ⅱ)は硝酸に溶ける。酸化鉄(Ⅲ)は塩酸に溶ける。酸化マンガン(Ⅳ)は硝酸に溶けず、塩酸に溶ける。酸化クロム(Ⅲ)は塩酸に溶けない。本文で扱っていない組合せは「—」。硝酸は酸化して溶かし、塩酸は酸化物をそのまま溶かす。"><figcaption>図　酸化物と酸：溶けるか、溶けないか</figcaption></figure>
+
 ### 濃硝酸で不動態になる金属
 
 クロム・鉄・ニッケル・アルミニウムなどは、**濃硝酸**に触れると、表面に**緻密な酸化被膜（不動態）**ができて、それ以上溶けなくなります。**希硝酸**では、被膜が壊れて溶けます。「クロムは、濃硝酸に溶ける」は誤りです。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-0014-fudoutai.svg" width="440" height="280" loading="lazy" decoding="async" alt="金属片を濃硝酸と希硝酸に入れた図。濃硝酸では表面に緻密な酸化被膜（不動態）ができ、それ以上溶けない。希硝酸では被膜が壊れて溶ける。「クロムは濃硝酸に溶ける」は誤り。"><figcaption>図　濃硝酸で不動態になる</figcaption></figure>
 
 ### 周期律
 
