@@ -34,6 +34,8 @@
 
 よって、**ppm ＝ mg/m³ × 24.47 ÷ M**。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-yuki-0024-kansan.svg" width="440" height="268" loading="lazy" decoding="async" alt="空気 1 m³ 中の x mg を M で割ると x ÷ M mmol。それに 24.47 を掛けると mL で、これが ppm。1 mmol の気体は 25 ℃、1気圧で 24.47 mL。ppm ＝ mg/m³ × 24.47 ÷ M。例：M ＝ 92 の物質が 10 mg/m³ なら、10 × 24.47 ÷ 92 ≒ 2.7 ppm。"><figcaption>図　ppm と mg/m³ の換算</figcaption></figure>
+
 ### 活性炭管の問
 
 1. 脱着液に含まれる**全量**を出す：（分析した量 ÷ 注入した量）× 脱着液の全量。
