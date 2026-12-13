@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 306" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="306" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">絞り式流量計：圧力差から流量を求める</text>
+<path d="M20 80H210V108M20 160H210V132M230 80H420M230 160H420M230 80V108M230 160V132" stroke="#1C2B30" stroke-width="2.5" fill="none"/>
+<rect x="210" y="80" width="20" height="28" fill="#8A9A9F"/><rect x="210" y="132" width="20" height="28" fill="#8A9A9F"/><path d="M40.0 120.0L171.0 120.0" stroke="#74C0FC" stroke-width="2.5" fill="none"/>
+<path d="M180.0 120.0L171.0 125.0L171.0 115.0Z" fill="#74C0FC"/>
+<path d="M250.0 120.0L391.0 120.0" stroke="#74C0FC" stroke-width="2.5" fill="none"/>
+<path d="M400.0 120.0L391.0 125.0L391.0 115.0Z" fill="#74C0FC"/>
+<text x="220" y="216" font-size="13" fill="#1C2B30" font-weight="bold">オリフィス板（絞り）</text>
+<path d="M150 80V58M290 80V58" stroke="#1C2B30" stroke-width="1.5"/><text x="150" y="190" font-size="13" fill="#C92A2A" font-weight="bold">上流：圧力が高い</text>
+<text x="310" y="190" font-size="13" fill="#1971C2" font-weight="bold">下流：圧力が低い</text>
+<text x="220" y="50" font-size="13" fill="#1C2B30" font-weight="bold">差圧計で前後の圧力差を測る</text>
+<rect x="20" y="236" width="400" height="56" rx="8" fill="#F1F3F5"/>
+<text x="220" y="258" font-size="14" fill="#1C2B30" font-weight="bold">圧力差は、流量の二乗に比例</text>
+<text x="220" y="280" font-size="13" fill="#1C2B30">ハイボリウムはルーツメーターで校正</text>
+</svg>

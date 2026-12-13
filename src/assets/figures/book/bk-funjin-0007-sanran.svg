@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 376" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="376" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">散乱光の強さは方向で違う（模式図）</text>
+<path d="M20.0 140.0L174.0 140.0" stroke="#F59F00" stroke-width="5" fill="none"/>
+<path d="M186.0 140.0L174.0 146.6L174.0 133.4Z" fill="#F59F00"/>
+<text x="70" y="126" font-size="14" fill="#E67700" font-weight="bold">光</text>
+<circle cx="200" cy="140" r="12" fill="#CED4DA" stroke="#1C2B30" stroke-width="2"/><path d="M214.0 140.0L333.5 140.0" stroke="#2F6FD6" stroke-width="7" fill="none"/>
+<path d="M350.0 140.0L333.5 149.1L333.5 130.9Z" fill="#2F6FD6"/>
+<path d="M212.7 144.4L305.1 176.7" stroke="#2F6FD6" stroke-width="5" fill="none"/>
+<path d="M317.8 181.2L302.6 183.8L307.5 169.7Z" fill="#2F6FD6"/>
+<path d="M212.7 135.6L305.1 103.3" stroke="#2F6FD6" stroke-width="5" fill="none"/>
+<path d="M317.8 98.8L307.5 110.3L302.6 96.2Z" fill="#2F6FD6"/>
+<path d="M207.0 149.1L243.6 196.6" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M250.0 205.0L239.0 200.2L248.2 193.1Z" fill="#2F6FD6"/>
+<path d="M207.0 130.9L243.6 83.4" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M250.0 75.0L248.2 86.9L239.0 79.8Z" fill="#2F6FD6"/>
+<path d="M197.6 150.3L188.2 190.3" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M186.1 199.1L183.3 189.2L193.0 191.5Z" fill="#2F6FD6"/>
+<path d="M197.6 129.7L188.2 89.7" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M186.1 80.9L193.0 88.5L183.3 90.8Z" fill="#2F6FD6"/>
+<path d="M187.9 145.2L146.9 163.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M139.4 166.2L145.1 158.8L148.8 167.1Z" fill="#2F6FD6"/>
+<path d="M187.9 134.8L146.9 117.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M139.4 113.8L148.8 112.9L145.1 121.2Z" fill="#2F6FD6"/>
+<text x="380" y="180" font-size="13" fill="#174EA6" font-weight="bold">前へ強い</text>
+<text x="200" y="240" font-size="13" fill="#174EA6" font-weight="bold">横は弱い</text>
+<rect x="20" y="262" width="400" height="98" rx="8" fill="#F1F3F5"/>
+<text x="220" y="284" font-size="13" fill="#1C2B30" font-weight="bold">影響する：粒径・屈折率・形・波長・見る角度</text>
+<text x="220" y="306" font-size="14" fill="#D9480F" font-weight="bold">影響しない：密度（真密度）</text>
+<text x="220" y="330" font-size="13" fill="#1C2B30">光は粒子の重さを「感じない」</text>
+<text x="220" y="350" font-size="13" fill="#1C2B30">粉じんの種類ごとに変換係数が要る</text>
+</svg>

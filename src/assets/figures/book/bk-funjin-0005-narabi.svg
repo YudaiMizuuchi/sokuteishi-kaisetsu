@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 358" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="358" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ろ過材の後ろは減圧になる</text>
+<rect x="30" y="50" width="100" height="52" rx="6" fill="#FFF9DB" stroke="#1C2B30" stroke-width="1.5"/>
+<text x="80" y="72" font-size="13" fill="#1C2B30" font-weight="bold">ろ過捕集</text>
+<text x="80" y="90" font-size="13" fill="#1C2B30" font-weight="bold">器具</text>
+<rect x="170" y="50" width="100" height="52" rx="6" fill="#DCE8F8" stroke="#1C2B30" stroke-width="1.5"/>
+<text x="220" y="72" font-size="13" fill="#1C2B30" font-weight="bold">面積式</text>
+<text x="220" y="90" font-size="13" fill="#1C2B30" font-weight="bold">流量計</text>
+<rect x="310" y="50" width="100" height="52" rx="6" fill="#F1F3F5" stroke="#1C2B30" stroke-width="1.5"/>
+<text x="360" y="72" font-size="13" fill="#1C2B30" font-weight="bold">吸引</text>
+<text x="360" y="90" font-size="13" fill="#1C2B30" font-weight="bold">ポンプ</text>
+<path d="M4.0 76.0L20.0 76.0" stroke="#74C0FC" stroke-width="2" fill="none"/>
+<path d="M28.0 76.0L20.0 80.4L20.0 71.6Z" fill="#74C0FC"/>
+<path d="M132.0 76.0L160.0 76.0" stroke="#74C0FC" stroke-width="2" fill="none"/>
+<path d="M168.0 76.0L160.0 80.4L160.0 71.6Z" fill="#74C0FC"/>
+<path d="M272.0 76.0L300.0 76.0" stroke="#74C0FC" stroke-width="2" fill="none"/>
+<path d="M308.0 76.0L300.0 80.4L300.0 71.6Z" fill="#74C0FC"/>
+<path d="M40 250H410M40 250V120" stroke="#1C2B30" stroke-width="1.5"/><text x="44" y="134" font-size="13" fill="#1C2B30" text-anchor="start">圧力</text>
+<path d="M40 140H80" stroke="#8A9A9F" stroke-dasharray="4 3"/><text x="410" y="146" font-size="13" fill="#8A9A9F" text-anchor="end">大気圧</text>
+<path d="M40 140H80L120 200H410" fill="none" stroke="#2F6FD6" stroke-width="3"/><path d="M120 140H410" stroke="#8A9A9F" stroke-dasharray="4 3"/><path d="M100 144V196" stroke="#D9480F" stroke-width="1.5"/><path d="M100.0 150.0L100.0 189.0" stroke="#D9480F" stroke-width="1.5" fill="none"/>
+<path d="M100.0 196.0L96.2 189.0L103.8 189.0Z" fill="#D9480F"/>
+<text x="140" y="128" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">ろ過材の圧力損失</text>
+<text x="220" y="222" font-size="13" fill="#174EA6" font-weight="bold">流量計の中は大気圧より低い</text>
+<rect x="20" y="268" width="400" height="76" rx="8" fill="#F1F3F5"/>
+<text x="220" y="290" font-size="13" fill="#1C2B30" font-weight="bold">減圧で空気が膨張 → 浮子が高く上がる</text>
+<text x="220" y="312" font-size="14" fill="#D9480F" font-weight="bold">指示値は、真の流量より大きい</text>
+<text x="220" y="332" font-size="13" fill="#1C2B30">圧力損失は流速（流量）にほぼ比例</text>
+</svg>
