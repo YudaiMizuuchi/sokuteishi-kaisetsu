@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 332" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="332" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">A測定とB測定の位置（上から見た図）</text>
+<rect x="16" y="50" width="264" height="240" fill="#F8F9FA" stroke="#1C2B30" stroke-width="1.5"/>
+<circle cx="68" cy="110" r="6" fill="#2F6FD6"/>
+<circle cx="68" cy="170" r="6" fill="#2F6FD6"/>
+<circle cx="68" cy="230" r="6" fill="#2F6FD6"/>
+<circle cx="120" cy="110" r="6" fill="#2F6FD6"/>
+<circle cx="120" cy="170" r="6" fill="#2F6FD6"/>
+<circle cx="120" cy="230" r="6" fill="#2F6FD6"/>
+<circle cx="172" cy="110" r="6" fill="#2F6FD6"/>
+<circle cx="172" cy="170" r="6" fill="#2F6FD6"/>
+<circle cx="172" cy="230" r="6" fill="#2F6FD6"/>
+<circle cx="224" cy="110" r="6" fill="#2F6FD6"/>
+<circle cx="224" cy="170" r="6" fill="#2F6FD6"/>
+<circle cx="224" cy="230" r="6" fill="#2F6FD6"/>
+<rect x="202" y="200" width="60" height="44" rx="4" fill="#FFE8CC" stroke="#E8590C" stroke-width="1.5"/><text x="230" y="226" font-size="13" fill="#B33F00" font-weight="bold">発散源</text>
+<circle cx="230" cy="222" r="36" fill="none" stroke="#FFA94D" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="230" cy="222" r="50" fill="none" stroke="#FFA94D" stroke-width="1" stroke-dasharray="3 3"/>
+<g stroke="#1C2B30" stroke-width="2.4" stroke-linecap="round" fill="none"><circle cx="182" cy="200.4" r="6.0" fill="#fff"/><path d="M182 206.4V224.4M182 211.2L173.6 220.8M182 211.2L190.4 220.8M182 224.4L176.0 238.8M182 224.4L188.0 238.8"/></g>
+<path d="M168 190l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#D9480F"/>
+<circle cx="300" cy="76" r="6" fill="#2F6FD6"/><text x="312" y="81" font-size="13" fill="#174EA6" font-weight="bold" text-anchor="start">A測定</text>
+<text x="312" y="99" font-size="13" fill="#1C2B30" text-anchor="start">格子の交点</text>
+<text x="312" y="116" font-size="13" fill="#1C2B30" text-anchor="start">平均的な濃度</text>
+<path d="M300 150l4 8 9 1-6 6 1 9-8-5-8 5 1-9-6-6 9-1z" fill="#D9480F"/><text x="312" y="165" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">B測定</text>
+<text x="312" y="183" font-size="13" fill="#1C2B30" text-anchor="start">発散源の近く、</text>
+<text x="312" y="200" font-size="13" fill="#1C2B30" text-anchor="start">作業者のいる位置</text>
+<text x="312" y="217" font-size="13" fill="#1C2B30" text-anchor="start">最も高い時間</text>
+<text x="190" y="316" font-size="13" fill="#1C2B30" font-weight="bold">B測定は A測定を補う（B測定だけでは評価しない）</text>
+</svg>

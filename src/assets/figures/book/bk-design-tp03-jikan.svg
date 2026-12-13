@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 388" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="388" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">B測定の「10分間」のつくり方</text>
+<text x="10" y="74" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">光散乱方式</text>
+<text x="10" y="91" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">粉じん計</text>
+<path d="M150 82H420" stroke="#E3E3E3" stroke-width="1"/>
+<rect x="150.0" y="70" width="270.0" height="18" rx="3" fill="#2F6FD6"/><text x="285" y="110" font-size="13" fill="#174EA6" font-weight="bold">10分間、連続</text>
+<text x="10" y="140" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">圧電天秤方式</text>
+<text x="10" y="157" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">粉じん計</text>
+<path d="M150 148H420" stroke="#E3E3E3" stroke-width="1"/>
+<rect x="151.5" y="136" width="51.0" height="18" rx="3" fill="#2F6FD6"/><text x="177" y="150" font-size="13" fill="#fff" font-weight="bold">2分</text>
+<rect x="205.5" y="136" width="51.0" height="18" rx="3" fill="#2F6FD6"/><text x="231" y="150" font-size="13" fill="#fff" font-weight="bold">2分</text>
+<rect x="259.5" y="136" width="51.0" height="18" rx="3" fill="#2F6FD6"/><text x="285" y="150" font-size="13" fill="#fff" font-weight="bold">2分</text>
+<rect x="313.5" y="136" width="51.0" height="18" rx="3" fill="#2F6FD6"/><text x="339" y="150" font-size="13" fill="#fff" font-weight="bold">2分</text>
+<rect x="367.5" y="136" width="51.0" height="18" rx="3" fill="#2F6FD6"/><text x="393" y="150" font-size="13" fill="#fff" font-weight="bold">2分</text>
+<text x="285" y="176" font-size="13" fill="#174EA6" font-weight="bold">2分 × 5回 → 算術平均</text>
+<text x="10" y="206" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">検知管</text>
+<path d="M150 214H420" stroke="#E3E3E3" stroke-width="1"/>
+<rect x="171.0" y="202" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="225.0" y="202" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="279.0" y="202" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="333.0" y="202" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="387.0" y="202" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<text x="285" y="242" font-size="13" fill="#2B8A3E" font-weight="bold">5本程度を均等な間隔で → 算術平均</text>
+<text x="10" y="272" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">真空捕集びん</text>
+<path d="M150 280H420" stroke="#E3E3E3" stroke-width="1"/>
+<rect x="171.0" y="268" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="225.0" y="268" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="279.0" y="268" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="333.0" y="268" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<rect x="387.0" y="268" width="12" height="18" rx="2" fill="#2B8A3E"/>
+<text x="285" y="308" font-size="13" fill="#2B8A3E" font-weight="bold">5本程度を均等な間隔で → 算術平均</text>
+<path d="M150 328H420" stroke="#1C2B30" stroke-width="1.5"/>
+<path d="M150.0 328v5" stroke="#1C2B30"/><text x="150" y="348" font-size="13" fill="#1C2B30">0</text>
+<path d="M204.0 328v5" stroke="#1C2B30"/><text x="204" y="348" font-size="13" fill="#1C2B30">2</text>
+<path d="M258.0 328v5" stroke="#1C2B30"/><text x="258" y="348" font-size="13" fill="#1C2B30">4</text>
+<path d="M312.0 328v5" stroke="#1C2B30"/><text x="312" y="348" font-size="13" fill="#1C2B30">6</text>
+<path d="M366.0 328v5" stroke="#1C2B30"/><text x="366" y="348" font-size="13" fill="#1C2B30">8</text>
+<path d="M420.0 328v5" stroke="#1C2B30"/><text x="420" y="348" font-size="13" fill="#1C2B30">10</text>
+<text x="420" y="366" font-size="13" fill="#1C2B30" text-anchor="end">（分）</text>
+<text x="220" y="372" font-size="14" fill="#D9480F" font-weight="bold">最大値ではなく、算術平均値</text>
+</svg>
