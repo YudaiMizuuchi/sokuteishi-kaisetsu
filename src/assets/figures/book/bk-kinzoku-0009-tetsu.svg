@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 322" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="322" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">鉛のフレーム法：鉄が多いと低く出る（模式図）</text>
+<path d="M70.0 220.0L392.0 220.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M400.0 220.0L392.0 224.4L392.0 215.6Z" fill="#1C2B30"/>
+<path d="M70.0 220.0L70.0 68.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M70.0 60.0L74.4 68.0L65.6 68.0Z" fill="#1C2B30"/>
+<text x="64" y="52" font-size="13" fill="#1C2B30" text-anchor="start">鉛の吸光度</text>
+<text x="390" y="244" font-size="13" fill="#1C2B30" text-anchor="end">共存する鉄の濃度 →</text>
+<path d="M70 100H390" stroke="#8A9A9F" stroke-dasharray="5 4"/><text x="390" y="92" font-size="13" fill="#8A9A9F" text-anchor="end">本来の値</text>
+<path d="M70.0 100.0 L76.4 103.2 L82.8 106.3 L89.2 109.2 L95.6 112.0 L102.0 114.6 L108.4 117.0 L114.8 119.3 L121.2 121.5 L127.6 123.6 L134.0 125.6 L140.4 127.4 L146.8 129.2 L153.2 130.9 L159.6 132.4 L166.0 133.9 L172.4 135.3 L178.8 136.7 L185.2 137.9 L191.6 139.1 L198.0 140.2 L204.4 141.3 L210.8 142.3 L217.2 143.3 L223.6 144.2 L230.0 145.0 L236.4 145.8 L242.8 146.6 L249.2 147.3 L255.6 148.0 L262.0 148.7 L268.4 149.3 L274.8 149.9 L281.2 150.4 L287.6 150.9 L294.0 151.4 L300.4 151.9 L306.8 152.3 L313.2 152.7 L319.6 153.1 L326.0 153.5 L332.4 153.8 L338.8 154.2 L345.2 154.5 L351.6 154.8 L358.0 155.1 L364.4 155.3 L370.8 155.6 L377.2 155.8 L383.6 156.1 L390.0 156.3" fill="none" stroke="#D9480F" stroke-width="3"/><path d="M330.0 104.0L330.0 146.0" stroke="#C92A2A" stroke-width="2" fill="none"/>
+<path d="M330.0 154.0L325.6 146.0L334.4 146.0Z" fill="#C92A2A"/>
+<text x="320" y="136" font-size="13" fill="#C92A2A" font-weight="bold" text-anchor="end">負の誤差</text>
+<rect x="20" y="258" width="400" height="50" rx="8" fill="#F1F3F5"/>
+<text x="220" y="288" font-size="13" fill="#1C2B30" font-weight="bold">溶媒抽出をしないと、鉄が測定値を下げる</text>
+</svg>
