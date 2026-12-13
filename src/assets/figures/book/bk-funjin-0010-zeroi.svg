@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 386" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="386" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">電子天秤（零位方式）のしくみ</text>
+<rect x="40" y="46" width="360" height="50" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="67" font-size="13" fill="#1C2B30"></text>
+<text x="220" y="85" font-size="13" fill="#1C2B30"></text>
+<text x="66" y="77" font-size="16" fill="#174EA6" font-weight="bold">①</text>
+<text x="230" y="68" font-size="14" fill="#1C2B30" font-weight="bold">荷重がかかる</text>
+<text x="230" y="87" font-size="13" fill="#495057">可動部がわずかに動く</text>
+<path d="M220.0 98.0L220.0 105.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 112.0L216.2 105.0L223.8 105.0Z" fill="#1C2B30"/>
+<rect x="40" y="114" width="360" height="50" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="135" font-size="13" fill="#1C2B30"></text>
+<text x="220" y="153" font-size="13" fill="#1C2B30"></text>
+<text x="66" y="145" font-size="16" fill="#174EA6" font-weight="bold">②</text>
+<text x="230" y="136" font-size="14" fill="#1C2B30" font-weight="bold">変位を検出</text>
+<text x="230" y="155" font-size="13" fill="#495057">差動トランス・光電素子</text>
+<path d="M220.0 166.0L220.0 173.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 180.0L216.2 173.0L223.8 173.0Z" fill="#1C2B30"/>
+<rect x="40" y="182" width="360" height="50" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="203" font-size="13" fill="#1C2B30"></text>
+<text x="220" y="221" font-size="13" fill="#1C2B30"></text>
+<text x="66" y="213" font-size="16" fill="#174EA6" font-weight="bold">③</text>
+<text x="230" y="204" font-size="14" fill="#1C2B30" font-weight="bold">電磁力で戻す</text>
+<text x="230" y="223" font-size="13" fill="#495057">変位がゼロになるまで</text>
+<path d="M220.0 234.0L220.0 241.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 248.0L216.2 241.0L223.8 241.0Z" fill="#1C2B30"/>
+<rect x="40" y="250" width="360" height="50" rx="6" fill="#D3F9D8" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="220" y="271" font-size="13" fill="#1C2B30"></text>
+<text x="220" y="289" font-size="13" fill="#1C2B30"></text>
+<text x="66" y="281" font-size="16" fill="#174EA6" font-weight="bold">④</text>
+<text x="230" y="272" font-size="14" fill="#1C2B30" font-weight="bold">加えた力から</text>
+<text x="230" y="291" font-size="13" fill="#495057">質量を求める</text>
+<rect x="20" y="322" width="400" height="50" rx="8" fill="#FFF4E6"/>
+<text x="220" y="342" font-size="13" fill="#D9480F" font-weight="bold">ストレインゲージ（ひずみ）で測るのは別の方式</text>
+<text x="220" y="362" font-size="13" fill="#1C2B30">電子天秤は直示天秤より温度の影響が大きい</text>
+</svg>

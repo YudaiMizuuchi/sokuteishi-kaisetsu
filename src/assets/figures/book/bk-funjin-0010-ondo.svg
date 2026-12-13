@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 366" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="366" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">試料の温度で、秤量値がずれる</text>
+<path d="M50 190H170" stroke="#1C2B30" stroke-width="4"/><path d="M110 190V230M70 230H150" stroke="#1C2B30" stroke-width="3"/><rect x="80" y="160" width="60" height="28" rx="4" fill="#FFE3E3" stroke="#C92A2A" stroke-width="2"/><text x="110" y="179" font-size="13" fill="#C92A2A" font-weight="bold">熱い</text>
+<path d="M74.0 150.0L74.0 88.0" stroke="#C92A2A" stroke-width="2" fill="none"/>
+<path d="M74.0 80.0L78.4 88.0L69.6 88.0Z" fill="#C92A2A"/>
+<path d="M110.0 150.0L110.0 88.0" stroke="#C92A2A" stroke-width="2" fill="none"/>
+<path d="M110.0 80.0L114.4 88.0L105.6 88.0Z" fill="#C92A2A"/>
+<path d="M146.0 150.0L146.0 88.0" stroke="#C92A2A" stroke-width="2" fill="none"/>
+<path d="M146.0 80.0L150.4 88.0L141.6 88.0Z" fill="#C92A2A"/>
+<text x="110" y="66" font-size="13" fill="#C92A2A" font-weight="bold">上向きの気流</text>
+<text x="110" y="256" font-size="14" fill="#1C2B30" font-weight="bold">熱い試料</text>
+<text x="110" y="278" font-size="13" fill="#C92A2A" font-weight="bold">軽く出る（真値より小さい）</text>
+<path d="M270 190H390" stroke="#1C2B30" stroke-width="4"/><path d="M330 190V230M290 230H370" stroke="#1C2B30" stroke-width="3"/><rect x="300" y="160" width="60" height="28" rx="4" fill="#D0EBFF" stroke="#1971C2" stroke-width="2"/><text x="330" y="179" font-size="13" fill="#1971C2" font-weight="bold">冷たい</text>
+<path d="M294.0 80.0L294.0 142.0" stroke="#1971C2" stroke-width="2" fill="none"/>
+<path d="M294.0 150.0L289.6 142.0L298.4 142.0Z" fill="#1971C2"/>
+<path d="M330.0 80.0L330.0 142.0" stroke="#1971C2" stroke-width="2" fill="none"/>
+<path d="M330.0 150.0L325.6 142.0L334.4 142.0Z" fill="#1971C2"/>
+<path d="M366.0 80.0L366.0 142.0" stroke="#1971C2" stroke-width="2" fill="none"/>
+<path d="M366.0 150.0L361.6 142.0L370.4 142.0Z" fill="#1971C2"/>
+<text x="330" y="66" font-size="13" fill="#1971C2" font-weight="bold">下向きの気流</text>
+<text x="330" y="256" font-size="14" fill="#1C2B30" font-weight="bold">冷たい試料</text>
+<text x="330" y="278" font-size="13" fill="#1971C2" font-weight="bold">重く出る（真値より大きい）</text>
+<rect x="20" y="296" width="400" height="56" rx="8" fill="#F1F3F5"/>
+<text x="220" y="318" font-size="13" fill="#1C2B30" font-weight="bold">ろ紙は天秤室の温度になじませてから量る</text>
+<text x="220" y="340" font-size="13" fill="#1C2B30">水平でないと、軽く出る（水準器で確かめる）</text>
+</svg>
