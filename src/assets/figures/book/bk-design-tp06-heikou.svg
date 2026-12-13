@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 416" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="416" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">併行測定：同じ場所・同じ時間に並べて測る</text>
+<rect x="30" y="60" width="160" height="120" rx="5" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="110" y="90" font-size="14" fill="#1C2B30" font-weight="bold">粉じん計</text>
+<text x="110" y="110" font-size="13" fill="#1C2B30">（光散乱方式）</text>
+<text x="110" y="136" font-size="13" fill="#D9480F" font-weight="bold">分粒装置なし</text>
+<text x="110" y="160" font-size="13" fill="#174EA6" font-weight="bold">相対濃度 R（cpm）</text>
+<rect x="250" y="60" width="160" height="120" rx="5" fill="#E6F4EA" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="330" y="90" font-size="14" fill="#1C2B30" font-weight="bold">分粒装置付き</text>
+<text x="330" y="110" font-size="14" fill="#1C2B30" font-weight="bold">ろ過捕集</text>
+<text x="330" y="136" font-size="13" fill="#1C2B30">ろ紙をはかる（重量）</text>
+<text x="330" y="160" font-size="13" fill="#2B8A3E" font-weight="bold">質量濃度 C（mg/m³）</text>
+<rect x="60" y="190" width="320" height="40" rx="20" fill="#FFF3BF"/><text x="220" y="215" font-size="14" fill="#7A5C00" font-weight="bold">同じ場所・同じ時間</text>
+<path d="M110.0 236.0L162.7 274.7" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M170.0 280.0L159.8 278.7L165.7 270.7Z" fill="#1C2B30"/>
+<path d="M330.0 236.0L277.3 274.7" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M270.0 280.0L274.3 270.7L280.2 278.7Z" fill="#1C2B30"/>
+<rect x="110" y="282" width="220" height="52" rx="5" fill="#fff" stroke="#1C2B30" stroke-width="1.5"/>
+<text x="220" y="313" font-size="16" fill="#1C2B30" font-weight="bold">K ＝ C ÷ R</text>
+<path d="M220.0 336.0L220.0 349.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 358.0L215.1 349.0L224.9 349.0Z" fill="#1C2B30"/>
+<text x="220" y="378" font-size="14" fill="#174EA6" font-weight="bold">以後の測定は C ＝ R × K</text>
+<text x="220" y="400" font-size="13" fill="#1C2B30">（B測定にも、A測定のときの K をそのまま使う）</text>
+</svg>
