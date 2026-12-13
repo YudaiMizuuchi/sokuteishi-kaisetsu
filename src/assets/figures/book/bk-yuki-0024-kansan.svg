@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 268" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="268" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ppm と mg/m³ の換算（25 ℃、1気圧）</text>
+<rect x="20" y="62" width="110" height="56" rx="6" fill="#FFF9DB" stroke="#E67700" stroke-width="1.5"/>
+<text x="75" y="86" font-size="14" fill="#1C2B30" font-weight="bold">空気 1 m³ 中</text>
+<text x="75" y="104" font-size="14" fill="#1C2B30" font-weight="bold">x mg</text>
+<path d="M132.0 90.0L168.0 90.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M176.0 90.0L168.0 94.4L168.0 85.6Z" fill="#1C2B30"/>
+<text x="154" y="78" font-size="13" fill="#174EA6" font-weight="bold">÷ M</text>
+<rect x="180" y="62" width="96" height="56" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="228" y="86" font-size="14" fill="#1C2B30" font-weight="bold">x ÷ M</text>
+<text x="228" y="104" font-size="14" fill="#1C2B30" font-weight="bold">mmol</text>
+<path d="M278.0 90.0L328.0 90.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M336.0 90.0L328.0 94.4L328.0 85.6Z" fill="#1C2B30"/>
+<text x="307" y="78" font-size="13" fill="#174EA6" font-weight="bold">× 24.47</text>
+<rect x="340" y="62" width="80" height="56" rx="6" fill="#D3F9D8" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="380" y="86" font-size="14" fill="#1C2B30" font-weight="bold">mL</text>
+<text x="380" y="104" font-size="14" fill="#1C2B30" font-weight="bold">＝ ppm</text>
+<text x="220" y="150" font-size="14" fill="#1C2B30" font-weight="bold">1 mmol の気体 ＝ 24.47 mL</text>
+<text x="220" y="180" font-size="17" fill="#174EA6" font-weight="bold">ppm ＝ mg/m³ × 24.47 ÷ M</text>
+<rect x="20" y="198" width="400" height="56" rx="8" fill="#F1F3F5"/>
+<text x="220" y="220" font-size="13" fill="#1C2B30" font-weight="bold">例：M ＝ 92 の物質が 10 mg/m³ なら</text>
+<text x="220" y="242" font-size="13" fill="#1C2B30">10 × 24.47 ÷ 92 ≒ 2.7 ppm</text>
+</svg>
