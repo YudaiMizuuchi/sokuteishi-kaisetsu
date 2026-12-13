@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 324" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="324" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">K で相対濃度を質量濃度に直す</text>
+<rect x="20" y="50" width="180" height="64" rx="6" fill="#FFF9DB" stroke="#E67700" stroke-width="1.5"/>
+<text x="110" y="78" font-size="13" fill="#1C2B30" font-weight="bold">ろ過捕集（分粒装置つき）</text>
+<text x="110" y="96" font-size="13" fill="#1C2B30" font-weight="bold">質量濃度 C</text>
+<rect x="240" y="50" width="180" height="64" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="330" y="78" font-size="13" fill="#1C2B30" font-weight="bold">粉じん計（光散乱）</text>
+<text x="330" y="96" font-size="13" fill="#1C2B30" font-weight="bold">相対濃度 R（cpm）</text>
+<text x="220" y="88" font-size="13" fill="#8A9A9F" font-weight="bold">併行</text>
+<path d="M110.0 116.0L182.6 146.9" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M190.0 150.0L180.9 150.9L184.4 142.8Z" fill="#1C2B30"/>
+<path d="M330.0 116.0L257.4 146.9" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M250.0 150.0L255.6 142.8L259.1 150.9Z" fill="#1C2B30"/>
+<rect x="110" y="152" width="220" height="44" rx="6" fill="#D3F9D8" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="220" y="179" font-size="16" fill="#1C2B30" font-weight="bold">K ＝ C ÷ R</text>
+<text x="220" y="222" font-size="13" fill="#1C2B30">例：1.5 mg/m³ ÷ 163 cpm ＝ 0.0092 mg・m⁻³・cpm⁻¹</text>
+<path d="M20 238H420" stroke="#E3E3E3"/><text x="220" y="262" font-size="14" fill="#174EA6" font-weight="bold">各測定点：質量濃度 ＝ 相対濃度 × K</text>
+<text x="220" y="286" font-size="13" fill="#1C2B30">圧電天秤方式は mg/m³ で読むので、K は無次元</text>
+<text x="220" y="308" font-size="13" fill="#1C2B30">（例：1.50 ÷ 1.20 ＝ 1.25）</text>
+</svg>
