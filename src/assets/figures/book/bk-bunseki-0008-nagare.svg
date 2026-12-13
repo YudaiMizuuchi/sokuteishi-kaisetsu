@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 332" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="332" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">原子吸光分析の流れ（横から見た図）</text>
+<rect x="8" y="88" width="82" height="44" rx="4" fill="#FFF3BF" stroke="#C99A00" stroke-width="1.5"/>
+<text x="49" y="106.5" font-size="13" fill="#1C2B30">中空陰極</text>
+<text x="49" y="123.5" font-size="13" fill="#1C2B30">ランプ</text>
+<text x="49" y="72" font-size="13" fill="#A07800" font-weight="bold">測る元素の光</text>
+<path d="M90.0 110.0L131.0 110.0" stroke="#F08C00" stroke-width="4" fill="none"/>
+<path d="M142.0 110.0L131.0 116.0L131.0 104.0Z" fill="#F08C00"/>
+<path d="M112 98L126 122" stroke="#174EA6" stroke-width="3"/>
+<path d="M150 150 C150 115 165 95 170 70 C178 95 186 105 192 80 C198 105 206 112 214 72 C220 100 230 115 230 150Z" fill="#FFE8CC" stroke="#F08C00" stroke-width="1.8"/>
+<circle cx="168" cy="120" r="3.5" fill="#174EA6"/>
+<circle cx="182" cy="132" r="3.5" fill="#174EA6"/>
+<circle cx="196" cy="114" r="3.5" fill="#174EA6"/>
+<circle cx="210" cy="128" r="3.5" fill="#174EA6"/>
+<circle cx="176" cy="104" r="3.5" fill="#174EA6"/>
+<circle cx="204" cy="100" r="3.5" fill="#174EA6"/>
+<circle cx="190" cy="140" r="3.5" fill="#174EA6"/>
+<circle cx="218" cy="140" r="3.5" fill="#174EA6"/>
+<circle cx="160" cy="138" r="3.5" fill="#174EA6"/>
+<rect x="140" y="150" width="100" height="14" fill="#8A9A9F"/>
+<path d="M238.0 110.0L272.0 110.0" stroke="#F08C00" stroke-width="2.2" fill="none"/>
+<path d="M282.0 110.0L272.0 115.5L272.0 104.5Z" fill="#F08C00"/>
+<rect x="282" y="88" width="64" height="44" rx="4" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="314" y="115" font-size="13" fill="#1C2B30">分光器</text>
+<path d="M346.0 110.0L354.0 110.0" stroke="#F08C00" stroke-width="2.2" fill="none"/>
+<path d="M362.0 110.0L354.0 114.4L354.0 105.6Z" fill="#F08C00"/>
+<rect x="362" y="88" width="70" height="44" rx="4" fill="#E6F4EA" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="397" y="115" font-size="13" fill="#1C2B30">検出器</text>
+<text x="190" y="184" font-size="13" fill="#1C2B30" text-anchor="middle">フレーム（2,000〜3,000 ℃）</text>
+<text x="190" y="202" font-size="13" fill="#174EA6" text-anchor="middle">原子の蒸気（ほとんど基底状態）</text>
+<path d="M190 164V232" stroke="#8A9A9F" stroke-width="2.5"/>
+<path d="M170 232H210V268Q210 276 202 276H178Q170 276 170 268Z" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="222" y="250" font-size="13" fill="#1C2B30" text-anchor="start">試料溶液を</text>
+<text x="222" y="268" font-size="13" fill="#1C2B30" text-anchor="start">吹き込む（原子化）</text>
+<rect x="8" y="214" width="100" height="44" rx="4" fill="#F1F3F5" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="58" y="241" font-size="13" fill="#1C2B30">重水素ランプ</text>
+<text x="8" y="278" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">補正用（光源ではない）</text>
+<path d="M58 214V180Q58 160 78 150L118 112" stroke="#8A9A9F" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<text x="220" y="316" font-size="14" fill="#1C2B30" font-weight="bold">弱まり方（吸光度）から濃度を求める</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 348" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="348" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">蛍光光度計の配置（上から見た図）</text>
+<rect x="10" y="82" width="70" height="46" rx="4" fill="#FFF3BF" stroke="#C99A00" stroke-width="1.5"/>
+<text x="45" y="110" font-size="13" fill="#1C2B30">光源</text>
+<path d="M80.0 105.0L100.0 105.0" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M110.0 105.0L100.0 110.5L100.0 99.5Z" fill="#2F6FD6"/>
+<rect x="110" y="82" width="80" height="46" rx="4" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="150" y="101.5" font-size="13" fill="#1C2B30">励起側の</text>
+<text x="150" y="118.5" font-size="13" fill="#1C2B30">分光器</text>
+<path d="M190.0 105.0L218.0 105.0" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M228.0 105.0L218.0 110.5L218.0 99.5Z" fill="#2F6FD6"/>
+<rect x="230" y="80" width="50" height="50" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="2"/>
+<text x="255" y="52" font-size="13" fill="#1C2B30" font-weight="bold">試料セル</text>
+<path d="M282.0 105.0L408.0 105.0" stroke="#2F6FD6" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+<path d="M418.0 105.0L408.0 110.5L408.0 99.5Z" fill="#2F6FD6"/>
+<text x="355" y="92" font-size="13" fill="#2F6FD6">励起光はそのまま抜ける</text>
+<path d="M225.0 135.0L215.9 144.1" stroke="#2B8A3E" stroke-width="2" fill="none"/>
+<path d="M211.0 149.0L213.2 141.3L218.7 146.8Z" fill="#2B8A3E"/>
+<path d="M285.0 135.0L294.1 144.1" stroke="#2B8A3E" stroke-width="2" fill="none"/>
+<path d="M299.0 149.0L291.3 146.8L296.8 141.3Z" fill="#2B8A3E"/>
+<path d="M285.0 75.0L294.1 65.9" stroke="#2B8A3E" stroke-width="2" fill="none"/>
+<path d="M299.0 61.0L296.8 68.7L291.3 63.2Z" fill="#2B8A3E"/>
+<path d="M225.0 75.0L215.9 65.9" stroke="#2B8A3E" stroke-width="2" fill="none"/>
+<path d="M211.0 61.0L218.7 63.2L213.2 68.7Z" fill="#2B8A3E"/>
+<text x="365" y="164" font-size="13" fill="#2B8A3E">蛍光は全方向に出る</text>
+<path d="M255.0 132.0L255.0 179.0" stroke="#2B8A3E" stroke-width="3.5" fill="none"/>
+<path d="M255.0 190.0L248.9 179.0L261.1 179.0Z" fill="#2B8A3E"/>
+<path d="M255 150H268V137" fill="none" stroke="#1C2B30" stroke-width="1.2"/>
+<text x="150" y="166" font-size="14" fill="#1C2B30" font-weight="bold">直角の向きで測る</text>
+<rect x="215" y="190" width="80" height="46" rx="4" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="255" y="209.5" font-size="13" fill="#1C2B30">蛍光側の</text>
+<text x="255" y="226.5" font-size="13" fill="#1C2B30">分光器</text>
+<path d="M255.0 236.0L255.0 251.0" stroke="#2B8A3E" stroke-width="3.5" fill="none"/>
+<path d="M255.0 262.0L248.9 251.0L261.1 251.0Z" fill="#2B8A3E"/>
+<rect x="215" y="262" width="80" height="40" rx="4" fill="#E6F4EA" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="255" y="287" font-size="13" fill="#1C2B30">検出器</text>
+<text x="220" y="330" font-size="13" fill="#1C2B30">検出器に励起光が入らないので、弱い蛍光を測れる</text>
+</svg>

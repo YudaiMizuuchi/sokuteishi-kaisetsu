@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="420" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">線光源を使う理由（例・模式図）</text>
+<text x="20" y="56" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="start">中空陰極ランプ（細い輝線）</text>
+<rect x="222" y="80" width="16" height="106" fill="#FDE3D3"/>
+<path d="M40 76V186H420" stroke="#1C2B30" stroke-width="1.6" fill="none"/>
+<path d="M40 186H224L230 86L236 186H420" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<text x="420" y="204" font-size="13" fill="#1C2B30" text-anchor="end">波長 →</text>
+<text x="46" y="88" font-size="13" fill="#8A9A9F" text-anchor="start">光の強さ</text>
+<text x="250" y="112" font-size="13" fill="#2F6FD6" text-anchor="start">← 光のほとんどが</text>
+<text x="262" y="130" font-size="13" fill="#2F6FD6" text-anchor="start">吸収の幅に入る</text>
+<text x="262" y="152" font-size="14" fill="#2F6FD6" font-weight="bold" text-anchor="start">→ よく弱まる</text>
+<text x="20" y="236" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="start">連続光（広い波長）</text>
+<rect x="222" y="260" width="16" height="106" fill="#FDE3D3"/>
+<path d="M40 256V366H420" stroke="#1C2B30" stroke-width="1.6" fill="none"/>
+<path d="M40 366Q46 300 80 296H380Q414 300 420 366" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<text x="420" y="384" font-size="13" fill="#1C2B30" text-anchor="end">波長 →</text>
+<text x="46" y="268" font-size="13" fill="#8A9A9F" text-anchor="start">光の強さ</text>
+<text x="250" y="330" font-size="13" fill="#2F6FD6" text-anchor="start">← 吸収の幅はごく一部</text>
+<text x="262" y="352" font-size="14" fill="#2F6FD6" font-weight="bold" text-anchor="start">→ ほとんど弱まらない</text>
+<rect x="60" y="392" width="16" height="14" fill="#FDE3D3"/><text x="84" y="404" font-size="13" fill="#1C2B30" text-anchor="start">原子が吸収する幅（きわめて狭い）</text>
+</svg>

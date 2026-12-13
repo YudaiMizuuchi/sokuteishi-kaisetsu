@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="372" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">蛍光が、励起光より長い波長になるわけ</text>
+<g stroke="#1C2B30" stroke-width="2.5"><path d="M40 300H400"/></g>
+<g stroke="#1C2B30" stroke-width="2.5"><path d="M40 110H400"/></g>
+<g stroke="#8A9A9F" stroke-width="1.2"><path d="M40 92H400M40 76H400M40 62H400"/></g>
+<text x="40" y="325" font-size="13" fill="#1C2B30" text-anchor="start">元の状態（基底状態）</text>
+<text x="40" y="52" font-size="13" fill="#1C2B30" text-anchor="start">励起状態（エネルギーが高い）</text>
+<path d="M110.0 300.0L110.0 80.0" stroke="#2F6FD6" stroke-width="5" fill="none"/>
+<path d="M110.0 64.0L118.8 80.0L101.2 80.0Z" fill="#2F6FD6"/>
+<text x="128" y="190" font-size="15" fill="#2F6FD6" font-weight="bold" text-anchor="start">吸収</text>
+<text x="128" y="210" font-size="13" fill="#2F6FD6" text-anchor="start">励起光</text>
+<text x="128" y="228" font-size="13" fill="#2F6FD6" text-anchor="start">短い波長</text>
+<text x="128" y="246" font-size="13" fill="#2F6FD6" text-anchor="start">大きいエネルギー</text>
+<polyline points="250.0,66.0 253.1,67.0 255.7,68.0 257.4,69.0 258.0,70.0 257.4,71.0 255.7,72.0 253.1,73.0 250.0,74.0 246.9,75.0 244.3,76.0 242.6,77.0 242.0,78.0 242.6,79.0 244.3,80.0 246.9,81.0 250.0,82.0 253.1,83.0 255.7,84.0 257.4,85.0 258.0,86.0 257.4,87.0 255.7,88.0 253.1,89.0 250.0,90.0 246.9,91.0 244.3,92.0 242.6,93.0 242.0,94.0 242.6,95.0 244.3,96.0 246.9,97.0 250.0,98.0 253.1,99.0 255.7,100.0 257.4,101.0 258.0,102.0 257.4,103.0 255.7,104.0 253.1,105.0 250.0,106.0" fill="none" stroke="#D9480F" stroke-width="2.5"/>
+<path d="M250 112L244 100L256 100Z" fill="#D9480F"/>
+<text x="266" y="84" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">熱などで失う</text>
+<path d="M300.0 112.0L300.0 283.0" stroke="#2B8A3E" stroke-width="4" fill="none"/>
+<path d="M300.0 298.0L291.8 283.0L308.2 283.0Z" fill="#2B8A3E"/>
+<text x="316" y="190" font-size="15" fill="#2B8A3E" font-weight="bold" text-anchor="start">蛍光</text>
+<text x="316" y="210" font-size="13" fill="#2B8A3E" text-anchor="start">長い波長</text>
+<text x="316" y="228" font-size="13" fill="#2B8A3E" text-anchor="start">小さいエネルギー</text>
+<text x="220" y="356" font-size="13" fill="#1C2B30">出る光のエネルギー ＝ 吸収したエネルギー − 失った分</text>
+</svg>

@@ -51,6 +51,8 @@
 - **L を2倍**にすると、**N が2倍**になります（H は同じ）。
 - **H が小さい**ほど、同じ長さに段がたくさん入るので、**N は大きく**なり、分離がよくなります。「H が高いほど N が大きい」は誤りです。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0028-dan.svg" width="440" height="372" loading="lazy" decoding="async" alt="カラムを段に区切った図。長さ L のカラムに段が N 段、長さ 2L のカラムに 2N 段。1段の高さ H は、どちらも同じ。H が小さいほど、段がたくさん入り、分離がよい。"><figcaption>図　長さを2倍にすると、段数は2倍、H は同じ</figcaption></figure>
+
 ### 流速と理論段数
 
 H は、移動相の線速度 v で変わります（**van Deemter の式**）。
@@ -62,6 +64,8 @@ H は、移動相の線速度 v で変わります（**van Deemter の式**）�
 - **Cv**：移動相と固定相の間の平衡が、間に合わないことで広がる項。**流速が速い**と、大きくなる。
 
 流速が遅すぎると B/v が、速すぎると Cv が大きくなるので、**間に H が最小（N が最大）になる流速**があります。したがって、**流速が大きいほど N が大きくなる、は誤り**です。問題では、式の形（A ＋ B/v ＋ Cv）を選びます。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0028-vandeemter.svg" width="440" height="364" loading="lazy" decoding="async" alt="横軸が流速 v、縦軸が H のグラフ。A は横ばいの線、B/v は流速が遅いほど大きくなる曲線、Cv は流速が速いほど大きくなる直線。3つの合計の H は谷の形で、谷底が H の最小（N の最大）、そのときの流速が最適な流速。"><figcaption>図　H は谷の形になり、最適な流速がある（例）</figcaption></figure>
 
 ### 理論段数の計算
 

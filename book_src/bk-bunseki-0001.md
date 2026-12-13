@@ -48,6 +48,8 @@
 
 **比例するのは、吸光度 A**です。透過光の強さ I は、I ＝ I₀ × 10⁻ᴬ なので、濃度や光路長に対して、**指数関数的**に減ります（`bk-bunseki-0002`）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0001-hikari.svg" width="440" height="350" loading="lazy" decoding="async" alt="同じ光を、3通りの溶液のセルに通す図。もとのセルの吸光度を A とすると、セルの長さ（光路長）を2倍にしても、溶けている分子の濃度を2倍にしても、吸光度は 2A になり、出てくる光は弱くなる。式は A ＝ ε × c × l。"><figcaption>図　光路長や濃度を2倍にすると、吸光度は2倍</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |
