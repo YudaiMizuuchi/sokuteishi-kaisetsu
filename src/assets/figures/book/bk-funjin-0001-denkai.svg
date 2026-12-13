@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 366" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="366" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">電界の中の帯電粒子</text>
+<rect x="30" y="50" width="16" height="170" fill="#FFE3E3" stroke="#C92A2A"/><text x="38" y="240" font-size="13" fill="#C92A2A" font-weight="bold">＋極</text>
+<rect x="394" y="50" width="16" height="170" fill="#D0EBFF" stroke="#1971C2"/><text x="402" y="240" font-size="13" fill="#1971C2" font-weight="bold">－極</text>
+<circle cx="200" cy="135" r="16" fill="#FFE3E3" stroke="#C92A2A" stroke-width="2"/><text x="200" y="140" font-size="15" fill="#C92A2A" font-weight="bold">＋</text>
+<path d="M218.0 135.0L328.0 135.0" stroke="#C92A2A" stroke-width="4" fill="none"/>
+<path d="M340.0 135.0L328.0 141.6L328.0 128.4Z" fill="#C92A2A"/>
+<text x="280" y="121" font-size="13" fill="#C92A2A" font-weight="bold">電気の力</text>
+<text x="280" y="165" font-size="13" fill="#C92A2A">電荷 × 電界強度</text>
+<path d="M182.0 135.0L102.0 135.0" stroke="#2B8A3E" stroke-width="4" fill="none"/>
+<path d="M90.0 135.0L102.0 128.4L102.0 141.6Z" fill="#2B8A3E"/>
+<text x="136" y="121" font-size="13" fill="#2B8A3E" font-weight="bold">空気の抵抗</text>
+<text x="220" y="250" font-size="14" fill="#1C2B30" font-weight="bold">つり合った速さで、反対の極へ動く</text>
+<rect x="30" y="270" width="180" height="56" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="120" y="294" font-size="13" fill="#1C2B30" font-weight="bold">電界強度が大きい</text>
+<text x="120" y="312" font-size="13" fill="#1C2B30" font-weight="bold">→ 速い</text>
+<rect x="230" y="270" width="180" height="56" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="320" y="294" font-size="13" fill="#1C2B30" font-weight="bold">粒径が小さい</text>
+<text x="320" y="312" font-size="13" fill="#1C2B30" font-weight="bold">→ 抵抗が小さく速い</text>
+<text x="220" y="350" font-size="13" fill="#D9480F" font-weight="bold">「粒径が大きいほど速い」は誤り（帯電量が同じとき）</text>
+</svg>
