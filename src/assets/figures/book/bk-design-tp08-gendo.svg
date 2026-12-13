@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="232" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">検知限度と定量下限は、別のもの</text>
+<path d="M30.0 100.0L410.0 100.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M420.0 100.0L410.0 105.5L410.0 94.5Z" fill="#1C2B30"/>
+<text x="432" y="78" font-size="13" fill="#1C2B30" text-anchor="end">濃度 →</text>
+<circle cx="130" cy="100" r="7" fill="#8A9A9F"/><text x="130" y="74" font-size="14" fill="#1C2B30" font-weight="bold">検知限度</text>
+<text x="130" y="130" font-size="13" fill="#1C2B30">わずかに変色</text>
+<text x="130" y="148" font-size="13" fill="#1C2B30">（目安、読めない）</text>
+<rect x="250" y="88" width="160" height="24" rx="4" fill="#D3F9D8" stroke="#2B8A3E"/>
+<circle cx="250" cy="100" r="7" fill="#2B8A3E"/><text x="250" y="74" font-size="14" fill="#2B8A3E" font-weight="bold">定量下限</text>
+<text x="330" y="130" font-size="13" fill="#2B8A3E" font-weight="bold">箱に書かれた測定範囲</text>
+<text x="220" y="186" font-size="16" fill="#1C2B30" font-weight="bold">検知限度 ＜ 定量下限</text>
+<text x="220" y="214" font-size="13" fill="#1C2B30">管理濃度の 1/10 を精度よく測れる検知管を使う</text>
+</svg>

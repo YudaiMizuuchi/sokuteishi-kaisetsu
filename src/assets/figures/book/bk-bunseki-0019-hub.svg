@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 398" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="398" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">質量・物質量・粒子数・気体の体積</text>
+<rect x="160" y="130" width="120" height="60" rx="6" fill="#FFF3BF" stroke="#C99A00" stroke-width="1.5"/>
+<text x="220" y="156" font-size="15" fill="#1C2B30" font-weight="bold">物質量</text>
+<text x="220" y="174" font-size="15" fill="#1C2B30" font-weight="bold">n（mol）</text>
+<rect x="10" y="130" width="100" height="60" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="60" y="156" font-size="14" fill="#1C2B30" font-weight="bold">質量</text>
+<text x="60" y="174" font-size="14" fill="#1C2B30" font-weight="bold">m（g）</text>
+<rect x="330" y="130" width="100" height="60" rx="6" fill="#E6F4EA" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="380" y="156" font-size="14" fill="#1C2B30" font-weight="bold">粒子の数</text>
+<text x="380" y="174" font-size="14" fill="#1C2B30" font-weight="bold">（個）</text>
+<rect x="160" y="270" width="120" height="60" rx="6" fill="#F3F0FF" stroke="#7048E8" stroke-width="1.5"/>
+<text x="220" y="296" font-size="14" fill="#1C2B30" font-weight="bold">気体の体積</text>
+<text x="220" y="314" font-size="14" fill="#1C2B30" font-weight="bold">（標準状態）</text>
+<path d="M112.0 150.0L148.0 150.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M156.0 150.0L148.0 154.4L148.0 145.6Z" fill="#1C2B30"/>
+<path d="M156.0 172.0L120.0 172.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M112.0 172.0L120.0 167.6L120.0 176.4Z" fill="#1C2B30"/>
+<text x="134" y="120" font-size="13" fill="#174EA6" font-weight="bold">÷ M</text>
+<text x="134" y="208" font-size="13" fill="#174EA6" font-weight="bold">× M</text>
+<path d="M282.0 150.0L318.0 150.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M326.0 150.0L318.0 154.4L318.0 145.6Z" fill="#1C2B30"/>
+<path d="M326.0 172.0L290.0 172.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M282.0 172.0L290.0 167.6L290.0 176.4Z" fill="#1C2B30"/>
+<text x="304" y="112" font-size="13" fill="#2B8A3E" font-weight="bold">× 6.02×10²³</text>
+<text x="304" y="208" font-size="13" fill="#2B8A3E" font-weight="bold">÷ 6.02×10²³</text>
+<path d="M210.0 192.0L210.0 258.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M210.0 266.0L205.6 258.0L214.4 258.0Z" fill="#1C2B30"/>
+<path d="M232.0 266.0L232.0 200.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M232.0 192.0L236.4 200.0L227.6 200.0Z" fill="#1C2B30"/>
+<text x="200" y="234" font-size="13" fill="#5F3DC4" font-weight="bold" text-anchor="end">× 22.4 L</text>
+<text x="242" y="234" font-size="13" fill="#5F3DC4" font-weight="bold" text-anchor="start">÷ 22.4 L</text>
+<text x="60" y="236" font-size="13" fill="#1C2B30" text-anchor="middle">M：モル質量</text>
+<text x="60" y="254" font-size="13" fill="#1C2B30">（＝原子量・分子量</text>
+<text x="60" y="272" font-size="13" fill="#1C2B30">に g/mol）</text>
+<text x="220" y="64" font-size="14" fill="#D9480F" font-weight="bold">まず物質量（mol）に直すのが近道</text>
+<text x="220" y="362" font-size="13" fill="#1C2B30" font-weight="bold">例：鉄 3.64 g ÷ 55.8 g/mol ＝ 0.0652 mol</text>
+<text x="220" y="382" font-size="13" fill="#1C2B30" font-weight="bold">→ × 6.02×10²³ ≒ 3.9×10²² 個</text>
+</svg>
