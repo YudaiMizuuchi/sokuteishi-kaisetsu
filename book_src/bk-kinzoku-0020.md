@@ -44,6 +44,8 @@
 2. 流量に時間を掛けて、**吸引した空気の量（L）**を出す。
 3. **金属の量 ÷ 空気量**が、空気 1 L あたりの µg。**µg/L は、mg/m³ と同じ数値**です（1 m³ ＝ 1000 L、1 mg ＝ 1000 µg）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-0020-flow.svg" width="440" height="364" loading="lazy" decoding="async" alt="例題の流れ。30 L/min で10分間ろ紙に捕集し、硝酸 50 mL で抽出して 100 mL に定容、濃度 0.15 µg/mL。量は 0.15 × 100 ＝ 15 µg（50 mL ではない）。空気量は 30 × 10 ＝ 300 L。濃度は 15 ÷ 300 ＝ 0.050 mg/m³。µg/L は mg/m³ と同じ数値。"><figcaption>図　ろ紙の鉛から空気中の濃度へ（例題の数値）</figcaption></figure>
+
 ### 単位が同じ数値になる理由
 
 1 mg/m³ ＝ 1000 µg ÷ 1000 L ＝ 1 µg/L です。だから、**µg ÷ L で出した値が、そのまま mg/m³** になります。

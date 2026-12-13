@@ -39,6 +39,8 @@
 
 この方法の利点は、2つです。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-0013-bunekiro.svg" width="440" height="384" loading="lazy" decoding="async" alt="分液ロートの図。上が MIBK 層、下が水層。キレート剤で金属キレートにすると MIBK 層へ移り、Na⁺・Cl⁻ や SO₄²⁻ などの塩・陰イオンは水層に残る。濃縮されて感度が良く、妨害イオンを除ける。キレート剤は APDC・DDTC。"><figcaption>図　キレートだけが MIBK 層へ移る</figcaption></figure>
+
 - **感度が良い**：少ない有機溶媒に、金属が濃縮される（有機溶媒の効果で、原子吸光の感度も上がる）。
 - **妨害イオンを除ける**：リン酸、硝酸、硫酸などの陰イオンや、キレートをつくらない金属イオン（アルカリ金属など）は、有機溶媒に移らない。試料液に共存して干渉を起こす塩化ナトリウムも、除かれる。
 
@@ -53,6 +55,8 @@
 - 「カドミウムの APDC 錯体は、**アルカリ性**溶液から MIBK に抽出する」
 - 「カドミウムの APDC 錯体は、**pH 4 以上で生成**する」
 - 「APDC-カドミウム錯体は、**pH 4 未満**では不安定となり、抽出率が低くなる」（不安定になるのは、pH 4 **以上**）
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-0013-ph.svg" width="440" height="268" loading="lazy" decoding="async" alt="pH 0〜14 の数直線。カドミウムの APDC 錯体は pH 3.5〜4.0 で抽出する。pH 4 以上では錯体が不安定で、抽出率が下がる。「アルカリ性から抽出」「pH 4 以上で生成」は誤り。マンガンの錯体は有機溶媒中で不安定なので、溶媒抽出は使わない。"><figcaption>図　カドミウムの APDC 錯体は pH 3.5〜4.0</figcaption></figure>
 
 抽出したあとの MIBK 溶液を、**最終試料液**とします。抽出のとき、MIBK を加えて**激しく振り混ぜ**ます。
 
