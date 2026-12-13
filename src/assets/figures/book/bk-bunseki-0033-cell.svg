@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 414" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="414" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">拡散セルの断面（模式図）</text>
+<rect x="30" y="50" width="380" height="300" rx="10" fill="#FFF9DB" stroke="#E8590C" stroke-width="1.5" stroke-dasharray="6 4"/><text x="40" y="70" font-size="13" fill="#B33F00" font-weight="bold" text-anchor="start">恒温槽（全体を均一な温度に）</text>
+<path d="M150 230V320Q150 334 164 334H236Q250 334 250 320V230" fill="none" stroke="#1C2B30" stroke-width="2.5"/>
+<path d="M152 280H248V320Q248 332 236 332H164Q152 332 152 320Z" fill="#D0EBFF"/><text x="200" y="312" font-size="13" fill="#174EA6" font-weight="bold">液体の標準物質</text>
+<path d="M150 230H190V130M250 230H210V130" fill="none" stroke="#1C2B30" stroke-width="2.5"/>
+<circle cx="200" cy="250" r="3" fill="#7048E8"/>
+<circle cx="200" cy="215" r="3" fill="#7048E8"/>
+<circle cx="200" cy="185" r="3" fill="#7048E8"/>
+<circle cx="200" cy="155" r="3" fill="#7048E8"/>
+<path d="M200.0 240.0L200.0 147.0" stroke="#7048E8" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+<path d="M200.0 140.0L203.8 147.0L196.2 147.0Z" fill="#7048E8"/>
+<text x="262" y="200" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">拡散チューブ</text>
+<text x="262" y="218" font-size="13" fill="#1C2B30" text-anchor="start">（蒸気が拡散で上る）</text>
+<text x="118" y="262" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="end">液溜め</text>
+<path d="M60 100H380M60 130H190M210 130H380" stroke="#1C2B30" stroke-width="2.5" fill="none"/>
+<path d="M64.0 115.0L130.0 115.0" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M140.0 115.0L130.0 120.5L130.0 109.5Z" fill="#2F6FD6"/>
+<text x="60" y="92" font-size="13" fill="#2F6FD6" font-weight="bold" text-anchor="start">希釈空気</text>
+<path d="M260.0 115.0L380.0 115.0" stroke="#2B8A3E" stroke-width="3" fill="none"/>
+<path d="M390.0 115.0L380.0 120.5L380.0 109.5Z" fill="#2B8A3E"/>
+<text x="390" y="92" font-size="13" fill="#2B8A3E" font-weight="bold" text-anchor="end">標準ガス</text>
+<text x="220" y="378" font-size="14" fill="#1C2B30" font-weight="bold">濃度 ＝ 流出速度 ÷ 希釈空気の流量</text>
+<text x="220" y="398" font-size="13" fill="#1C2B30">流出速度は、セルの重さの減り方から求める</text>
+</svg>

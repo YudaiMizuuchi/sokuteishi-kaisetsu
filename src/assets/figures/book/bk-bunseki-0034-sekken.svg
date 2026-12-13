@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 438" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="438" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">石けん膜流量計：膜が2本の線の間を通る時間</text>
+<rect x="150" y="50" width="44" height="270" fill="#F1F8FF" stroke="#1C2B30" stroke-width="2"/>
+<path d="M150 110H194M150 250H194" stroke="#D9480F" stroke-width="3"/>
+<text x="140" y="115" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">線（上）</text>
+<text x="140" y="255" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">線（下）</text>
+<path d="M150 186Q172 176 194 186" stroke="#2F6FD6" stroke-width="3" fill="none"/>
+<path d="M150 214Q172 204 194 214" stroke="#2F6FD6" stroke-width="2" fill="none" stroke-dasharray="4 3" opacity=".6"/>
+<path d="M172.0 206.0L172.0 197.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M172.0 190.0L175.8 197.0L168.2 197.0Z" fill="#2F6FD6"/>
+<text x="204" y="182" font-size="13" fill="#2F6FD6" font-weight="bold" text-anchor="start">石けん膜</text>
+<text x="204" y="200" font-size="13" fill="#2F6FD6" text-anchor="start">（抵抗なく動く）</text>
+<path d="M150 320V340H120M194 320V340" stroke="#1C2B30" stroke-width="2" fill="none"/><path d="M80.0 342.0L109.0 342.0" stroke="#495057" stroke-width="2.5" fill="none"/>
+<path d="M118.0 342.0L109.0 346.9L109.0 337.1Z" fill="#495057"/>
+<text x="40" y="347" font-size="13" fill="#1C2B30" font-weight="bold">気体</text>
+<ellipse cx="172" cy="352" rx="24" ry="8" fill="#D0EBFF" stroke="#2F6FD6"/><text x="214" y="370" font-size="13" fill="#1C2B30" text-anchor="start">石けん液</text>
+<path d="M322 110V250M316 110H328M316 250H328" stroke="#1C2B30" stroke-width="1.5"/><text x="332" y="176" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="start">体積 V</text>
+<text x="332" y="196" font-size="13" fill="#1C2B30" text-anchor="start">（既知）</text>
+<text x="340" y="70" font-size="13" fill="#174EA6" font-weight="bold">線から線まで</text>
+<text x="340" y="88" font-size="13" fill="#174EA6" font-weight="bold">時間 t を測る</text>
+<text x="220" y="400" font-size="15" fill="#1C2B30" font-weight="bold">流量 ＝ 体積 V ÷ 時間 t</text>
+<text x="220" y="422" font-size="13" fill="#1C2B30">低い流量を正確に測れる。校正の基準になる</text>
+</svg>
