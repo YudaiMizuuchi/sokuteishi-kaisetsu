@@ -50,3 +50,22 @@
   chapters: [bk-funjin-tp01, bk-funjin-tp05, bk-funjin-tp06, bk-funjin-tp02, bk-design-tp12, bk-design-tp01, bk-design-tp04]
   leads:
     chapter: この章の装置や方法が、実際の測定の費用にどう関わるか（note）
+- id: nyumon-hoshasen-01
+  series: ゼロから試験レベルへ（電離放射線）
+  title: 放射線の正体を、原子の中から見る　α線・β線・γ線・X線・中性子線と「透過力」
+  blurb: 原子の中・同位体・壊変・X線とγ線の違い・電離の意味・透過力と電離作用が逆になる理由を、はじめから12枚の図で説明しています。
+  url: ""
+  question: [2023-08-ippan-16, 2025-02-ippan-16, 2026-02-ippan-16, 2025-02-bunseki-20, 2025-08-bunseki-01]
+  match:
+    - subject: ippan
+      tags_all: [radiation]
+    - subject: bunseki
+      tags_all: [radiation]
+      stem: 壊変
+  add: [2023-02-ippan-14, 2021-02-ippan-14, 2024-02-bunseki-01, 2020-02-bunseki-01, 2021-02-bunseki-01, 2022-08-bunseki-01]
+  exclude: []
+  chapters: [bk-ippan-0016, bk-bunseki-0026, bk-ippan-fr14]
+  leads:
+    question: この問題の土台を、はじめから図で（note 入門シリーズ）
+    similar: 放射線の正体を、はじめから図で（note 入門シリーズ）
+    chapter: この章の土台を、はじめから図で（note 入門シリーズ）
