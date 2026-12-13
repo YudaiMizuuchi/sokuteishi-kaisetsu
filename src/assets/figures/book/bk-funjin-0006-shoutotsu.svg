@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 382" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="382" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">慣性衝突式分粒装置のしくみ</text>
+<path d="M110 50V110L138 140V150M190 50V110L162 140V150" fill="none" stroke="#1C2B30" stroke-width="2.5"/>
+<text x="90" y="90" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="end">ノズル</text>
+<rect x="90" y="176" width="120" height="10" fill="#8A9A9F"/><text x="150" y="206" font-size="13" fill="#1C2B30" font-weight="bold">衝突板</text>
+<path d="M146 60V160Q144 170 110 166Q70 164 60 210V250" fill="none" stroke="#74C0FC" stroke-width="2"/>
+<path d="M154 60V160Q156 170 190 166Q230 164 240 210V250" fill="none" stroke="#74C0FC" stroke-width="2"/>
+<rect x="40" y="260" width="220" height="12" fill="#FFF9DB" stroke="#1C2B30"/><text x="150" y="292" font-size="13" fill="#1C2B30" font-weight="bold">フィルター</text>
+<circle cx="148" cy="80" r="6" fill="#D9480F"/><circle cx="148" cy="110" r="6" fill="#D9480F"/><circle cx="148" cy="140" r="6" fill="#D9480F"/><circle cx="136" cy="171" r="6" fill="#D9480F"/><circle cx="166" cy="171" r="6" fill="#D9480F"/>
+<circle cx="158" cy="90" r="3" fill="#2B8A3E"/><circle cx="154" cy="125" r="3" fill="#2B8A3E"/><circle cx="210" cy="175" r="3" fill="#2B8A3E"/><circle cx="238" cy="230" r="3" fill="#2B8A3E"/><circle cx="64" cy="220" r="3" fill="#2B8A3E"/><circle cx="240" cy="262" r="3" fill="#2B8A3E"/><circle cx="60" cy="262" r="3" fill="#2B8A3E"/>
+<rect x="300" y="70" width="130" height="70" rx="6" fill="#FFF4E6" stroke="#E67700" stroke-width="1.5"/>
+<text x="365" y="92" font-size="13" fill="#1C2B30" font-weight="bold">大きい粒子</text>
+<text x="365" y="110" font-size="13" fill="#1C2B30" font-weight="bold">曲がれず</text>
+<text x="365" y="128" font-size="13" fill="#1C2B30" font-weight="bold">衝突板へ</text>
+<rect x="300" y="170" width="130" height="70" rx="6" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="365" y="192" font-size="13" fill="#1C2B30" font-weight="bold">小さい粒子</text>
+<text x="365" y="210" font-size="13" fill="#1C2B30" font-weight="bold">空気と曲がり</text>
+<text x="365" y="228" font-size="13" fill="#1C2B30" font-weight="bold">フィルターへ</text>
+<rect x="20" y="310" width="400" height="56" rx="8" fill="#F1F3F5"/>
+<text x="220" y="332" font-size="13" fill="#1C2B30" font-weight="bold">吸入性粉じん：相対沈降径 4 µm の粒子の 50％ を</text>
+<text x="220" y="352" font-size="13" fill="#1C2B30" font-weight="bold">衝突板で捕らえる（50％分粒粒径）</text>
+</svg>

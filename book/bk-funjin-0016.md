@@ -38,6 +38,8 @@
 
 例：流量 1 L/min で 20分間 → 20 L ＝ **20,000 cm³**。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-funjin-0016-shiya.svg" width="440" height="416" loading="lazy" decoding="async" alt="採じん面の大きな円の中に、視野の小さな円がたくさん並ぶ模式図（大きさは誇張）。採じん面の直径 22 mm、視野の直径 0.3 mm の例では、面積の比は（22 ÷ 0.3）² ＝ 5,378 個分。濃度は、面積の比 × 1視野の平均本数 ÷ 空気量〔cm³〕。"><figcaption>図　採じん面は、視野の何個分か</figcaption></figure>
+
 ### 総繊維数で与えられたとき
 
 「50視野を数えて、総繊維数が30本」のときは、**1視野あたり ＝ 30 ÷ 50 ＝ 0.6本**として、同じ式に入れます。
