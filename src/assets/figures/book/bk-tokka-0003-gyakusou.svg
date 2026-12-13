@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 422" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="422" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">順相と逆相：極性の組合せが逆</text>
+<rect x="110" y="44" width="150" height="30" fill="#F1F3F5"/><text x="185" y="64" font-size="13" fill="#1C2B30" font-weight="bold">固定相</text>
+<rect x="270" y="44" width="150" height="30" fill="#F1F3F5"/><text x="345" y="64" font-size="13" fill="#1C2B30" font-weight="bold">移動相</text>
+<text x="60" y="112" font-size="15" fill="#1C2B30" font-weight="bold">順相</text>
+<rect x="110" y="82" width="150" height="46" rx="6" fill="#FFF0F6" stroke="#E64980" stroke-width="1.5"/>
+<text x="185" y="110" font-size="13" fill="#1C2B30" font-weight="bold">高極性（シリカゲル）</text>
+<rect x="270" y="82" width="150" height="46" rx="6" fill="#FFF9DB" stroke="#FCC419" stroke-width="1.5"/>
+<text x="345" y="110" font-size="13" fill="#1C2B30" font-weight="bold">低極性（有機溶媒）</text>
+<text x="60" y="168" font-size="15" fill="#1C2B30" font-weight="bold">逆相</text>
+<rect x="110" y="138" width="150" height="46" rx="6" fill="#FFF9DB" stroke="#FCC419" stroke-width="1.5"/>
+<text x="185" y="166" font-size="13" fill="#1C2B30" font-weight="bold">低極性（ODS）</text>
+<rect x="270" y="138" width="150" height="46" rx="6" fill="#FFF0F6" stroke="#E64980" stroke-width="1.5"/>
+<text x="345" y="166" font-size="13" fill="#1C2B30" font-weight="bold">高極性（水系）</text>
+<text x="220" y="218" font-size="14" fill="#1C2B30" font-weight="bold">逆相で先に出るのは？</text>
+<path d="M40 310H410" stroke="#1C2B30" stroke-width="1.5"/><path d="M104 310Q130 190 156 310" fill="#E64980" opacity=".6" stroke="#1C2B30"/><text x="130" y="330" font-size="13" fill="#1C2B30" font-weight="bold">極性の高い成分</text>
+<path d="M274 310Q300 190 326 310" fill="#FCC419" opacity=".6" stroke="#1C2B30"/><text x="300" y="330" font-size="13" fill="#1C2B30" font-weight="bold">極性の低い成分</text>
+<text x="130" y="240" font-size="13" fill="#C2255C" font-weight="bold">先に溶出</text>
+<text x="300" y="240" font-size="13" fill="#E67700" font-weight="bold">あとで</text>
+<text x="400" y="350" font-size="13" fill="#1C2B30" text-anchor="end">時間 →</text>
+<rect x="20" y="362" width="400" height="46" rx="8" fill="#FFF4E6"/><text x="220" y="390" font-size="13" fill="#D9480F" font-weight="bold">「固定相の方が極性が高い」は、逆相では誤り</text>
+</svg>

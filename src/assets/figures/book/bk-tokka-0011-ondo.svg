@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 366" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="366" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">沸点で決まる、25 ℃ で気体か液体か（目安）</text>
+<defs><linearGradient id="tt" x1="0" x2="1"><stop offset="0" stop-color="#D0EBFF"/><stop offset="1" stop-color="#FFC9C9"/></linearGradient></defs><rect x="30" y="150" width="380" height="14" rx="7" fill="url(#tt)"/><path d="M84.28571428571428 144V170" stroke="#1C2B30" stroke-width="2"/><text x="84.2857" y="188" font-size="13" fill="#1C2B30" font-weight="bold">0 ℃</text>
+<path d="M152.14285714285714 144V170" stroke="#1C2B30" stroke-width="2"/><text x="152.143" y="188" font-size="13" fill="#1C2B30" font-weight="bold">25 ℃</text>
+<path d="M355.7142857142857 144V170" stroke="#1C2B30" stroke-width="2"/><text x="355.714" y="188" font-size="13" fill="#1C2B30" font-weight="bold">100 ℃</text>
+<text x="84.2857" y="206" font-size="13" fill="#8A9A9F">水の融点</text>
+<text x="152.143" y="206" font-size="13" fill="#8A9A9F">常温</text>
+<text x="355.714" y="206" font-size="13" fill="#8A9A9F">水の沸点</text>
+<path d="M84.28571428571428 120H152.14285714285714" stroke="#2F6FD6" stroke-width="3"/><text x="118.214" y="112" font-size="13" fill="#174EA6" font-weight="bold">臭化メチルの沸点</text>
+<path d="M152.14285714285714 90H355.7142857142857" stroke="#D9480F" stroke-width="3"/><text x="253.929" y="82" font-size="13" fill="#D9480F" font-weight="bold">ヨウ化メチル・エチレンイミンの沸点</text>
+<rect x="20" y="222" width="190" height="60" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="115" y="239" font-size="13" fill="#1C2B30" font-weight="bold">沸点 ＜ 25 ℃ → 気体</text>
+<text x="115" y="257" font-size="13" fill="#1C2B30" font-weight="bold">臭化メチル・塩化ビニル</text>
+<text x="115" y="275" font-size="13" fill="#1C2B30" font-weight="bold">エチレンオキシド</text>
+<rect x="230" y="222" width="190" height="60" rx="6" fill="#FFF4E6" stroke="#E67700" stroke-width="1.5"/>
+<text x="325" y="239" font-size="13" fill="#1C2B30" font-weight="bold">沸点 ＞ 25 ℃ → 液体</text>
+<text x="325" y="257" font-size="13" fill="#1C2B30" font-weight="bold">ヨウ化メチル</text>
+<text x="325" y="275" font-size="13" fill="#1C2B30" font-weight="bold">エチレンイミン</text>
+<rect x="20" y="296" width="400" height="56" rx="8" fill="#F1F3F5"/><text x="220" y="318" font-size="13" fill="#1C2B30" font-weight="bold">分子量が大きいほど沸点は高い</text>
+<text x="220" y="338" font-size="13" fill="#1C2B30">水素結合（N−H・O−H）があると、分子量が小さくても高い</text>
+</svg>
