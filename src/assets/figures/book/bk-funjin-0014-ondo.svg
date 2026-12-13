@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 336" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="336" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">石英は温度でどう変わるか</text>
+<defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#D0EBFF"/><stop offset="1" stop-color="#FFC9C9"/></linearGradient></defs><rect x="30" y="100" width="380" height="14" rx="7" fill="url(#t)"/><text x="410" y="90" font-size="13" fill="#1C2B30" text-anchor="end">温度 →</text>
+<path d="M170 92V122" stroke="#1C2B30" stroke-width="2"/><text x="170" y="140" font-size="14" fill="#1C2B30" font-weight="bold">573 ℃</text>
+<rect x="40" y="160" width="120" height="44" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="100" y="187" font-size="15" fill="#1C2B30" font-weight="bold">α石英</text>
+<rect x="180" y="160" width="100" height="44" rx="6" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="230" y="187" font-size="15" fill="#1C2B30" font-weight="bold">β石英</text>
+<path d="M110 208Q170 240 230 208" fill="none" stroke="#2B8A3E" stroke-width="2"/><path d="M110 208l4 10l6 -9z" fill="#2B8A3E"/><path d="M230 208l-4 10l-6 -9z" fill="#2B8A3E"/><text x="170" y="252" font-size="13" fill="#2B8A3E" font-weight="bold">可逆（冷えれば戻る）</text>
+<rect x="300" y="152" width="120" height="60" rx="6" fill="#FFF4E6" stroke="#E67700" stroke-width="1.5"/>
+<text x="360" y="178" font-size="13" fill="#1C2B30" font-weight="bold">トリジマイト</text>
+<text x="360" y="196" font-size="13" fill="#1C2B30" font-weight="bold">クリストバライト</text>
+<path d="M282.0 182.0L291.0 182.0" stroke="#E67700" stroke-width="2" fill="none"/>
+<path d="M298.0 182.0L291.0 185.8L291.0 178.2Z" fill="#E67700"/>
+<text x="360" y="230" font-size="13" fill="#E67700" font-weight="bold">長時間の高温</text>
+<text x="360" y="248" font-size="13" fill="#E67700" font-weight="bold">もとに戻らない</text>
+<rect x="20" y="272" width="400" height="48" rx="8" fill="#F1F3F5"/>
+<text x="220" y="294" font-size="14" fill="#1C2B30" font-weight="bold">どれも SiO₂ で、遊離けい酸（多形）</text>
+<text x="220" y="312" font-size="13" fill="#1C2B30">粉じん中の遊離けい酸の大部分は石英</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 376" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="376" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">条件が変わると、50％分粒粒径はどちらへ動くか</text>
+<rect x="20" y="50" width="150" height="64" rx="6" fill="#F8F9FA" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="95" y="87" font-size="13" fill="#1C2B30" font-weight="bold">吸引流量を大きくする</text>
+<path d="M172.0 82.0L188.0 82.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M196.0 82.0L188.0 86.4L188.0 77.6Z" fill="#1C2B30"/>
+<text x="300" y="74" font-size="13" fill="#1C2B30">速度が上がる</text>
+<text x="300" y="96" font-size="14" fill="#1971C2" font-weight="bold">→ 分粒粒径は 小さい方へ</text>
+<text x="300" y="114" font-size="13" fill="#1971C2">（測定値は小さくなる）</text>
+<rect x="20" y="138" width="150" height="64" rx="6" fill="#F8F9FA" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="95" y="175" font-size="13" fill="#1C2B30" font-weight="bold">ノズル孔に汚れが付く</text>
+<path d="M172.0 170.0L188.0 170.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M196.0 170.0L188.0 174.4L188.0 165.6Z" fill="#1C2B30"/>
+<text x="300" y="162" font-size="13" fill="#1C2B30">孔が狭くなり速度が上がる</text>
+<text x="300" y="184" font-size="14" fill="#1971C2" font-weight="bold">→ 分粒粒径は 小さい方へ</text>
+<rect x="20" y="226" width="150" height="64" rx="6" fill="#F8F9FA" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="95" y="263" font-size="13" fill="#1C2B30" font-weight="bold">衝突板に粉じんが付く</text>
+<path d="M172.0 258.0L188.0 258.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M196.0 258.0L188.0 262.4L188.0 253.6Z" fill="#1C2B30"/>
+<text x="300" y="250" font-size="13" fill="#1C2B30">はね返り・再飛散</text>
+<text x="300" y="272" font-size="14" fill="#C92A2A" font-weight="bold">→ 分粒粒径は 大きい方へ</text>
+<text x="300" y="290" font-size="13" fill="#C92A2A">（測定値は大きくなる）</text>
+<rect x="20" y="314" width="400" height="46" rx="8" fill="#FFF4E6"/>
+<text x="220" y="342" font-size="14" fill="#D9480F" font-weight="bold">衝突板は大きい方、ノズル孔は小さい方（向きが逆）</text>
+</svg>

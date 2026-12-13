@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="372" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">沈む粒子にはたらく力</text>
+<rect x="40" y="50" width="220" height="210" fill="#E7F5FF"/><text x="150" y="250" font-size="13" fill="#8A9A9F">媒質（水・空気）</text>
+<circle cx="150" cy="150" r="28" fill="#CED4DA" stroke="#1C2B30" stroke-width="2"/><text x="150" y="155" font-size="13" fill="#1C2B30" font-weight="bold">粒子</text>
+<path d="M150.0 180.0L150.0 228.0" stroke="#C92A2A" stroke-width="4" fill="none"/>
+<path d="M150.0 240.0L143.4 228.0L156.6 228.0Z" fill="#C92A2A"/>
+<text x="162" y="230" font-size="14" fill="#C92A2A" font-weight="bold" text-anchor="start">重力</text>
+<path d="M138.0 120.0L138.0 80.0" stroke="#1971C2" stroke-width="3" fill="none"/>
+<path d="M138.0 70.0L143.5 80.0L132.5 80.0Z" fill="#1971C2"/>
+<text x="130" y="88" font-size="13" fill="#1971C2" font-weight="bold" text-anchor="end">浮力</text>
+<path d="M162.0 120.0L162.0 70.0" stroke="#2B8A3E" stroke-width="3" fill="none"/>
+<path d="M162.0 60.0L167.5 70.0L156.5 70.0Z" fill="#2B8A3E"/>
+<text x="170" y="78" font-size="13" fill="#2B8A3E" font-weight="bold" text-anchor="start">抵抗</text>
+<text x="170" y="96" font-size="13" fill="#2B8A3E" text-anchor="start">（速いほど強い）</text>
+<text x="350" y="110" font-size="14" fill="#1C2B30" font-weight="bold">つり合うと</text>
+<text x="350" y="130" font-size="14" fill="#1C2B30" font-weight="bold">一定の速さ</text>
+<text x="350" y="150" font-size="13" fill="#1C2B30">（終末沈降速度）</text>
+<rect x="20" y="276" width="400" height="80" rx="8" fill="#F1F3F5"/>
+<text x="220" y="300" font-size="16" fill="#1C2B30" font-weight="bold">v ＝ (ρ − ρ₀) · g · d² ÷ (18η)</text>
+<text x="220" y="324" font-size="13" fill="#174EA6" font-weight="bold">密度差・g・粒径の2乗に比例</text>
+<text x="220" y="344" font-size="13" fill="#174EA6" font-weight="bold">粘性係数 η に反比例</text>
+</svg>

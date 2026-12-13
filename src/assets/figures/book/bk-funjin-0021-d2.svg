@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 388" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="388" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">粒径が2倍なら、速さは4倍</text>
+<path d="M70 220H410" stroke="#1C2B30" stroke-width="1.5"/><circle cx="130" cy="248" r="8" fill="#CED4DA" stroke="#1C2B30"/><rect x="100" y="204" width="60" height="16" fill="#2F6FD6"/><text x="130" y="196" font-size="14" fill="#174EA6" font-weight="bold">1 倍</text>
+<text x="130" y="290" font-size="13" fill="#1C2B30" font-weight="bold">粒径 1 倍</text>
+<circle cx="240" cy="248" r="12" fill="#CED4DA" stroke="#1C2B30"/><rect x="210" y="156" width="60" height="64" fill="#2F6FD6"/><text x="240" y="148" font-size="14" fill="#174EA6" font-weight="bold">4 倍</text>
+<text x="240" y="290" font-size="13" fill="#1C2B30" font-weight="bold">粒径 2 倍</text>
+<circle cx="350" cy="248" r="16" fill="#CED4DA" stroke="#1C2B30"/><rect x="320" y="76" width="60" height="144" fill="#2F6FD6"/><text x="350" y="68" font-size="14" fill="#174EA6" font-weight="bold">9 倍</text>
+<text x="350" y="290" font-size="13" fill="#1C2B30" font-weight="bold">粒径 3 倍</text>
+<text x="60" y="60" font-size="13" fill="#1C2B30" text-anchor="start">沈降速度</text>
+<rect x="20" y="308" width="400" height="66" rx="8" fill="#F1F3F5"/>
+<text x="220" y="330" font-size="13" fill="#1C2B30" font-weight="bold">比で解く：v₂ ＝ v₁ ×（密度差の比）×（粒径の比）²</text>
+<text x="220" y="354" font-size="13" fill="#1C2B30" font-weight="bold">×（η₁ ÷ η₂）　粘性係数は逆の比</text>
+</svg>
