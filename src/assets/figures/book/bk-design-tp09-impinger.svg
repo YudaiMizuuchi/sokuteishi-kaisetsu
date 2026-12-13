@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 444" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="444" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ミゼットインピンジャー（断面の模式図）</text>
+<path d="M120 90V330Q120 350 140 350H240Q260 350 260 330V90" fill="none" stroke="#1C2B30" stroke-width="2.5"/>
+<path d="M122 250H258V330Q258 348 240 348H140Q122 348 122 330Z" fill="#D0EBFF"/>
+<path d="M122 250H258" stroke="#2F6FD6" stroke-width="1.5"/>
+<rect x="110" y="76" width="160" height="16" rx="3" fill="#E3E3E3" stroke="#8A9A9F"/>
+<path d="M184 40V322M196 40V322" stroke="#1C2B30" stroke-width="2"/>
+<path d="M186 322L188 330M194 322L192 330" stroke="#1C2B30" stroke-width="2"/>
+<path d="M190.0 48.0L190.0 291.0" stroke="#495057" stroke-width="2" fill="none"/>
+<path d="M190.0 300.0L185.1 291.0L194.9 291.0Z" fill="#495057"/>
+<text x="170" y="60" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="end">試料空気</text>
+<path d="M232 92V56H300" stroke="#1C2B30" stroke-width="2" fill="none"/><path d="M244 92V68H300" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M270.0 62.0L303.0 62.0" stroke="#495057" stroke-width="2" fill="none"/>
+<path d="M312.0 62.0L303.0 67.0L303.0 57.0Z" fill="#495057"/>
+<text x="318" y="67" font-size="13" fill="#1C2B30" text-anchor="start">ポンプへ</text>
+<path d="M190 334Q200 344 226 330Q240 318 236 290" stroke="#74C0FC" stroke-width="2.5" fill="none"/>
+<path d="M190 334Q180 344 154 330Q140 318 144 290" stroke="#74C0FC" stroke-width="2.5" fill="none"/>
+<circle cx="190" cy="342" r="3.5" fill="#7A5C3E"/>
+<circle cx="186" cy="338" r="3.5" fill="#7A5C3E"/>
+<circle cx="195" cy="340" r="3.5" fill="#7A5C3E"/>
+<text x="152" y="276" font-size="13" fill="#174EA6" font-weight="bold">捕集液</text>
+<path d="M198 342L280 330" stroke="#8A9A9F" stroke-width="1"/><text x="282" y="318" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">重い粒子は</text>
+<text x="282" y="336" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">曲がりきれず</text>
+<text x="282" y="354" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">液に突っ込む</text>
+<text x="282" y="280" font-size="13" fill="#1C7ED6" text-anchor="start">空気は向きを変える</text>
+<text x="220" y="386" font-size="13" fill="#1C2B30" font-weight="bold">粒子：慣性衝突でとらえる（拡散ではない）</text>
+<text x="220" y="406" font-size="13" fill="#1C2B30" font-weight="bold">ガス：液に溶ける・反応してとらえる</text>
+<text x="220" y="428" font-size="13" fill="#1C2B30">ガラスビーズ・冷却で、ガスの捕集率が上がる</text>
+</svg>

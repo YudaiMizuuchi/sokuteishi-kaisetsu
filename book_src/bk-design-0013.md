@@ -53,6 +53,8 @@
 
 > 空気中の濃度 → × 吸引した空気の量 → 吸引した放射能 → × 捕集率 → 試料の放射能（Bq）→ × 計数効率 → 正味計数率（s⁻¹）
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0013-nagare.svg" width="440" height="412" loading="lazy" decoding="async" alt="空気中の放射能が計数率になるまでの流れ図。空気中の濃度 C に吸引量（流量 F × 時間 t）を掛けると吸引した放射能、捕集率 η を掛けると試料の放射能（Bq）、計数効率 ε を掛けると正味計数率 n（s⁻¹）。濃度を求めるときは逆にたどり、C ＝ n ÷（ε × η × F × t）。"><figcaption>図　濃度から計数率までの流れ（濃度を求めるときは逆にたどる）</figcaption></figure>
+
 求めるものによって、この流れを**順にたどる**か、**逆にたどる**だけです。
 
 ### 式

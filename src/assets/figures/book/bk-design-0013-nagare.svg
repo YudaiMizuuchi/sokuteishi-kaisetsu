@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 412" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="412" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">空気中の放射能が、計数率になるまで</text>
+<rect x="70.0" y="48" width="300.0" height="48" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="69" font-size="14" fill="#1C2B30" font-weight="bold">空気中の濃度</text>
+<text x="220" y="87" font-size="13" fill="#174EA6">C</text>
+<path d="M220.0 98.0L220.0 114.0" stroke="#1C2B30" stroke-width="2.5" fill="none"/>
+<path d="M220.0 124.0L214.5 114.0L225.5 114.0Z" fill="#1C2B30"/>
+<text x="232" y="116" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">× 吸引量（流量 F × 時間 t）</text>
+<rect x="70.0" y="128" width="300.0" height="48" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="149" font-size="14" fill="#1C2B30" font-weight="bold">吸引した放射能</text>
+<text x="220" y="167" font-size="13" fill="#174EA6">C × F × t</text>
+<path d="M220.0 178.0L220.0 194.0" stroke="#1C2B30" stroke-width="2.5" fill="none"/>
+<path d="M220.0 204.0L214.5 194.0L225.5 194.0Z" fill="#1C2B30"/>
+<text x="232" y="196" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">× 捕集率 η（取りこぼしあり）</text>
+<rect x="100.0" y="208" width="240.0" height="48" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="229" font-size="14" fill="#1C2B30" font-weight="bold">試料の放射能（Bq）</text>
+<text x="220" y="247" font-size="13" fill="#174EA6">C × F × t × η</text>
+<path d="M220.0 258.0L220.0 274.0" stroke="#1C2B30" stroke-width="2.5" fill="none"/>
+<path d="M220.0 284.0L214.5 274.0L225.5 274.0Z" fill="#1C2B30"/>
+<text x="232" y="276" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">× 計数効率 ε（取りこぼしあり）</text>
+<rect x="130.0" y="288" width="180.0" height="48" rx="6" fill="#E6F4EA" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="220" y="309" font-size="14" fill="#1C2B30" font-weight="bold">正味計数率 n（s⁻¹）</text>
+<text x="220" y="327" font-size="13" fill="#174EA6">試料の放射能 × ε</text>
+<text x="220" y="374" font-size="14" fill="#1C2B30" font-weight="bold">濃度を求めるとき：逆にたどる</text>
+<text x="220" y="396" font-size="14" fill="#174EA6" font-weight="bold">C ＝ n ÷（ε × η × F × t）</text>
+</svg>
