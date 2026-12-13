@@ -56,6 +56,8 @@
 
 鉄 3.64 g なら、3.64 ÷ 55.8 ＝ 0.0652 mol です。粒子の数は、これにアボガドロ定数を掛けて、0.0652 × 6.02×10²³ ≒ 3.9×10²² 個。気体の体積は、標準状態で 1 mol が 22.4 L なので、物質量に 22.4 L/mol を掛けます。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0019-hub.svg" width="440" height="398" loading="lazy" decoding="async" alt="物質量を中心にした換算の図。質量 m（g）をモル質量 M で割ると物質量 n（mol）、物質量にアボガドロ定数 6.02×10²³ を掛けると粒子の数、22.4 L を掛けると標準状態の気体の体積。逆向きは掛け算と割り算が入れ替わる。例：鉄 3.64 g ÷ 55.8 g/mol ＝ 0.0652 mol、× 6.02×10²³ ≒ 3.9×10²² 個。"><figcaption>図　まず物質量（mol）に直す</figcaption></figure>
+
 ### 反応式の係数は、物質量の比
 
 化学反応式の係数は、反応する物質の**物質量の比**を表します。だから、燃焼の問は、**反応式を書いて、係数を比べる**だけで解けます。
@@ -67,6 +69,8 @@
 | エチレン C₂H₄ | C₂H₄ ＋ 3O₂ → 2CO₂ ＋ 2H₂O | 2倍 | 2倍 | 3倍 |
 
 係数は、**炭素の数（CO₂）→ 水素の数の半分（H₂O）→ 酸素の収支（O₂）**の順に決めると、書きやすくなります。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0019-keisuu.svg" width="440" height="398" loading="lazy" decoding="async" alt="エタンの燃焼 C₂H₆ ＋ 7/2 O₂ → 2CO₂ ＋ 3H₂O を、物質量のブロックで表した図。エタン 1 mol に対し、酸素 3.5 mol、二酸化炭素 2 mol、水 3 mol。係数は、炭素（CO₂）、水素の半分（H₂O）、酸素の順に決める。"><figcaption>図　反応式の係数は物質量の比（エタンの燃焼）</figcaption></figure>
 
 ## 3. 頻出の表
 
