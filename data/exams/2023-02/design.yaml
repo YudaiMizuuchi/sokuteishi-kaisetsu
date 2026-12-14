@@ -672,8 +672,10 @@ questions:
     - ans_seen
 - num: 9
   status: published
-  chapters: []
-  traps: []
+  chapters:
+  - sampler-selection
+  traps:
+  - ds-sampler-selection-03
   rank: null
   stem: 有害物質Ⓐとその空気中の濃度の測定に用いる捕集器具又はろ過材Ⓑとの次の組合せのうち、不適当なものはどれか。
   choices:
