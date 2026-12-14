@@ -5,7 +5,8 @@ source_pdf: https://www.exam.or.jp/emkohyo/
 questions:
 - num: 1
   status: published
-  chapters: []
+  chapters:
+  - units
   traps:
   - an-units-01
   rank: null
@@ -40,7 +41,9 @@ questions:
     why: q_hi
 - num: 2
   status: published
-  chapters: []
+  chapters:
+  - quantification
+  - statistics
   traps: []
   rank: null
   stem: 'n回の測定により、測定値$x_1, x_2, x_3, \cdots, x_n$が得られたとき、この測定値の標準偏差を求める式は次のうちどれか。
@@ -78,7 +81,8 @@ questions:
     why: q_new
 - num: 3
   status: published
-  chapters: []
+  chapters:
+  - organic
   traps:
   - an-organic-03
   rank: null
@@ -186,7 +190,8 @@ questions:
     - odo
 - num: 4
   status: published
-  chapters: []
+  chapters:
+  - gas
   traps: []
   rank: null
   stem: 圧力が1.0気圧、絶対温度が300 K、体積が3.0 Lの理想気体を、2.0気圧、360 Kにしたときのこの気体の体積は、次のうちどれか。
@@ -224,7 +229,8 @@ questions:
     why: q_new
 - num: 5
   status: published
-  chapters: []
+  chapters:
+  - solution-chem
   traps:
   - an-logarithm-01
   rank: null
@@ -266,7 +272,8 @@ questions:
     pat: an-logarithm-01
 - num: 6
   status: published
-  chapters: []
+  chapters:
+  - solution-chem
   traps:
   - an-solution-02
   rank: null
@@ -315,7 +322,8 @@ questions:
     pat: an-solution-02
 - num: 7
   status: published
-  chapters: []
+  chapters:
+  - lab-equipment
   traps: []
   rank: null
   stem: 分析に使用するガラス製体積計に関する次の記述のうち、誤っているものはどれか。
@@ -424,7 +432,8 @@ questions:
     - ''
 - num: 8
   status: published
-  chapters: []
+  chapters:
+  - standard-gas
   traps:
   - an-gas-05
   rank: null
@@ -467,7 +476,8 @@ questions:
     why: q_seen
 - num: 9
   status: published
-  chapters: []
+  chapters:
+  - lab-equipment
   traps:
   - an-reagents-02
   rank: null
@@ -575,7 +585,8 @@ questions:
     - ans_seen
 - num: 10
   status: published
-  chapters: []
+  chapters:
+  - aas
   traps:
   - an-quantification-02
   rank: null
@@ -681,7 +692,8 @@ questions:
     pat: an-quantification-02
 - num: 11
   status: published
-  chapters: []
+  chapters:
+  - titration
   traps:
   - an-equilibrium-03
   rank: null
@@ -795,7 +807,8 @@ questions:
     - new
 - num: 12
   status: published
-  chapters: []
+  chapters:
+  - solution-chem
   traps:
   - an-reaction-01
   rank: null
@@ -838,7 +851,8 @@ questions:
     pat: an-reaction-01
 - num: 13
   status: published
-  chapters: []
+  chapters:
+  - spectrophotometry
   traps:
   - an-spectrophotometry-02
   rank: null
@@ -944,7 +958,8 @@ questions:
     - odo
 - num: 14
   status: published
-  chapters: []
+  chapters:
+  - spectrophotometry
   traps:
   - an-logarithm-02
   rank: null
@@ -987,7 +1002,8 @@ questions:
     pat: an-logarithm-02
 - num: 15
   status: published
-  chapters: []
+  chapters:
+  - aas
   traps: []
   rank: null
   stem: フレームを用いた原子吸光分析法に関する次の記述のうち、誤っているものはどれか。
@@ -1091,7 +1107,8 @@ questions:
     - ''
 - num: 16
   status: published
-  chapters: []
+  chapters:
+  - fluorescence
   traps: []
   rank: null
   stem: 蛍光光度分析法に関する次の記述のうち、誤っているものはどれか。
@@ -1199,7 +1216,8 @@ questions:
     - ans_hi
 - num: 17
   status: published
-  chapters: []
+  chapters:
+  - gc
   traps: []
   rank: null
   stem: ガスクロマトグラフ分析法に関する次の記述のうち、誤っているものはどれか。
@@ -1303,7 +1321,8 @@ questions:
     - odo
 - num: 18
   status: published
-  chapters: []
+  chapters:
+  - gc
   traps:
   - an-gc-02
   rank: null
@@ -1414,7 +1433,8 @@ questions:
     pat: an-gc-02
 - num: 19
   status: published
-  chapters: []
+  chapters:
+  - xrd
   traps: []
   rank: null
   stem: 'X線回折分析法に関する次の記述の㋑から㋩の［　　］に入る語句の組合せとして、正しいものは下のうちどれか。
@@ -1456,7 +1476,9 @@ questions:
     why: q_new
 - num: 20
   status: published
-  chapters: []
+  chapters:
+  - radiation
+  - logarithm
   traps:
   - an-logarithm-03
   rank: null

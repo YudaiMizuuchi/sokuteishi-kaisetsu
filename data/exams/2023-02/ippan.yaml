@@ -5,7 +5,8 @@ source_pdf: https://www.exam.or.jp/emkohyo/
 questions:
 - num: 1
   status: published
-  chapters: []
+  chapters:
+  - risk-assessment
   traps:
   - gn-risk-assessment-04
   rank: null
@@ -113,7 +114,8 @@ questions:
     - ans_new
 - num: 2
   status: published
-  chapters: []
+  chapters:
+  - other-environment
   traps:
   - gn-oh-management-01
   rank: null
@@ -222,7 +224,8 @@ questions:
     pat: gn-oh-management-01
 - num: 3
   status: published
-  chapters: []
+  chapters:
+  - absorption
   traps: []
   rank: null
   stem: 化学物質の吸収、代謝、蓄積等に関する次の記述のうち、誤っているものはどれか。
@@ -332,7 +335,8 @@ questions:
     - ''
 - num: 4
   status: published
-  chapters: []
+  chapters:
+  - toxicity
   traps:
   - gn-toxicity-05
   rank: null
@@ -437,7 +441,8 @@ questions:
     - ans_hi
 - num: 5
   status: published
-  chapters: []
+  chapters:
+  - occupational-cancer
   traps:
   - gn-occupational-cancer-01
   rank: null
@@ -472,7 +477,8 @@ questions:
     why: q_hi
 - num: 6
   status: published
-  chapters: []
+  chapters:
+  - dust-disease
   traps: []
   rank: null
   stem: '鉱物性粉じんに関する次の㋑から㋥の記述について、誤っているものの組合せは下のうちどれか。
@@ -522,7 +528,8 @@ questions:
     why: q_new
 - num: 7
   status: published
-  chapters: []
+  chapters:
+  - toxicity
   traps:
   - gn-toxicity-04
   rank: null
@@ -628,7 +635,8 @@ questions:
     - odo
 - num: 8
   status: published
-  chapters: []
+  chapters:
+  - organic-solvents
   traps:
   - gn-organic-solvents-01
   rank: null
@@ -733,7 +741,8 @@ questions:
     - odo
 - num: 9
   status: published
-  chapters: []
+  chapters:
+  - heat-cold
   traps: []
   rank: null
   stem: 温熱環境及び人体の適応等に関する次の記述のうち、誤っているものはどれか。
@@ -839,7 +848,8 @@ questions:
     - ''
 - num: 10
   status: published
-  chapters: []
+  chapters:
+  - vibration
   traps:
   - gn-vibration-01
   rank: null
@@ -950,7 +960,8 @@ questions:
     pat: gn-vibration-01
 - num: 11
   status: published
-  chapters: []
+  chapters:
+  - other-environment
   traps: []
   rank: null
   stem: '厚生労働省の「職場における腰痛予防対策指針」に関する次の㋑から㋥の記述について、誤っているものの組合せは下のうちどれか。
@@ -1000,7 +1011,8 @@ questions:
     why: q_new
 - num: 12
   status: published
-  chapters: []
+  chapters:
+  - oxygen-deficiency
   traps:
   - gn-oxygen-deficiency-01
   rank: null
@@ -1109,7 +1121,8 @@ questions:
     pat: gn-oxygen-deficiency-01
 - num: 13
   status: published
-  chapters: []
+  chapters:
+  - em-waves
   traps:
   - gn-em-waves-02
   rank: null
@@ -1214,7 +1227,8 @@ questions:
     - ''
 - num: 14
   status: published
-  chapters: []
+  chapters:
+  - radiation-effects
   traps:
   - gn-radiation-04
   rank: null
@@ -1320,7 +1334,8 @@ questions:
     - odo
 - num: 15
   status: published
-  chapters: []
+  chapters:
+  - properties
   traps:
   - gn-properties-06
   rank: null
@@ -1425,7 +1440,8 @@ questions:
     - ''
 - num: 16
   status: published
-  chapters: []
+  chapters:
+  - ventilation
   traps:
   - gn-ventilation-02
   rank: null
@@ -1531,7 +1547,8 @@ questions:
     pat: gn-ventilation-02
 - num: 17
   status: published
-  chapters: []
+  chapters:
+  - ppe
   traps: []
   rank: null
   stem: 労働衛生保護具に関する次の記述のうち、誤っているものはどれか。
@@ -1642,7 +1659,8 @@ questions:
     - ans_new
 - num: 18
   status: published
-  chapters: []
+  chapters:
+  - ppe
   traps:
   - gn-ppe-05
   rank: null
@@ -1754,7 +1772,8 @@ questions:
     - odo
 - num: 19
   status: published
-  chapters: []
+  chapters:
+  - other-environment
   traps: []
   rank: null
   stem: '職場における健康障害及びその要因等に関する次の㋑から㋥の記述について、誤っているものの組合せは下のうちどれか。
@@ -1804,7 +1823,8 @@ questions:
     why: q_new
 - num: 20
   status: published
-  chapters: []
+  chapters:
+  - exposure-limits
   traps:
   - gn-exposure-limits-01
   rank: null
