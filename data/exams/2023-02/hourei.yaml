@@ -5,7 +5,8 @@ source_pdf: https://www.exam.or.jp/emkohyo/
 questions:
 - num: 1
   status: published
-  chapters: []
+  chapters:
+  - law-system
   traps:
   - lw-law-system-01
   rank: null
@@ -140,7 +141,8 @@ questions:
     - ''
 - num: 2
   status: published
-  chapters: []
+  chapters:
+  - law-health-education
   traps:
   - lw-law-health-exam-01
   rank: null
@@ -253,7 +255,8 @@ questions:
     - ''
 - num: 3
   status: published
-  chapters: []
+  chapters:
+  - law-health-education
   traps:
   - lw-law-education-01
   rank: null
@@ -379,7 +382,8 @@ questions:
     pat: lw-law-education-01
 - num: 4
   status: published
-  chapters: []
+  chapters:
+  - law-measurement-scope
   traps:
   - lw-law-measurement-scope-01
   rank: null
@@ -415,7 +419,8 @@ questions:
     why: q_hi
 - num: 5
   status: published
-  chapters: []
+  chapters:
+  - law-measurement-scope
   traps: []
   rank: null
   stem: 作業環境測定に関する次の記述のうち、法令上、誤っているものはどれか。
@@ -539,7 +544,8 @@ questions:
     - ans_near
 - num: 6
   status: published
-  chapters: []
+  chapters:
+  - law-tokka
   traps:
   - lw-law-tokka-02
   rank: null
@@ -572,7 +578,8 @@ questions:
     why: q_b
 - num: 7
   status: published
-  chapters: []
+  chapters:
+  - law-chief
   traps:
   - lw-law-certification-01
   rank: null
@@ -605,7 +612,8 @@ questions:
     why: q_hi
 - num: 8
   status: published
-  chapters: []
+  chapters:
+  - law-sokuteishi
   traps:
   - lw-law-sokuteishi-03
   rank: null
@@ -713,7 +721,9 @@ questions:
     - ''
 - num: 9
   status: published
-  chapters: []
+  chapters:
+  - law-sokuteishi
+  - a-b-measurement
   traps:
   - lw-law-measurement-standard-03
   rank: null
@@ -821,7 +831,8 @@ questions:
     - ''
 - num: 10
   status: published
-  chapters: []
+  chapters:
+  - evaluation
   traps:
   - lw-law-evaluation-02
   rank: null
@@ -938,7 +949,8 @@ questions:
     - ''
 - num: 11
   status: published
-  chapters: []
+  chapters:
+  - personal-sampling
   traps: []
   rank: null
   stem: 個人サンプリング法に関する次の記述のうち、法令上、誤っているものはどれか。
@@ -1042,7 +1054,9 @@ questions:
     - ans_seen
 - num: 12
   status: published
-  chapters: []
+  chapters:
+  - law-tokka
+  - toxicity
   traps: []
   rank: null
   stem: 特定化学物質の区分に関する次の記述のうち、誤っているものはどれか。
@@ -1156,7 +1170,9 @@ questions:
     - ans_seen
 - num: 13
   status: published
-  chapters: []
+  chapters:
+  - law-tokka
+  - toxicity
   traps:
   - lw-law-tokka-05
   rank: null
@@ -1275,7 +1291,9 @@ questions:
     - ''
 - num: 14
   status: published
-  chapters: []
+  chapters:
+  - law-tokka
+  - toxicity
   traps:
   - lw-law-tokka-03
   rank: null
@@ -1311,7 +1329,9 @@ questions:
     pat: lw-law-tokka-03
 - num: 15
   status: published
-  chapters: []
+  chapters:
+  - law-organic
+  - organic-solvents
   traps:
   - lw-law-education-01
   rank: null
@@ -1438,7 +1458,8 @@ questions:
     pat: lw-law-education-01
 - num: 16
   status: published
-  chapters: []
+  chapters:
+  - law-radiation
   traps:
   - lw-law-radiation-01
   rank: null
@@ -1560,7 +1581,9 @@ questions:
     - odo
 - num: 17
   status: published
-  chapters: []
+  chapters:
+  - law-dust
+  - dust-disease
   traps:
   - lw-law-chief-01
   rank: null
@@ -1680,7 +1703,9 @@ questions:
     pat: lw-law-chief-01
 - num: 18
   status: published
-  chapters: []
+  chapters:
+  - law-other
+  - other-workplaces
   traps:
   - lw-law-office-01
   rank: null
@@ -1801,7 +1826,9 @@ questions:
     pat: lw-law-office-01
 - num: 19
   status: published
-  chapters: []
+  chapters:
+  - law-other
+  - oxygen-deficiency
   traps:
   - lw-law-oxygen-01
   rank: null
@@ -1921,7 +1948,8 @@ questions:
     pat: lw-law-oxygen-01
 - num: 20
   status: published
-  chapters: []
+  chapters:
+  - law-other
   traps:
   - lw-law-lead-01
   rank: null

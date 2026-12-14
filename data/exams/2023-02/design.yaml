@@ -5,7 +5,8 @@ source_pdf: https://www.exam.or.jp/emkohyo/
 questions:
 - num: 1
   status: published
-  chapters: []
+  chapters:
+  - gas
   traps:
   - ds-gas-01
   rank: null
@@ -47,7 +48,8 @@ questions:
     why: q_hi
 - num: 2
   status: published
-  chapters: []
+  chapters:
+  - unit-workplace
   traps:
   - ds-unit-workplace-01
   rank: null
@@ -156,7 +158,8 @@ questions:
     - odo
 - num: 3
   status: published
-  chapters: []
+  chapters:
+  - a-b-measurement
   traps:
   - ds-a-b-measurement-01
   rank: null
@@ -269,7 +272,8 @@ questions:
     - odo
 - num: 4
   status: published
-  chapters: []
+  chapters:
+  - a-b-measurement
   traps:
   - ds-a-b-measurement-07
   rank: null
@@ -377,7 +381,8 @@ questions:
     - odo
 - num: 5
   status: published
-  chapters: []
+  chapters:
+  - properties
   traps:
   - ds-properties-01
   rank: null
@@ -419,7 +424,8 @@ questions:
     pat: ds-properties-01
 - num: 6
   status: published
-  chapters: []
+  chapters:
+  - noise
   traps: []
   rank: null
   stem: 騒音の測定に関する次の記述のうち、誤っているものはどれか。
@@ -526,7 +532,8 @@ questions:
     - ''
 - num: 7
   status: published
-  chapters: []
+  chapters:
+  - personal-sampling
   traps:
   - ds-personal-sampling-01
   rank: null
@@ -563,7 +570,8 @@ questions:
     pat: ds-personal-sampling-01
 - num: 8
   status: published
-  chapters: []
+  chapters:
+  - personal-sampling
   traps:
   - ds-personal-sampling-04
   rank: null
@@ -708,7 +716,8 @@ questions:
     why: q_hi
 - num: 10
   status: published
-  chapters: []
+  chapters:
+  - flowmeter
   traps: []
   rank: null
   stem: 流量計に関する次の記述のうち、誤っているものはどれか。
@@ -815,7 +824,8 @@ questions:
     - odo
 - num: 11
   status: published
-  chapters: []
+  chapters:
+  - solid-sorbent
   traps:
   - ds-solid-sorbent-05
   rank: null
@@ -924,7 +934,8 @@ questions:
     - odo
 - num: 12
   status: published
-  chapters: []
+  chapters:
+  - filter
   traps:
   - ds-filter-01
   rank: null
@@ -1030,7 +1041,8 @@ questions:
     pat: ds-filter-01
 - num: 13
   status: published
-  chapters: []
+  chapters:
+  - liquid-direct
   traps: []
   rank: null
   stem: 液体捕集法及び直接捕集法に関する次の記述のうち、誤っているものはどれか。
@@ -1137,7 +1149,8 @@ questions:
     - odo
 - num: 14
   status: published
-  chapters: []
+  chapters:
+  - relative-meter
   traps: []
   rank: null
   stem: 光散乱方式の相対濃度計及び相対濃度計による鉱物性粉じんの測定に関する次の記述のうち、誤っているものはどれか。
@@ -1245,7 +1258,8 @@ questions:
     - ans_seen
 - num: 15
   status: published
-  chapters: []
+  chapters:
+  - detector-tube
   traps: []
   rank: null
   stem: 検知管による測定に関する次の記述のうち、誤っているものはどれか。
@@ -1349,7 +1363,8 @@ questions:
     - odo
 - num: 16
   status: published
-  chapters: []
+  chapters:
+  - radiation-sampling
   traps:
   - ds-radiation-01
   rank: null
@@ -1391,7 +1406,9 @@ questions:
     pat: ds-radiation-01
 - num: 17
   status: published
-  chapters: []
+  chapters:
+  - radiation-sampling
+  - units
   traps:
   - ds-radiation-02
   rank: null
@@ -1447,7 +1464,9 @@ questions:
     pat: ds-radiation-02
 - num: 18
   status: published
-  chapters: []
+  chapters:
+  - stats-error
+  - statistics
   traps:
   - ds-statistics-02
   rank: null
@@ -1567,7 +1586,8 @@ questions:
     - odo
 - num: 19
   status: published
-  chapters: []
+  chapters:
+  - liquid-direct
   traps:
   - ds-liquid-direct-01
   rank: null
@@ -1697,7 +1717,8 @@ questions:
     - odo
 - num: 20
   status: published
-  chapters: []
+  chapters:
+  - evaluation
   traps:
   - ds-evaluation-06
   rank: null
