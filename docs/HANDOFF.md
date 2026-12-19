@@ -2300,3 +2300,7 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 - data/master/seo_pages.yaml を新設。url（/trap/…/ か /principle/…/）ごとに title・description・detail を書くと、db.js が題名・説明文を差し替え、detail を「くわしく」として本文に出す。対象外の url はビルドで止まる。
 - 今回の10ページ：pr-design-0002、pr-bunseki-0003、an-solution-chem-01、an-lab-equipment-01・06、an-spectrophotometry-05、an-equilibrium-03、ds-properties-02、gn-ventilation-03、lw-law-health-exam-03。/book/ の題名も「作業環境測定士の参考書（無料・過去問の出題実績で章立て）」にした（「作業環境測定士 参考書」で10位前後）。
 - 効果は4〜6週後に、同じページの CTR と順位で確かめる。効いたら、表示の多い順に対象を広げる。
+
+### 続き168（2026年12月20日）トップページに構造化データ（WebSite・Organization）
+- トップページだけ JSON-LD がなかった。src/index.njk に WebSite（このサイト）と Organization（あおい技術サービス事務所、ロゴは icon-512.png、sameAs は note）を足した。運営者の氏名は入れない。
+- 反映後、Google のリッチリザルト テストか Search Console の URL 検査でトップページを確かめる。
