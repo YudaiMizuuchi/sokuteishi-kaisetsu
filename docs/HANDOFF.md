@@ -2294,3 +2294,9 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 ### 続き166（2026年12月13日）参考書の図解を増やす（13回目：特定化学物質）
 - 入れた図（6枚、5章）：tokka-0003（順相と逆相、逆相で極性の高い成分が先に出る）、tokka-0006（活性炭の細孔と、粒子が入口で詰まる図）、tokka-0007（HCN をアルカリで捕集、Fe³⁺ が電子を受け取る）、tokka-0008（ヨウ素滴定の3段階）、tokka-0011（0・25・100 ℃ の数直線と、25 ℃ で気体か液体か）。
 - tokka-0011 の沸点の位置は本文の大小関係だけで描いた（数値なし、「目安」）。
+
+### 続き167（2026年12月20日）検索で表示が多いのにクリックが少ないページの題名と「くわしく」
+- Search Console（直近28日）：クリックの大半はトップページ。/trap/・/principle/ のページは、試験と関係の薄い一般の語（「空気 成分 化学」「メスフラスコ 共洗いしない 理由」「モル吸光係数 単位」など）で5〜15位に出ているが、ほとんどクリックされていない。
+- data/master/seo_pages.yaml を新設。url（/trap/…/ か /principle/…/）ごとに title・description・detail を書くと、db.js が題名・説明文を差し替え、detail を「くわしく」として本文に出す。対象外の url はビルドで止まる。
+- 今回の10ページ：pr-design-0002、pr-bunseki-0003、an-solution-chem-01、an-lab-equipment-01・06、an-spectrophotometry-05、an-equilibrium-03、ds-properties-02、gn-ventilation-03、lw-law-health-exam-03。/book/ の題名も「作業環境測定士の参考書（無料・過去問の出題実績で章立て）」にした（「作業環境測定士 参考書」で10位前後）。
+- 効果は4〜6週後に、同じページの CTR と順位で確かめる。効いたら、表示の多い順に対象を広げる。
