@@ -20,6 +20,7 @@ eleventyComputed:
   <h2>正しい理解</h2>
   {{ t.understandingHtml | safe }}
   {% if t.reasonHtml %}<h2>なぜそうなるのか</h2>{{ t.reasonHtml | safe }}{% endif %}
+  {% if t.detailHtml %}<h2>くわしく</h2>{{ t.detailHtml | safe }}{% endif %}
 </section>
 <h2 class="sub">このひっかけパターンが出た問題</h2>
 {% for q in t.questions %}{{ card(q, site, true) }}{% endfor %}

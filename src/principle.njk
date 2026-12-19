@@ -6,8 +6,8 @@ pagination:
   alias: pr
 permalink: "{{ pr.url }}"
 eleventyComputed:
-  title: "{{ pr.name | safe }}｜{{ pr.subjectName | safe }}の原理"
-  description: "作業環境測定士試験 {{ pr.subjectName }}で、過去{{ pr.denom }}回中{{ pr.count }}回、関連する論点が出題された原理「{{ pr.name | safe }}」の説明と、この原理で解ける過去問。"
+  title: "{{ pr.pageTitle | safe }}"
+  description: "{{ pr.pageDesc | safe }}"
 ---
 {% from "card.njk" import card %}
 {% from "crumbs.njk" import crumbs %}
@@ -18,6 +18,7 @@ eleventyComputed:
   <h2>原理</h2>
   <p>{{ pr.statementHtml | safe }}</p>
   {% if pr.formula %}<p class="principle-formula">{{ pr.formula }}</p>{% endif %}
+  {% if pr.detailHtml %}<h2>くわしく</h2>{{ pr.detailHtml | safe }}{% endif %}
   <p class="hint">この原理で解ける論点は{{ pr.pointsCount }}個あります。丸暗記ではなく、理屈から答えを導けるようにしておくと、初見の選択肢にも対応できます。</p>
 </section>
 <h2 class="sub">この原理で解ける問題（{{ pr.questions.length }}問）</h2>

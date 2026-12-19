@@ -672,6 +672,22 @@ for (const q of questions) {
     t.pageTitle = `${t.name}｜${t.subjectName}のひっかけパターン`;
     t.pageDesc = `作業環境測定士試験 ${t.subjectName}で${t.count}回出題されたひっかけパターン「${t.name}」の正しい理解と理由。${cut(plainText(t.understandingHtml), 50)}`;
   }
+  for (const pr of principles) {
+    pr.pageTitle = `${pr.name}｜${pr.subjectName}の原理`;
+    pr.pageDesc = `作業環境測定士試験 ${pr.subjectName}で、過去${pr.denom}回中${pr.count}回、関連する論点が出題された原理「${pr.name}」の説明と、この原理で解ける過去問。`;
+  }
+}
+{
+  // 検索で表示が多いのにクリックが少ないページの、題名・説明文と「くわしく」（data/master/seo_pages.yaml）
+  const f = path.join(ROOT, "master/seo_pages.yaml");
+  const byUrl = new Map([...traps, ...principles].filter((x) => x.url).map((x) => [x.url, x]));
+  for (const s of (fs.existsSync(f) ? load(f) : null) || []) {
+    const x = byUrl.get(s.url);
+    if (!x) throw new Error(`seo_pages.yaml: ${s.url} は、ひっかけパターンか原理の公開ページではない`);
+    if (s.title) x.pageTitle = s.title;
+    if (s.description) x.pageDesc = s.description;
+    if (s.detail) x.detailHtml = render(s.detail);
+  }
 }
 for (const c of bookChapters) {
   // 参考書の章は、章の導入（最初の段落）を説明文にする
