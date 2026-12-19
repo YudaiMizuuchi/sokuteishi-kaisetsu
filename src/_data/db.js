@@ -659,6 +659,16 @@ for (const q of questions) {
   q.pageTitle = t ? `${head}（${t.name}）` : `${head}の${q.hasExplanation ? "過去問と解説" : "過去問と正答"}`;
   q.pageDesc = `作業環境測定士試験 ${head}の${q.hasExplanation ? "過去問と解説" : "過去問と正答"}。${cut(plainText(q.stemPlain || q.summary || ""), 70)}`;
 }
+// 問題ページの「同じ章の過去問」（決め手の章が同じ、ほかの回の問題。新しい回から6問）。
+// 「同じひっかけパターンが出た問題」に出る問題は除く。問題どうしをつなぎ、検索エンジンにもたどりやすくする
+for (const q of questions) {
+  const c = q.chapters[0];
+  const t = q.traps[0];
+  const shown = new Set(t && t.url && t.questions.length > 1 ? t.questions.map((r) => r.id) : []);
+  q.relatedChapter = c ? { label: c.label, url: c.url, questions: (chapterOut[c.id]?.questions || [])
+    .filter((r) => r.id !== q.id && r.url && r.exam.key !== q.exam.key && !shown.has(r.id))
+    .sort((a, b) => b.exam.key.localeCompare(a.exam.key) || a.num - b.num).slice(0, 6) } : null;
+}
 {
   // 同じ科目に、同じ名前のひっかけパターンが2つ以上あるときは、問題のいちばん多いものを代表にする。
   // ほかのページは、検索エンジンに登録せず（noindex）、サイトマップからも外し、代表のページへ案内する

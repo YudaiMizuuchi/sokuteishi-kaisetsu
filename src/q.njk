@@ -30,4 +30,13 @@ eleventyComputed:
   </ul>
 </section>
 {% endif %}
+{% if q.relatedChapter and q.relatedChapter.questions.length %}
+<section class="related">
+  <h2>同じ章の過去問（{{ q.relatedChapter.label }}）</h2>
+  <ul>
+  {% for r in q.relatedChapter.questions %}<li><a href="{{ r.url }}">{{ r.exam.label }} {{ r.subjectName }} 問{{ r.num }}</a>{% if r.summary %}：{{ r.summary }}{% endif %}</li>{% endfor %}
+  </ul>
+  <p class="more-link"><a href="{{ q.relatedChapter.url }}">この章の過去問をすべて見る</a></p>
+</section>
+{% endif %}
 {% if q.jsonld %}<script type="application/ld+json">{{ q.jsonld | json | safe }}</script>{% endif %}
