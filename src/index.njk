@@ -5,6 +5,28 @@ eleventyComputed:
   fulltitle: "作業環境測定士試験 過去問と解説｜{{ db.stats.firstLabel }}以降{{ db.stats.exams }}回分を無料公開"
   description: "作業環境測定士試験の過去問を、{{ db.stats.firstLabel }}から{{ db.stats.lastLabel }}までの{{ db.stats.exams }}回分、無料公開。第2種の共通科目は解説付き。年度・科目・参考書の章・ひっかけパターンで絞り込んで学べます。"
 ---
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": ("/" | absUrl) + "#website",
+      "url": "/" | absUrl,
+      "name": site.title,
+      "description": site.description,
+      "inLanguage": "ja",
+      "publisher": { "@id": site.origin + "/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": site.origin + "/#organization",
+      "name": site.author,
+      "url": site.origin + "/",
+      "logo": "/icon-512.png" | absUrl,
+      "sameAs": ["https://note.com/aoi_s_office"]
+    }
+  ]
+} | json | safe }}</script>
 <div class="intro">
   <h1>作業環境測定士試験 過去問と解説</h1>
   <p>作業環境測定士試験の過去問を、{{ db.stats.firstLabel }}から{{ db.stats.lastLabel }}までの{{ db.stats.exams }}回分掲載しています。第2種の共通科目「労働衛生一般」「労働衛生関係法令」「デザイン・サンプリング」「分析に関する概論」の計{{ db.stats.common | num }}問と、第1種の選択科目（有機溶剤・鉱物性粉じん・特定化学物質・金属類の計{{ db.stats.selective | num }}問）のうち、{{ db.stats.explained | num }}問に解説を付けています。</p>
