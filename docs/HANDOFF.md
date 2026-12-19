@@ -2304,3 +2304,8 @@ ZIPは、`node_modules`・`_site`・`.git` を除いて、`/mnt/user-data/output
 ### 続き168（2026年12月20日）トップページに構造化データ（WebSite・Organization）
 - トップページだけ JSON-LD がなかった。src/index.njk に WebSite（このサイト）と Organization（あおい技術サービス事務所、ロゴは icon-512.png、sameAs は note）を足した。運営者の氏名は入れない。
 - 反映後、Google のリッチリザルト テストか Search Console の URL 検査でトップページを確かめる。
+
+### 続き169（2026年12月20日）「くわしく」を参考書とのすみわけに合わせて縮める
+- 続き167 の「くわしく」は、参考書の章（bk-design-0001、bk-bunseki-0003・0018・0023・tp04・tp06、bk-design-0003、bk-ippan-0026、bk-hourei-th07）の説明と重なっていた。
+- 10ページとも、検索した人の問いに答える1段落（3〜5行）＋参考書の章へのリンク1段落に縮めた。参考書にない事実（空気の成分、受用・出用の定義など）は、問いに答えるのに要る分だけ残した。
+- 今後 seo_pages.yaml に足すときも、この形にする（ファイル冒頭の注記）。
