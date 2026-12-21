@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="330" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">電磁波の波長の順と、おもな健康障害</text>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6B70"/></marker>
+<linearGradient id="v" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7B4FBF"/><stop offset="0.25" stop-color="#3B6FD9"/><stop offset="0.5" stop-color="#3FA65A"/><stop offset="0.75" stop-color="#E3C13A"/><stop offset="1" stop-color="#D64545"/></linearGradient>
+</defs>
+<text x="14" y="50" font-size="11.5" fill="#5B6B70" text-anchor="start">波長が短い</text>
+<text x="426" y="50" font-size="11.5" fill="#5B6B70" text-anchor="end">波長が長い</text>
+<path d="M84 46H356" stroke="#5B6B70" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="10" y="60" width="70" height="42" fill="#E9E4F5" stroke="#9AA7AB"/>
+<rect x="80" y="60" width="62" height="42" fill="#EFE6FA" stroke="#9AA7AB"/>
+<rect x="142" y="60" width="76" height="42" fill="url(#v)" stroke="#9AA7AB"/>
+<rect x="218" y="60" width="66" height="42" fill="#FDECEA" stroke="#9AA7AB"/>
+<rect x="284" y="60" width="76" height="42" fill="#FFF4E0" stroke="#9AA7AB"/>
+<rect x="360" y="60" width="70" height="42" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="45" y="86" font-size="12" fill="#1C2B30" font-weight="bold">γ線・X線</text>
+<text x="111" y="86" font-size="12.5" fill="#1C2B30" font-weight="bold">紫外線</text>
+<text x="180" y="86" font-size="12.5" fill="#fff" font-weight="bold">可視光線</text>
+<text x="251" y="86" font-size="12.5" fill="#1C2B30" font-weight="bold">赤外線</text>
+<text x="322" y="86" font-size="12.5" fill="#1C2B30" font-weight="bold">マイクロ波</text>
+<text x="395" y="86" font-size="12.5" fill="#1C2B30" font-weight="bold">電波</text>
+<path d="M142 102V112M218 102V112M284 102V112M360 102V112" stroke="#5B6B70"/>
+<text x="142" y="125" font-size="10.5" fill="#5B6B70">400 nm</text>
+<text x="218" y="125" font-size="10.5" fill="#5B6B70">760 nm</text>
+<text x="284" y="125" font-size="10.5" fill="#5B6B70">1 mm</text>
+<text x="356" y="125" font-size="10.5" fill="#5B6B70">1 m</text>
+<text x="180" y="116" font-size="10" fill="#5B6B70">紫 … 赤</text>
+<text x="45" y="120" font-size="10.5" fill="#5B6B70">電離放射線</text>
+<text x="402" y="116" font-size="10" fill="#5B6B70">中波は</text>
+<text x="402" y="129" font-size="10" fill="#5B6B70">AMラジオ</text>
+<path d="M111 132V150" stroke="#5B6B70" stroke-width="1.2" marker-end="url(#a)"/><path d="M251 132V150" stroke="#5B6B70" stroke-width="1.2" marker-end="url(#a)"/><path d="M322 132V150" stroke="#5B6B70" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="66" y="154" width="90" height="62" rx="6" fill="#F6F1FC" stroke="#7B4FBF"/>
+<text x="111" y="174" font-size="12" fill="#5B2FA0" font-weight="bold">電光性眼炎</text>
+<text x="111" y="191" font-size="10.5" fill="#1C2B30">角膜・結膜の炎症</text>
+<text x="111" y="207" font-size="10.5" fill="#1C2B30">皮膚の紅斑</text>
+<rect x="206" y="154" width="90" height="62" rx="6" fill="#FDECEA" stroke="#D64545"/>
+<text x="251" y="174" font-size="12" fill="#B3261E" font-weight="bold">白内障</text>
+<text x="251" y="191" font-size="10.5" fill="#1C2B30">水晶体がにごる</text>
+<text x="251" y="207" font-size="10.5" fill="#1C2B30">熱傷（熱線）</text>
+<rect x="304" y="154" width="126" height="62" rx="6" fill="#FFF4E0" stroke="#C98A1B"/>
+<text x="367" y="174" font-size="12" fill="#8A5A00" font-weight="bold">組織の加熱</text>
+<text x="367" y="191" font-size="10.5" fill="#1C2B30">熱傷・組織壊死</text>
+<text x="367" y="207" font-size="10.5" fill="#1C2B30">溶着機・電子レンジ</text>
+<path d="M118 240H284" stroke="#174EA6" stroke-width="3"/>
+<path d="M118 233V247M284 233V247" stroke="#174EA6" stroke-width="2"/>
+<text x="118" y="262" font-size="10.5" fill="#174EA6">180 nm</text>
+<text x="284" y="262" font-size="10.5" fill="#174EA6">1 mm</text>
+<text x="201" y="232" font-size="12" fill="#174EA6" font-weight="bold">レーザー光線の波長域</text>
+<rect x="10" y="276" width="420" height="44" rx="6" fill="#EAF1FB" stroke="#174EA6"/>
+<text x="220" y="294" font-size="11.5" fill="#1C2B30">レーザー光線は、単一波長で位相のそろった人工の光。可視光線に限らない。</text>
+<text x="220" y="311" font-size="11.5" fill="#1C2B30">眼に入ると、水晶体で集光されて、網膜の火傷を起こす。</text>
+</svg>
