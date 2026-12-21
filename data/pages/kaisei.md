@@ -85,7 +85,7 @@
 
 - 数字は、**C測定が5人以上**（全時間。条件を満たせば2時間まで短縮できる）、**D測定が15分間**、第3管理区分の場所と溶接ヒュームの**個人ばく露測定が2人以上・全時間**です。リスクアセスメント対象物の個人ばく露測定には、決まった人数・時間がありません。
 
-くわしい章：`bk-hourei-th13`、`bk-hourei-th05`、`bk-hourei-th04`、`bk-hourei-th06`、`bk-hourei-th03`、`bk-hourei-th08`、`bk-hourei-th12`、`bk-hourei-th14`、`bk-design-tp06`、`bk-funjin-0015`
+くわしい章：`bk-hourei-th13`、`bk-hourei-th05`、`bk-hourei-th04`、`bk-hourei-th06`、`bk-hourei-th03`、`bk-hourei-th08`、`bk-hourei-th12`、`bk-hourei-th14`、`bk-design-tp15`、`bk-design-tp06`、`bk-funjin-0015`
 
 ## 根拠 {#konkyo}
 

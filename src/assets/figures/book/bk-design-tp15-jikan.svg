@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="372" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">身体に着けて測る3つの測定</text>
+<text x="270" y="48" font-size="12" fill="#5B6B70">1作業日のうち、作業に従事する時間</text>
+<path d="M120 58H420" stroke="#9AA7AB" stroke-width="1.5"/><path d="M120 53V63M420 53V63" stroke="#9AA7AB" stroke-width="1.5"/>
+<text x="10" y="92" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">C測定</text>
+<text x="10" y="110" font-size="12" fill="#1C2B30" text-anchor="start">5人以上</text>
+<rect x="120" y="76" width="300" height="20" rx="3" fill="#2F6FD6"/><text x="270" y="91" font-size="13" fill="#fff" font-weight="bold">全時間</text>
+<rect x="120" y="102" width="150" height="14" rx="3" fill="#BBD3F7"/><text x="195" y="113" font-size="11" fill="#174EA6" font-weight="bold">短縮しても2時間以上</text>
+<text x="270" y="136" font-size="12" fill="#174EA6">5人に満たないときは、作業時間を均等に分割</text>
+<path d="M10 150H430" stroke="#E3E3E3"/>
+<text x="10" y="182" font-size="14" fill="#B3261E" font-weight="bold" text-anchor="start">D測定</text>
+<text x="10" y="200" font-size="12" fill="#1C2B30" text-anchor="start">発散源の近く</text>
+<path d="M120 180H420" stroke="#E3E3E3"/>
+<rect x="250" y="170" width="34" height="20" rx="3" fill="#D64545"/><text x="267" y="208" font-size="13" fill="#B3261E" font-weight="bold">連続した15分間</text>
+<text x="270" y="228" font-size="12" fill="#B3261E">濃度が最も高くなると思われる時間。複数なら最大値</text>
+<path d="M10 244H430" stroke="#E3E3E3"/>
+<text x="10" y="276" font-size="14" fill="#2B8A3E" font-weight="bold" text-anchor="start">個人ばく露</text>
+<text x="10" y="294" font-size="12" fill="#1C2B30" text-anchor="start">2人以上</text>
+<text x="10" y="258" font-size="11" fill="#5B6B70" text-anchor="start">令和8年10月から</text>
+<rect x="120" y="264" width="300" height="20" rx="3" fill="#2B8A3E"/><text x="270" y="279" font-size="13" fill="#fff" font-weight="bold">全時間（短縮の決まりはない）</text>
+<text x="270" y="306" font-size="12" fill="#2B8A3E">第3管理区分で改善が難しい場所、溶接ヒューム</text>
+<rect x="10" y="322" width="420" height="40" rx="6" fill="#F4F7F8"/>
+<text x="220" y="339" font-size="12" fill="#1C2B30">C測定・D測定は、場所の管理区分を決める測定。</text>
+<text x="220" y="355" font-size="12" fill="#1C2B30">B測定は10分間、D測定は15分間。</text>
+</svg>
