@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="300" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">溶剤の極性の大小と、対称な分子</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B70"/></marker>
+<linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#EEF3F5"/><stop offset="1" stop-color="#F2B8B5"/></linearGradient></defs>
+<rect x="10" y="38" width="420" height="14" rx="7" fill="url(#g)" stroke="#9AA7AB"/>
+<text x="14" y="68" font-size="11.5" fill="#5B6B70" text-anchor="start">極性が小さい（無極性）</text>
+<text x="426" y="68" font-size="11.5" fill="#B3261E" text-anchor="end">極性が大きい</text>
+<path d="M170 64H262" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="10" y="78" width="150" height="100" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="85" y="96" font-size="11" fill="#5B6B70">炭素と水素だけ・対称な形</text>
+<text x="85" y="113" font-size="11.5" fill="#1C2B30" font-weight="bold">n-ヘキサン</text>
+<text x="85" y="128" font-size="11.5" fill="#1C2B30" font-weight="bold">ベンゼン・トルエン</text>
+<text x="85" y="143" font-size="11.5" fill="#1C2B30" font-weight="bold">キシレン</text>
+<text x="85" y="158" font-size="11.5" fill="#174EA6" font-weight="bold">二硫化炭素</text>
+<text x="85" y="173" font-size="11.5" fill="#174EA6" font-weight="bold">四塩化炭素</text>
+<rect x="170" y="78" width="110" height="100" rx="6" fill="#FBF1EF" stroke="#9AA7AB"/>
+<text x="225" y="96" font-size="11" fill="#5B6B70">中ほど</text>
+<text x="225" y="126" font-size="12" fill="#1C2B30" font-weight="bold">クロロホルム</text>
+<text x="225" y="150" font-size="12" fill="#1C2B30" font-weight="bold">酢酸エチル</text>
+<rect x="290" y="78" width="140" height="100" rx="6" fill="#FDECEA" stroke="#D64545"/>
+<text x="360" y="96" font-size="11" fill="#B3261E">−OH、C＝O をもつ</text>
+<text x="360" y="120" font-size="12" fill="#1C2B30" font-weight="bold">アセトン</text>
+<text x="360" y="140" font-size="12" fill="#1C2B30" font-weight="bold">メタノール</text>
+<text x="360" y="160" font-size="11" fill="#1C2B30" font-weight="bold">イソプロピルアルコール</text>
+<path d="M10 190H430" stroke="#E3E3E3"/>
+<g stroke="#5B6B70" stroke-width="1.6">
+<path d="M85 240L85 214M85 240L61 254M85 240L109 254M85 240L97 262"/>
+</g>
+<circle cx="85" cy="240" r="9" fill="#1C2B30"/><text x="85" y="244" font-size="10" fill="#fff" font-weight="bold">C</text>
+<g font-size="10" font-weight="bold" fill="#fff"><circle cx="85" cy="210" r="9" fill="#3FA65A"/><text x="85" y="214">Cl</text><circle cx="57" cy="256" r="9" fill="#3FA65A"/><text x="57" y="260">Cl</text><circle cx="113" cy="256" r="9" fill="#3FA65A"/><text x="113" y="260">Cl</text><circle cx="99" cy="268" r="9" fill="#3FA65A"/><text x="99" y="272">Cl</text></g>
+<text x="170" y="222" font-size="12" fill="#174EA6" font-weight="bold" text-anchor="start">四塩化炭素</text>
+<text x="170" y="240" font-size="10.5" fill="#1C2B30" text-anchor="start">4つとも Cl。</text>
+<text x="170" y="255" font-size="10.5" fill="#1C2B30" text-anchor="start">打ち消し合う</text>
+<text x="170" y="273" font-size="11" fill="#174EA6" font-weight="bold" text-anchor="start">無極性</text>
+<g transform="translate(-22 0)">
+<g stroke="#5B6B70" stroke-width="1.6">
+<path d="M300 240L300 214M300 240L276 254M300 240L324 254M300 240L312 262"/>
+</g>
+<circle cx="300" cy="240" r="9" fill="#1C2B30"/><text x="300" y="244" font-size="10" fill="#fff" font-weight="bold">C</text>
+<g font-size="10" font-weight="bold" fill="#fff"><circle cx="300" cy="210" r="8" fill="#9AA7AB"/><text x="300" y="214">H</text><circle cx="272" cy="256" r="9" fill="#3FA65A"/><text x="272" y="260">Cl</text><circle cx="328" cy="256" r="9" fill="#3FA65A"/><text x="328" y="260">Cl</text><circle cx="314" cy="268" r="9" fill="#3FA65A"/><text x="314" y="272">Cl</text></g>
+<text x="348" y="222" font-size="12" fill="#B3261E" font-weight="bold" text-anchor="start">クロロホルム</text>
+<text x="348" y="240" font-size="10.5" fill="#1C2B30" text-anchor="start">1つが H。</text>
+<text x="348" y="255" font-size="10.5" fill="#1C2B30" text-anchor="start">打ち消しきれない</text>
+<text x="348" y="273" font-size="11" fill="#B3261E" font-weight="bold" text-anchor="start">極性がある</text>
+</g>
+</svg>
