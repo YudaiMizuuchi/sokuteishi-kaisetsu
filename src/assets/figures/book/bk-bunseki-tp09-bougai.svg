@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="300" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">シアン化水素用の検知管と、共存ガス</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B70"/></marker></defs>
+<rect x="10" y="40" width="96" height="40" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="58" y="65" font-size="12.5" fill="#1C2B30" font-weight="bold">シアン化水素</text>
+<path d="M108 60H126" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="128" y="40" width="96" height="40" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="176" y="57" font-size="11.5" fill="#1C2B30">塩化水銀（Ⅱ）</text>
+<text x="176" y="73" font-size="11.5" fill="#1C2B30">と反応</text>
+<path d="M226 60H244" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="246" y="40" width="84" height="40" rx="6" fill="#FDECEA" stroke="#D64545"/>
+<text x="288" y="65" font-size="12.5" fill="#B3261E" font-weight="bold">酸性の物質</text>
+<path d="M332 60H350" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="352" y="40" width="80" height="40" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="392" y="57" font-size="11.5" fill="#1C2B30">pH指示薬が</text>
+<text x="392" y="73" font-size="11.5" fill="#1C2B30">変色</text>
+<path d="M10 96H430" stroke="#E3E3E3"/>
+<text x="10" y="120" font-size="12.5" fill="#1C2B30" font-weight="bold" text-anchor="start">シアン化水素だけ</text>
+<rect x="150" y="106" width="270" height="20" rx="10" fill="#F4F4F4" stroke="#9AA7AB"/>
+<rect x="150" y="106" width="130" height="20" rx="10" fill="#E58A8A"/>
+<text x="285" y="145" font-size="11" fill="#5B6B70">正しい長さ</text>
+<path d="M280 128V134" stroke="#5B6B70"/>
+<text x="10" y="178" font-size="12.5" fill="#174EA6" font-weight="bold" text-anchor="start">アンモニアが共存</text>
+<text x="10" y="195" font-size="11" fill="#174EA6" text-anchor="start">（塩基性）</text>
+<rect x="150" y="164" width="270" height="20" rx="10" fill="#F4F4F4" stroke="#9AA7AB"/>
+<rect x="150" y="164" width="70" height="20" rx="10" fill="#E58A8A"/>
+<path d="M280 160V188" stroke="#5B6B70" stroke-dasharray="3 3"/>
+<text x="300" y="205" font-size="11.5" fill="#174EA6" font-weight="bold">酸が中和され、短くなる（負の妨害）</text>
+<text x="10" y="240" font-size="12.5" fill="#B3261E" font-weight="bold" text-anchor="start">酸性のガスが共存</text>
+<rect x="150" y="226" width="270" height="20" rx="10" fill="#F4F4F4" stroke="#9AA7AB"/>
+<rect x="150" y="226" width="200" height="20" rx="10" fill="#E58A8A"/>
+<path d="M280 222V250" stroke="#5B6B70" stroke-dasharray="3 3"/>
+<text x="300" y="267" font-size="11.5" fill="#B3261E" font-weight="bold">余計に変色し、長くなることがある（正の妨害）</text>
+<text x="220" y="290" font-size="11" fill="#5B6B70">入口は左。変色層は、入口の側から伸びる</text>
+</svg>
