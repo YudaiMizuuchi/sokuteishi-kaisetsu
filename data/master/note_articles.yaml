@@ -233,3 +233,21 @@
   chapters: [bk-hourei-th05, bk-hourei-th03, bk-design-tp03, bk-hourei-th08]
   leads:
     chapter: 測定士試験の合格率と、4科目の足切りから見た難易度・つまずく論点（note）
+- id: zukai-15-kyukodo
+  series: 図でわかる 作業環境測定
+  title: モル吸光係数の単位は、なぜ L/(mol·cm) なのか　吸光度を「1/10フィルターの枚数」で読む
+  blurb: 吸光度を「光を1/10にするフィルターの枚数」、モル吸光係数を「1 molの影の広さ」として読み直し、単位のひっかけ（いつも符号が逆さま）、透過率が掛け算で減る理由、ε が変わるもの・変わらないもの、4科目に出る計算の5つのパターン、誤差の小さい吸光度（0.05〜0.7）までを13枚の図で説明しています（受験生・現役の測定士向け）。
+  url: "https://note.com/aoi_s_office/n/ned4e9a9afcbc"
+  question: [2026-08-bunseki-13, 2026-08-bunseki-14, 2025-08-bunseki-13, 2025-08-bunseki-14]
+  match:
+    subject: bunseki
+    tags_all: [spectrophotometry]
+  add: [2016-08-yuki-16, 2017-08-tokka-02, 2018-08-yuki-17, 2020-08-yuki-18, 2021-08-tokka-02, 2023-08-yuki-17, 2024-08-tokka-02, 2024-08-yuki-18, 2026-08-tokka-02]
+  exclude: []
+  chapters: [bk-bunseki-0003, bk-bunseki-0001, bk-bunseki-0002, bk-bunseki-tp04, bk-yuki-0001, bk-tokka-0001]
+  keisan: kyuko
+  leads:
+    question: この問題の吸光度とモル吸光係数を、図でくわしく（note）
+    similar: 吸光度・透過率・モル吸光係数を、図でくわしく（note）
+    chapter: 吸光度を「フィルターの枚数」、モル吸光係数を「1 molの影の広さ」として、図でくわしく（note）
+    keisan: 吸光度・透過率の計算の5つのパターンを、図でくわしく（note）
