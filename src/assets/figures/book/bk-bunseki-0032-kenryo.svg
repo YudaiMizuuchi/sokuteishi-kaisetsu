@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="290" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">3つの定量方法のグラフ</text>
+<text x="76" y="50" font-size="12.5" fill="#1C2B30" font-weight="bold">検量線法</text>
+<path d="M22 190H134M22 190V80" stroke="#5B6B70" stroke-width="1.3" fill="none"/><text x="78.0" y="206" font-size="10" fill="#5B6B70">標準溶液の濃度</text><text x="12.0" y="75" font-size="10" fill="#5B6B70" text-anchor="start">測定値</text>
+<path d="M22 190L127 90" stroke="#174EA6" stroke-width="2"/>
+<circle cx="43" cy="170" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="64" cy="150" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="85" cy="130" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="106" cy="110" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<path d="M22 138H76.6V190" stroke="#B3261E" stroke-width="1.3" stroke-dasharray="3 3" fill="none"/><circle cx="76.6" cy="138" r="3.4" fill="#B3261E"/>
+<text x="78" y="220" font-size="10" fill="#B3261E" font-weight="bold">試料の濃度</text>
+<text x="226" y="50" font-size="12.5" fill="#1C2B30" font-weight="bold">標準添加法</text>
+<path d="M166 190H284M208 190V80" stroke="#5B6B70" stroke-width="1.3" fill="none"/><text x="252" y="206" font-size="10" fill="#5B6B70">足した標準の濃度</text><text x="198.0" y="75" font-size="10" fill="#5B6B70" text-anchor="start">測定値</text>
+<path d="M208 154L280 82" stroke="#174EA6" stroke-width="2"/><path d="M208 154L172 190" stroke="#174EA6" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="208" cy="154" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="230" cy="132" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="252" cy="110" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="274" cy="88" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<path d="M172 196H208" stroke="#B3261E" stroke-width="2"/><path d="M172 192V200M208 192V200" stroke="#B3261E" stroke-width="1.5"/>
+<text x="190" y="220" font-size="10" fill="#B3261E" font-weight="bold">試料の濃度</text>
+<text x="372" y="50" font-size="12.5" fill="#1C2B30" font-weight="bold">内標準法</text>
+<path d="M316 190H428M316 190V80" stroke="#5B6B70" stroke-width="1.3" fill="none"/><text x="372.0" y="206" font-size="10" fill="#5B6B70">濃度の比</text><text x="306.0" y="75" font-size="10" fill="#5B6B70" text-anchor="start">測定値の比</text>
+<path d="M316 190L421 90" stroke="#174EA6" stroke-width="2"/>
+<circle cx="337" cy="170" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="358" cy="150" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="379" cy="130" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<circle cx="400" cy="110" r="3.2" fill="#fff" stroke="#174EA6" stroke-width="1.6"/>
+<text x="378" y="220" font-size="10" fill="#5B6B70">対象 ÷ 内標準物質</text>
+<rect x="10" y="236" width="132" height="44" rx="6" fill="#EAF1FB" stroke="#174EA6"/><text x="76" y="254" font-size="11" fill="#1C2B30">標準と試料の組成を</text><text x="76" y="270" font-size="11" fill="#1C2B30">近づける</text>
+<rect x="158" y="236" width="136" height="44" rx="6" fill="#EAF1FB" stroke="#174EA6"/><text x="226" y="254" font-size="11" fill="#1C2B30">試料に標準を足す。</text><text x="226" y="270" font-size="11" fill="#1C2B30">直線が条件</text>
+<rect x="302" y="236" width="132" height="44" rx="6" fill="#EAF1FB" stroke="#174EA6"/><text x="368" y="254" font-size="11" fill="#1C2B30">比をとり、変動を</text><text x="368" y="270" font-size="11" fill="#1C2B30">打ち消す</text>
+</svg>
