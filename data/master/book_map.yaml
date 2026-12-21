@@ -2410,7 +2410,7 @@ chapters:
   part: design
 - id: bk-design-tp03
   subject: design
-  title: B測定・C測定・D測定
+  title: B測定
   kind: 論点
   points:
   - pt-design-0006
@@ -2422,28 +2422,67 @@ chapters:
   - pt-design-0077
   - pt-design-0091
   - pt-design-0115
-  - pt-design-0119
   - pt-design-0125
   - pt-design-0136
+  - pt-design-0169
+  - pt-design-0184
+  - pt-design-0203
+  - pt-design-0208
+  - pt-design-0227
+  - pt-design-0244
+  - pt-design-0259
+  - pt-design-0261
+  - pt-design-0273
+  status: written
+  part: design
+- id: bk-design-tp15
+  subject: design
+  title: 個人サンプリング法（C測定・D測定）と個人ばく露測定
+  kind: 論点
+  points:
+  - pt-design-0119
   - pt-design-0140
   - pt-design-0290
   - pt-design-0153
   - pt-design-0157
-  - pt-design-0169
   - pt-design-0177
   - pt-design-0182
-  - pt-design-0184
-  - pt-design-0203
   - pt-design-0206
-  - pt-design-0208
   - pt-design-0211
   - pt-design-0217
-  - pt-design-0227
-  - pt-design-0244
   - pt-design-0252
-  - pt-design-0259
-  - pt-design-0261
-  - pt-design-0273
+  - pt-design-0310
+  - pt-design-0337
+  - pt-design-0376
+  - pt-design-0354
+  - pt-design-0384
+  - pt-design-0355
+  - pt-design-0338
+  - pt-design-0356
+  - pt-design-0294
+  - pt-design-0357
+  - pt-design-0378
+  - pt-design-0399
+  - pt-design-0339
+  - pt-design-0311
+  - pt-design-0301
+  - pt-design-0380
+  - pt-design-0295
+  - pt-design-0296
+  - pt-design-0363
+  - pt-design-0432
+  - pt-design-0345
+  - pt-design-0383
+  - pt-design-0346
+  - pt-design-0160
+  - pt-design-0213
+  - pt-design-0223
+  - pt-design-0230
+  - pt-design-0254
+  - pt-design-0255
+  - pt-design-0256
+  - pt-design-0279
+  - pt-design-0242
   status: written
   part: design
 - id: bk-design-tp04
@@ -2497,21 +2536,13 @@ chapters:
   - pt-design-0118
   - pt-design-0139
   - pt-design-0143
-  - pt-design-0160
   - pt-design-0172
   - pt-design-0212
-  - pt-design-0213
   - pt-design-0218
   - pt-design-0222
-  - pt-design-0223
   - pt-design-0229
-  - pt-design-0230
-  - pt-design-0254
-  - pt-design-0255
-  - pt-design-0256
   - pt-design-0257
   - pt-design-0263
-  - pt-design-0279
   - pt-design-0288
   status: written
   part: design
@@ -2537,7 +2568,6 @@ chapters:
   - pt-design-0192
   - pt-design-0221
   - pt-design-0236
-  - pt-design-0242
   - pt-design-0246
   - pt-design-0249
   - pt-design-0262
