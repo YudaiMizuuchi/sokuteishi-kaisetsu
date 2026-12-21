@@ -138,6 +138,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .book-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; background: var(--deep); color: var(--paper); text-decoration: none; font-weight: 700; font-size: .92rem; }
 .book-link:hover { filter: brightness(1.1); }
 .book-link .ext { font-weight: 400; }
+.no-book { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
 .button.ghost { background: transparent; color: var(--deep); box-shadow: inset 0 0 0 1px var(--deep); }
 
 /* 参考書のページ */
