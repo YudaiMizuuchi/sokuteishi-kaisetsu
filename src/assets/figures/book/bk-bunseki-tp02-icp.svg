@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="330" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ICP発光分析法の流れ</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B70"/></marker></defs>
+<rect x="8" y="62" width="74" height="44" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="45" y="81" font-size="12" fill="#1C2B30" font-weight="bold">試料溶液</text>
+<text x="45" y="97" font-size="10.5" fill="#5B6B70">濁りはろ過</text>
+<path d="M84 84H100" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="102" y="62" width="84" height="44" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="144" y="81" font-size="12" fill="#1C2B30" font-weight="bold">ネブライザー</text>
+<text x="144" y="97" font-size="10.5" fill="#5B6B70">霧にする</text>
+<path d="M188 84H204" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="206" y="62" width="104" height="44" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="258" y="81" font-size="10.5" fill="#1C2B30" font-weight="bold">スプレーチャンバー</text>
+<text x="258" y="97" font-size="10.5" fill="#5B6B70">細かい霧だけ通す</text>
+<path d="M258 108V128" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="258" y="144" font-size="11" fill="#B3261E" font-weight="bold">大きな滴は捨てる</text>
+<path d="M312 84H328" stroke="#5B6B70" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="258" y="54" font-size="11" fill="#174EA6" font-weight="bold">霧の一部だけ送る</text>
+<rect x="330" y="46" width="102" height="76" rx="6" fill="#FFF4E0" stroke="#E0A030"/>
+<text x="381" y="66" font-size="12.5" fill="#8A5A00" font-weight="bold">プラズマ</text>
+<text x="381" y="83" font-size="11" fill="#1C2B30">アルゴン＋高周波</text>
+<text x="381" y="99" font-size="11" fill="#1C2B30">6,000〜10,000 K</text>
+<text x="381" y="115" font-size="10" fill="#8A5A00">原子・イオンを励起</text>
+<path d="M381 124V150" stroke="#E0A030" stroke-width="2" marker-end="url(#a)"/>
+<text x="338" y="142" font-size="11" fill="#8A5A00" font-weight="bold">発光</text>
+<rect x="296" y="152" width="136" height="40" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="364" y="169" font-size="12" fill="#1C2B30" font-weight="bold">分光器と検出器</text>
+<text x="364" y="185" font-size="10.5" fill="#5B6B70">回折格子で波長ごとに分ける</text>
+<path d="M10 206H430" stroke="#E3E3E3"/>
+<text x="220" y="226" font-size="13" fill="#1C2B30" font-weight="bold">原子吸光分析法との違い</text>
+<rect x="10" y="236" width="206" height="84" rx="6" fill="#F4F8FE" stroke="#BBD3F7"/>
+<text x="113" y="255" font-size="12.5" fill="#174EA6" font-weight="bold">原子吸光分析法</text>
+<text x="113" y="273" font-size="11.5" fill="#1C2B30">基底状態の原子の「吸収」</text>
+<text x="113" y="290" font-size="11.5" fill="#1C2B30">元素ごとに中空陰極ランプが要る</text>
+<text x="113" y="307" font-size="11.5" fill="#1C2B30">検量線の直線範囲は狭い</text>
+<rect x="224" y="236" width="206" height="84" rx="6" fill="#FFF8EC" stroke="#E0A030"/>
+<text x="327" y="255" font-size="12.5" fill="#8A5A00" font-weight="bold">ICP発光分析法</text>
+<text x="327" y="273" font-size="11.5" fill="#1C2B30">励起された原子・イオンの「発光」</text>
+<text x="327" y="290" font-size="11.5" fill="#1C2B30">ランプは要らず、多元素を同時に</text>
+<text x="327" y="307" font-size="11.5" fill="#1C2B30">検量線の直線範囲は広い</text>
+</svg>

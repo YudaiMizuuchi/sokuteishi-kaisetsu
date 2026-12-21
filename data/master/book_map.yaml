@@ -32,6 +32,13 @@ chapters:
   - pr-bunseki-0005
   - pr-bunseki-0006
   - pr-bunseki-0007
+  points:
+  - pt-bunseki-0015
+  - pt-bunseki-0111
+  - pt-bunseki-0118
+  - pt-bunseki-0178
+  - pt-bunseki-0205
+  - pt-bunseki-0227
   status: written
   part: analysis
 - id: bk-bunseki-0008
@@ -2735,18 +2742,16 @@ chapters:
   part: sampling
 - id: bk-bunseki-tp02
   subject: bunseki
-  title: 蛍光光度分析・原子吸光分析・ICP
+  title: ICP発光分析法と、原子吸光の原子化
   kind: 論点
   points:
-  - pt-bunseki-0015
+  - pt-bunseki-0254
   - pt-bunseki-0046
   - pt-bunseki-0072
   - pt-bunseki-0083
   - pt-bunseki-0087
   - pt-bunseki-0100
   - pt-bunseki-0109
-  - pt-bunseki-0111
-  - pt-bunseki-0118
   - pt-bunseki-0121
   - pt-bunseki-0124
   - pt-bunseki-0125
@@ -2757,18 +2762,15 @@ chapters:
   - pt-bunseki-0162
   - pt-bunseki-0167
   - pt-bunseki-0175
-  - pt-bunseki-0178
   - pt-bunseki-0179
   - pt-bunseki-0180
   - pt-bunseki-0185
   - pt-bunseki-0188
-  - pt-bunseki-0205
   - pt-bunseki-0211
   - pt-bunseki-0223
-  - pt-bunseki-0227
   - pt-bunseki-0232
   - pt-bunseki-0499
-  status: draft
+  status: written
   part: analysis
 - id: bk-bunseki-tp03
   subject: bunseki
@@ -2855,20 +2857,19 @@ chapters:
   part: analysis
 - id: bk-bunseki-tp07
   subject: bunseki
-  title: 水・酸・試薬の性質と、気体の法則・単位換算
+  title: 試薬・精製水・化学物質の使いみち、気体の法則
   kind: 論点
   points:
+  - pt-bunseki-0076
   - pt-bunseki-0145
   - pt-bunseki-0092
   - pt-bunseki-0034
   - pt-bunseki-0098
   - pt-bunseki-0102
-  - pt-bunseki-0105
   - pt-bunseki-0110
   - pt-bunseki-0134
   - pt-bunseki-0242
   - pt-bunseki-0153
-  - pt-bunseki-0156
   - pt-bunseki-0158
   - pt-bunseki-0163
   - pt-bunseki-0172
@@ -2887,15 +2888,16 @@ chapters:
   - pt-bunseki-0248
   - pt-bunseki-0249
   - pt-bunseki-0252
-  status: draft
+  status: written
   part: analysis
 - id: bk-bunseki-tp09
   subject: bunseki
-  title: 検知管・標準ガス・捕集
+  title: 検知管（反応・妨害・読み取り）
   kind: 論点
   points:
+  - pt-bunseki-0105
+  - pt-bunseki-0156
   - pt-bunseki-0038
-  - pt-bunseki-0076
   - pt-bunseki-0147
   - pt-bunseki-0103
   - pt-bunseki-0104
@@ -2905,8 +2907,7 @@ chapters:
   - pt-bunseki-0177
   - pt-bunseki-0202
   - pt-bunseki-0247
-  - pt-bunseki-0254
-  status: draft
+  status: written
   part: analysis
 - id: bk-bunseki-tp10
   subject: bunseki
