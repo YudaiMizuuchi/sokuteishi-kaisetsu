@@ -37,6 +37,8 @@
 
 下へ行くほど、相手がしぼられます。どの教育も、事業者が行います。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th09-kyouiku.svg" width="440" height="268" loading="lazy" decoding="async" alt="3段の枠が下へ行くほど細くなる。雇入れ時・作業内容変更時の教育はすべての労働者、特別教育は危険・有害な業務に就く労働者、職長等の教育は新たに職長などになる者。どの教育も事業者が行う。"><figcaption>図　3つの教育は、下へ行くほど相手がしぼられる</figcaption></figure>
+
 ### 特別教育：並んでいる業務だけ
 
 特別教育の対象は、省令に、1つずつ並んでいます。並んでいない業務には、特別教育の義務がありません。衛生関係で出ているのは、次の業務です。
