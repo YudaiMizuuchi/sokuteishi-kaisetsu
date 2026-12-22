@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 496" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="496" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">同じ「2倍ばらつく」でも、差は平均で変わる（例）</text>
+<text x="220" y="52" font-size="13" fill="#8A9A9F" font-weight="bold">濃度の目盛</text>
+<rect x="49.0" y="90" width="27.0" height="18" rx="4" fill="#DCE8F8" stroke="#2F6FD6"/><circle cx="58.0" cy="99" r="4" fill="#1C2B30"/><text x="82" y="104" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">平均 1：0.5〜2</text>
+<rect x="130.0" y="146" width="270.0" height="18" rx="4" fill="#FDE3D3" stroke="#D9480F"/><circle cx="220.0" cy="155" r="4" fill="#1C2B30"/><text x="124" y="160" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="end">平均 10：5〜20</text>
+<path d="M40 208H400" stroke="#1C2B30" stroke-width="1.5"/><path d="M40 208v6" stroke="#1C2B30"/><text x="40" y="230" font-size="13" fill="#8A9A9F">0</text>
+<path d="M130 208v6" stroke="#1C2B30"/><text x="130" y="230" font-size="13" fill="#8A9A9F">5</text>
+<path d="M220 208v6" stroke="#1C2B30"/><text x="220" y="230" font-size="13" fill="#8A9A9F">10</text>
+<path d="M310 208v6" stroke="#1C2B30"/><text x="310" y="230" font-size="13" fill="#8A9A9F">15</text>
+<path d="M400 208v6" stroke="#1C2B30"/><text x="400" y="230" font-size="13" fill="#8A9A9F">20</text>
+<text x="220" y="258" font-size="13" fill="#8A9A9F" font-weight="bold">対数の目盛</text>
+<rect x="113.9" y="274" width="72.2" height="18" rx="4" fill="#DCE8F8" stroke="#2F6FD6"/><circle cx="150.0" cy="283" r="4" fill="#1C2B30"/><rect x="233.9" y="308" width="72.2" height="18" rx="4" fill="#FDE3D3" stroke="#D9480F"/><circle cx="270.0" cy="317" r="4" fill="#1C2B30"/><path d="M87.3 354H327.3" stroke="#1C2B30" stroke-width="1.5"/><path d="M113.9 354v6" stroke="#1C2B30"/><text x="113.876" y="376" font-size="13" fill="#8A9A9F">0.5</text>
+<path d="M150.0 354v6" stroke="#1C2B30"/><text x="150" y="376" font-size="13" fill="#8A9A9F">1</text>
+<path d="M186.1 354v6" stroke="#1C2B30"/><text x="186.124" y="376" font-size="13" fill="#8A9A9F">2</text>
+<path d="M233.9 354v6" stroke="#1C2B30"/><text x="233.876" y="376" font-size="13" fill="#8A9A9F">5</text>
+<path d="M270.0 354v6" stroke="#1C2B30"/><text x="270" y="376" font-size="13" fill="#8A9A9F">10</text>
+<path d="M306.1 354v6" stroke="#1C2B30"/><text x="306.124" y="376" font-size="13" fill="#8A9A9F">20</text>
+<text x="220" y="402" font-size="13" fill="#174EA6" font-weight="bold">対数で見ると、どちらも同じ幅</text>
+<rect x="20" y="416" width="400" height="66" rx="8" fill="#FFF4E6"/><text x="220" y="442" font-size="13" fill="#D9480F" font-weight="bold">平均値が高いほど、標準偏差も大きい</text>
+<text x="220" y="464" font-size="13" fill="#1C2B30" font-weight="bold">幾何標準偏差は 1 以上（ばらつきがなければ 1 倍）</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 364" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="364" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">距離が2倍になるごとに、約 6 dB 下がる</text>
+<circle cx="50" cy="150" r="10" fill="#D9480F"/><text x="50" y="184" font-size="13" fill="#D9480F" font-weight="bold">音源</text>
+<path d="M88.7 80.0A80 80 0 0 1 88.7 220.0" stroke="#8A9A9F" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><circle cx="130" cy="150" r="4" fill="#1C2B30"/><text x="138" y="142" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">90 dB</text>
+<text x="138" y="170" font-size="13" fill="#8A9A9F" text-anchor="start">1 m</text>
+<path d="M193.9 80.0A160 160 0 0 1 193.9 220.0" stroke="#8A9A9F" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><circle cx="210" cy="150" r="4" fill="#1C2B30"/><text x="218" y="142" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">84 dB</text>
+<text x="218" y="170" font-size="13" fill="#8A9A9F" text-anchor="start">2 m</text>
+<path d="M362.2 80.0A320 320 0 0 1 362.2 220.0" stroke="#8A9A9F" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><circle cx="370" cy="150" r="4" fill="#1C2B30"/><text x="378" y="142" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">78 dB</text>
+<text x="378" y="170" font-size="13" fill="#8A9A9F" text-anchor="start">4 m</text>
+<text x="220" y="240" font-size="13" fill="#8A9A9F">（例）</text>
+<rect x="20" y="262" width="400" height="88" rx="8" fill="#F1F3F5"/><text x="220" y="286" font-size="13" fill="#1C2B30" font-weight="bold">距離2倍 → 強さ 1/4、音圧 1/2</text>
+<text x="220" y="308" font-size="13" fill="#174EA6" font-weight="bold">音圧レベルは 20 log₁₀2 ≒ 6 dB 下がる</text>
+<text x="220" y="330" font-size="13" fill="#D9480F" font-weight="bold">「レベルが半分」ではない（数値は例）</text>
+</svg>

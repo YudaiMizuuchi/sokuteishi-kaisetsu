@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 358" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="358" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">相対濃度は、流量にも測定時間にもよらない</text>
+<text x="110" y="54" font-size="13" fill="#1C2B30" font-weight="bold">吸引流量を変えても</text>
+<rect x="40" y="70" width="140" height="40" rx="6" fill="#F8F9FA" stroke="#8A9A9F"/><path d="M48.0 100.0L60.0 100.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M66.0 100.0L60.0 103.3L60.0 96.7Z" fill="#2F6FD6"/>
+<path d="M74.0 100.0L86.0 100.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M92.0 100.0L86.0 103.3L86.0 96.7Z" fill="#2F6FD6"/>
+<circle cx="80" cy="84" r="4" fill="#495057"/><circle cx="120" cy="84" r="4" fill="#495057"/><circle cx="150" cy="84" r="4" fill="#495057"/><text x="196" y="96" font-size="13" fill="#8A9A9F" text-anchor="start">流量 小</text>
+<rect x="40" y="130" width="140" height="40" rx="6" fill="#F8F9FA" stroke="#8A9A9F"/><path d="M48.0 160.0L60.0 160.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M66.0 160.0L60.0 163.3L60.0 156.7Z" fill="#2F6FD6"/>
+<path d="M74.0 160.0L86.0 160.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M92.0 160.0L86.0 163.3L86.0 156.7Z" fill="#2F6FD6"/>
+<path d="M100.0 160.0L112.0 160.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M118.0 160.0L112.0 163.3L112.0 156.7Z" fill="#2F6FD6"/>
+<path d="M126.0 160.0L138.0 160.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M144.0 160.0L138.0 163.3L138.0 156.7Z" fill="#2F6FD6"/>
+<path d="M152.0 160.0L164.0 160.0" stroke="#2F6FD6" stroke-width="1.5" fill="none"/>
+<path d="M170.0 160.0L164.0 163.3L164.0 156.7Z" fill="#2F6FD6"/>
+<circle cx="80" cy="144" r="4" fill="#495057"/><circle cx="120" cy="144" r="4" fill="#495057"/><circle cx="150" cy="144" r="4" fill="#495057"/><text x="196" y="156" font-size="13" fill="#8A9A9F" text-anchor="start">流量 大</text>
+<text x="110" y="196" font-size="13" fill="#174EA6" font-weight="bold">検出部の濃度は同じ</text>
+<text x="110" y="214" font-size="13" fill="#174EA6" font-weight="bold">→ 散乱光は変わらない</text>
+<text x="330" y="54" font-size="13" fill="#1C2B30" font-weight="bold">濃度が一定のとき</text>
+<path d="M270 70V200H420" stroke="#1C2B30" stroke-width="1.5" fill="none"/><path d="M270 200L410 84" stroke="#D9480F" stroke-width="3"/><path d="M270 160H410" stroke="#2F6FD6" stroke-width="3"/><text x="350" y="110" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">カウント数</text>
+<text x="414" y="180" font-size="13" fill="#174EA6" font-weight="bold" text-anchor="end">相対濃度 cpm</text>
+<text x="420" y="220" font-size="13" fill="#1C2B30" text-anchor="end">時間 →</text>
+<rect x="20" y="244" width="400" height="70" rx="8" fill="#F1F3F5"/><text x="220" y="270" font-size="13" fill="#D9480F" font-weight="bold">カウント数（積算値）は測定時間に比例</text>
+<text x="220" y="294" font-size="13" fill="#174EA6" font-weight="bold">相対濃度＝カウント数÷時間 → 一定</text>
+<text x="220" y="340" font-size="14" fill="#1C2B30" font-weight="bold">質量濃度 C ＝ 変換係数 K × 相対濃度 R</text>
+</svg>

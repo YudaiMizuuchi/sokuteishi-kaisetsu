@@ -19,7 +19,12 @@ questions:
   - クーロン ／ s A
   - オーム ／ m²kg s⁻³A⁻²
   answer: 2
-  choice_notes: []
+  choice_notes:
+  - 正しい。圧力＝力÷面積なので、m⁻¹ kg s⁻²。
+  - 誤り。気体定数の単位はJ K⁻¹ mol⁻¹で、SI基本単位ではm² kg s⁻² K⁻¹ mol⁻¹。
+  - 正しい。ヘルツは、s⁻¹。
+  - 正しい。クーロン＝電流×時間なので、s A。
+  - 正しい。オームは、m² kg s⁻³ A⁻²。
   explanation: '気体定数の単位は J・K⁻¹・mol⁻¹ で、J（ジュール）は SI 組立単位です。SI 基本単位で表すと m² kg s⁻² K⁻¹ mol⁻¹ になるので、「J K mol」とする選択肢2は誤りです。
 
 

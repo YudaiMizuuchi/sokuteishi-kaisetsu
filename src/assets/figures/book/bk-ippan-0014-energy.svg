@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="396" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">強さ×時間を、8時間あたりにならす</text>
+<path d="M60 50V250H410" stroke="#1C2B30" stroke-width="1.5" fill="none"/><text x="54" y="62" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="end">a²</text>
+<rect x="60" y="74" width="80" height="176" fill="#FDE3D3" stroke="#D9480F" stroke-width="2"/><text x="100" y="98" font-size="13" fill="#D9480F" font-weight="bold">2 時間</text>
+<text x="100" y="116" font-size="13" fill="#D9480F" font-weight="bold">a_hv＝4</text>
+<rect x="60" y="206" width="320" height="44" fill="#DCE8F8" fill-opacity=".7" stroke="#2F6FD6" stroke-width="2" stroke-dasharray="6 4"/><text x="280" y="196" font-size="13" fill="#174EA6" font-weight="bold">8 時間で A(8)＝2</text>
+<text x="280" y="234" font-size="13" fill="#174EA6">面積（エネルギー）が同じ</text>
+<path d="M60 250v6" stroke="#1C2B30"/><text x="60" y="272" font-size="13" fill="#8A9A9F">0</text>
+<path d="M140 250v6" stroke="#1C2B30"/><text x="140" y="272" font-size="13" fill="#8A9A9F">2</text>
+<path d="M220 250v6" stroke="#1C2B30"/><text x="220" y="272" font-size="13" fill="#8A9A9F">4</text>
+<path d="M300 250v6" stroke="#1C2B30"/><text x="300" y="272" font-size="13" fill="#8A9A9F">6</text>
+<path d="M380 250v6" stroke="#1C2B30"/><text x="380" y="272" font-size="13" fill="#8A9A9F">8 時間</text>
+<rect x="20" y="290" width="400" height="92" rx="8" fill="#F1F3F5"/><text x="220" y="316" font-size="15" fill="#1C2B30" font-weight="bold">A(8) ＝ a_hv × √(T/8)</text>
+<text x="220" y="340" font-size="13" fill="#1C2B30">例：4 × √(2/8) ＝ 4 × 0.5 ＝ 2 m/s²</text>
+<text x="220" y="364" font-size="13" fill="#8A9A9F">日振動ばく露限界値 5.0 m/s²、対策値 2.5 m/s²</text>
+</svg>

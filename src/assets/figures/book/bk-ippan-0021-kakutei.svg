@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="292" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">しきい値がある影響と、ない影響（模式図）</text>
+<text x="115" y="54" font-size="14" fill="#D9480F" font-weight="bold">確定的影響</text>
+<path d="M50 80V210H210" stroke="#1C2B30" stroke-width="1.5" fill="none"/><text x="54" y="72" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">重篤度</text>
+<text x="208" y="232" font-size="13" fill="#1C2B30" text-anchor="end">量 →</text>
+<path d="M50 208H110L200 96" stroke="#D9480F" stroke-width="3" fill="none"/><path d="M110 210v-60" stroke="#1C2B30" stroke-dasharray="4 3"/><text x="110" y="144" font-size="13" fill="#1C2B30" font-weight="bold">しきい値</text>
+<text x="325" y="54" font-size="14" fill="#2F6FD6" font-weight="bold">確率的影響</text>
+<path d="M260 80V210H420" stroke="#1C2B30" stroke-width="1.5" fill="none"/><text x="264" y="72" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">発生率</text>
+<text x="418" y="232" font-size="13" fill="#1C2B30" text-anchor="end">量 →</text>
+<path d="M260 208L410 96" stroke="#2F6FD6" stroke-width="3" fill="none"/><text x="350" y="180" font-size="13" fill="#1C2B30" font-weight="bold">しきい値なし</text>
+<text x="115" y="254" font-size="13" fill="#D9480F">脱毛・白内障・皮膚の障害</text>
+<text x="115" y="274" font-size="13" fill="#D9480F" font-weight="bold">量が増えるほど重くなる</text>
+<text x="325" y="254" font-size="13" fill="#174EA6">発がん・遺伝的影響</text>
+<text x="325" y="274" font-size="13" fill="#174EA6" font-weight="bold">増えるのは発生率（重さではない）</text>
+</svg>

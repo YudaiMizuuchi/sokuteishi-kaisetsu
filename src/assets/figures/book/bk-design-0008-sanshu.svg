@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 356" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="356" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">流量計の3つのしくみ</text>
+<text x="75" y="54" font-size="14" fill="#1C2B30" font-weight="bold">絞り式</text>
+<text x="75" y="72" font-size="13" fill="#8A9A9F">（オリフィス）</text>
+<path d="M15 110H135M15 150H135" stroke="#1C2B30" stroke-width="3"/><path d="M75 110V123M75 137V150" stroke="#1C2B30" stroke-width="5"/><path d="M20.0 130.0L53.0 130.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M60.0 130.0L53.0 133.8L53.0 126.2Z" fill="#2F6FD6"/>
+<path d="M80.0 130.0L120.0 130.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M128.0 130.0L120.0 134.4L120.0 125.6Z" fill="#2F6FD6"/>
+<path d="M40 150V196H110V150" stroke="#8A9A9F" stroke-width="2" fill="none"/><rect x="36" y="166" width="8" height="30" fill="#DCE8F8"/><rect x="106" y="180" width="8" height="16" fill="#DCE8F8"/><text x="40" y="94" font-size="13" fill="#D9480F" font-weight="bold">高い</text>
+<text x="110" y="94" font-size="13" fill="#174EA6" font-weight="bold">低い</text>
+<text x="75" y="222" font-size="13" fill="#1C2B30" font-weight="bold">前後の圧力差</text>
+<text x="75" y="240" font-size="13" fill="#1C2B30" font-weight="bold">を読む</text>
+<text x="220" y="54" font-size="14" fill="#1C2B30" font-weight="bold">面積式</text>
+<text x="220" y="72" font-size="13" fill="#8A9A9F">（浮子）</text>
+<path d="M205 210L190 86M235 210L250 86" stroke="#1C2B30" stroke-width="2.5"/><path d="M207 140h26l-6 16h-14z" fill="#D9480F"/><path d="M220.0 236.0L220.0 222.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M220.0 214.0L224.4 222.0L215.6 222.0Z" fill="#2F6FD6"/>
+<path d="M244 130l12 0M244 150h12" stroke="#8A9A9F"/><text x="220" y="258" font-size="13" fill="#1C2B30" font-weight="bold">浮子の高さ＝流量</text>
+<text x="365" y="54" font-size="14" fill="#1C2B30" font-weight="bold">体積式</text>
+<text x="365" y="72" font-size="13" fill="#8A9A9F">（石けん膜）</text>
+<rect x="350" y="86" width="30" height="140" rx="4" fill="#fff" stroke="#1C2B30" stroke-width="2"/><path d="M350 120H380M350 190H380" stroke="#8A9A9F" stroke-dasharray="3 2"/><path d="M352 172q13 -8 26 0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/><path d="M398.0 190.0L398.0 131.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M398.0 124.0L401.9 131.0L394.1 131.0Z" fill="#1C2B30"/>
+<text x="365" y="250" font-size="13" fill="#1C2B30" font-weight="bold">容積 ÷ 時間</text>
+<rect x="20" y="272" width="400" height="70" rx="8" fill="#F1F3F5"/><text x="220" y="298" font-size="13" fill="#C92A2A" font-weight="bold">「絞り弁の開口度から流量」は誤り</text>
+<text x="220" y="322" font-size="13" fill="#1C2B30" font-weight="bold">体積式（石けん膜・湿式ガスメーター）は校正の基準</text>
+</svg>
