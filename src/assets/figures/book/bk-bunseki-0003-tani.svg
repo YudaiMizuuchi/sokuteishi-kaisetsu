@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 364" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="364" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ε の単位は、c × l の逆数になる</text>
+<text x="220" y="70" font-size="20" fill="#1C2B30" font-weight="bold">ε ＝ A ÷ （c × l）</text>
+<rect x="62" y="96" width="96" height="56" rx="6" fill="#fff" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="110" y="120" font-size="14" fill="#8A9A9F" font-weight="bold">A</text>
+<text x="110" y="138" font-size="14" fill="#8A9A9F" font-weight="bold">単位なし</text>
+<rect x="172" y="96" width="96" height="56" rx="6" fill="#fff" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="120" font-size="14" fill="#2F6FD6" font-weight="bold">c</text>
+<text x="220" y="138" font-size="14" fill="#2F6FD6" font-weight="bold">mol/L</text>
+<rect x="282" y="96" width="96" height="56" rx="6" fill="#fff" stroke="#D9480F" stroke-width="1.5"/>
+<text x="330" y="120" font-size="14" fill="#D9480F" font-weight="bold">l</text>
+<text x="330" y="138" font-size="14" fill="#D9480F" font-weight="bold">cm</text>
+<text x="165" y="128" font-size="18" fill="#1C2B30" font-weight="bold">÷</text>
+<text x="275" y="128" font-size="18" fill="#1C2B30" font-weight="bold">×</text>
+<path d="M220.0 160.0L220.0 182.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 190.0L215.6 182.0L224.4 182.0Z" fill="#1C2B30"/>
+<rect x="60" y="194" width="320" height="50" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="224" font-size="18" fill="#174EA6" font-weight="bold">mol⁻¹·L·cm⁻¹</text>
+<text x="220" y="268" font-size="13" fill="#C92A2A" font-weight="bold">「mol·L⁻¹·cm」は逆数になっていないので誤り</text>
+<rect x="20" y="284" width="400" height="66" rx="8" fill="#F1F3F5"/><text x="220" y="310" font-size="13" fill="#1C2B30" font-weight="bold">ε は物質・波長・溶媒で変わる</text>
+<text x="220" y="332" font-size="13" fill="#1C2B30" font-weight="bold">濃度や光路長を変えても変わらない（変わるのは A）</text>
+</svg>
