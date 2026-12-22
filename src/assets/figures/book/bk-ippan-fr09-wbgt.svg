@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="360" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">WBGT は、4要素をまとめた暑さの点数</text>
+<rect x="20" y="44" width="92" height="34" rx="6" fill="#fff" stroke="#868E96" stroke-width="1.5"/>
+<text x="66" y="66" font-size="14" fill="#868E96" font-weight="bold">気温</text>
+<rect x="122" y="44" width="92" height="34" rx="6" fill="#fff" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="168" y="66" font-size="14" fill="#2F6FD6" font-weight="bold">湿度</text>
+<rect x="224" y="44" width="92" height="34" rx="6" fill="#fff" stroke="#15AABF" stroke-width="1.5"/>
+<text x="270" y="66" font-size="14" fill="#15AABF" font-weight="bold">気流</text>
+<rect x="326" y="44" width="92" height="34" rx="6" fill="#fff" stroke="#D9480F" stroke-width="1.5"/>
+<text x="372" y="66" font-size="14" fill="#D9480F" font-weight="bold">輻射熱</text>
+<text x="220" y="100" font-size="13" fill="#8A9A9F">（気圧は含まれない）</text>
+<text x="20" y="124" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">屋内（日射なし）</text>
+<rect x="20" y="132" width="280.0" height="34" fill="#2F6FD6" fill-opacity=".85"/><text x="160" y="154" font-size="13" fill="#fff" font-weight="bold">自然湿球 0.7</text>
+<rect x="300.0" y="132" width="120.0" height="34" fill="#D9480F" fill-opacity=".85"/><text x="360" y="154" font-size="13" fill="#fff" font-weight="bold">黒球 0.3</text>
+<text x="20" y="196" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">屋外で日射あり</text>
+<rect x="20" y="204" width="280.0" height="34" fill="#2F6FD6" fill-opacity=".85"/><text x="160" y="226" font-size="13" fill="#fff" font-weight="bold">自然湿球 0.7</text>
+<rect x="300.0" y="204" width="80.0" height="34" fill="#D9480F" fill-opacity=".85"/><text x="340" y="226" font-size="13" fill="#fff" font-weight="bold">黒球 0.2</text>
+<rect x="380.0" y="204" width="40.0" height="34" fill="#868E96" fill-opacity=".85"/><text x="400" y="226" font-size="13" fill="#fff" font-weight="bold">乾球</text>
+<text x="220" y="264" font-size="13" fill="#174EA6" font-weight="bold">湿球（湿度・気流）の比重が最も大きい＝汗の蒸発</text>
+<rect x="20" y="280" width="400" height="66" rx="8" fill="#F1F3F5"/><text x="220" y="306" font-size="13" fill="#1C2B30" font-weight="bold">順化者は基準値が高い、作業が激しいほど基準値が低い</text>
+<text x="220" y="328" font-size="13" fill="#1C2B30">例：中程度の作業で、順化者 28 ℃、非順化者 26 ℃</text>
+</svg>
