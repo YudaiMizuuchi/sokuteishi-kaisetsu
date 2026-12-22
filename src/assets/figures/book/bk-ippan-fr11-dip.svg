@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 346" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="346" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">騒音性難聴は 4,000 Hz から落ちる（模式図）</text>
+<rect x="180.0" y="60" width="110.0" height="190" fill="#EBFBEE"/><text x="235" y="240" font-size="13" fill="#2B8A3E" font-weight="bold">会話の音域</text>
+<path d="M70 60H400M70 60V250" stroke="#1C2B30" stroke-width="1.5"/><path d="M70.0 60v-6" stroke="#1C2B30"/><text x="70" y="48" font-size="13" fill="#8A9A9F">125</text>
+<path d="M125.0 60v-6" stroke="#1C2B30"/><text x="125" y="48" font-size="13" fill="#8A9A9F">250</text>
+<path d="M180.0 60v-6" stroke="#1C2B30"/><text x="180" y="48" font-size="13" fill="#8A9A9F">500</text>
+<path d="M235.0 60v-6" stroke="#1C2B30"/><text x="235" y="48" font-size="13" fill="#8A9A9F">1k</text>
+<path d="M290.0 60v-6" stroke="#1C2B30"/><text x="290" y="48" font-size="13" fill="#8A9A9F">2k</text>
+<path d="M345.0 60v-6" stroke="#1C2B30"/><text x="345" y="48" font-size="13" fill="#8A9A9F">4k</text>
+<path d="M400.0 60v-6" stroke="#1C2B30"/><text x="400" y="48" font-size="13" fill="#8A9A9F">8k</text>
+<text x="62" y="65" font-size="13" fill="#8A9A9F" text-anchor="end">0</text>
+<text x="62" y="112.5" font-size="13" fill="#8A9A9F" text-anchor="end">20</text>
+<text x="62" y="160" font-size="13" fill="#8A9A9F" text-anchor="end">40</text>
+<text x="62" y="207.5" font-size="13" fill="#8A9A9F" text-anchor="end">60</text>
+<text x="62" y="255" font-size="13" fill="#8A9A9F" text-anchor="end">80</text>
+<text x="62" y="270" font-size="13" fill="#8A9A9F" text-anchor="end">dB</text>
+<text x="400" y="270" font-size="13" fill="#8A9A9F" text-anchor="end">聴力レベル（下ほど悪い）</text>
+<polyline points="70.0,71.9 125.0,71.9 180.0,71.9 235.0,79.0 290.0,88.5 345.0,155.0 400.0,102.8" fill="none" stroke="#D9480F" stroke-width="2.5"/><circle cx="70.0" cy="71.9" r="4" fill="#D9480F"/><circle cx="125.0" cy="71.9" r="4" fill="#D9480F"/><circle cx="180.0" cy="71.9" r="4" fill="#D9480F"/><circle cx="235.0" cy="79.0" r="4" fill="#D9480F"/><circle cx="290.0" cy="88.5" r="4" fill="#D9480F"/><circle cx="345.0" cy="155.0" r="4" fill="#D9480F"/><circle cx="400.0" cy="102.8" r="4" fill="#D9480F"/><polyline points="70.0,79.0 125.0,83.8 180.0,102.8 235.0,126.5 290.0,155.0 345.0,202.5 400.0,166.9" fill="none" stroke="#C92A2A" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="70.0" cy="79.0" r="4" fill="#C92A2A"/><circle cx="125.0" cy="83.8" r="4" fill="#C92A2A"/><circle cx="180.0" cy="102.8" r="4" fill="#C92A2A"/><circle cx="235.0" cy="126.5" r="4" fill="#C92A2A"/><circle cx="290.0" cy="155.0" r="4" fill="#C92A2A"/><circle cx="345.0" cy="202.5" r="4" fill="#C92A2A"/><circle cx="400.0" cy="166.9" r="4" fill="#C92A2A"/><text x="345" y="177" font-size="14" fill="#D9480F" font-weight="bold">c⁵ dip</text>
+<text x="225" y="148.5" font-size="13" fill="#C92A2A" font-weight="bold" text-anchor="end">進むと会話の音域へ</text>
+<rect x="20" y="288" width="400" height="44" rx="8" fill="#FFF4E6"/><text x="220" y="316" font-size="13" fill="#D9480F" font-weight="bold">会話に困らないので、本人は気づきにくい</text>
+</svg>

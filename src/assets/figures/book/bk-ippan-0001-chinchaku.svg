@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 394" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="394" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">粒子の大きさで、どこまで入るかが決まる（目安）</text>
+<path d="M60 70Q40 60 50 90L70 110" stroke="#1C2B30" stroke-width="2.5" fill="none"/><path d="M78 60C60 60 52 90 70 100H95V150" stroke="#1C2B30" stroke-width="2.5" fill="none"/><path d="M95 150V200M115 100V200" stroke="#1C2B30" stroke-width="2.5" fill="none"/><path d="M95 200L60 250M115 200L150 250M105 210L105 250" stroke="#1C2B30" stroke-width="2.5" fill="none"/><circle cx="52" cy="268" r="10" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/><circle cx="68" cy="262" r="10" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/><circle cx="105" cy="268" r="10" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/><circle cx="140" cy="262" r="10" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/><circle cx="158" cy="268" r="10" fill="#FFE3E3" stroke="#C92A2A" stroke-width="1.5"/><path d="M130 80H196" stroke="#8A9A9F" stroke-dasharray="3 3"/><text x="204" y="76" font-size="14" fill="#D9480F" font-weight="bold" text-anchor="start">鼻・上気道</text>
+<text x="204" y="96" font-size="13" fill="#1C2B30" text-anchor="start">10 µm をこえる粒子</text>
+<path d="M130 170H196" stroke="#8A9A9F" stroke-dasharray="3 3"/><text x="204" y="166" font-size="14" fill="#E67700" font-weight="bold" text-anchor="start">気管・気管支</text>
+<text x="204" y="186" font-size="13" fill="#1C2B30" text-anchor="start">それより少し小さい粒子</text>
+<path d="M172 258H196" stroke="#8A9A9F" stroke-dasharray="3 3"/><text x="204" y="254" font-size="14" fill="#C92A2A" font-weight="bold" text-anchor="start">肺胞</text>
+<text x="204" y="274" font-size="13" fill="#1C2B30" text-anchor="start">およそ 5 µm 以下が届く</text>
+<text x="204" y="292" font-size="13" fill="#C92A2A" font-weight="bold" text-anchor="start">1〜2 µm が沈着しやすい</text>
+<rect x="20" y="310" width="400" height="70" rx="8" fill="#F1F3F5"/><text x="220" y="336" font-size="13" fill="#1C2B30" font-weight="bold">沈降速度 ∝ 粒子の密度 × 粒径²（ストークス）</text>
+<text x="220" y="360" font-size="13" fill="#174EA6" font-weight="bold">小さい粒子ほどゆっくり落ち、深く吸い込まれる</text>
+</svg>
