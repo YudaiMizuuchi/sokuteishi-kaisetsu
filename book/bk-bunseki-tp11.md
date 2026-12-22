@@ -37,6 +37,8 @@ SIの**基本単位**は、長さ **m**、質量 **kg**、時間 **s**、電流 
 
 「m kg s⁻²」は**力**です。圧力にするには、面積（m²）で割るので、**m⁻¹** が付きます。エネルギーは、力に長さ（m）を掛けるので、**m²**（m³ ではない）です。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-tp11-kumitate.svg" width="440" height="380" loading="lazy" decoding="async" alt="SI の基本単位7つ（m、kg、s、A、K、mol、cd）。力 N は m kg s⁻²。面積 m² で割ると圧力 Pa（m⁻¹ kg s⁻²）、長さ m を掛けるとエネルギー J（m² kg s⁻²）。電荷 C ＝ s A、振動数 Hz ＝ s⁻¹。アボガドロ定数は mol⁻¹、気体定数は J K⁻¹ mol⁻¹。"><figcaption>図　基本単位から組み立てる</figcaption></figure>
+
 ### 濃度と定数
 
 - **質量濃度**＝質量／体積（mg·m⁻³ など）。

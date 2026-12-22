@@ -52,6 +52,8 @@ A ＝ ε × c × l を変形すると、**ε ＝ A ÷（c × l）**。吸光度 
 
 ε が大きいほど、同じ濃度でも吸光度が大きくなり（高感度）、④の定義のとおりです。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0003-tani.svg" width="440" height="364" loading="lazy" decoding="async" alt="ε ＝ A ÷（c × l）。A は単位なし、c は mol/L、l は cm なので、ε の単位は mol⁻¹·L·cm⁻¹。「mol·L⁻¹·cm」は逆数になっていないので誤り。ε は物質・波長・溶媒で変わり、濃度や光路長を変えても変わらない（変わるのは A）。"><figcaption>図　ε の単位は、c × l の逆数になる</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |

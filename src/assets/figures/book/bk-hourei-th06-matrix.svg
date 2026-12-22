@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 314" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="314" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">A測定とB測定の、悪いほうで決まる</text>
+<text x="264.5" y="54" font-size="13" fill="#1C2B30" font-weight="bold">B測定の値（最大値）</text>
+<rect x="110" y="68" width="99" height="30" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="159.5" y="88" font-size="13" fill="#1C2B30" font-weight="bold">B が E 未満</text>
+<rect x="213" y="68" width="99" height="30" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="262.5" y="88" font-size="13" fill="#1C2B30" font-weight="bold">E 以上 1.5E 以下</text>
+<rect x="316" y="68" width="99" height="30" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="365.5" y="88" font-size="13" fill="#1C2B30" font-weight="bold">1.5E を超える</text>
+<rect x="20" y="104" width="86" height="48" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="63" y="133" font-size="13" fill="#1C2B30" font-weight="bold">A で第1</text>
+<rect x="110" y="104" width="99" height="48" rx="6" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="159.5" y="133" font-size="13" fill="#2B8A3E" font-weight="bold">第1管理区分</text>
+<rect x="213" y="104" width="99" height="48" rx="6" fill="#FFF9DB" stroke="#F08C00" stroke-width="1.5"/>
+<text x="262.5" y="133" font-size="13" fill="#F08C00" font-weight="bold">第2管理区分</text>
+<rect x="316" y="104" width="99" height="48" rx="6" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="365.5" y="133" font-size="13" fill="#C92A2A" font-weight="bold">第3管理区分</text>
+<rect x="20" y="156" width="86" height="48" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="63" y="185" font-size="13" fill="#1C2B30" font-weight="bold">A で第2</text>
+<rect x="110" y="156" width="99" height="48" rx="6" fill="#FFF9DB" stroke="#F08C00" stroke-width="1.5"/>
+<text x="159.5" y="185" font-size="13" fill="#F08C00" font-weight="bold">第2管理区分</text>
+<rect x="213" y="156" width="99" height="48" rx="6" fill="#FFF9DB" stroke="#F08C00" stroke-width="1.5"/>
+<text x="262.5" y="185" font-size="13" fill="#F08C00" font-weight="bold">第2管理区分</text>
+<rect x="316" y="156" width="99" height="48" rx="6" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="365.5" y="185" font-size="13" fill="#C92A2A" font-weight="bold">第3管理区分</text>
+<rect x="20" y="208" width="86" height="48" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="63" y="237" font-size="13" fill="#1C2B30" font-weight="bold">A で第3</text>
+<rect x="110" y="208" width="99" height="48" rx="6" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="159.5" y="237" font-size="13" fill="#C92A2A" font-weight="bold">第3管理区分</text>
+<rect x="213" y="208" width="99" height="48" rx="6" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="262.5" y="237" font-size="13" fill="#C92A2A" font-weight="bold">第3管理区分</text>
+<rect x="316" y="208" width="99" height="48" rx="6" fill="#FFF5F5" stroke="#C92A2A" stroke-width="1.5"/>
+<text x="365.5" y="237" font-size="13" fill="#C92A2A" font-weight="bold">第3管理区分</text>
+<text x="220" y="278" font-size="13" fill="#8A9A9F">E＝管理濃度。ちょうど E と等しいときは第1にならない</text>
+<text x="220" y="298" font-size="13" fill="#8A9A9F">C測定は A測定、D測定は B測定と同じ表で区分</text>
+</svg>
