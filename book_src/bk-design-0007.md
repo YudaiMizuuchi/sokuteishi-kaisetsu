@@ -61,9 +61,13 @@
 
 **質量**で比べるか、**個数**で比べるかで、向きが逆になります。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0007-ryuukei.svg" width="440" height="462" loading="lazy" decoding="async" alt="模式図。質量濃度が同じとき、0.3 µm の小さな粒子はたくさんあり散乱光が強く、5 µm の大きな粒子は1個だけで散乱光が弱い。個数濃度が同じとき、0.3 µm は弱く、5 µm は強い。1個あたりは大きい粒子が強いが、質量が同じなら数が少ない。"><figcaption>図　散乱光の強さ：質量で比べるか、個数で比べるか（模式図）</figcaption></figure>
+
 ### ③ 測定時間と積算値
 
 この計器は、一定の時間に検出した**散乱光のパルス数（カウント数）**を数えます。濃度が一定なら、**カウント数（積算値）は、測定時間に比例**して増えます。一方、**相対濃度**は、カウント数を**時間で割った値（cpm）**なので、**測定時間によらず一定**です。「相対濃度の値は、測定時間に比例する」は、誤りです。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0007-jikan.svg" width="440" height="358" loading="lazy" decoding="async" alt="左：吸引流量が小さくても大きくても、検出部の粒子の濃度は同じなので、散乱光は変わらない。右：濃度が一定のとき、カウント数（積算値）は時間に比例して増え、相対濃度（cpm）は一定。相対濃度＝カウント数÷時間。質量濃度 C ＝ 変換係数 K × 相対濃度 R。"><figcaption>図　相対濃度は、流量にも測定時間にもよらない</figcaption></figure>
 
 ## 3. 頻出の表
 
