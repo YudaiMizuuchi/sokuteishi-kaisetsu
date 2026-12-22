@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 332" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="332" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">ポンプ側の流量計は、指示値が大きく出る</text>
+<rect x="15" y="60" width="110" height="54" rx="6" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="70" y="92" font-size="14" fill="#1C2B30" font-weight="bold">ろ過材</text>
+<rect x="165" y="60" width="110" height="54" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="92" font-size="14" fill="#1C2B30" font-weight="bold">流量計</text>
+<rect x="315" y="60" width="110" height="54" rx="6" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="370" y="92" font-size="14" fill="#1C2B30" font-weight="bold">ポンプ</text>
+<path d="M126.0 87.0L156.0 87.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M164.0 87.0L156.0 91.4L156.0 82.6Z" fill="#1C2B30"/>
+<path d="M276.0 87.0L306.0 87.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M314.0 87.0L306.0 91.4L306.0 82.6Z" fill="#1C2B30"/>
+<text x="30" y="52" font-size="13" fill="#8A9A9F">空気</text>
+<text x="220" y="140" font-size="13" fill="#174EA6" font-weight="bold">中は大気圧より低い</text>
+<text x="220" y="160" font-size="13" fill="#174EA6" font-weight="bold">→ 空気が膨らみ、浮子が高く上がる</text>
+<rect x="20" y="180" width="400" height="88" rx="8" fill="#FFF4E6"/><text x="220" y="204" font-size="13" fill="#1C2B30" font-weight="bold">F₀ ＝ F_r × √{298/(273＋θ) × (101.3－p)/101.3}</text>
+<text x="220" y="228" font-size="13" fill="#1C2B30">例：20 L/min、25 ℃、圧力損失 10 kPa</text>
+<text x="220" y="250" font-size="13" fill="#D9480F" font-weight="bold">→ 真の流量 F₀ ≒ 19.0 L/min（指示値より小さい）</text>
+<text x="220" y="294" font-size="13" fill="#1C2B30" font-weight="bold">校正は、捕集装置を付けた使う状態で</text>
+<text x="220" y="316" font-size="13" fill="#8A9A9F">湿式ガスメーターは、ポンプの下流側（押し込み）</text>
+</svg>

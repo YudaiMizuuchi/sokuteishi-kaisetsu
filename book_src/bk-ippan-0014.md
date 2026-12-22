@@ -65,6 +65,8 @@ A(8)² × 8 ＝ a_hv² × T
 
 エネルギーは加速度の**2乗**なので、時間の項は、T/8 ではなく、その**平方根**になります（「a_hv × T/8」は誤り）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0014-energy.svg" width="440" height="396" loading="lazy" decoding="async" alt="縦軸が加速度の2乗、横軸が時間のグラフ。例：a_hv＝4 で2時間の長方形と、A(8)＝2 で8時間の長方形は、面積（エネルギー）が同じ。A(8) ＝ a_hv × √(T/8)。例：4 × √(2/8) ＝ 4 × 0.5 ＝ 2 m/s²。日振動ばく露限界値 5.0 m/s²、対策値 2.5 m/s²。"><figcaption>図　強さ×時間を、8時間あたりにならす（例）</figcaption></figure>
+
 - T ＝ 8時間 → √(8/8) ＝ 1 → A(8) ＝ a_hv。
 - T ＝ 2時間 → √(2/8) ＝ 0.5 → A(8) ＝ a_hv の半分。時間が4分の1になると、ばく露量は半分になる。
 

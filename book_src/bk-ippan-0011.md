@@ -56,9 +56,13 @@ L₂ ＝ L₁ − 20 log₁₀(r₂／r₁)
 
 なので、r₂／r₁ ＝ 2 のとき、20 log₁₀ 2 ≒ 20 × 0.30 ＝ **約 6 dB** 小さくなります。「音圧が 1/2 になる」のは正しくても、「音圧**レベル**が 1/2 になる」のではありません。レベルは、対数なので、半分にはならず、6 dB ずつ下がります（③）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0011-kyori.svg" width="440" height="364" loading="lazy" decoding="async" alt="点音源から 1 m で 90 dB、2 m で 84 dB、4 m で 78 dB の例。距離が2倍になると、強さは 1/4、音圧は 1/2 になり、音圧レベルは 20 log₁₀2 ≒ 6 dB 下がる。レベルが半分になるのではない。"><figcaption>図　距離が2倍になるごとに、約 6 dB 下がる（例）</figcaption></figure>
+
 ### 音の合成
 
 同じ大きさの音が2つ重なると、音の**エネルギー（強さ）**が2倍になります。レベルでは、10 log₁₀ 2 ≒ **3 dB** の増加です。dB の値どうしを、そのまま足し算してはいけません（60 dB ＋ 60 dB ≠ 120 dB。63 dB）（④）。強さが10倍なら、**＋10 dB** です。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0011-gousei.svg" width="440" height="350" loading="lazy" decoding="async" alt="同じ大きさの音が2つ重なると強さは2倍で、60 dB ＋ 60 dB は 63 dB（＋3 dB）。強さが10倍なら 60 dB は 70 dB（＋10 dB）。0 dB は無音ではなく基準の音圧（20 µPa）で、基準より小さければマイナスの dB。"><figcaption>図　デシベルは、そのまま足し算しない</figcaption></figure>
 
 ## 3. 頻出の表
 

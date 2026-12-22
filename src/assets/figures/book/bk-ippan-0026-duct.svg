@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 368" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="368" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">細いダクトは、圧力損失が急に増える（模式図）</text>
+<text x="70" y="68" font-size="13" fill="#1C2B30" font-weight="bold">断面積 1</text>
+<path d="M120 38.0H400M120 98.0H400" stroke="#1C2B30" stroke-width="3"/><path d="M150.0 68.0L172.0 68.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M180.0 68.0L172.0 72.4L172.0 63.6Z" fill="#2F6FD6"/>
+<path d="M220.0 68.0L242.0 68.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M250.0 68.0L242.0 72.4L242.0 63.6Z" fill="#2F6FD6"/>
+<path d="M290.0 68.0L312.0 68.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M320.0 68.0L312.0 72.4L312.0 63.6Z" fill="#2F6FD6"/>
+<text x="70" y="88" font-size="13" fill="#174EA6" font-weight="bold">風速 1</text>
+<text x="260" y="120" font-size="13" fill="#1C2B30" font-weight="bold">圧力損失 1</text>
+<text x="70" y="168" font-size="13" fill="#1C2B30" font-weight="bold">断面積 1/2</text>
+<path d="M120 153.0H400M120 183.0H400" stroke="#1C2B30" stroke-width="3"/><path d="M150.0 168.0L178.0 168.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M186.0 168.0L178.0 172.4L178.0 163.6Z" fill="#2F6FD6"/>
+<path d="M194.0 168.0L222.0 168.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M230.0 168.0L222.0 172.4L222.0 163.6Z" fill="#2F6FD6"/>
+<path d="M238.0 168.0L266.0 168.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M274.0 168.0L266.0 172.4L266.0 163.6Z" fill="#2F6FD6"/>
+<path d="M282.0 168.0L310.0 168.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M318.0 168.0L310.0 172.4L310.0 163.6Z" fill="#2F6FD6"/>
+<path d="M326.0 168.0L354.0 168.0" stroke="#2F6FD6" stroke-width="2.5" fill="none"/>
+<path d="M362.0 168.0L354.0 172.4L354.0 163.6Z" fill="#2F6FD6"/>
+<text x="70" y="188" font-size="13" fill="#174EA6" font-weight="bold">風速 2倍</text>
+<text x="260" y="205" font-size="13" fill="#D9480F" font-weight="bold">圧力損失 約4倍</text>
+<text x="220" y="252" font-size="13" fill="#1C2B30">風量＝断面積×風速（同じ風量のとき）</text>
+<rect x="20" y="266" width="400" height="88" rx="8" fill="#F1F3F5"/><text x="220" y="290" font-size="13" fill="#1C2B30" font-weight="bold">圧力損失は、長さに比例、直径に反比例、風速の2乗に比例</text>
+<text x="220" y="312" font-size="13" fill="#8A9A9F">太すぎると搬送速度が足りず、粉じんが沈む</text>
+<text x="220" y="334" font-size="13" fill="#8A9A9F">円形は周が短いので、角形より圧力損失が小さい</text>
+</svg>

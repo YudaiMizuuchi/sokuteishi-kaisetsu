@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 422" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="422" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">流量を上げたとき、ガスと粒子で向きが逆</text>
+<path d="M70 60V230H390" stroke="#1C2B30" stroke-width="1.5" fill="none"/><text x="390" y="252" font-size="13" fill="#1C2B30" text-anchor="end">流量 →</text>
+<text x="62" y="70" font-size="13" fill="#1C2B30" text-anchor="end">捕集率</text>
+<text x="62" y="88" font-size="13" fill="#1C2B30" text-anchor="end">↑</text>
+<path d="M80 200Q220 150 380 80" stroke="#2B8A3E" stroke-width="3" fill="none"/><path d="M80 80Q220 110 380 200" stroke="#D9480F" stroke-width="3" fill="none"/><text x="378" y="70" font-size="13" fill="#2B8A3E" font-weight="bold" text-anchor="end">粒子（慣性衝突）</text>
+<text x="84" y="68" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">ガス（溶解・反応）</text>
+<text x="220" y="280" font-size="13" fill="#8A9A9F">模式図</text>
+<rect x="40" y="296" width="360" height="28" fill="#F1F3F5"/><text x="220" y="315" font-size="13" fill="#1C2B30" font-weight="bold">ガスの液体捕集で、捕集率は</text>
+<rect x="40" y="324" width="360" height="28" fill="#fff" stroke="#E3E3E3"/><text x="120" y="343" font-size="13" fill="#1C2B30" font-weight="bold">気泡</text>
+<text x="230" y="343" font-size="13" fill="#1C2B30">小さいほど</text>
+<text x="330" y="343" font-size="13" fill="#174EA6" font-weight="bold">高い</text>
+<rect x="40" y="352" width="360" height="28" fill="#fff" stroke="#E3E3E3"/><text x="120" y="371" font-size="13" fill="#1C2B30" font-weight="bold">流量</text>
+<text x="230" y="371" font-size="13" fill="#1C2B30">大きいほど</text>
+<text x="330" y="371" font-size="13" fill="#D9480F" font-weight="bold">低い</text>
+<rect x="40" y="380" width="360" height="28" fill="#fff" stroke="#E3E3E3"/><text x="120" y="399" font-size="13" fill="#1C2B30" font-weight="bold">捕集液の温度</text>
+<text x="230" y="399" font-size="13" fill="#1C2B30">低いほど</text>
+<text x="330" y="399" font-size="13" fill="#174EA6" font-weight="bold">高い</text>
+</svg>

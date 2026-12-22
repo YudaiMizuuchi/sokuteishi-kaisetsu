@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="300" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">A測定：作業が定常のときに、1時間以上かけて</text>
+<rect x="40" y="96" width="45" height="48" fill="#F1F3F5"/><text x="70.5" y="172" font-size="13" fill="#8A9A9F" font-weight="bold">始めた直後</text>
+<rect x="368.5" y="96" width="31.5" height="48" fill="#F1F3F5"/><text x="370.25" y="172" font-size="13" fill="#8A9A9F" font-weight="bold">後片付け</text>
+<path d="M40 120H400" stroke="#1C2B30" stroke-width="2"/><path d="M40 120v8" stroke="#1C2B30"/><text x="40" y="148" font-size="13" fill="#8A9A9F">0時間</text>
+<path d="M130 120v8" stroke="#1C2B30"/><text x="130" y="148" font-size="13" fill="#8A9A9F">2時間</text>
+<path d="M220 120v8" stroke="#1C2B30"/><text x="220" y="148" font-size="13" fill="#8A9A9F">4時間</text>
+<path d="M310 120v8" stroke="#1C2B30"/><text x="310" y="148" font-size="13" fill="#8A9A9F">6時間</text>
+<path d="M400 120v8" stroke="#1C2B30"/><text x="400" y="148" font-size="13" fill="#8A9A9F">8時間</text>
+<circle cx="112.0" cy="120" r="7" fill="#D9480F"/><circle cx="125.5" cy="120" r="7" fill="#D9480F"/><circle cx="139.0" cy="120" r="7" fill="#D9480F"/><circle cx="152.5" cy="120" r="7" fill="#D9480F"/><circle cx="166.0" cy="120" r="7" fill="#D9480F"/><path d="M112.0 80H166.0" stroke="#D9480F" stroke-width="2"/><path d="M112.0 74v12M166.0 74v12" stroke="#D9480F" stroke-width="2"/><text x="139" y="68" font-size="13" fill="#D9480F" font-weight="bold">開始から終了まで1時間以上</text>
+<text x="188.5" y="172" font-size="13" fill="#D9480F" font-weight="bold">5以上の測定点を順に</text>
+<text x="220" y="200" font-size="13" fill="#8A9A9F">作業時間（例）</text>
+<rect x="20" y="216" width="400" height="70" rx="8" fill="#F1F3F5"/><text x="220" y="242" font-size="13" fill="#1C2B30" font-weight="bold">日内変動を取り込むため</text>
+<text x="220" y="266" font-size="13" fill="#1C2B30" font-weight="bold">検知管など短い測定も、間隔を空けて1時間以上</text>
+</svg>

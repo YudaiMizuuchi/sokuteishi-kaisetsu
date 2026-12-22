@@ -48,9 +48,13 @@
 
 なお、一酸化炭素は、無色・無臭・無刺激の気体で、吸入しても気づきにくい、という点は正しい記述です。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0008-hb.svg" width="440" height="324" loading="lazy" decoding="async" alt="左：ふだんは、ヘモグロビンの結合する場所に酸素が結合し、組織へ運ばれる。右：一酸化炭素を吸うと、酸素よりはるかに結合しやすい一酸化炭素が場所をふさぎ、酸素を運べず、組織が酸素欠乏になる。ヘモグロビンが作られなくなるのではない。合成を妨げて貧血を起こすのは鉛。"><figcaption>図　一酸化炭素が、酸素の結合する場所をふさぐ</figcaption></figure>
+
 ### ② 高所と酸素の分圧
 
 空気の成分の割合は、標高によらず、酸素が約21％で一定です。高所では、**気圧が下がる**ので、酸素の**分圧**（圧力のうち、酸素が受け持つ分）も下がり、吸い込める酸素が減ります。だから、高所で酸素欠乏になりやすいのです。「割合が低くなるため」は誤りです。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0008-kouchi.svg" width="440" height="356" loading="lazy" decoding="async" alt="平地と高所の空気を柱で表した模式図。柱の高さ（気圧）は高所のほうが低いが、どちらも酸素は 21％。高所では酸素の分圧が下がり、吸い込める酸素が減る。"><figcaption>図　高所：割合は同じ、分圧が下がる（模式図）</figcaption></figure>
 
 ## 3. 頻出の表
 
