@@ -62,6 +62,8 @@
 - 密度 4 g/cm³、直径 1 µm なら、空気力学相当径は √4 × 1 ＝ **2 µm**。
 - 密度 2 g/cm³、直径 1 µm なら、√2 × 1 ≒ **1.4 µm**（「2 µm」は誤り）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-funjin-tp05-soutou.svg" width="440" height="266" loading="lazy" decoding="async" alt="直径1 µm の球形粒子の例。密度1 g/cm³ なら空気力学相当径は1 µm、2 g/cm³ なら√2で約1.4 µm、4 g/cm³ なら√4で2 µm。相当径は、同じ速さで落ちる密度1 g/cm³ の球の直径。"><figcaption>図　空気力学相当径は、密度の平方根に比例（例）</figcaption></figure>
+
 ### 分粒装置：50％分粒粒径
 
 **分粒装置**は、粗大な粒子を除いて、吸入性粉じんだけを通します。**50％分粒粒径**は、粒子の半分が通過し、半分が除かれる粒径です。
