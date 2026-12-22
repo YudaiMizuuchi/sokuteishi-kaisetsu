@@ -63,6 +63,8 @@
 
 **ひっかけパターン**：「温度が**低い**ほど、破過時間が短い」（10回のうち3回）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0004-ondo.svg" width="440" height="264" loading="lazy" decoding="async" alt="温度が上がると、蒸気圧は高くなり（蒸発しやすい）、気体の溶解度は小さくなり（炭酸が抜ける）、吸着は進みにくくなる（破過が早い）。蒸気の重さは温度ではなく分子量で決まり、空気は約29。多くの有機溶剤はこれより大きく、下にたまる。"><figcaption>図　温度が上がると、どう変わるか</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |
