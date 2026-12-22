@@ -41,9 +41,13 @@ ppm は、空気 100 万の体積のうち、有害物質が占める体積の�
 
 になります。覚えやすい形は、「ppm → mg/m³ は、**分子量をかけて 24.47 で割る**」です。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0001-kansan.svg" width="440" height="384" loading="lazy" decoding="async" alt="1 ppm を mg/m³ にする道すじ。空気 1 m³ は 1 000 L。1 ppm なら有害物質は 10⁻³ L。24.47 L/mol で割ると 10⁻³÷24.47 mol。分子量 M を掛けると M÷24.47 mg。だから mg/m³ ＝ ppm × M ÷ 24.47、ppm ＝ mg/m³ × 24.47 ÷ M。22.4 L は 0 ℃ の値で、25 ℃ では使わない。"><figcaption>図　1 ppm を mg/m³ にする道すじ（25 ℃・1気圧）</figcaption></figure>
+
 ### 気体の密度は、分子量で決まる
 
 同じ温度・圧力なら、**1モルの体積は、どの気体でも同じ**です。つまり、同じ体積の気体の重さは、1モルの重さ（分子量）に比例します。空気は窒素（28）と酸素（32）が主なので、**平均の分子量は約29**。分子量がこれより大きい蒸気は空気より重く、**床の近くにたまりやすい**。小さい気体は、空気より軽くなります。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0001-bunshiryou.svg" width="440" height="368" loading="lazy" decoding="async" alt="分子量の数直線。空気の約29を境に、フッ化水素 20、シアン化水素 27 は空気より軽く、エチレンオキシド 44、塩化ビニル 62.5、トルエン 92 は重い。分子量÷29 が空気に対するおよその重さ。下に室内の図があり、有機溶剤の蒸気は床の近くにたまる。"><figcaption>図　分子量が 29（空気）より大きいと重い</figcaption></figure>
 
 ## 3. 頻出の表
 

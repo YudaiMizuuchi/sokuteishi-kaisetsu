@@ -52,9 +52,13 @@
 
 吸着は、物質が吸着剤の表面にくっつく現象で、温度が高いほど、物質は動きが激しく、表面から離れやすくなります。したがって、**温度が高いほど、吸着能力は低く**なります（「高くなる」は誤り）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0003-kyuchaku.svg" width="440" height="332" loading="lazy" decoding="async" alt="左：表面が無極性の活性炭に、トルエンは強く吸着し、極性のあるアセトンは弱くしか吸着しないので先に破過する。右：表面が極性（-OH）のシリカゲルでは、湿度が高いと水が吸着する場所を取り、メタノールが入る場所がなく、破過時間が短くなる。温度が高いほど、吸着能力は低い。"><figcaption>図　似たものどうしが引き合う</figcaption></figure>
+
 ### 破過と測定値
 
 **破過**とは、捕集層が吸着しきれず、物質が**捕集管を通り抜けてしまう**ことです。通り抜けた分は、測定されないので、測定値は、**真の値より小さく**なります。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-design-0003-haka.svg" width="440" height="324" loading="lazy" decoding="async" alt="活性炭の捕集管を2本並べた図。トルエンは管の途中までしか進まないが、アセトンは管の出口まで達して通り抜けている（破過）。通り抜けた分は測られないので、測定値は真の値より小さくなる。"><figcaption>図　破過：吸着しきれずに通り抜ける</figcaption></figure>
 
 ## 3. 頻出の表
 

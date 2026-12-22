@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 384" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="384" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">1 ppm を mg/m³ にする道すじ（25 ℃・1気圧）</text>
+<rect x="60" y="42" width="320" height="38" rx="6" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="220" y="66" font-size="14" fill="#1C2B30" font-weight="bold">空気 1 m³ ＝ 1 000 L</text>
+<path d="M220.0 80.0L220.0 90.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 98.0L215.6 90.0L224.4 90.0Z" fill="#1C2B30"/>
+<rect x="60" y="98" width="320" height="38" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="122" font-size="14" fill="#1C2B30" font-weight="bold">1 ppm なら、有害物質は 10⁻³ L</text>
+<path d="M220.0 136.0L220.0 146.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 154.0L215.6 146.0L224.4 146.0Z" fill="#1C2B30"/>
+<rect x="60" y="154" width="320" height="38" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="178" font-size="14" fill="#1C2B30" font-weight="bold">÷ 24.47 L/mol → 10⁻³ ÷ 24.47 mol</text>
+<path d="M220.0 192.0L220.0 202.0" stroke="#1C2B30" stroke-width="2" fill="none"/>
+<path d="M220.0 210.0L215.6 202.0L224.4 202.0Z" fill="#1C2B30"/>
+<rect x="60" y="210" width="320" height="38" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="220" y="234" font-size="14" fill="#1C2B30" font-weight="bold">× 分子量 M → M ÷ 24.47 mg</text>
+<rect x="20" y="270" width="400" height="70" rx="8" fill="#FFF4E6" stroke="#D9480F" stroke-width="1.5"/><text x="220" y="296" font-size="15" fill="#D9480F" font-weight="bold">mg/m³ ＝ ppm × M ÷ 24.47</text>
+<text x="220" y="322" font-size="15" fill="#D9480F" font-weight="bold">ppm ＝ mg/m³ × 24.47 ÷ M</text>
+<text x="220" y="368" font-size="13" fill="#C92A2A" font-weight="bold">22.4 L は 0 ℃ の値。25 ℃ では使わない</text>
+</svg>
