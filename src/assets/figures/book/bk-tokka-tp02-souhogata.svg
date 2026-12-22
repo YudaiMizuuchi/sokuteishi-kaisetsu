@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="250" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">相補型ろ過捕集：粒子と蒸気を2段で捕まえる</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5E6F74"/></marker></defs>
+<text x="42" y="72" font-size="11.5" fill="#1C2B30">空気</text>
+<circle cx="24" cy="96" r="5" fill="#B8790A"/><circle cx="44" cy="112" r="5" fill="#B8790A"/><circle cx="30" cy="128" r="5" fill="#B8790A"/>
+<circle cx="56" cy="92" r="2.5" fill="#0F4C5A"/><circle cx="62" cy="122" r="2.5" fill="#0F4C5A"/><circle cx="18" cy="114" r="2.5" fill="#0F4C5A"/><circle cx="50" cy="134" r="2.5" fill="#0F4C5A"/>
+<line x1="72" y1="110" x2="104" y2="110" stroke="#5E6F74" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="62" width="120" height="96" rx="6" fill="#FBF1DC" stroke="#B8790A"/>
+<text x="170" y="82" font-size="12.5" fill="#1C2B30" font-weight="bold">1段目：ろ過捕集</text>
+<text x="170" y="100" font-size="11" fill="#1C2B30">ガラス繊維ろ紙</text>
+<circle cx="150" cy="124" r="5" fill="#B8790A"/><circle cx="170" cy="130" r="5" fill="#B8790A"/><circle cx="190" cy="122" r="5" fill="#B8790A"/>
+<text x="170" y="150" font-size="11" fill="#8A5A00" font-weight="bold">粒子が止まる</text>
+<line x1="234" y1="110" x2="262" y2="110" stroke="#5E6F74" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="242" cy="98" r="2.5" fill="#0F4C5A"/><circle cx="252" cy="122" r="2.5" fill="#0F4C5A"/>
+<rect x="268" y="62" width="120" height="96" rx="6" fill="#E3EEF0" stroke="#0F4C5A"/>
+<text x="328" y="82" font-size="12.5" fill="#1C2B30" font-weight="bold">2段目：固体捕集</text>
+<text x="328" y="100" font-size="11" fill="#1C2B30">活性炭フェルトなど</text>
+<circle cx="306" cy="124" r="2.5" fill="#0F4C5A"/><circle cx="320" cy="130" r="2.5" fill="#0F4C5A"/><circle cx="336" cy="122" r="2.5" fill="#0F4C5A"/><circle cx="350" cy="130" r="2.5" fill="#0F4C5A"/>
+<text x="328" y="150" font-size="11" fill="#0F4C5A" font-weight="bold">蒸気が吸着する</text>
+<line x1="392" y1="110" x2="420" y2="110" stroke="#5E6F74" stroke-width="2" marker-end="url(#a)"/>
+<text x="414" y="98" font-size="10.5" fill="#5E6F74">ポンプ</text>
+<circle cx="120" cy="186" r="5" fill="#B8790A"/><text x="150" y="190" font-size="11" fill="#1C2B30">粒子</text>
+<circle cx="200" cy="186" r="2.5" fill="#0F4C5A"/><text x="230" y="190" font-size="11" fill="#1C2B30">蒸気</text>
+<rect x="20" y="204" width="400" height="36" rx="6" fill="#EEF3F5" stroke="#9AA7AB"/>
+<text x="220" y="219" font-size="11.5" fill="#1C2B30">ろ紙の粒子から飛んだ蒸気も、2段目で捕まる。</text>
+<text x="220" y="234" font-size="11.5" fill="#1C2B30" font-weight="bold">2つの段の量を合計して、濃度を出す</text>
+</svg>
