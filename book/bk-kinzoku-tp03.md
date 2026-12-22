@@ -60,6 +60,8 @@
 
 だから、水銀の標準液（標準原液）は、**硬質ガラス容器**に入れ、**冷暗所**で保存します。「ポリエチレン容器で、安定に保存できる」「テフロン容器なら、保存可能」は誤りです（6回中2回）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-kinzoku-tp03-suigin.svg" width="440" height="300" loading="lazy" decoding="async" alt="3つの容器の模式図。ポリエチレンは水銀が壁に吸着し還元もされる。テフロンは吸着が硬質ガラスより大きい。硬質ガラスが保存に使う容器。"><figcaption>図　水銀の標準液は、硬質ガラス容器で冷暗所に（模式図）</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |
