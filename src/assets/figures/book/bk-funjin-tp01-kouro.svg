@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="340" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">光散乱方式：散乱光の強さを数える</text>
+<g transform="translate(0,26)"><rect x="20" y="70" width="74" height="40" rx="6" fill="#FFF9DB" stroke="#F08C00" stroke-width="1.5"/>
+<text x="57" y="95" font-size="13" fill="#1C2B30" font-weight="bold">光源</text>
+<path d="M94 90H300" stroke="#F08C00" stroke-width="5" opacity="0.6"/><ellipse cx="200" cy="90" rx="44" ry="30" fill="none" stroke="#8A9A9F" stroke-dasharray="4 3"/><circle cx="180" cy="80" r="3" fill="#D9480F"/><circle cx="208" cy="102" r="3" fill="#D9480F"/><circle cx="218" cy="76" r="3" fill="#D9480F"/><circle cx="194" cy="106" r="3" fill="#D9480F"/><circle cx="226" cy="94" r="3" fill="#D9480F"/><text x="200" y="140" font-size="13" fill="#D9480F">光を当てた空間の粒子</text>
+<path d="M212.0 80.0L291.8 43.7" stroke="#2F6FD6" stroke-width="1.8" fill="none"/>
+<path d="M300.0 40.0L293.9 48.2L289.8 39.2Z" fill="#2F6FD6"/>
+<rect x="310" y="26" width="110" height="30" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="365" y="46" font-size="13" fill="#174EA6" font-weight="bold">検出器</text>
+<text x="268" y="44" font-size="13" fill="#2F6FD6" font-weight="bold" text-anchor="end">散乱光</text>
+</g><text x="30" y="196" font-size="13" fill="#1C2B30" text-anchor="start">・散乱光の強さは、粉じんの濃度に比例（相対値）</text>
+<text x="30" y="218" font-size="13" fill="#1C2B30" text-anchor="start">・吸引流量・気温・湿度の影響は、ほとんどない</text>
+<text x="30" y="240" font-size="13" fill="#1C2B30" text-anchor="start">・光源（白色光・レーザー光）が違えば K も違う</text>
+<rect x="20" y="270" width="400" height="34" rx="6" fill="#FFF9DB" stroke="#FFF9DB" stroke-width="1.5"/>
+<text x="220" y="292" font-size="14" fill="#1C2B30" font-weight="bold">相対濃度 ＝ 計数値 − 清浄空気での計数値</text>
+<text x="220" y="326" font-size="13" fill="#8A9A9F">計数値は、きれいな空気でもゼロにならない</text>
+</svg>

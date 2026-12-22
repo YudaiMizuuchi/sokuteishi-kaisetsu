@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 292" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="292" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">円の縁にかかる繊維の数え方</text>
+<rect x="10" y="40" width="420" height="184" fill="none"/><path d="M15 130A90 90 0 0 1 135 130" fill="none" stroke="#8A9A9F" stroke-width="2"/><text x="75" y="60" font-size="13" fill="#8A9A9F">円の外</text>
+<text x="75" y="172" font-size="13" fill="#8A9A9F">円の中</text>
+<path d="M60 150L90 80" stroke="#D9480F" stroke-width="3"/><text x="75" y="202" font-size="13" fill="#1C2B30">片端が中</text>
+<text x="75" y="224" font-size="15" fill="#D9480F" font-weight="bold">1/2 本</text>
+<path d="M160 130A90 90 0 0 1 280 130" fill="none" stroke="#8A9A9F" stroke-width="2"/><text x="220" y="60" font-size="13" fill="#8A9A9F">円の外</text>
+<text x="220" y="172" font-size="13" fill="#8A9A9F">円の中</text>
+<path d="M175 92Q220 140 265 92" fill="none" stroke="#2F6FD6" stroke-width="3"/><text x="220" y="202" font-size="13" fill="#1C2B30">両端が外</text>
+<text x="220" y="224" font-size="15" fill="#2F6FD6" font-weight="bold">0 本</text>
+<path d="M305 130A90 90 0 0 1 425 130" fill="none" stroke="#8A9A9F" stroke-width="2"/><text x="365" y="60" font-size="13" fill="#8A9A9F">円の外</text>
+<text x="365" y="172" font-size="13" fill="#8A9A9F">円の中</text>
+<path d="M345 150L380 100" stroke="#2B8A3E" stroke-width="3"/><circle cx="384" cy="96" r="9" fill="#8A9A9F"/><text x="365" y="202" font-size="13" fill="#1C2B30">端が粒子で隠れる</text>
+<text x="365" y="224" font-size="15" fill="#2B8A3E" font-weight="bold">見えている長さで判断</text>
+<text x="220" y="258" font-size="13" fill="#1C2B30">数えすぎと数え落としが、平均して打ち消し合う</text>
+<text x="220" y="278" font-size="13" fill="#8A9A9F">大円なら200本以上か50視野まで。ブランク値を差し引く</text>
+</svg>
