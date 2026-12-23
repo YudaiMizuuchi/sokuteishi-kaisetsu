@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="330" fill="#fff"/>
+<text x="220" y="26" font-size="15" fill="#1C2B30" font-weight="bold">集まる量が、定量できる最小の量に届けばよい</text>
+<rect x="16" y="44" width="186" height="120" rx="8" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="109" y="68" font-size="14" fill="#174EA6" font-weight="bold">集まる量</text>
+<text x="109" y="92" font-size="13" fill="#1C2B30">管理濃度の1/10の空気を</text>
+<text x="109" y="110" font-size="13" fill="#1C2B30">Q L 吸う</text>
+<text x="109" y="140" font-size="14" fill="#1C2B30" font-weight="bold">0.1 × E × Q（µg）</text>
+<text x="220" y="112" font-size="26" fill="#1C2B30" font-weight="bold">≧</text>
+<rect x="238" y="44" width="186" height="120" rx="8" fill="#FDE3D3" stroke="#D9480F" stroke-width="1.5"/>
+<text x="331" y="68" font-size="14" fill="#D9480F" font-weight="bold">定量できる最小の量</text>
+<text x="331" y="92" font-size="13" fill="#1C2B30">定量下限濃度（µg/mL）</text>
+<text x="331" y="110" font-size="13" fill="#1C2B30">× 最終試料液の総量（mL）</text>
+<text x="331" y="140" font-size="14" fill="#1C2B30" font-weight="bold">下限 × 液量（µg）</text>
+<text x="220" y="192" font-size="14" fill="#1C2B30" font-weight="bold">Q ＝ 定量下限濃度 × 試料液量 ÷（0.1 × 管理濃度）</text>
+<rect x="16" y="206" width="408" height="62" rx="6" fill="#fff" stroke="#8A9A9F" stroke-dasharray="4 3"/>
+<text x="28" y="228" font-size="13" fill="#1C2B30" text-anchor="start">例：0.05 µg/mL × 10 mL ＝ 0.5 µg</text>
+<text x="28" y="252" font-size="13" fill="#1C2B30" text-anchor="start">　　0.1 × 1 mg/m³ × Q ≧ 0.5 → Q ＝ 5 L</text>
+<text x="220" y="292" font-size="13" fill="#1C2B30">E mg/m³ ＝ E µg/L（1 mg/m³ ＝ 1 µg/L）</text>
+<text x="220" y="314" font-size="13" fill="#1C2B30">流量と時間は、あとで「流量 × 時間 ≧ Q」になるよう決める</text>
+</svg>

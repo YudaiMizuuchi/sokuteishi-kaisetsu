@@ -42,6 +42,8 @@
 
 面間隔 d は、鉱物ごとに決まっているので、回折線が出る**角度（2θ）**から、鉱物がわかります。対陰極が **Cu** のときの回折角は、次のとおりです。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-funjin-0011-bragg.svg" width="440" height="336" loading="lazy" decoding="async" alt="2枚の格子面（間隔 d）にX線が角度θで入り、反射する図。下の面で反射したX線は、上の面より 2d sinθ だけ長い道のりを通る。2d sinθ＝nλ を満たす角度だけ強め合う。d は鉱物ごとに決まるので、回折角2θで鉱物がわかる。"><figcaption>図　ブラッグの条件：道のりの差 2d sinθ が波長の整数倍</figcaption></figure>
+
 | 鉱物 | 2θ |
 |---|---|
 | 石英 | **26.66°**（主回折線）、20.87°、50.18°（3強線は、この3本） |
