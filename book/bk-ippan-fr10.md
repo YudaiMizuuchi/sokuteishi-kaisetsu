@@ -64,6 +64,8 @@
 
 局所振動では、**8〜1,500 Hz** くらいの範囲の振動が、障害と関連するとされています。周波数が高いほど障害が起こりやすい、という関係はありません。「周波数が高いほど起こりやすい」「4,000 Hz 以上で発生しやすい」は誤りです（4,000 Hz は、この範囲の外です）。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-fr10-hz.svg" width="440" height="238" loading="lazy" decoding="async" alt="周波数の対数目盛に、局所振動障害と関連する8〜1,500 Hz の帯。4,000 Hz は範囲の外。周波数が高いほど起こりやすいわけではなく、強さは日振動ばく露量 A(8) で見る。"><figcaption>図　局所振動障害と関連する周波数の範囲</figcaption></figure>
+
 <figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-fr10-shougai.svg" width="440" height="308" loading="lazy" decoding="async" alt="局所振動障害の3種類。末梢循環障害は血管が縮んで指が白くなる（レイノー現象）、末梢神経障害は手指のしびれ、筋骨格系障害は関節痛など。寒冷と喫煙は血管を縮めて悪化させる。対数の周波数軸に、障害と関連する8〜1,500 Hz の帯を示し、4,000 Hz は範囲外。周波数が高いほど起こりやすい、ではない。"><figcaption>図　振動障害：しびれは神経、レイノーは血管</figcaption></figure>
 
 ### 健診：影響が現れやすい冬季に
