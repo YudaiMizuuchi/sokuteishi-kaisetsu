@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 308" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="308" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">標準ガスの濃度は、5つの手順で ppm にする</text>
+<rect x="20" y="44" width="140" height="36" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="90" y="67" font-size="13" fill="#174EA6" font-weight="bold">溶質の体積 µL</text>
+<text x="174" y="67" font-size="13" fill="#1C2B30" text-anchor="start">採取量 × 溶質の体積 ÷ 標準液の体積</text>
+<path d="M90.0 80.0L90.0 84.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M90.0 90.0L86.7 84.0L93.3 84.0Z" fill="#8A9A9F"/>
+<rect x="20" y="92" width="140" height="36" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="90" y="115" font-size="13" fill="#174EA6" font-weight="bold">質量 µg</text>
+<text x="174" y="115" font-size="13" fill="#1C2B30" text-anchor="start">× 密度（g/mL）</text>
+<path d="M90.0 128.0L90.0 132.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M90.0 138.0L86.7 132.0L93.3 132.0Z" fill="#8A9A9F"/>
+<rect x="20" y="140" width="140" height="36" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="90" y="163" font-size="13" fill="#174EA6" font-weight="bold">物質量 µmol</text>
+<text x="174" y="163" font-size="13" fill="#1C2B30" text-anchor="start">÷ モル質量（g/mol）</text>
+<path d="M90.0 176.0L90.0 180.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M90.0 186.0L86.7 180.0L93.3 180.0Z" fill="#8A9A9F"/>
+<rect x="20" y="188" width="140" height="36" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="90" y="211" font-size="13" fill="#174EA6" font-weight="bold">気体の体積 µL</text>
+<text x="174" y="211" font-size="13" fill="#1C2B30" text-anchor="start">× 24.47（25 ℃・1気圧）</text>
+<path d="M90.0 224.0L90.0 228.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M90.0 234.0L86.7 228.0L93.3 228.0Z" fill="#8A9A9F"/>
+<rect x="20" y="236" width="140" height="36" rx="6" fill="#FDE3D3" stroke="#D9480F" stroke-width="1.5"/>
+<text x="90" y="259" font-size="13" fill="#D9480F" font-weight="bold">ppm</text>
+<text x="174" y="259" font-size="13" fill="#1C2B30" text-anchor="start">÷ びんの容積（L）</text>
+<text x="220" y="294" font-size="13" fill="#8A9A9F">1 ppm ＝ 1 µL/L。容量で調製した標準液は、温度で濃度が変わる</text>
+</svg>

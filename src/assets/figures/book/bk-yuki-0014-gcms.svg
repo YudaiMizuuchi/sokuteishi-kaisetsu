@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="240" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">GC-MS：時間で分けて、さらに m/z で分ける</text>
+<rect x="20" y="46" width="92" height="80" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="66" y="73" font-size="13" fill="#1C2B30">GC</text>
+<text x="66" y="91" font-size="13" fill="#1C2B30">保持時間で</text>
+<text x="66" y="109" font-size="13" fill="#1C2B30">分ける</text>
+<path d="M112.0 86.0L118.0 86.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M124.0 86.0L118.0 89.3L118.0 82.7Z" fill="#1C2B30"/>
+<rect x="124" y="46" width="92" height="80" rx="6" fill="#FDE3D3" stroke="#D9480F" stroke-width="1.5"/>
+<text x="170" y="73" font-size="13" fill="#1C2B30">イオン化</text>
+<text x="170" y="91" font-size="13" fill="#1C2B30">高真空で</text>
+<text x="170" y="109" font-size="13" fill="#1C2B30">EI 法</text>
+<path d="M216.0 86.0L222.0 86.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M228.0 86.0L222.0 89.3L222.0 82.7Z" fill="#1C2B30"/>
+<rect x="228" y="46" width="92" height="80" rx="6" fill="#DCE8F8" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="274" y="73" font-size="13" fill="#1C2B30">質量分離</text>
+<text x="274" y="91" font-size="13" fill="#1C2B30">m/z の</text>
+<text x="274" y="109" font-size="13" fill="#1C2B30">違いで</text>
+<path d="M320.0 86.0L326.0 86.0" stroke="#1C2B30" stroke-width="1.5" fill="none"/>
+<path d="M332.0 86.0L326.0 89.3L326.0 82.7Z" fill="#1C2B30"/>
+<rect x="332" y="46" width="92" height="80" rx="6" fill="#E3E3E3" stroke="#8A9A9F" stroke-width="1.5"/>
+<text x="378" y="73" font-size="13" fill="#1C2B30">検出</text>
+<text x="378" y="91" font-size="13" fill="#1C2B30">マス</text>
+<text x="378" y="109" font-size="13" fill="#1C2B30">スペクトル</text>
+<text x="20" y="156" font-size="13" fill="#1C2B30" text-anchor="start">EI 法：熱電子をぶつける → 分子イオンが開裂しやすい</text>
+<text x="20" y="176" font-size="13" fill="#8A9A9F" text-anchor="start">（CI 法は穏やかで、壊れにくい）</text>
+<text x="20" y="204" font-size="13" fill="#1C2B30" text-anchor="start">同じ保持時間に重なった2成分も、m/z で区別できる</text>
+<text x="20" y="224" font-size="13" fill="#1C2B30" text-anchor="start">物質に特有のスペクトルを、標準物質とくらべて定性する</text>
+</svg>
