@@ -289,3 +289,17 @@
     similar: 吸光度・透過率・モル吸光係数を、図でくわしく（note）
     chapter: 吸光度を「フィルターの枚数」、モル吸光係数を「1 molの影の広さ」として、図でくわしく（note）
     keisan: 吸光度・透過率の計算の5つのパターンを、図でくわしく（note）
+- id: zukai-16-hood
+  series: 図でわかる 作業環境測定
+  title: 局所排気装置のフードは、なぜ離すと急に吸わなくなる？　10 cmで風速が半分になる例と「制御風速」
+  blurb: フードから20 cm の発散源を30 cm に離すと風速が半分になる計算例から、制御風速を測る場所、フランジや台で排風量が減る理由、ファンを替えずに直す順番、現場で見る5か所までを10枚の図で説明しています（局所排気装置を使う会社の担当者・受験生向け）。
+  url: "https://note.com/aoi_s_office/n/nef3c35eebecf"
+  question: [2016-02-ippan-17, 2017-02-ippan-16, 2018-02-ippan-16, 2018-08-ippan-16, 2019-02-ippan-16, 2019-08-ippan-16, 2020-08-ippan-16, 2021-08-ippan-16, 2022-02-ippan-16, 2022-08-ippan-16, 2023-02-ippan-16, 2023-08-ippan-17, 2024-08-ippan-17, 2025-02-ippan-17, 2026-08-ippan-17]
+  match: []
+  add: [2015-08-ippan-16, 2016-08-ippan-16, 2017-08-ippan-16, 2020-02-ippan-16, 2021-02-ippan-16, 2024-02-ippan-17, 2025-08-ippan-17, 2026-02-ippan-17]
+  exclude: []
+  chapters: [bk-ippan-fr15, bk-ippan-0026, bk-hourei-th12]
+  leads:
+    question: フードの分類・制御風速・フランジを、計算例と図でくわしく（note）
+    similar: フードと制御風速のしくみを、計算例と図でくわしく（note）
+    chapter: フードを離すと吸わなくなる理由と直し方を、計算例と図でくわしく（note）
