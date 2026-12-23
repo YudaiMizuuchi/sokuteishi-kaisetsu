@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 334" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="334" fill="#fff"/>
+<text x="220" y="26" font-size="15" fill="#1C2B30" font-weight="bold">圧力 × 体積 ÷ 絶対温度 ＝ 一定</text>
+<rect x="16" y="46" width="140" height="38" rx="6" fill="#DCE8F8"/><text x="86" y="71" font-size="14" fill="#174EA6" font-weight="bold">温度が一定</text>
+<path d="M162.0 65.0L181.0 65.0" stroke="#1C2B30" stroke-width="1.8" fill="none"/>
+<path d="M190.0 65.0L181.0 70.0L181.0 60.0Z" fill="#1C2B30"/>
+<text x="200" y="71" font-size="14" fill="#1C2B30" text-anchor="start">体積は、圧力に反比例</text>
+<rect x="16" y="94" width="140" height="38" rx="6" fill="#DCE8F8"/><text x="86" y="119" font-size="14" fill="#174EA6" font-weight="bold">圧力が一定</text>
+<path d="M162.0 113.0L181.0 113.0" stroke="#1C2B30" stroke-width="1.8" fill="none"/>
+<path d="M190.0 113.0L181.0 118.0L181.0 108.0Z" fill="#1C2B30"/>
+<text x="200" y="119" font-size="14" fill="#1C2B30" text-anchor="start">体積は、絶対温度に比例</text>
+<rect x="16" y="142" width="140" height="38" rx="6" fill="#DCE8F8"/><text x="86" y="167" font-size="14" fill="#174EA6" font-weight="bold">体積が一定</text>
+<path d="M162.0 161.0L181.0 161.0" stroke="#1C2B30" stroke-width="1.8" fill="none"/>
+<path d="M190.0 161.0L181.0 165.9L181.0 156.1Z" fill="#1C2B30"/>
+<text x="200" y="167" font-size="14" fill="#1C2B30" text-anchor="start">圧力は、絶対温度に比例</text>
+<rect x="16" y="196" width="408" height="96" rx="6" fill="#FDE3D3"/>
+<text x="220" y="220" font-size="14" fill="#D9480F" font-weight="bold">2つを同時に変えるときも、同じ式で</text>
+<text x="220" y="244" font-size="13" fill="#1C2B30">温度 2倍・体積 2倍 → 圧力 ＝ 2 ÷ 2 ＝ 1倍（変わらない）</text>
+<text x="220" y="268" font-size="13" fill="#1C2B30">温度 2倍・体積 1/2倍 → 圧力 ＝ 2 ÷ 1/2 ＝ 4倍</text>
+<text x="220" y="318" font-size="13" fill="#1C2B30">温度は絶対温度（K）で。20 ℃ → 40 ℃ は 2倍ではない</text>
+</svg>

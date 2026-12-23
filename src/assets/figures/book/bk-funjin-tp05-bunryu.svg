@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 304" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="304" fill="#fff"/>
+<text x="220" y="26" font-size="15" fill="#1C2B30" font-weight="bold">流量を増やすと、50％分粒粒径はどう動く？</text>
+<rect x="16" y="44" width="200" height="216" rx="8" fill="#DCE8F8"/>
+<text x="116" y="68" font-size="14" fill="#174EA6" font-weight="bold">多段平行板式</text>
+<text x="116" y="88" font-size="13" fill="#1C2B30">（重力で沈める）</text>
+<path d="M36 110H196" stroke="#1C2B30" stroke-width="2"/>
+<path d="M36 132H196" stroke="#1C2B30" stroke-width="2"/>
+<path d="M36 154H196" stroke="#1C2B30" stroke-width="2"/>
+<path d="M36 176H196" stroke="#1C2B30" stroke-width="2"/>
+<path d="M36.0 121.0L181.0 121.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M190.0 121.0L181.0 126.0L181.0 116.0Z" fill="#2F6FD6"/>
+<path d="M36.0 143.0L181.0 143.0" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<path d="M190.0 143.0L181.0 147.9L181.0 138.1Z" fill="#2F6FD6"/>
+<circle cx="100" cy="125" r="4" fill="#D9480F"/><path d="M100 125Q130 128 150 130" stroke="#D9480F" stroke-dasharray="3 2" fill="none"/>
+<text x="116" y="206" font-size="13" fill="#1C2B30">流量↑ → 通る時間が短い</text>
+<text x="116" y="226" font-size="13" fill="#1C2B30">→ 沈みきらない</text>
+<text x="116" y="250" font-size="14" fill="#D9480F" font-weight="bold">50％分粒粒径は 大きく</text>
+<rect x="224" y="44" width="200" height="216" rx="8" fill="#FDE3D3"/>
+<text x="324" y="68" font-size="14" fill="#D9480F" font-weight="bold">慣性衝突式</text>
+<text x="324" y="88" font-size="13" fill="#1C2B30">（勢いでぶつける）</text>
+<path d="M304 102V138M344 102V138" stroke="#1C2B30" stroke-width="2"/><rect x="284" y="160" width="80" height="8" fill="#1C2B30"/>
+<path d="M324.0 104.0L324.0 141.0" stroke="#2F6FD6" stroke-width="2.4" fill="none"/>
+<path d="M324.0 150.0L319.1 141.0L328.9 141.0Z" fill="#2F6FD6"/>
+<path d="M318 150Q300 156 284 150M330 150Q348 156 364 150" stroke="#2F6FD6" stroke-width="2" fill="none"/>
+<text x="324" y="206" font-size="13" fill="#1C2B30">流量↑ → ノズルの気流が速い</text>
+<text x="324" y="226" font-size="13" fill="#1C2B30">→ 小さな粒子もぶつかる</text>
+<text x="324" y="250" font-size="14" fill="#174EA6" font-weight="bold">50％分粒粒径は 小さく</text>
+<text x="220" y="288" font-size="13" fill="#1C2B30">吸入性粉じん：空気力学相当径 4 µm を 50％除く（100％ではない）</text>
+</svg>
