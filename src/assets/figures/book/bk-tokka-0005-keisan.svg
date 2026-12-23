@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 248" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="248" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">拡散セルの濃度は、3つの手順で ppm にする</text>
+<rect x="20" y="46" width="130" height="36" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="85" y="69" font-size="13" fill="#174EA6" font-weight="bold">拡散速度 m</text>
+<text x="164" y="69" font-size="13" fill="#1C2B30" text-anchor="start">減少量（秤量）÷ 時間　→ mg/min</text>
+<path d="M85.0 82.0L85.0 94.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M85.0 100.0L81.7 94.0L88.3 94.0Z" fill="#8A9A9F"/>
+<rect x="20" y="102" width="130" height="56" rx="6" fill="#E7F5FF" stroke="#2F6FD6" stroke-width="1.5"/>
+<text x="85" y="135" font-size="13" fill="#174EA6" font-weight="bold">質量濃度</text>
+<text x="164" y="124" font-size="13" fill="#1C2B30" text-anchor="start">m ÷ 希釈空気の流量 → mg/L</text>
+<text x="164" y="144" font-size="13" fill="#1C2B30" text-anchor="start">1 L＝10⁻³ m³ なので ×1000 → mg/m³</text>
+<path d="M85.0 158.0L85.0 170.0" stroke="#8A9A9F" stroke-width="1.5" fill="none"/>
+<path d="M85.0 176.0L81.7 170.0L88.3 170.0Z" fill="#8A9A9F"/>
+<rect x="20" y="178" width="130" height="36" rx="6" fill="#FDE3D3" stroke="#D9480F" stroke-width="1.5"/>
+<text x="85" y="201" font-size="13" fill="#D9480F" font-weight="bold">ppm</text>
+<text x="164" y="201" font-size="13" fill="#1C2B30" text-anchor="start">mg/m³ × 24.47 ÷ モル質量</text>
+<text x="220" y="234" font-size="13" fill="#8A9A9F">拡散速度は、セルの重さの減り方から秤量で求める</text>
+</svg>

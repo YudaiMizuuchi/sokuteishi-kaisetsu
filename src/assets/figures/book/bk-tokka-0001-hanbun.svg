@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="330" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">吸光度 0.3 で、透過光はほぼ半分</text>
+<path d="M70.0 62.0L73.3 69.7L76.6 77.0L79.9 83.9L83.2 90.6L86.5 97.0L89.8 103.0L93.1 108.8L96.4 114.4L99.7 119.7L103.0 124.7L106.3 129.6L109.6 134.2L112.9 138.6L116.2 142.8L119.5 146.8L122.8 150.6L126.1 154.3L129.4 157.8L132.7 161.1L136.0 164.3L139.3 167.4L142.6 170.3L145.9 173.1L149.2 175.7L152.5 178.2L155.8 180.7L159.1 183.0L162.4 185.2L165.7 187.3L169.0 189.3L172.3 191.2L175.6 193.1L178.9 194.8L182.2 196.5L185.5 198.1L188.8 199.6L192.1 201.1L195.4 202.5L198.7 203.8L202.0 205.1L205.3 206.3L208.6 207.4L211.9 208.5L215.2 209.6L218.5 210.6L221.8 211.6L225.1 212.5L228.4 213.4L231.7 214.2L235.0 215.0L238.3 215.8L241.6 216.5L244.9 217.2L248.2 217.9L251.5 218.5L254.8 219.1L258.1 219.7L261.4 220.2L264.7 220.8L268.0 221.3L271.3 221.8L274.6 222.2L277.9 222.7L281.2 223.1L284.5 223.5L287.8 223.9L291.1 224.2L294.4 224.6L297.7 224.9L301.0 225.2L304.3 225.5L307.6 225.8L310.9 226.1L314.2 226.4L317.5 226.6L320.8 226.9L324.1 227.1L327.4 227.3L330.7 227.5L334.0 227.7L337.3 227.9L340.6 228.1L343.9 228.3L347.2 228.4L350.5 228.6L353.8 228.8L357.1 228.9L360.4 229.0L363.7 229.2L367.0 229.3L370.3 229.4L373.6 229.5L376.9 229.7L380.2 229.8L383.5 229.9L386.8 230.0L390.1 230.0L393.4 230.1L396.7 230.2L400.0 230.3" fill="none" stroke="#2F6FD6" stroke-width="2.5"/><path d="M70 62V232H400" stroke="#1C2B30" stroke-width="1.5" fill="none"/><text x="62" y="237" font-size="13" fill="#8A9A9F" text-anchor="end">0％</text>
+<text x="62" y="152" font-size="13" fill="#8A9A9F" text-anchor="end">50％</text>
+<text x="62" y="67" font-size="13" fill="#8A9A9F" text-anchor="end">100％</text>
+<text x="70" y="252" font-size="13" fill="#8A9A9F">0</text>
+<text x="152.5" y="252" font-size="13" fill="#8A9A9F">0.5</text>
+<text x="235" y="252" font-size="13" fill="#8A9A9F">1</text>
+<text x="317.5" y="252" font-size="13" fill="#8A9A9F">1.5</text>
+<text x="400" y="252" font-size="13" fill="#8A9A9F">2</text>
+<text x="400" y="272" font-size="13" fill="#1C2B30" text-anchor="end">吸光度 A →</text>
+<text x="62" y="52" font-size="13" fill="#1C2B30" text-anchor="start">透過率</text>
+<circle cx="119.7" cy="147.0" r="5" fill="#D9480F"/><text x="129.665" y="135" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">A＝0.3 → 約50％</text>
+<circle cx="235.0" cy="215.0" r="5" fill="#D9480F"/><text x="245" y="203" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">A＝1 → 10％</text>
+<circle cx="400.0" cy="230.3" r="5" fill="#D9480F"/><text x="394" y="218.3" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">A＝2 → 1％</text>
+<path d="M119.7 147.0V232M70 147.0H119.7" stroke="#D9480F" stroke-dasharray="4 3"/><text x="220" y="296" font-size="13" fill="#1C2B30">A＝log₁₀(I₀/I)。log₁₀2＝0.301 なので、A＝0.3 は光が半分</text>
+<text x="220" y="316" font-size="13" fill="#C92A2A" font-weight="bold">「30％が吸収される」ではない</text>
+</svg>

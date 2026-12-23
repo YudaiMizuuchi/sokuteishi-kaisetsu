@@ -57,6 +57,8 @@
 2. 質量濃度 ＝ m ÷ 流量。m（mg/min）を流量（L/min）で割ると mg/L。1 L ＝ 10⁻³ m³ なので、**1000倍して mg/m³** にする
 3. ppm ＝ 質量濃度（mg/m³）× **24.47 ÷ モル質量**（25 ℃、1気圧）
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-tokka-0005-keisan.svg" width="440" height="248" loading="lazy" decoding="async" alt="流れ図。拡散速度 m は減少量（秤量）÷時間で mg/min。質量濃度は m÷希釈空気の流量で mg/L、1000倍して mg/m³。ppm は mg/m³×24.47÷モル質量（25 ℃・1気圧）。"><figcaption>図　拡散セルの濃度は、3つの手順で ppm にする</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |
