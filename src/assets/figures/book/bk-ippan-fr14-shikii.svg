@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="330" fill="#fff"/>
+<text x="220" y="26" font-size="15" fill="#1C2B30" font-weight="bold">しきい値があるか、ないか</text>
+<text x="120" y="54" font-size="14" fill="#D9480F" font-weight="bold">確定的影響</text>
+<path d="M30 74V196H206" stroke="#1C2B30" stroke-width="1.6" fill="none"/>
+<text x="200" y="216" font-size="13" fill="#1C2B30" text-anchor="end">線量 →</text>
+<text x="38" y="90" font-size="13" fill="#1C2B30" text-anchor="start">重篤度・発生</text>
+<path d="M30 196H100C130 196 140 90 200 86" stroke="#D9480F" stroke-width="2.6" fill="none"/>
+<path d="M100 196V140" stroke="#D9480F" stroke-dasharray="3 3"/>
+<text x="94" y="156" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">しきい値</text>
+<text x="330" y="54" font-size="14" fill="#2F6FD6" font-weight="bold">確率的影響</text>
+<path d="M240 74V196H416" stroke="#1C2B30" stroke-width="1.6" fill="none"/>
+<text x="410" y="216" font-size="13" fill="#1C2B30" text-anchor="end">線量 →</text>
+<text x="248" y="90" font-size="13" fill="#1C2B30" text-anchor="start">発生の確率</text>
+<path d="M240 196L410 90" stroke="#2F6FD6" stroke-width="2.6"/>
+<text x="406" y="156" font-size="13" fill="#2F6FD6" font-weight="bold" text-anchor="end">しきい値なし</text>
+<rect x="16" y="224" width="196" height="92" rx="6" fill="#FDE3D3"/>
+<text x="114" y="246" font-size="13" fill="#1C2B30">超えると現れ、</text>
+<text x="114" y="267" font-size="13" fill="#1C2B30">線量とともに重くなる</text>
+<text x="114" y="288" font-size="13" fill="#1C2B30" font-weight="bold">脱毛・皮膚炎（早期）</text>
+<text x="114" y="309" font-size="13" fill="#1C2B30" font-weight="bold">白内障（晩発）</text>
+<rect x="228" y="224" width="196" height="92" rx="6" fill="#DCE8F8"/>
+<text x="326" y="246" font-size="13" fill="#1C2B30">線量とともに確率が増す</text>
+<text x="326" y="267" font-size="13" fill="#1C2B30">（重さは線量によらない）</text>
+<text x="326" y="288" font-size="13" fill="#1C2B30" font-weight="bold">白血病・発がん（晩発）</text>
+<text x="326" y="309" font-size="13" fill="#1C2B30" font-weight="bold">遺伝的影響</text>
+</svg>
