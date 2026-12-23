@@ -45,6 +45,8 @@
 
 胎児は、放射線の影響を受けやすい。妊娠に気づく前の時期も守るため、妊娠の可能性がある女性は、5年・1年ではなく、**3か月間につき 5 mSv** という短い期間で区切ります。**妊娠と診断された**後は、出産までの間、**腹部表面に受ける等価線量を 2 mSv** 以下にします。妊娠する可能性がないと診断された女性は、男性と同じ限度です。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th17-josei.svg" width="440" height="248" loading="lazy" decoding="async" alt="5年間を3か月ずつ20に区切った帯。5年100 mSv を20で割ると、3か月で5 mSv。妊娠の可能性がある女性の限度は、3か月間につき5 mSv で、気づく前の時期も短い区切りで胎児を守る。"><figcaption>図　3か月 5 mSv は、5年 100 mSv を20に割った数</figcaption></figure>
+
 **なぜ、5 mSv か**　平成13年の改正の通達は、「3か月間につき 5 mSv」を、「5年間につき 100 mSv」を3か月に割り振った数字だ、と説明しています（5年は、3か月が20回。100 ÷ 20 ＝ 5）。妊娠に気づかない時期の胎児の被ばくを、低くおさえるためです。
 
 <figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th17-sen.svg" width="440" height="288" loading="lazy" decoding="async" alt="表：実効線量（全身）は5年 100 mSv・1年 50 mSv、眼の水晶体の等価線量も5年 100 mSv・1年 50 mSv、皮膚の等価線量は1年 500 mSv。妊娠の可能性がある女性は3か月ごとに 5 mSv。5年を3か月の20区切りにした帯で、100 mSv ÷ 20 ＝ 5 mSv。妊娠と診断された後は、腹部表面の等価線量 2 mSv（出産まで）。"><figcaption>図　線量の限度：「皮膚は 500、あとは 100 と 50」</figcaption></figure>
