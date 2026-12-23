@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 352" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="352" fill="#fff"/>
+<text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">検出下限は 3σ、定量下限は 10σ</text>
+<path d="M40 110H370" stroke="#1C2B30" stroke-width="1.5"/><path d="M40 106v8" stroke="#1C2B30"/><path d="M70 106v8" stroke="#1C2B30"/><path d="M100 106v8" stroke="#1C2B30"/><path d="M130 106v8" stroke="#1C2B30"/><path d="M160 106v8" stroke="#1C2B30"/><path d="M190 106v8" stroke="#1C2B30"/><path d="M220 106v8" stroke="#1C2B30"/><path d="M250 106v8" stroke="#1C2B30"/><path d="M280 106v8" stroke="#1C2B30"/><path d="M310 106v8" stroke="#1C2B30"/><path d="M340 106v8" stroke="#1C2B30"/><text x="40" y="132" font-size="13" fill="#8A9A9F">0</text>
+<text x="70" y="132" font-size="13" fill="#8A9A9F">σ</text>
+<rect x="40" y="70" width="30" height="30" fill="#E3E3E3"/><text x="55" y="62" font-size="13" fill="#8A9A9F">ばらつき</text>
+<path d="M130 60V110" stroke="#2F6FD6" stroke-width="2.5"/><text x="130" y="132" font-size="13" fill="#2F6FD6" font-weight="bold">3σ</text>
+<text x="136" y="74" font-size="13" fill="#2F6FD6" font-weight="bold" text-anchor="start">検出下限</text>
+<text x="136" y="92" font-size="13" fill="#2F6FD6" text-anchor="start">あるかないか</text>
+<path d="M340 60V110" stroke="#D9480F" stroke-width="2.5"/><text x="340" y="132" font-size="13" fill="#D9480F" font-weight="bold">10σ</text>
+<text x="334" y="74" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="end">定量下限</text>
+<text x="334" y="92" font-size="13" fill="#D9480F" text-anchor="end">数字で言える</text>
+<rect x="20" y="160" width="400" height="32" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="220" y="181" font-size="13" fill="#1C2B30">1. 管理濃度の1/10 の標準試料をつくる</text>
+<rect x="20" y="200" width="400" height="32" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="220" y="221" font-size="13" fill="#1C2B30">2. 5回以上くり返し分析する</text>
+<rect x="20" y="240" width="400" height="32" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="220" y="261" font-size="13" fill="#1C2B30">3. 平均値と標準偏差 σ を求める</text>
+<rect x="20" y="280" width="400" height="32" rx="6" fill="#F1F3F5" stroke="#F1F3F5" stroke-width="1.5"/>
+<text x="220" y="301" font-size="13" fill="#1C2B30">4. 3σ＝検出下限、10σ＝定量下限</text>
+<text x="220" y="338" font-size="13" fill="#1C2B30" font-weight="bold">目標：定量下限が、管理濃度の1/10 以下</text>
+</svg>

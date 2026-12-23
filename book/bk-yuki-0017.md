@@ -45,6 +45,8 @@
 
 （1 ppm ＝ 1 µL/L）
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-yuki-0017-keisan.svg" width="440" height="308" loading="lazy" decoding="async" alt="5つの手順の流れ。溶質の体積（µL）＝採取量×溶質の体積÷標準液の体積、質量（µg）は密度を掛ける、物質量（µmol）はモル質量で割る、気体の体積（µL）は24.47を掛ける（25 ℃・1気圧）、ppm はびんの容積（L）で割る。"><figcaption>図　標準ガスの濃度は、5つの手順で ppm にする</figcaption></figure>
+
 ## 3. 頻出の表
 
 | 項目 | 正しい記述 | ひっかけパターン（誤り） |
