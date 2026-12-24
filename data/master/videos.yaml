@@ -1,0 +1,15 @@
+# ショート動画（事務所の YouTube チャンネル）。ビルドで、次の場所に折りたたみの動画の枠を出す。
+#   questions：過去問の解説（サイトの問題ページ・一覧・演習の答え合わせ）。動画の中身が、その問の正誤に直接かかわる問だけにする
+#   chapters：参考書の章。after は、動画を置く節の見出しに含まれる語（その節の終わりに出す）
+#   poster：章の枠に出す静止画（src/assets/figures/video/。270×480）
+# 動画は、枠を開くまで読み込まない（YouTube には、開いたときに初めてつながる）。youtube が空のあいだ（投稿前）は、どこにも出さない。
+- id: short-01-hood
+  title: フードを 10 cm 離すと、風速はどうなる？
+  youtube: jVgtpH2m1z0
+  seconds: 57
+  poster: hood-10cm.webp
+  blurb: 離すと吸わなくなる理由、直す順番、制御風速を確かめる位置
+  questions: [2016-02-ippan-17, 2017-02-ippan-16, 2018-08-ippan-16, 2019-08-ippan-16, 2021-08-ippan-16, 2023-02-ippan-16, 2023-08-ippan-17, 2024-08-ippan-17, 2025-02-ippan-17, 2026-08-ippan-17]
+  chapters:
+    - { id: bk-ippan-fr15, after: フランジ }
+    - { id: bk-ippan-0026, after: フードとフランジ }

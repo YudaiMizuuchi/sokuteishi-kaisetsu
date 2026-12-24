@@ -136,3 +136,16 @@
 .note-article-l { font-size: .82rem; color: #4A6B62; font-weight: 700; }
 .note-article a { font-weight: 700; }
 .note-article-d { font-size: .88rem; color: #4A5A60; }
+
+/* ショート動画の枠（data/master/videos.yaml） */
+.video-box { margin: 14px 0; border: 1px solid #C9D8E8; border-left: 4px solid #17324D; background: #F4F8FC; border-radius: 4px; }
+.video-box summary { cursor: pointer; padding: 10px 14px; list-style: none; display: flex; gap: 14px; align-items: center; }
+.video-box summary::-webkit-details-marker { display: none; }
+.video-box summary img { width: 84px; height: auto; border-radius: 6px; flex: none; }
+.video-box-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; color: #1C2B30; }
+.video-box-l { font-size: .82rem; font-weight: 700; color: #174EA6; }
+.video-box-d { font-size: .88rem; color: #4A5A60; }
+.video-box[open] summary img { display: none; }
+.video-box-f { width: min(100% - 28px, 320px); aspect-ratio: 9 / 16; margin: 4px auto 0; background: #17324D; border-radius: 8px; overflow: hidden; }
+.video-box-f iframe { width: 100%; height: 100%; border: 0; display: block; }
+.video-box-n { margin: 6px 14px 12px; text-align: center; font-size: .88rem; }
