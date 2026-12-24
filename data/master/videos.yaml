@@ -1,7 +1,7 @@
 # ショート動画（事務所の YouTube チャンネル）。ビルドで、次の場所に折りたたみの動画の枠を出す。
 #   questions：過去問の解説（サイトの問題ページ・一覧・演習の答え合わせ）。動画の中身が、その問の正誤に直接かかわる問だけにする
 #   chapters：参考書の章。after は、動画を置く節の見出しに含まれる語（その節の終わりに出す）
-#   poster：章の枠に出す静止画（src/assets/figures/video/。270×480）
+#   poster：章の枠に出す静止画（src/assets/figures/video/。ショートは 270×480、通常の動画は 640×360）
 #   kind: normal：通常の動画（横長）。書かなければ、ショート（縦長）
 # 動画は、枠を開くまで読み込まない（YouTube には、開いたときに初めてつながる）。youtube が空のあいだ（投稿前）は、どこにも出さない。
 - id: short-01-hood
@@ -20,4 +20,7 @@
   title: 局排のフード、なぜ離すと吸わない？制御風速の測り方と直し方
   youtube: bpLhJxMVPvE
   seconds: 372
+  poster: normal-hood.webp
   blurb: ファンは回っているのに吸わない理由を、フードの形と風量、制御風速から順に見ます
+  chapters:
+    - { id: bk-ippan-fr15, after: フードの型式と制御風速 }
