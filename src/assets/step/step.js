@@ -238,7 +238,7 @@ async function check() {
 
   // 進み具合を先に保存する（解答の記録が送れなくても、進み具合は残す）
   const tp = themeProgress(progress, theme.id);
-  if (run.kind === "first") recordFirst(tp, theme, rules, q.id, ok);
+  if (run.kind === "first") recordFirst(tp, theme, rules, q.id, ok, new Date(), sel.join(","));
   else if (run.kind === "retry") { recordRetry(tp, theme, rules, q.id, ok); if (!ok) run.ids.push(q.id); }   // 間違えたら、最後にもう一度出す
   else run.result = recordRematch(tp, theme, q.id, ok);
   saveProgress(theme.id); refreshState();
