@@ -522,6 +522,50 @@ function drillOf(q) {
     })),
   };
 }
+// ---- ステップ学習（data/master/course.yaml）。地図（/step/）とテーマのページ（/step/<id>/）、テーマごとの問題（/data/step/<id>.json）
+const course = (() => {
+  const f = path.join(ROOT, "master/course.yaml");
+  if (!fs.existsSync(f)) return null;
+  const c = load(f);
+  const qById = new Map(questions.map((q) => [q.id, q]));
+  const vById = new Map(videos.map((v) => [v.id, v]));
+  const errs = [];
+  const areaIds = new Set(c.areas.map((a) => a.id));
+  const seen = new Set();
+  const themes = c.themes.map((t, i) => {
+    const at = `course.yaml「${t.id}」`;
+    if (!/^[a-z0-9-]+$/.test(t.id) || seen.has(t.id)) errs.push(`${at}: id は、半角の英小文字・数字・ハイフンで、重ならないようにする`);
+    seen.add(t.id);
+    if (!areaIds.has(t.area)) errs.push(`${at}: area ${t.area} がない`);
+    for (const id of [...t.challenge, ...t.rematch]) if (!qById.has(id)) errs.push(`${at}: 問題 ${id} がない`);
+    if (new Set([...t.challenge, ...t.rematch]).size !== t.challenge.length + t.rematch.length) errs.push(`${at}: challenge と rematch に、同じ問題がある`);
+    if (t.rematch.length < c.rules.rematch_size) errs.push(`${at}: rematch が ${c.rules.rematch_size} 問より少ない`);
+    if ((t.points || []).length !== 3) errs.push(`${at}: points は3つにする`);
+    const chs = (t.learn?.chapters || []).map((id) => {
+      const ch = chapterOut[id];
+      if (!ch || !ch.bookUrl) { errs.push(`${at}: 参考書の章 ${id} がない（書いてある章だけを指定する）`); return null; }
+      return { id, label: ch.label, url: ch.bookUrl };
+    }).filter(Boolean);
+    // 動画は、投稿済み（videos.yaml に youtube がある）のものだけを出す。まだのあいだは、参考書の章と要点で進める
+    const video = t.learn?.video ? vById.get(t.learn.video) : null, short = t.short ? vById.get(t.short) : null;
+    return {
+      id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook, points: t.points, chapters: chs, url: `/step/${t.id}/`,
+      videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
+      challenge: t.challenge, rematch: t.rematch,
+      items: [...t.challenge, ...t.rematch].map((id) => qById.get(id)).filter(Boolean).map(listItem),
+    };
+  });
+  if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
+  themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
+  return {
+    title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, hasVideo: themes.some((t) => t.videoHtml),
+    areas: c.areas.map((a) => ({ ...a, themes: themes.filter((t) => t.area === a.id) })),
+    themes,
+    // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
+    client: { rules: c.rules, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
+  };
+})();
+
 const subjectsWithData = subjects
   .map((s) => ({ ...s, items: questions.filter((q) => q.subject === s.id).map(listItem) }))
   .filter((s) => s.items.length);
@@ -775,6 +819,7 @@ const examGuide = (() => {
 })();
 
 export default {
+  course,
   examGuide,
   keisanPage,
   policyPage,

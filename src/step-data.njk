@@ -1,0 +1,9 @@
+---
+pagination:
+  data: db.course.themes
+  size: 1
+  alias: t
+permalink: "/data/step/{{ t.id }}.json"
+eleventyExcludeFromCollections: true
+---
+{{ t.items | json | safe }}

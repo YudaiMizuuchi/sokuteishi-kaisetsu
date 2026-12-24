@@ -1,0 +1,67 @@
+---
+layout: base.njk
+katex: true
+pagination:
+  data: db.course.themes
+  size: 1
+  alias: t
+permalink: "/step/{{ t.id }}/"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ t.title }}｜{{ db.course.title }}"
+  description: "{{ t.hook }}"
+  noindex: "{% if db.course.trial %}1{% endif %}"
+---
+<link rel="stylesheet" href="/assets/practice/practice.css">
+<link rel="stylesheet" href="/assets/step/step.css">
+<p class="crumbs"><a href="/step/">{{ db.course.title }}</a> › テーマ{{ t.n }}</p>
+<div class="intro">
+  <h1>{{ t.title }}</h1>
+  <p class="s-status"><span class="s-state" id="s-state" data-state>まだ</span></p>
+</div>
+<nav class="s-steps" aria-label="このテーマの流れ">
+  <ol>
+    <li><a href="#s1">出発</a></li><li><a href="#s2">学ぶ</a></li><li><a href="#s3">挑む</a></li><li><a href="#s4">固める</a></li><li><a href="#s5">クリア</a></li>
+  </ol>
+</nav>
+
+<section class="s-step" id="s1" aria-labelledby="s1-t">
+  <h2 id="s1-t"><span class="s-stepn">1</span>出発</h2>
+  <p class="s-hook">{{ t.hook }}</p>
+</section>
+
+<section class="s-step" id="s2" aria-labelledby="s2-t">
+  <h2 id="s2-t"><span class="s-stepn">2</span>学ぶ</h2>
+  {% if t.videoHtml %}{{ t.videoHtml | safe }}<p class="hint">動画のかわりに、参考書の章で学んでも、かまいません。</p>{% endif %}
+  <p>参考書の章で、しくみを学びます（新しいタブで開きます）。読み終えたら、このページに戻って「挑む」へ進みます。</p>
+  <ul class="s-books">
+    {% for c in t.chapters %}<li><a class="book-link" href="{{ c.url }}" target="_blank" rel="noopener">参考書「{{ c.label }}」<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></li>{% endfor %}
+  </ul>
+</section>
+
+<section class="s-step" id="s3" aria-labelledby="s3-t">
+  <h2 id="s3-t"><span class="s-stepn">3</span>挑む</h2>
+  <p>過去問を{{ t.challenge | length }}問解きます。{{ db.course.rules.pass }}問以上の正解でクリアです。届かなければ、間違えた問題を解き直して、正解すればクリアです。</p>
+  <div id="s-challenge" aria-live="polite"><p class="hint">読み込み中…</p></div>
+  <div id="s-stage"></div>
+  <noscript><p>問題を解くには、JavaScript が必要です。</p></noscript>
+</section>
+
+<section class="s-step" id="s4" aria-labelledby="s4-t">
+  <h2 id="s4-t"><span class="s-stepn">4</span>固める</h2>
+  <p>このテーマの要点は、次の3つです。</p>
+  <ol class="s-points">
+    {% for p in t.points %}<li>{{ p }}</li>{% endfor %}
+  </ol>
+  {% if t.shortHtml %}{{ t.shortHtml | safe }}{% endif %}
+</section>
+
+<section class="s-step" id="s5" aria-labelledby="s5-t">
+  <h2 id="s5-t"><span class="s-stepn">5</span>クリア</h2>
+  <div id="s-clear" aria-live="polite"><p class="hint">「挑む」の{{ t.challenge | length }}問が終わると、ここに結果が出ます。</p></div>
+  <div id="s-rstage"></div>
+  <p class="s-nav">{% if t.next %}<a class="more" href="{{ t.next.url }}">次のテーマ：{{ t.next.title }}</a>{% endif %}<a href="/step/">地図に戻る</a></p>
+</section>
+<p class="hint" id="s-record"></p>
+<script>window.STEP_CONFIG = { base: "{{ site.pathPrefix }}", theme: "{{ t.id }}", course: {{ db.course.client | json | safe }} };</script>
+<script type="module" src="/assets/step/step.js"></script>
