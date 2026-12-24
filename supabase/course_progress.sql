@@ -3,6 +3,8 @@
 -- 解答の記録（public.attempts）と、その関数・方針には、さわらない。問題データも、ここに入れない。
 -- 入れるのは、テーマごとに1行：クリアした日時、再挑戦のようす、定着した日時（画面の localStorage と同じ形の JSON）。
 
+-- 容量が足りなくなったときは、解答の記録（attempts）の古い分から減らす。この表は、減らさない（docs/PRACTICE.md §11）。
+
 -- ============ 1. テーブル ============
 create table if not exists public.course_progress (
   user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,   -- アカウントを削除すると、あわせて消える

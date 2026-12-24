@@ -5,8 +5,14 @@
 //   clearedAt ：クリアした日時（ISO）
 //   rematch   ：再挑戦 { run: { ids, res }, lastAt, used }。run は解いている途中の分、lastAt は直近に外した日時、used は出し終えた問題
 //   masteredAt：定着した日時（ISO）
+// あとで苦手や伸びを見せるための履歴も、同じ所に持つ（解答の記録は古い分から間引かれるが、ここは間引かれない）。
+//   startedAt ：最初の1問に答えた日時（ISO）
+//   sel       ：挑む問題の、1回目に選んだ選択肢 { 問題ID: "3" }
+//   retries   ：解き直しで答えた回数 { 問題ID: 回数 }
+//   hist      ：再挑戦の1回ごとの結果 [{ at, ok（正解した数）, n（問題の数） }]。新しいほうから HIST_KEEP 回分
 export const KEY = "sokuteishi.step.v1";
 const DAY = 86400000;
+export const HIST_KEEP = 20;   // 再挑戦の履歴を残す回数（1行 4 KB の上限に収めるため）
 
 export const emptyProgress = () => ({ v: 1, themes: {} });
 export const themeProgress = (p, id) => (p.themes[id] ||= { first: {}, fixed: [] });
@@ -42,12 +48,17 @@ export function themeState(tp, theme, rules) {
 export const STATE_LABEL = { new: "まだ", doing: "途中", cleared: "クリア", mastered: "定着" };
 
 /** 挑む（1回目）の答えを記録する。クリアの条件を満たしたら、clearedAt を入れる。戻り値は、いまクリアになったか。 */
-export function recordFirst(tp, theme, rules, qid, ok, now = new Date()) {
-  if (!(qid in tp.first)) tp.first[qid] = !!ok;
+export function recordFirst(tp, theme, rules, qid, ok, now = new Date(), sel = null) {
+  if (!(qid in tp.first)) {
+    tp.first[qid] = !!ok;
+    tp.startedAt ||= now.toISOString();
+    if (sel != null) (tp.sel ||= {})[qid] = String(sel).slice(0, 20);
+  }
   return markCleared(tp, theme, rules, now);
 }
 /** 解き直しの答えを記録する（正解したら、間違えたままの一覧から外れる） */
 export function recordRetry(tp, theme, rules, qid, ok, now = new Date()) {
+  if (tp.first[qid] === false && !tp.fixed.includes(qid)) (tp.retries ||= {})[qid] = Math.min((tp.retries[qid] || 0) + 1, 99);
   if (ok && tp.first[qid] === false && !tp.fixed.includes(qid)) tp.fixed.push(qid);
   return markCleared(tp, theme, rules, now);
 }
@@ -89,6 +100,7 @@ export function recordRematch(tp, theme, qid, ok, now = new Date()) {
   let used = [...new Set([...(tp.rematch.used || []), ...run.ids])].filter((id) => pool.has(id));
   if (used.length >= pool.size) used = [...run.ids];   // ひと回りしたら、直近の分だけを覚える
   tp.rematch = { used, lastAt: all ? undefined : now.toISOString(), last: { ids: run.ids, res: run.res } };
+  tp.hist = [...(tp.hist || []), { at: now.toISOString(), ok: run.ids.filter((id) => run.res[id]).length, n: run.ids.length }].slice(-HIST_KEEP);
   if (all) tp.masteredAt = now.toISOString();
   return all ? "mastered" : "missed";
 }
@@ -123,6 +135,19 @@ export function mergeTheme(a, b) {
   const clearedAt = minIso(a.clearedAt, b.clearedAt), masteredAt = minIso(a.masteredAt, b.masteredAt);
   if (clearedAt) out.clearedAt = clearedAt;
   if (masteredAt) out.masteredAt = masteredAt;
+  const startedAt = minIso(a.startedAt, b.startedAt);
+  if (startedAt) out.startedAt = startedAt;
+  if (a.sel || b.sel) out.sel = { ...(o.sel || {}), ...(p.sel || {}) };
+  if (a.retries || b.retries) {
+    out.retries = {};
+    for (const id of new Set([...Object.keys(a.retries || {}), ...Object.keys(b.retries || {})])) out.retries[id] = Math.max(a.retries?.[id] || 0, b.retries?.[id] || 0);
+  }
+  if (a.hist || b.hist) {
+    // 再挑戦の履歴は、日時で1つにまとめる（同じ日時は、同じ1回）
+    const byAt = new Map();
+    for (const h of [...(a.hist || []), ...(b.hist || [])]) { const x = byAt.get(h.at); if (!x || canon(h) > canon(x)) byAt.set(h.at, h); }
+    out.hist = [...byAt.values()].sort((x, y) => (x.at < y.at ? -1 : 1)).slice(-HIST_KEEP);
+  }
   const ra = a.rematch, rb = b.rematch;
   if (ra || rb) {
     // 再挑戦は、あとで外したほうの記録を残す。解いている途中の分（run）は、定着のあとには残さない

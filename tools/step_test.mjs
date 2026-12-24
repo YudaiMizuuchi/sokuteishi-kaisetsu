@@ -1,6 +1,6 @@
 // ステップ学習の決まりのテスト（node tools/step_test.mjs）。ビルド後（_site/data/step があるとき）は、問題のデータも確かめる。
 import fs from "node:fs";
-import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf } from "../src/assets/step/logic.js";
+import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf, HIST_KEEP } from "../src/assets/step/logic.js";
 import { fetchProgress, saveThemes, deleteProgress } from "../src/assets/step/cloud.js";
 import { renderQuestion, renderResult } from "../src/assets/practice/render.js";
 
@@ -91,6 +91,27 @@ eq(daysBetween(at("2026-12-25T23:50"), at("2026-12-26T00:10")), 1, "日付で数
   eq([Object.keys(r.themes).sort(), [...r.push].sort()], [["t", "u", "v"], ["t", "u"]], "クラウドとちがうテーマだけを書く");
   eq(mergeProgress({ t: B }, { t: JSON.parse(JSON.stringify(B)) }).push, [], "同じなら、書かない");
   eq(canon({ b: 1, a: undefined, c: [{ y: 1, x: 2 }] }), '{"b":1,"c":[{"x":2,"y":1}]}', "キーの順をそろえる");
+}
+// --- 履歴（1回目に選んだ選択肢、解き直しの回数、再挑戦の1回ごとの結果）は、進み具合と同じ所に残り、合わせても欠けない
+{
+  const p = emptyProgress(), tp = themeProgress(p, "t");
+  recordFirst(tp, theme, rules, "a", false, at("2026-12-25T10:00"), "3");
+  recordFirst(tp, theme, rules, "a", true, at("2026-12-26T10:00"), "1");
+  eq([tp.sel.a, tp.startedAt, tp.first.a], ["3", at("2026-12-25T10:00").toISOString(), false], "1回目に選んだ選択肢と、始めた日時は、書きかえない");
+  recordRetry(tp, theme, rules, "a", false); recordRetry(tp, theme, rules, "a", true); recordRetry(tp, theme, rules, "a", true);
+  eq(tp.retries.a, 2, "解き直しの回数は、正解するまでを数える");
+  for (const [id, v] of [["b", true], ["c", true], ["d", true], ["e", true]]) recordFirst(tp, theme, rules, id, v, at("2026-12-25T10:05"), "2");
+  for (let i = 0; i < HIST_KEEP + 3; i++) {
+    delete tp.masteredAt;
+    const ids = pickRematch(tp, theme, rules, () => 0); startRematch(tp, ids);
+    ids.forEach((id, k) => recordRematch(tp, theme, id, k === 0, new Date(at("2027-01-01T09:00").getTime() + i * 86400000)));
+  }
+  eq([tp.hist.length, tp.hist.at(-1).ok, tp.hist.at(-1).n], [HIST_KEEP, 1, 2], "再挑戦の履歴は、新しいほうから決まった回数だけ残す");
+  ok(new TextEncoder().encode(JSON.stringify(tp)).length < 3000, "履歴がいっぱいでも、1行の上限（4 KB）に収まる");
+  const other = { first: { a: false }, fixed: [], sel: { a: "4", z: "5" }, retries: { a: 5 }, startedAt: "2026-12-24T00:00:00.000Z", hist: [{ at: "2026-12-30T00:00:00.000Z", ok: 0, n: 2 }, tp.hist[3]] };
+  const m = mergeTheme(tp, other);
+  eq([m.sel.a, m.sel.z, m.retries.a, m.startedAt, m.hist.length, m.hist.at(-1).at], ["3", "5", 5, "2026-12-24T00:00:00.000Z", HIST_KEEP, tp.hist.at(-1).at], "合わせても、履歴は欠けない");
+  eq(canon(mergeTheme(other, tp)), canon(m), "順を入れ替えても、同じ結果（履歴）");
 }
 // --- 称号
 {
