@@ -37,7 +37,7 @@
 - **L を2倍**にすると、**N が2倍**になります（H は同じ）。
 - **H が小さい**ほど、同じ長さに段がたくさん入るので、**N は大きく**なり、分離がよくなります。「H が高いほど N が大きい」は誤りです。
 
-<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0028-dan.svg" width="440" height="372" loading="lazy" decoding="async" alt="カラムを段に区切った図。長さ L のカラムに段が N 段、長さ 2L のカラムに 2N 段。1段の高さ H は、どちらも同じ。H が小さいほど、段がたくさん入り、分離がよい。"><figcaption>図　長さを2倍にすると、段数は2倍、H は同じ</figcaption></figure>
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-0028-dan.svg" width="440" height="342" loading="lazy" decoding="async" alt="横に寝かせたカラムを段に区切った図。長さ L のカラムは10段、長さ 2L のカラムは20段（段の数は例）。1段の長さ H（理論段相当高さ）は、どちらも同じ。H が小さいほど、同じ長さに段が多く入り、分離がよい。"><figcaption>図　長さを2倍にすると、段数は2倍、H は同じ（段の数は例）</figcaption></figure>
 
 ### 流速と理論段数
 
