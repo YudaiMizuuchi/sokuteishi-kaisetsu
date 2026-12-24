@@ -31,4 +31,4 @@
 - videos.yaml に `normal-01-hood`（kind: normal、youtube: bpLhJxMVPvE、6分12秒）を足し、course.yaml の hood の `learn.video` に指定した。
 - 通常の動画（kind: normal）は、枠が横長（16:9）、長さの表示が「6分12秒」、リンクが watch?v= になる。ショートの出方は変えていない。
 - questions・chapters は書いていないので、出るのはステップ学習のページだけ。参考書の章に貼るときは、この項目に chapters を書き足す（別のスレッドの仕事）。
-- 動画の ID は、YouTube Studio の画面の写しから読んだ。この環境からは YouTube を開けず、再生は確かめていない。
+- 動画の ID は、YouTube の oEmbed で確かめた（題名とチャンネルが合い、公開されている）。
