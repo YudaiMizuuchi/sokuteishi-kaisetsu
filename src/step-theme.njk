@@ -32,8 +32,10 @@ eleventyComputed:
 
 <section class="s-step" id="s2" aria-labelledby="s2-t">
   <h2 id="s2-t"><span class="s-stepn">2</span>学ぶ</h2>
-  {% if t.videoHtml %}{{ t.videoHtml | safe }}<p class="hint">動画のかわりに、参考書の章で学んでも、かまいません。</p>{% endif %}
-  <p>参考書の章で、しくみを学びます（新しいタブで開きます）。読み終えたら、このページに戻って「挑む」へ進みます。</p>
+    {% if t.videoHtml %}<p>動画で、しくみを学びます。見終えたら「挑む」へ進みます。</p>
+  {{ t.videoHtml | safe }}
+  <p>参考書の章で学んでも、かまいません（新しいタブで開きます）。動画を見なくても、先へ進めます。</p>
+  {% else %}<p>参考書の章で、しくみを学びます（新しいタブで開きます）。読み終えたら、このページに戻って「挑む」へ進みます。</p>{% endif %}
   <ul class="s-books">
     {% for c in t.chapters %}<li><a class="book-link" href="{{ c.url }}" target="_blank" rel="noopener">参考書「{{ c.label }}」<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></li>{% endfor %}
   </ul>
