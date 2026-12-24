@@ -40,7 +40,8 @@ eleventyComputed:
     <li><b>固める</b>：要点を3つ、確かめます。</li>
     <li><b>再挑戦</b>：クリアから{{ db.course.rules.rematch_days }}日たつと、別の回の問題を{{ db.course.rules.rematch_size }}問解けます。全部正解すると、印が「定着」に変わります。</li>
   </ol>
-  <p class="hint">どのテーマからでも始められます。進み具合は、この端末のブラウザに残ります。ブラウザのサイトのデータを削除すると、消えます。</p>
+  <p>称号は、定着したテーマが増えると変わります（{% for r in db.course.ranks %}{{ r.name }}{% if not loop.last %}、{% endif %}{% endfor %}）。</p>
+  <p class="hint">どのテーマからでも始められます。<span id="s-where">進み具合は、この端末のブラウザに残ります。</span></p>
   <p class="hint"><button type="button" class="reset" id="s-wipe">進み具合を消す</button> <span id="s-wipe-msg" aria-live="polite"></span></p>
 </section>
 <noscript><p>進み具合の表示には、JavaScript が必要です。</p></noscript>

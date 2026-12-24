@@ -1,7 +1,12 @@
 /* ステップ学習（/step/）。色は、既存の CSS 変数（style.css）を使う。 */
 .s-kicker { margin: 0; font-size: .85rem; font-weight: 700; color: var(--deep); letter-spacing: .04em; }
 .s-sum { margin: 12px 0 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-width: 34em; }
-.s-sum b { font-size: 1.25rem; color: var(--deep); }
+.s-sum { display: flex; flex-direction: column; gap: 4px; }
+.s-counts b { font-size: 1.15rem; color: var(--deep); }
+.s-rank { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.s-rank-l { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.s-rank b { font-family: "BIZ UDPMincho", "Hiragino Mincho ProN", serif; font-size: 1.3rem; color: var(--deep); }
+.s-rank-n { flex-basis: 100%; font-size: .85rem; color: var(--muted); }
 .s-today { margin: 16px 0 0; padding: 12px 16px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; max-width: 42em; }
 .s-today h2 { font-size: 1.05rem; margin: 0 0 4px; }
 .s-today p { margin: 0 0 4px; font-size: .92rem; }

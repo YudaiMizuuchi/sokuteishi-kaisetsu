@@ -1,6 +1,7 @@
 // ステップ学習の決まりのテスト（node tools/step_test.mjs）。ビルド後（_site/data/step があるとき）は、問題のデータも確かめる。
 import fs from "node:fs";
-import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween } from "../src/assets/step/logic.js";
+import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf } from "../src/assets/step/logic.js";
+import { fetchProgress, saveThemes, deleteProgress } from "../src/assets/step/cloud.js";
 import { renderQuestion, renderResult } from "../src/assets/practice/render.js";
 
 let fail = 0;
@@ -67,6 +68,51 @@ const at = (s) => new Date(s);   // 端末の時刻で書く（暦の日付で�
   eq([c.answered, c.pending], [1, []], "外した問題の記録は、数えない");
 }
 eq(daysBetween(at("2026-12-25T23:50"), at("2026-12-26T00:10")), 1, "日付で数える");
+
+// --- 端末どうしの合わせ方
+{
+  const A = { first: { a: true, b: false }, fixed: [], clearedAt: undefined };
+  const B = { first: { a: true, b: false, c: true, d: true, e: true }, fixed: ["b"], clearedAt: "2026-12-25T01:00:00.000Z" };
+  eq(mergeTheme(A, undefined), A, "片方だけなら、そのまま");
+  const m = mergeTheme(A, B);
+  eq([Object.keys(m.first).length, m.fixed, m.clearedAt], [5, ["b"], "2026-12-25T01:00:00.000Z"], "進んでいるほうが残る");
+  eq(canon(mergeTheme(B, A)), canon(m), "順を入れ替えても、同じ結果");
+  // クリアの日時は早いほう、定着は片方にあれば残る。定着のあとは、解いている途中の再挑戦を残さない
+  const C = { first: { a: false }, fixed: ["a"], clearedAt: "2026-12-20T00:00:00.000Z", rematch: { used: ["r1"], run: { ids: ["r2", "r3"], res: {} } } };
+  const D = { first: { a: true }, fixed: [], clearedAt: "2026-12-22T00:00:00.000Z", masteredAt: "2026-12-26T00:00:00.000Z", rematch: { used: ["r2", "r3"] } };
+  const m2 = mergeTheme(C, D);
+  eq([m2.clearedAt, m2.masteredAt, m2.first.a, m2.rematch.run, [...m2.rematch.used].sort()], ["2026-12-20T00:00:00.000Z", "2026-12-26T00:00:00.000Z", false, undefined, ["r1", "r2", "r3"]], "クリアは早いほう、定着は残る");
+  eq(canon(mergeTheme(D, C)), canon(m2), "順を入れ替えても、同じ結果（定着）");
+  // 外した再挑戦は、あとのほうを残す
+  const E1 = { first: {}, fixed: [], clearedAt: "x", rematch: { lastAt: "2026-12-28T00:00:00.000Z", used: ["r1", "r2"] } };
+  const E2 = { first: {}, fixed: [], clearedAt: "x", rematch: { lastAt: "2026-12-29T00:00:00.000Z", used: ["r3"] } };
+  eq(mergeTheme(E1, E2).rematch.lastAt, "2026-12-29T00:00:00.000Z", "外した日は、あとのほう");
+  const r = mergeProgress({ t: B, u: A }, { t: A, v: D });
+  eq([Object.keys(r.themes).sort(), [...r.push].sort()], [["t", "u", "v"], ["t", "u"]], "クラウドとちがうテーマだけを書く");
+  eq(mergeProgress({ t: B }, { t: JSON.parse(JSON.stringify(B)) }).push, [], "同じなら、書かない");
+  eq(canon({ b: 1, a: undefined, c: [{ y: 1, x: 2 }] }), '{"b":1,"c":[{"x":2,"y":1}]}', "キーの順をそろえる");
+}
+// --- 称号
+{
+  const ranks = [{ share: 0, name: "一" }, { share: 0.25, name: "二" }, { share: 0.6, name: "三" }, { share: 1, name: "四" }];
+  eq([0, 1, 2, 3, 4].map((n) => rankOf(ranks, n, 4).name), ["一", "二", "二", "三", "四"], "4テーマの称号");
+  eq(rankOf(ranks, 0, 4).next, { name: "二", more: 1 }, "次の称号まで");
+  eq(rankOf(ranks, 4, 4).next, null, "最後の称号");
+  eq([0, 17, 18, 41, 42, 69, 70].map((n) => rankOf(ranks, n, 70).level), [1, 1, 2, 2, 3, 3, 4], "70テーマの称号");
+}
+// --- クラウドの読み書き（偽物の client で、呼び方を確かめる）
+{
+  const calls = [];
+  const rows = [{ theme_id: "t", data: { first: {} } }];
+  const client = { from: (t) => ({
+    select: (c) => { calls.push(["select", t, c]); return Promise.resolve({ data: rows, error: null }); },
+    upsert: (r, o) => { calls.push(["upsert", t, r.map((x) => [x.user_id, x.theme_id, !!x.updated_at]), o]); return Promise.resolve({ error: null }); },
+    delete: () => ({ not: (...a) => { calls.push(["delete", t, a]); return Promise.resolve({ error: null }); } }),
+  }) };
+  eq(await fetchProgress(client), { t: { first: {} } }, "読み込み");
+  await saveThemes(client, "U", { t: { first: {} } }); await saveThemes(client, "U", {}); await deleteProgress(client);
+  eq(calls, [["select", "course_progress", "theme_id,data"], ["upsert", "course_progress", [["U", "t", true]], { onConflict: "user_id,theme_id" }], ["delete", "course_progress", ["theme_id", "is", null]]], "クラウドの呼び方");
+}
 
 // --- ビルド後のデータ：テーマの問題が全部そろい、正答が1つあり、描画できる
 const dir = new URL("../_site/data/step/", import.meta.url);
