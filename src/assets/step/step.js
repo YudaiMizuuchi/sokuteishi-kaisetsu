@@ -4,7 +4,8 @@ import { createLocalStore, createStore } from "../practice/store.js";
 import { SUPABASE } from "../practice/config.js";
 import { gradeAnswer, makeAttempt, pruneIds } from "../practice/logic.js";
 import { esc, withBase, renderQuestion, renderResult } from "../practice/render.js";
-import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary } from "./logic.js";
+import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, mergeProgress, rankOf } from "./logic.js";
+import { fetchProgress, saveThemes, deleteProgress } from "./cloud.js";
 
 const cfg = window.STEP_CONFIG, course = cfg.course, rules = course.rules;
 const $ = (s) => document.querySelector(s);
@@ -16,10 +17,54 @@ function loadProgress() {
   try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && v.v === 1 && v.themes ? v : emptyProgress(); }
   catch { persistent = false; return emptyProgress(); }
 }
-function saveProgress() {
+function saveLocal() {
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { persistent = false; }
 }
+/** 進み具合を保存する。ログイン中は、そのテーマをクラウドにも書く（書けなくても、次に開いたときに合わせ直す）。 */
+function saveProgress(themeId) {
+  saveLocal();
+  if (cloud && themeId && progress.themes[themeId]) saveThemes(cloud.client, cloud.userId, { [themeId]: progress.themes[themeId] }).catch(() => {});
+}
 let progress = loadProgress();
+
+// ---- クラウド（演習でログインしているときだけ）。ログインの操作は、演習のページで行う。
+const store = createStore(createLocalStore());
+let cloud = null;         // { client, userId }
+let cloudNote = "";       // 画面に出すひとこと
+let rerender = () => {};
+
+function hasLoginToken() {
+  try { for (let i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token$/.test(localStorage.key(i))) return true; } catch { /* 使えなければ、この端末だけ */ }
+  return false;
+}
+async function initCloud() {
+  if (!hasLoginToken() || !SUPABASE.url || !SUPABASE.key) {
+    // ログアウトしたあとの端末には、前の人の進み具合を残さない（クラウドに保存してある）
+    if (progress.uid && !hasLoginToken()) { progress = emptyProgress(); saveLocal(); rerender(); }
+    return;
+  }
+  try {
+    const { createClient } = await import("../practice/vendor/supabase.js");
+    const client = createClient(SUPABASE.url, SUPABASE.key, { auth: { flowType: "pkce", detectSessionInUrl: false, persistSession: true, autoRefreshToken: true } });
+    const { data } = await client.auth.getSession();
+    const user = data.session?.user;
+    if (!user) return;
+    cloud = { client, userId: user.id };
+    store.setUser(client, user.id);
+    if (theme) await store.syncAfterLogin();
+  } catch { cloud = null; return; }
+  try {
+    const remote = await fetchProgress(cloud.client);
+    // ほかの人がこの端末に残した進み具合は、混ぜない
+    const mine = progress.uid && progress.uid !== cloud.userId ? {} : progress.themes;
+    const m = mergeProgress(mine, remote);
+    progress = { v: 1, uid: cloud.userId, themes: m.themes };
+    saveLocal();
+    if (m.push.length) await saveThemes(cloud.client, cloud.userId, Object.fromEntries(m.push.map((id) => [id, m.themes[id]])));
+    cloudNote = "ok";
+  } catch { cloudNote = "ng"; }
+  rerender();
+}
 
 const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日`;
 function paintState(el, state) {
@@ -34,7 +79,13 @@ function paintState(el, state) {
 function renderMap() {
   const now = new Date();
   const s = summary(progress, course.themes, rules, now);
-  $("#s-sum").innerHTML = `クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}`;
+  const r = rankOf(course.ranks, s.mastered, s.total);
+  $("#s-sum").innerHTML = `<span class="s-rank"><span class="s-rank-l">称号</span><b>${esc(r.name)}</b>${r.next ? `<span class="s-rank-n">あと ${r.next.more} テーマの定着で「${esc(r.next.name)}」</span>` : `<span class="s-rank-n">すべてのテーマが定着しました</span>`}</span>`
+    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}</span>`;
+  const where = $("#s-where");
+  if (where) where.innerHTML = cloud && cloudNote === "ok" ? "進み具合は、クラウドに保存しています（ログイン中）。別の端末でも、続きから進められます。"
+    : cloud ? "クラウドの進み具合を読み込めませんでした。この端末の分で続けます（つながったら、再読み込みしてください）。"
+    : `進み具合は、この端末のブラウザに残ります。<a href="${withBase(cfg.base, "/practice/")}">演習のページ</a>でログインすると、クラウドに保存され、別の端末でも続きから進められます。`;
   let nextShown = false;
   for (const t of course.themes) {
     const li = document.querySelector(`[data-theme="${t.id}"]`);
@@ -62,17 +113,17 @@ function wireMap() {
   let armed = false;
   $("#s-wipe").addEventListener("click", () => {
     const msg = $("#s-wipe-msg");
-    if (!armed) { armed = true; msg.textContent = "もう一度押すと、この端末の進み具合を消します（解答の記録は、演習のページで消せます）。"; return; }
+    if (!armed) { armed = true; msg.textContent = cloud ? "もう一度押すと、クラウドとこの端末の進み具合を消します。元に戻せません（解答の記録は、演習のページで消せます）。" : "もう一度押すと、この端末の進み具合を消します（解答の記録は、演習のページで消せます）。"; return; }
     armed = false;
-    progress = emptyProgress(); saveProgress(); renderMap();
-    msg.textContent = "進み具合を消しました。";
+    const done = () => { progress = { ...emptyProgress(), ...(cloud ? { uid: cloud.userId } : {}) }; saveLocal(); renderMap(); msg.textContent = "進み具合を消しました。"; };
+    if (!cloud) return done();
+    deleteProgress(cloud.client).then(done).catch(() => { msg.textContent = "クラウドの進み具合を消せませんでした。通信の状態を確かめて、もう一度お試しください。"; });
   });
 }
 
 // =====================================================================
 // テーマのページ
 // =====================================================================
-const store = createStore(createLocalStore());
 let attempts = null;      // 解答の記録（古い記録の間引きに使う。最初の記録のときに読む）
 let items = null;         // 問題ID → 問題
 let run = null;           // いま解いている並び { kind: "first"|"retry"|"rematch", ids, pos, stage, done }
@@ -85,22 +136,13 @@ async function loadItems() {
   return items;
 }
 
-/** 演習でログインしていれば、解答の記録をクラウドへ書く（ログインの操作は、演習のページで行う） */
-async function initStore() {
-  let has = false;
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) has = true; } } catch { /* 使えなければ、この端末だけ */ }
-  if (has && SUPABASE.url && SUPABASE.key) {
-    try {
-      const { createClient } = await import("../practice/vendor/supabase.js");
-      const client = createClient(SUPABASE.url, SUPABASE.key, { auth: { flowType: "pkce", detectSessionInUrl: false, persistSession: true, autoRefreshToken: true } });
-      const { data } = await client.auth.getSession();
-      if (data.session?.user) { store.setUser(client, data.session.user.id); await store.syncAfterLogin(); }
-    } catch { /* つながらなければ、この端末に記録する */ }
-  }
+function renderRecordNote() {
   const rec = $("#s-record");
-  if (rec) rec.innerHTML = store.signedIn
-    ? "解答の記録は、演習と同じく、クラウドに保存しています（ログイン中）。進み具合は、この端末に残ります。"
-    : `解答の記録と進み具合は、この端末のブラウザに残ります。<a href="${withBase(cfg.base, "/practice/")}">演習のページ</a>でログインすると、解答の記録はクラウドに保存されます。`;
+  if (!rec) return;
+  rec.innerHTML = !persistent ? "この端末では、進み具合を保存できません（ページを閉じると消えます）。"
+    : cloud && cloudNote === "ok" ? "解答の記録と進み具合は、クラウドに保存しています（ログイン中）。"
+    : cloud ? "クラウドの進み具合を読み込めませんでした。この端末の分で続けます（つながったら、再読み込みしてください）。"
+    : `解答の記録と進み具合は、この端末のブラウザに残ります。<a href="${withBase(cfg.base, "/practice/")}">演習のページ</a>でログインすると、クラウドに保存され、別の端末でも続きから進められます。`;
 }
 
 async function record(a) {
@@ -151,7 +193,7 @@ async function begin(kind) {
   if (kind === "first") { const c = challengeStatus(tp, theme, rules); ids = theme.challenge.filter((id) => !(id in tp.first)); done = c.answered; total = c.total; }
   else if (kind === "retry") { ids = [...challengeStatus(tp, theme, rules).pending]; total = ids.length; }
   else {
-    if (!tp.rematch?.run) { startRematch(tp, pickRematch(tp, theme, rules)); saveProgress(); }
+    if (!tp.rematch?.run) { startRematch(tp, pickRematch(tp, theme, rules)); saveProgress(theme.id); }
     const r = tp.rematch.run;
     ids = r.ids.filter((id) => !(id in r.res)); done = r.ids.length - ids.length; total = r.ids.length;
   }
@@ -199,7 +241,7 @@ async function check() {
   if (run.kind === "first") recordFirst(tp, theme, rules, q.id, ok);
   else if (run.kind === "retry") { recordRetry(tp, theme, rules, q.id, ok); if (!ok) run.ids.push(q.id); }   // 間違えたら、最後にもう一度出す
   else run.result = recordRematch(tp, theme, q.id, ok);
-  saveProgress(); refreshState();
+  saveProgress(theme.id); refreshState();
 
   const last = run.pos + 1 >= run.ids.length;
   const label = last ? "結果を見る" : "次の問題へ";
@@ -266,11 +308,16 @@ function wireKeys() {
 }
 
 if (theme) {
-  refreshState(); renderChallenge(); renderClear(); wireKeys();
-  initStore().then(() => { if (!persistent) $("#s-record").textContent = "この端末では、進み具合を保存できません（ページを閉じると消えます）。"; });
+  // クラウドと合わせたあとに描き直す。解いている途中の問題は、そのままにする
+  rerender = () => { refreshState(); if (!run) { renderChallenge(); renderClear(); } renderRecordNote(); };
+  refreshState(); renderChallenge(); renderClear(); wireKeys(); renderRecordNote();
+  initCloud();
 } else {
+  rerender = renderMap;
   renderMap(); wireMap();
+  initCloud();
   // ほかのタブでテーマを進めて戻ってきたときに、地図を新しくする
-  window.addEventListener("pageshow", () => { progress = loadProgress(); renderMap(); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { progress = loadProgress(); renderMap(); } });
+  const reload = () => { progress = loadProgress(); renderMap(); };
+  window.addEventListener("pageshow", (e) => { if (e.persisted) reload(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) reload(); });
 }

@@ -14,6 +14,12 @@ rules:
   pass: 4            # 挑む5問のうち、この数以上の正解でクリア（届かなければ、間違えた問題を解き直して正解する）
   rematch_days: 3    # クリアから再挑戦までの日数
   rematch_size: 2    # 再挑戦の問題数（全部正解で「定着」）
+# 称号。定着したテーマの割合（share）が、この値以上になると変わる。小さい順に書く
+ranks:
+  - { share: 0,    name: 見習い測定士 }
+  - { share: 0.25, name: 現場に出る測定士 }
+  - { share: 0.6,  name: 頼れる測定士 }
+  - { share: 1,    name: 一人前の測定士 }
 areas:
   - id: kanki-hogogu
     name: 換気と保護具

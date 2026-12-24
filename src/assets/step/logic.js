@@ -105,3 +105,62 @@ export function summary(p, themes, rules, now = new Date()) {
   }
   return out;
 }
+
+// =====================================================================
+// 端末どうしの合わせ方（ログイン中は、クラウドの進み具合と合わせる）と、称号
+// =====================================================================
+const minIso = (a, b) => (a && b ? (a < b ? a : b) : a || b || undefined);
+const stamp = (r) => r?.lastAt || "";
+
+/** 同じテーマの2つの進み具合を、1つにする。進んでいるほうを残す（クリア・定着は、早いほうの日時）。 */
+export function mergeTheme(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  // 1回目の正誤が食い違うときは、先にクリアしたほう（なければ a）を採る
+  const aFirst = !b.clearedAt || (a.clearedAt && a.clearedAt <= b.clearedAt);
+  const [p, o] = aFirst ? [a, b] : [b, a];
+  const out = { first: { ...(o.first || {}), ...(p.first || {}) }, fixed: [...new Set([...(p.fixed || []), ...(o.fixed || [])])].sort() };
+  const clearedAt = minIso(a.clearedAt, b.clearedAt), masteredAt = minIso(a.masteredAt, b.masteredAt);
+  if (clearedAt) out.clearedAt = clearedAt;
+  if (masteredAt) out.masteredAt = masteredAt;
+  const ra = a.rematch, rb = b.rematch;
+  if (ra || rb) {
+    // 再挑戦は、あとで外したほうの記録を残す。解いている途中の分（run）は、定着のあとには残さない
+    const r = !rb ? ra : !ra ? rb : stamp(ra) !== stamp(rb) ? (stamp(ra) > stamp(rb) ? ra : rb) : (canon(ra) >= canon(rb) ? ra : rb);
+    const used = [...new Set([...(ra?.used || []), ...(rb?.used || [])])].sort();
+    const run = masteredAt ? undefined : r.run || ra?.run || rb?.run;
+    out.rematch = { ...r, used, run };
+    if (masteredAt) delete out.rematch.lastAt;
+  }
+  return out;
+}
+
+/** キーの順をそろえた JSON（同じ中身かどうかを比べるため。undefined の項目は落ちる） */
+export function canon(v) {
+  if (Array.isArray(v)) return `[${v.map(canon).join(",")}]`;
+  if (v && typeof v === "object") return `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}`;
+  return JSON.stringify(v ?? null);
+}
+
+/**
+ * この端末の進み具合（local.themes）と、クラウドの進み具合（remote：{ テーマID: data }）を合わせる。
+ * 戻り値：themes（合わせた結果）と、push（クラウドへ書くテーマID。クラウドと中身がちがうものだけ）
+ */
+export function mergeProgress(localThemes, remote) {
+  const themes = {}, push = [];
+  for (const id of new Set([...Object.keys(localThemes || {}), ...Object.keys(remote || {})])) {
+    const m = mergeTheme(localThemes?.[id], remote?.[id]);
+    themes[id] = JSON.parse(canon(m));
+    if (canon(m) !== canon(remote?.[id])) push.push(id);
+  }
+  return { themes, push };
+}
+
+/** 称号。定着したテーマの割合で決まる（ranks は、share の小さい順。data/master/course.yaml）。次の称号までの数も返す。 */
+export function rankOf(ranks, mastered, total) {
+  const need = (r) => Math.ceil(r.share * total - 1e-9);
+  let i = 0;
+  ranks.forEach((r, k) => { if (mastered >= need(r)) i = k; });
+  const next = ranks[i + 1];
+  return { name: ranks[i].name, level: i + 1, levels: ranks.length, next: next ? { name: next.name, more: need(next) - mastered } : null };
+}

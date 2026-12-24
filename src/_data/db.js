@@ -557,14 +557,15 @@ const course = (() => {
       items: [...t.challenge, ...t.rematch].map((id) => qById.get(id)).filter(Boolean).map(listItem),
     };
   });
+  if (!Array.isArray(c.ranks) || !c.ranks.length || c.ranks[0].share !== 0 || c.ranks.some((r, i) => !r.name || (i && r.share <= c.ranks[i - 1].share) || r.share > 1)) errs.push("course.yaml: ranks は、share が 0 から始まり、小さい順で、1 以下にする");
   if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
   return {
-    title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, hasVideo: themes.some((t) => t.videoHtml),
+    title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
     areas: c.areas.map((a) => ({ ...a, themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
-    client: { rules: c.rules, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
+    client: { rules: c.rules, ranks: c.ranks, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
   };
 })();
 
