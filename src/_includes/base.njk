@@ -10,6 +10,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A2427" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="測定士 過去問">
 <link rel="canonical" href="{{ page.url | absUrl }}">
 {%- set pageTitle %}{% if fulltitle %}{{ fulltitle }}{% elif title %}{{ title }}｜{{ site.title }}{% else %}{{ site.title }}{% endif %}{% endset %}
 <meta property="og:type" content="{{ ogType or 'website' }}">
@@ -40,7 +43,7 @@
 <main class="wrap page">
 {{ content | safe }}
 </main>
-<footer><div class="wrap">{{ site.author }}　｜　<a href="/policy/">編集方針</a>　｜　<a href="/koushin/">更新履歴・正誤表</a>　｜　<a href="{{ site.contactUrl }}">お問い合わせ</a>　｜　試験問題の出典：<a href="{{ site.officialIndex }}">{{ site.sourceName }}</a></div></footer>
+<footer><div class="wrap">{{ site.author }}　｜　<a href="/policy/">編集方針</a>　｜　<a href="/koushin/">更新履歴・正誤表</a>　｜　<a href="/app/">アプリとして使う</a>　｜　<a href="{{ site.contactUrl }}">お問い合わせ</a>　｜　試験問題の出典：<a href="{{ site.officialIndex }}">{{ site.sourceName }}</a></div></footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
