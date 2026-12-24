@@ -1,0 +1,68 @@
+/* ステップ学習（/step/）。色は、既存の CSS 変数（style.css）を使う。 */
+.s-kicker { margin: 0; font-size: .85rem; font-weight: 700; color: var(--deep); letter-spacing: .04em; }
+.s-sum { margin: 12px 0 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-width: 34em; }
+.s-sum b { font-size: 1.25rem; color: var(--deep); }
+.s-today { margin: 16px 0 0; padding: 12px 16px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; max-width: 42em; }
+.s-today h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.s-today p { margin: 0 0 4px; font-size: .92rem; }
+.s-today ul { margin: 0; padding-left: 1.2em; }
+
+.s-area { margin: 24px 0 0; max-width: 42em; }
+.s-area h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.s-scene { margin: 0; font-size: .85rem; color: var(--muted); }
+.s-path { list-style: none; margin: 0; padding: 0; }
+.s-node { position: relative; padding-bottom: 14px; }
+/* テーマをつなぐ道 */
+.s-node::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: -2px; width: 3px; background: var(--line); }
+.s-node:last-child::before { display: none; }
+.s-node[data-state="cleared"]::before, .s-node[data-state="mastered"]::before { background: var(--deep); }
+.s-node a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px 8px 0; color: var(--ink); text-decoration: none; border-radius: 8px; }
+.s-node a:hover .s-title { text-decoration: underline; }
+.s-num { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--line); background: var(--surface); font-weight: 700; color: var(--muted); }
+.s-node[data-state="doing"] .s-num { border-color: var(--amber); color: var(--ink); }
+.s-node[data-state="cleared"] .s-num { border-color: var(--deep); color: var(--deep); }
+.s-node[data-state="mastered"] .s-num { border-color: var(--deep); background: var(--deep); color: var(--paper); }
+.s-node.s-next .s-num { border-color: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); color: var(--ink); }
+.s-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.s-title { font-size: 1.05rem; }
+.s-note { flex-basis: 100%; font-size: .85rem; color: var(--muted); }
+.s-node.s-next .s-note { color: var(--ink); font-weight: 700; }
+
+.s-state { display: inline-block; font-size: .78rem; font-weight: 700; line-height: 1.4; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); white-space: nowrap; }
+.s-state[data-state="doing"] { border-color: var(--amber); color: var(--ink); background: var(--amber-soft); }
+.s-state[data-state="cleared"] { border-color: var(--deep); color: var(--deep); background: var(--deep-soft); }
+.s-state[data-state="mastered"] { border-color: var(--deep); color: var(--paper); background: var(--deep); }
+
+.s-how { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(--line); max-width: 42em; }
+.s-how h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.s-how ol { margin: 0 0 10px; padding-left: 1.4em; }
+
+/* テーマのページ */
+.s-status { margin: 0; }
+.s-steps ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 12px 0 0; padding: 0; font-size: .88rem; counter-reset: s; }
+.s-steps li { counter-increment: s; }
+.s-steps li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.s-steps a { white-space: nowrap; }
+.s-steps a::before { content: counter(s) ". "; }
+.s-step { margin: 22px 0 0; padding: 16px 18px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 12px; }
+.s-step > h2 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin: 0 0 8px; }
+.s-stepn { display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--deep); color: var(--paper); font-family: "BIZ UDPGothic", sans-serif; font-size: .9rem; flex: none; }
+.s-step > p { max-width: 42em; margin: 0 0 10px; }
+.s-hook { font-size: 1.05rem; padding: 10px 14px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; }
+.s-books { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.s-points { margin: 0 0 12px; padding-left: 1.5em; max-width: 42em; }
+.s-points li { margin: 6px 0; padding-left: 2px; }
+.s-points li::marker { font-weight: 700; color: var(--deep); }
+.s-go { font-size: 1rem; padding: 10px 22px; }
+.s-score { font-size: 1.05rem; }
+.s-score b { font-size: 1.4rem; color: var(--deep); }
+.s-done { font-weight: 700; }
+.s-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border: 2px solid var(--deep); border-radius: 8px; background: var(--deep-soft); }
+.s-badge b { font-size: 1.15rem; color: var(--deep); }
+.s-badge[data-state="mastered"] { background: var(--deep); color: var(--paper); }
+.s-badge[data-state="mastered"] b { color: var(--paper); }
+.s-badge span { font-size: .9rem; }
+.s-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 14px 0 0 !important; }
+.s-nav .more { margin: 0; text-decoration: none; background: var(--deep); color: var(--paper); font-weight: 700; }
+#s-stage:not(:empty), #s-rstage:not(:empty) { margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line); scroll-margin-top: 12px; }
+@media (max-width: 520px) { .s-step { padding: 14px 12px 16px; margin-left: -8px; margin-right: -8px; } }
