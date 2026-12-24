@@ -1,0 +1,46 @@
+---
+layout: base.njk
+permalink: "/app/"
+title: アプリとして使う（ホーム画面への追加）
+description: 作業環境測定士試験 過去問解説を、スマートフォンやパソコンのホーム画面に追加して、アプリのように開く手順です。無料で、ストアからの入手は要りません。
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "アプリとして使う"}]) }}
+<article class="book">
+  <h1>アプリとして使う</h1>
+  <div class="book-body">
+    <p>このサイトは、スマートフォンやパソコンに追加して、アプリのように開けます。過去問の解説・演習・参考書を、アイコンから直接開けます。無料で、ストアからの入手は要りません。</p>
+    <p id="app-now" hidden><strong>いま、アプリとして開いています。</strong></p>
+    <p id="app-add" hidden><button type="button" class="more" id="app-btn">この端末に追加する</button></p>
+    <h2>Android（Chrome）</h2>
+    <ol>
+      <li>このサイトを Chrome で開きます。</li>
+      <li>右上のメニュー（︙）を開き、「ホーム画面に追加」を選びます。</li>
+      <li>「インストール」を選びます。</li>
+    </ol>
+    <h2>iPhone・iPad（Safari）</h2>
+    <ol>
+      <li>このサイトを Safari で開きます。</li>
+      <li>共有ボタン（四角から上向きの矢印）を押し、「ホーム画面に追加」を選びます。</li>
+      <li>「追加」を押します。</li>
+    </ol>
+    <h2>パソコン（Chrome・Edge）</h2>
+    <p>アドレスバーの右側に出る、インストールのアイコンを押します。</p>
+    <h2>知っておいてほしいこと</h2>
+    <ul>
+      <li>使うには、インターネットの接続が要ります。</li>
+      <li>iPhone・iPad では、Safari で解いた演習の記録が、追加したアプリに引き継がれないことがあります。<a href="/practice/">演習のページ</a>でログインすると、記録がクラウドに保存され、続きから解けます。</li>
+      <li>やめるときは、ほかのアプリと同じように、アイコンを長押しして削除します。演習の記録も消えることがあるので、残したいときは、先にログインしてください。</li>
+      <li>メニューの名前は、端末やブラウザの版によって、少しちがうことがあります。</li>
+    </ul>
+  </div>
+</article>
+<script>
+(function () {
+  var add = document.getElementById("app-add"), btn = document.getElementById("app-btn"), ev = null;
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) document.getElementById("app-now").hidden = false;
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; add.hidden = false; });
+  btn.addEventListener("click", function () { if (ev) { ev.prompt(); ev = null; add.hidden = true; } });
+  addEventListener("appinstalled", function () { add.hidden = true; });
+})();
+</script>
