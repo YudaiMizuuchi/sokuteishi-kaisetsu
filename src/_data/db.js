@@ -458,6 +458,34 @@ for (const q of questions) {
   q.noteHtml = html.join("");
 }
 
+// ---- ショート動画（data/master/videos.yaml）。過去問の解説と、参考書の章の節の終わりに、折りたたみの枠を出す
+// <details> の中の iframe（loading="lazy"）なので、開くまで YouTube にはつながらない
+const videos = (() => {
+  const f = path.join(ROOT, "master/videos.yaml");
+  const list = fs.existsSync(f) ? (load(f) || []) : [];
+  const ids = new Set(questions.map((q) => q.id));
+  for (const v of list) {
+    for (const id of v.questions || []) if (!ids.has(id)) errors.push(`videos.yaml「${v.id}」: 問題 ${id} がない`);
+    for (const c of v.chapters || []) if (!chapterById[c.id]) errors.push(`videos.yaml「${v.id}」: 章 ${c.id} がない`);
+    if (v.youtube && !/^[\w-]{11}$/.test(v.youtube)) errors.push(`videos.yaml「${v.id}」: youtube は動画の ID（11文字）だけを書く`);
+  }
+  if (errors.length) throw new Error("データの不整合があります:\n  " + errors.join("\n  "));
+  return list.filter((v) => v.youtube);
+})();
+const videoBox = (v, poster) => `<details class="video-box${poster ? " has-poster" : ""}"><summary>${poster ? `<img src="/assets/figures/video/${escH(v.poster)}" width="270" height="480" loading="lazy" decoding="async" alt="">` : ""}<span class="video-box-t"><span class="video-box-l">▶ 動画で見る（${v.seconds}秒・音声つき）</span><b>${escH(v.title)}</b>${v.blurb ? `<span class="video-box-d">${escH(v.blurb)}</span>` : ""}</span></summary><div class="video-box-f"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&amp;playsinline=1" title="${escH(v.title)}（動画）" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-box-n"><a href="https://www.youtube.com/shorts/${v.youtube}" target="_blank" rel="noopener">YouTube で見る<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p></details>`;
+for (const v of videos) for (const q of questions) if ((v.questions || []).includes(q.id)) q.noteHtml = videoBox(v) + q.noteHtml;
+// 章の本文の、after の語を含む見出し（h2・h3）の節の終わりに入れる
+const withVideos = (id, html) => {
+  for (const v of videos) for (const c of v.chapters || []) if (c.id === id) {
+    const heads = [...html.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)];
+    const i = heads.findIndex((m) => m[1].replace(/<[^>]+>/g, "").includes(c.after));
+    if (i < 0) throw new Error(`videos.yaml「${v.id}」: 章 ${id} に「${c.after}」を含む見出しがない`);
+    const at = heads[i + 1] ? heads[i + 1].index : html.length;
+    html = html.slice(0, at) + videoBox(v, true) + html.slice(at);
+  }
+  return html;
+};
+
 // 一覧ページ用の軽いデータ（科目ごとに /data/<科目>.json として書き出す）
 const listItem = (q) => ({
   id: q.id, url: q.url, exam: q.exam.key, examLabel: q.exam.label, held: q.exam.held,
@@ -528,6 +556,7 @@ writtenChapters.forEach((c, i) => {
   c.bookNext = writtenChapters[i + 1] ? { label: writtenChapters[i + 1].label, url: writtenChapters[i + 1].bookUrl } : null;
 });
 const bookChapters = [...writtenChapters, ...legacyBook];   // 参考書のページを作る章（新しい章＋旧原稿）
+for (const c of bookChapters) c.bookHtml = withVideos(c.id, c.bookHtml);
 for (const c of bookChapters) c.noteHtml = noteArticles.filter((a) => (a.chapters || []).includes(c.id)).map((a) => noteBox(a, a.leads.chapter)).join("");
 const bookParts = book.parts
   .map((p) => ({ ...p, chapters: writtenChapters.filter((c) => c.part === p.id) }))
