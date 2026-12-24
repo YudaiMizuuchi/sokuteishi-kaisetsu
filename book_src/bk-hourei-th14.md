@@ -70,7 +70,7 @@
 
 排風機は、原則として、**除じんをした後の空気が通る位置**に置きます。粉じんを含んだ空気が通ると、羽根がすり減ったり、粉じんが付いたりするからです。
 
-<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th14-jojin.svg" width="440" height="250" loading="lazy" decoding="async" alt="ヒューム（きわめて細かい）には、ろ過除じん方式か電気除じん方式。ヒューム以外は、サイクロン（遠心力）やスクラバ（水で洗う）なども使える。流れはフード、除じん装置、排風機、排気口の順で、排風機は除じんした後の空気が通る位置に置く。"><figcaption>図　除じん装置は、粒の大きさで選ぶ</figcaption></figure>
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th14-jojin.svg" width="440" height="322" loading="lazy" decoding="async" alt="4つの除じん方式。ろ過（布でこす）と電気（引き付ける）は、細かい粒も取れる。サイクロン（遠心力）とスクラバ（水で洗う）は、大きめの粒に向く。きわめて細かいヒュームには、ろ過か電気。粉じん則では、ヒューム以外の粉じんに、4つとも使える。流れはフード、除じん装置、排風機、排気口の順で、排風機は、原則として、除じんした後の空気が通る位置に置く。"><figcaption>図　除じん装置は、粒の大きさで選ぶ</figcaption></figure>
 
 ### 清掃と休憩設備
 
