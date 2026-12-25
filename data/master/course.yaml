@@ -479,6 +479,7 @@ themes:
       - 1％は 10,000 ppm。蒸気が空気より重いかどうかは、分子量が約29より大きいかどうかで決まる。
     challenge: [2019-08-design-01, 2020-08-design-01, 2022-02-design-01, 2023-02-design-01, 2024-08-design-01]
     rematch: [2019-02-design-01, 2021-02-design-01, 2022-08-design-01, 2024-02-design-01]
+    short: short-25-kansan
   - id: tani
     area: d-sekkei
     title: 単位作業場所
@@ -491,6 +492,7 @@ themes:
       - A測定は、採取の間隔を調整して、開始から終了までを1時間以上にする。
     challenge: [2019-02-design-02, 2020-08-design-02, 2022-02-design-02, 2023-02-design-02, 2024-08-design-02]
     rematch: [2019-08-design-02, 2021-02-design-02, 2022-08-design-02, 2024-02-design-02]
+    short: short-26-tani
   - id: a-sokutei
     area: d-sekkei
     title: A測定
@@ -515,6 +517,7 @@ themes:
       - 検知管は、10分の間に均等な間隔をおいて測り、算術平均値をB測定値とする。圧電天秤方式の粉じん計は、測定時間を2分に合わせて連続5回測り、算術平均値をとる。
     challenge: [2019-02-design-04, 2020-08-design-04, 2022-02-design-04, 2023-02-design-04, 2024-08-design-04]
     rematch: [2019-08-design-04, 2021-02-design-04, 2022-08-design-04, 2024-02-design-04]
+    short: short-27-b-sokutei
   - id: d-kojin
     area: d-sekkei
     title: 個人サンプリング法（C・D測定）の進め方
@@ -539,6 +542,7 @@ themes:
       - 正規分布で、μ±σ の範囲に入る確率は約68％、μ±2σ は約95％。
     challenge: [2019-02-design-18, 2020-08-design-18, 2022-02-design-18, 2023-02-design-18, 2024-08-design-18]
     rematch: [2019-08-design-18, 2021-02-design-18, 2022-08-design-18, 2024-02-design-18]
+    short: short-29-kikaheikin
   - id: d-hyoka
     area: d-sekkei
     title: 管理区分の決め方
@@ -551,6 +555,7 @@ themes:
       - 第2評価値は、算術平均濃度の推定値。第1評価値は、算術平均ではない。どちらも、幾何平均値と幾何標準偏差から求める。
     challenge: [2019-02-design-20, 2020-08-design-20, 2022-02-design-20, 2023-02-design-20, 2024-08-design-20]
     rematch: [2019-08-design-20, 2021-02-design-20, 2022-08-design-20, 2024-02-design-20]
+    short: short-28-kanrikubun
   - id: d-souon
     area: d-sekkei
     title: 騒音の測定
