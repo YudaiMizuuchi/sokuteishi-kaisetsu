@@ -24,3 +24,69 @@
   blurb: ファンは回っているのに吸わない理由を、フードの形と風量、制御風速から順に見ます
   chapters:
     - { id: bk-ippan-fr15, after: フードの型式と制御風速 }
+- id: short-02-filter
+  title: 0.8 µm の穴で、0.1 µm の粒が捕れる理由
+  youtube: yuQc9NtrmRw
+  seconds: 68
+  poster: short-filter.webp
+  blurb: 空気のフィルターが、ざるとどう違うのか。ポアサイズの意味
+  questions: [2016-02-design-11, 2018-02-design-11, 2018-08-design-11, 2019-02-design-11, 2021-02-design-11, 2022-02-design-12, 2023-02-design-12, 2024-02-design-12, 2024-08-design-12, 2019-08-funjin-06, 2022-08-funjin-06]
+  chapters:
+    - { id: bk-funjin-0017, after: フィルターの2つの種類 }
+- id: short-03-jouki
+  title: 有機溶剤の蒸気は、本当に床にたまる？
+  youtube: w84ynzjcotI
+  seconds: 64
+  poster: short-jouki.webp
+  blurb: 濃い蒸気と薄まった蒸気の違いを、トルエンの計算例で確かめます
+  questions: [2015-08-design-06, 2021-02-design-07, 2016-02-ippan-15, 2016-08-ippan-15, 2017-02-ippan-09, 2019-08-ippan-15, 2022-08-ippan-15]
+  chapters:
+    - { id: bk-ippan-0004, after: 蒸気の密度 }
+    - { id: bk-design-tp04, after: 高さ：呼吸域 }
+- id: short-04-tomoarai
+  title: メスフラスコを共洗いすると、濃度は何％ずれる？
+  youtube: I-8SkDwVMMI
+  seconds: 60
+  poster: short-tomoarai.webp
+  blurb: 共洗いしない器具と、する器具の違いを、計算例で確かめます
+  questions: [2018-02-bunseki-07, 2019-02-bunseki-07]
+  chapters:
+    - { id: bk-bunseki-tp06, after: メスフラスコ }
+- id: short-05-column
+  title: GC のカラムを2倍にすると、ピークの幅も2倍？
+  youtube: mu0B-2gCDPY
+  seconds: 57
+  poster: short-column.webp
+  blurb: 2倍になるもの、約1.4倍になるもの、変わらないもの
+  questions: [2018-08-bunseki-18, 2020-02-bunseki-18, 2021-02-bunseki-18, 2022-08-bunseki-18, 2024-02-bunseki-18, 2025-08-bunseki-17, 2026-08-bunseki-18, 2021-08-yuki-12, 2023-08-yuki-12, 2026-08-yuki-11]
+  chapters:
+    - { id: bk-bunseki-0028, after: 理論段数 N }
+# 06〜08 は、ステップ学習の「固める」でも使う（data/master/course.yaml の short）
+- id: short-06-duct
+  title: 丸いダクトと四角いダクト、空気が流れやすいのは？
+  youtube: -zXGgONGk7s
+  seconds: 58
+  poster: short-duct.webp
+  blurb: 断面積が同じでも、流れやすさが違う理由
+  questions: [2021-02-ippan-16]
+  chapters:
+    - { id: bk-ippan-fr15, after: ダクトの圧力損失 }
+    - { id: bk-ippan-0026, after: ダクトの圧力損失 }
+- id: short-07-rs2
+  title: 防じんマスクの「RS2」、読めますか？
+  youtube: dupRLFA0-hw
+  seconds: 59
+  poster: short-rs2.webp
+  blurb: つくり、性能試験の粒、捕集効率。記号を3つに分けて読みます
+  questions: [2022-08-ippan-17, 2023-02-ippan-17]
+  chapters:
+    - { id: bk-ippan-fr16, after: 防じんマスクの記号 }
+- id: short-08-kyushukan
+  title: 防毒マスクの吸収缶、夏も冬と同じ間隔で交換？
+  youtube: ECxEIBIr73o
+  seconds: 53
+  poster: short-kyushukan.webp
+  blurb: 温度と湿度が高いと破過が早まる理由と、交換の時期の決め方
+  questions: [2016-02-ippan-19, 2019-08-ippan-18, 2021-02-ippan-18, 2021-08-ippan-18]
+  chapters:
+    - { id: bk-ippan-fr16, after: 破過時間 }
