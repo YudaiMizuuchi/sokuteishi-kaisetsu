@@ -51,6 +51,7 @@ themes:
       - 除じん装置の方式は、粉じん則ではヒュームかどうかで決まる（ヒュームは、ろ過除じん方式か電気除じん方式）。鉛則は、ろ過除じん方式。石綿則は、粉じんの粒径で決まる。
     challenge: [2020-02-ippan-16, 2021-02-ippan-16, 2024-02-ippan-17, 2020-02-hourei-17, 2022-02-hourei-17]
     rematch: [2024-08-hourei-20, 2021-02-hourei-19, 2021-08-hourei-20, 2019-08-hourei-20]
+    short: short-06-duct
   - id: boujin
     area: kanki-hogogu
     title: 防じんマスクと給気式マスク
@@ -63,6 +64,7 @@ themes:
       - 使い捨て式の防じんマスクも、型式検定の対象。
     challenge: [2021-02-ippan-17, 2021-08-ippan-17, 2022-02-ippan-17, 2020-08-ippan-17, 2023-02-ippan-17]
     rematch: [2022-08-ippan-12, 2023-08-ippan-18, 2022-08-ippan-17, 2024-02-ippan-18]
+    short: short-07-rs2
   - id: boudoku
     area: kanki-hogogu
     title: 防毒マスクと吸収缶
@@ -75,3 +77,4 @@ themes:
       - 吸収缶の色は、有機ガス用が黒、一酸化炭素用が赤、アンモニア用が緑。
     challenge: [2019-08-ippan-18, 2020-02-ippan-18, 2022-02-ippan-18, 2023-08-ippan-19, 2024-08-ippan-19]
     rematch: [2021-02-ippan-18, 2023-02-ippan-18, 2024-02-ippan-19]
+    short: short-08-kyushukan
