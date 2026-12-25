@@ -551,10 +551,14 @@ const course = (() => {
       if (!ch || !ch.bookUrl) { errs.push(`${at}: 参考書の章 ${id} がない（書いてある章だけを指定する）`); return null; }
       return { id, label: ch.label, url: ch.bookUrl };
     }).filter(Boolean);
+    // 章がないテーマは、公的な資料（sources）と要点で学ぶ
+    const sources = t.learn?.sources || [];
+    for (const so of sources) if (!so.label || !/^https:\/\//.test(so.url || "")) errs.push(`${at}: sources は、label と https の url を書く`);
+    if (!chs.length && !sources.length) errs.push(`${at}: 学ぶものがない（learn に chapters か sources を書く）`);
     // 動画は、投稿済み（videos.yaml に youtube がある）のものだけを出す。まだのあいだは、参考書の章と要点で進める
     const video = t.learn?.video ? vById.get(t.learn.video) : null, short = t.short ? vById.get(t.short) : null;
     return {
-      id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook, points: t.points, chapters: chs, url: `/step/${t.id}/`,
+      id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook, points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
       challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length),
       items: [...new Set([...t.challenge, ...t.rematch])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
