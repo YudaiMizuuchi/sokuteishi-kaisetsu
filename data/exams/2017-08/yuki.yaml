@@ -1199,7 +1199,12 @@ questions:
   - 12ppm
   columns: null
   answer: 5
-  choice_notes: []
+  choice_notes:
+  - 誤り。正しくは約12 ppm で、4 ppm にはならない。
+  - 誤り。正しくは約12 ppm で、その半分にあたる。
+  - 誤り。正しくは約12 ppm で、8 ppm にはならない。
+  - 誤り。正しくは約12 ppm で、10 ppm にはならない。
+  - 正しい。酢酸エチルは 5.0×1.0/100＝0.050 µL で約5.06×10⁻⁷ mol。24.45 L/mol を掛けて1.0 L で割ると約12 ppm になる。
   explanation: '次の順で計算します。
 
 
