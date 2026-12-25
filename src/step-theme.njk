@@ -8,7 +8,7 @@ pagination:
 permalink: "/step/{{ t.id }}/"
 eleventyExcludeFromCollections: true
 eleventyComputed:
-  title: "{{ t.title }}｜{{ db.course.title }}"
+  title: "{{ t.title }}{% if t.subjectShort %}（{{ t.subjectShort }}）{% endif %}｜{{ db.course.title }}"
   description: "{{ t.hook }}"
   noindex: "{% if db.course.trial %}1{% endif %}"
 ---

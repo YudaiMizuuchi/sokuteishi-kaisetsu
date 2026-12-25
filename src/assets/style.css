@@ -332,6 +332,18 @@ table.thr { min-width: 520px; }
 .pcta-slim { margin: 22px 0; padding: 12px 16px; border-radius: 10px; color: var(--cta-ink); background: linear-gradient(135deg, var(--cta-bg1), var(--cta-bg2)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .pcta-slim p { margin: 0; flex: 1 1 22em; font-size: .93rem; line-height: 1.65; }
 .pcta-btn-s { padding: 10px 20px; font-size: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+/* トップの案内：ステップ学習と過去問演習を、1枚の中に並べる */
+.pcta-two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.pcta-two .pcta-head, .pcta-two > .pcta-note { grid-column: 1 / -1; }
+.pcta-two > .pcta-note { max-width: none; margin: 0; }
+.pcta-way { display: flex; flex-direction: column; padding: 14px 16px 16px; border-radius: 10px; background: rgba(255, 255, 255, .45); }
+.pcta-way h3 { margin: 0 0 2px; font-size: 1.2rem; color: var(--cta-ink); }
+.pcta-for { margin: 0 0 6px; font-size: .88rem; font-weight: 700; }
+.pcta-way .pcta-points { flex: 1; }
+.pcta-go { margin: 12px 0 0; text-align: center; }
+.pcta-two .pcta-btn { padding: 13px 22px; font-size: 1.05rem; }
+.pcta-slim p a { color: inherit; font-weight: 700; }
+@media (max-width: 820px) { .pcta-two { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .pcta-btn { transition: none; } .pcta-btn:hover, .pcta-btn:focus-visible { transform: none; } }
 @media print { .pcta, .pcta-slim { display: none; } }
 

@@ -1,26 +1,38 @@
-{# 演習ページへの案内。big＝トップページ用の大きな案内、slim＝問題ページなどの下に置く小さな案内 #}
-{% macro practiceCta(kind="big") %}
+{# 演習とステップ学習への案内。big＝トップページ用の大きな案内（2つの進め方を1枚に並べる）、slim＝問題ページなどの下に置く小さな案内 #}
+{% macro practiceCta(kind="big", course=none) %}
+{% set arrow %}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L19.9 12z"/></svg>{% endset %}
 {% if kind == "big" %}
-<section class="pcta" aria-labelledby="pcta-title">
-  <div class="pcta-text">
+<section class="pcta pcta-two" aria-labelledby="pcta-title">
+  <div class="pcta-head">
     <p class="pcta-kicker">無料・登録なしで使えます</p>
-    <h2 id="pcta-title">過去問演習で、解いて覚える</h2>
-    <p class="pcta-lead">科目・年度・参考書の章を選んで、その場で解けます。答えると、正誤と解説がすぐに出ます。</p>
+    <h2 id="pcta-title">解いて覚える、2つの進め方</h2>
+    <p class="pcta-lead">はじめて学ぶ方は、ステップ学習から。力試しと復習は、過去問演習で。</p>
+  </div>
+  <div class="pcta-way">
+    <h3>ステップ学習{% if course and not course.trial %}「{{ course.title }}」{% endif %}</h3>
+    <p class="pcta-for">はじめて学ぶ方、順に積み上げたい方へ</p>
     <ul class="pcta-points">
-      <li><strong>Google アカウントでログイン</strong>すると、解答の記録が保存されます。スマートフォンとパソコンで、続きができます。</li>
-      <li><strong>復習</strong>は、おまかせ。間違えた問題と、解いてから日がたった問題を、自動で選んで出します。</li>
-      <li><strong>一問一答</strong>で、よく出る記述を、1つずつ「正しい／誤り」で確かめられます。すきま時間に向いています。</li>
+      <li>1テーマずつ、<strong>学ぶ → 過去問5問に挑む → 要点を固める</strong>の順で進みます。</li>
+      <li>クリアして数日たつと、別の回の問題で<strong>再挑戦</strong>。正解すると「定着」の印がつきます。</li>
+      {% if course %}<li>共通4科目が{{ course.counts.core }}テーマ、第1種の選択科目が{{ course.counts.elective }}テーマ。受ける科目だけ選べます。</li>{% endif %}
+    </ul>
+    <p class="pcta-go"><a class="pcta-btn" href="/step/"><span>ステップ学習をはじめる</span>{{ arrow | safe }}</a></p>
+  </div>
+  <div class="pcta-way">
+    <h3>過去問演習</h3>
+    <p class="pcta-for">力試しをしたい方、くり返し解きたい方へ</p>
+    <ul class="pcta-points">
+      <li>科目・年度・参考書の章を選んで、その場で解けます。<strong>復習</strong>は、間違えた問題と日がたった問題を、自動で出します。</li>
+      <li><strong>一問一答</strong>で、よく出る記述を「正しい／誤り」で確かめられます。すきま時間に向いています。</li>
       <li><strong>成績</strong>で、苦手な章がわかります。そのまま参考書の章へ進めます。</li>
     </ul>
+    <p class="pcta-go"><a class="pcta-btn" href="/practice/"><span>過去問演習をはじめる</span>{{ arrow | safe }}</a></p>
   </div>
-  <p class="pcta-action">
-    <a class="pcta-btn" href="/practice/"><span>過去問演習をはじめる</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L19.9 12z"/></svg></a>
-    <span class="pcta-note">ログインしなくても、解けます。その場合、記録は、この端末のブラウザに残りますが、ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</span>
-  </p>
+  <p class="pcta-note">どちらも、<strong>Google アカウントでログイン</strong>すると、記録が保存され、スマートフォンとパソコンで続きができます。ログインしなくても使えます。その場合、記録は、この端末のブラウザに残りますが、ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</p>
 </section>
 {% else %}
-<aside class="pcta-slim" aria-label="過去問演習の案内">
-  <p><strong>解いて覚えたい方へ。</strong>過去問演習では、科目や章を選んで問題を解けます。Google アカウントでログインすると、記録が保存され、間違えた問題を自動で復習できます（無料）。</p>
+<aside class="pcta-slim" aria-label="過去問演習とステップ学習の案内">
+  <p><strong>解いて覚えたい方へ。</strong>過去問演習では、科目や章を選んで問題を解けます。Google アカウントでログインすると、記録が保存され、間違えた問題を自動で復習できます（無料）。テーマごとに順に学ぶなら、<a href="/step/">ステップ学習</a>へ。</p>
   <a class="pcta-btn pcta-btn-s" href="/practice/"><span>過去問演習へ</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L19.9 12z"/></svg></a>
 </aside>
 {% endif %}

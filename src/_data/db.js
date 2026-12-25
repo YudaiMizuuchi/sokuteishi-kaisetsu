@@ -558,7 +558,9 @@ const course = (() => {
     // 動画は、投稿済み（videos.yaml に youtube がある）のものだけを出す。まだのあいだは、参考書の章と要点で進める
     const video = t.learn?.video ? vById.get(t.learn.video) : null, short = t.short ? vById.get(t.short) : null;
     return {
-      id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook, points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
+      id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook,
+      // ページの題に添える科目名（別の科目に同じ題のテーマがあるので）。「（第1種の選択科目）」は外す
+      subjectShort: ((c.subjects || []).find((sj) => sj.id === (c.areas.find((a) => a.id === t.area) || {}).subject)?.name || "").replace(/（.*$/, ""), points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
       challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length),
       items: [...new Set([...t.challenge, ...t.rematch])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
@@ -575,7 +577,8 @@ const course = (() => {
   if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
   return {
-    title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
+    title: c.title, lead: c.lead, trial: c.status === "trial",
+    counts: { core: subjectsOut.filter((sj) => !sj.elective).reduce((n, sj) => n + sj.themes.length, 0), elective: subjectsOut.filter((sj) => sj.elective).reduce((n, sj) => n + sj.themes.length, 0) }, rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
     // 科目の最初の area には、科目名（subjectName）を付ける（地図の見出し）
     areas: c.areas.map((a, i) => ({ ...a,
       // 第1種の選択科目は、地図でたたんでおく（受ける科目だけ開く）。科目の最初と最後の area に印を付ける
