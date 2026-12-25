@@ -15,6 +15,7 @@ eleventyComputed:
 </div>
 <p class="s-sum" id="s-sum" aria-live="polite"></p>
 <div id="s-today"></div>
+<div id="s-after" aria-live="polite"></div>
 {% for a in db.course.areas %}
 <section class="s-area" aria-labelledby="area-{{ a.id }}">
   <p class="s-scene">現場：{{ a.scene }}</p>
@@ -36,7 +37,7 @@ eleventyComputed:
   <ol>
     <li><b>出発</b>：現場の困りごとを読みます。</li>
     <li><b>学ぶ</b>：参考書の章{% if db.course.hasVideo %}か動画{% endif %}で、しくみを学びます。</li>
-    <li><b>挑む</b>：過去問を5問解きます。{{ db.course.rules.pass }}問以上の正解でクリアです。届かなければ、間違えた問題を解き直します。</li>
+    <li><b>挑む</b>：過去問を5問解きます。{{ db.course.rules.pass }}問以上の正解でクリアです。届かなければ、間違えた問題を解き直します。知らない記述が混じっていても、知っている記述を消していけば、2択か3択まで絞れます。</li>
     <li><b>固める</b>：要点を3つ、確かめます。</li>
     <li><b>再挑戦</b>：クリアから{{ db.course.rules.rematch_days }}日たつと、別の回の問題を{{ db.course.rules.rematch_size }}問解けます。全部正解すると、印が「定着」に変わります。</li>
   </ol>

@@ -107,6 +107,11 @@ function renderMap() {
     ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。別の回の問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
       s.due.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
     : "";
+  // 科目のテーマを全部クリアした人に、演習への案内を出す
+  const after = $("#s-after");
+  if (after) after.innerHTML = (course.subjects || [])
+    .filter((sj) => sj.themes.every((id) => ["cleared", "mastered"].includes(document.querySelector(`[data-theme="${id}"]`)?.dataset.state)))
+    .map((sj) => `<section class="s-today s-after"><h2>${esc(sj.name)}のテーマを、全部クリアしました</h2><p>${esc(sj.after)}</p><p><a class="more" href="${withBase(cfg.base, sj.url)}">${esc(sj.name)}の過去問を演習で解く</a></p></section>`).join("");
   if (!persistent) $("#s-wipe-msg").textContent = "この端末では、進み具合を保存できません（ページを閉じると消えます）。";
 }
 function wireMap() {

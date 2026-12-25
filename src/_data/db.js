@@ -557,6 +557,13 @@ const course = (() => {
       items: [...t.challenge, ...t.rematch].map((id) => qById.get(id)).filter(Boolean).map(listItem),
     };
   });
+  // 科目。その科目のテーマを全部クリアした人に、地図で演習への案内（after）を見せる
+  const areaSubject = new Map(c.areas.map((a) => [a.id, a.subject]));
+  const subjectsOut = (c.subjects || []).map((sj) => {
+    const ids = themes.filter((t) => areaSubject.get(t.area) === sj.id).map((t) => t.id);
+    if (!sj.name || !sj.after || !ids.length) errs.push(`course.yaml: subjects「${sj.id}」は、name・after と、その科目の area が要る`);
+    return { id: sj.id, name: sj.name, after: sj.after, url: `/practice/#tab=exam&subject=${sj.id}`, themes: ids };
+  });
   if (!Array.isArray(c.ranks) || !c.ranks.length || c.ranks[0].share !== 0 || c.ranks.some((r, i) => !r.name || (i && r.share <= c.ranks[i - 1].share) || r.share > 1)) errs.push("course.yaml: ranks は、share が 0 から始まり、小さい順で、1 以下にする");
   if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
@@ -565,7 +572,7 @@ const course = (() => {
     areas: c.areas.map((a) => ({ ...a, themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
-    client: { rules: c.rules, ranks: c.ranks, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
+    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
   };
 })();
 
