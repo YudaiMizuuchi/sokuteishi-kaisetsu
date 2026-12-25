@@ -17,9 +17,10 @@ eleventyComputed:
 <div id="s-today"></div>
 <div id="s-after" aria-live="polite"></div>
 {% for a in db.course.areas %}
+{% if a.subjectName %}<h2 class="s-subject">{{ a.subjectName }}</h2>{% endif %}
 <section class="s-area" aria-labelledby="area-{{ a.id }}">
   <p class="s-scene">現場：{{ a.scene }}</p>
-  <h2 id="area-{{ a.id }}">{{ a.name }}</h2>
+  <h3 id="area-{{ a.id }}">{{ a.name }}</h3>
   <ol class="s-path">
   {% for t in a.themes %}
     <li class="s-node" data-theme="{{ t.id }}">
