@@ -46,6 +46,14 @@ subjects:
     name: 有機溶剤（第1種の選択科目）
     elective: true
     after: 有機溶剤は、ガスクロマトグラフの問が半分近くを占める科目です。溶出の順や蒸気圧の大小のように、物質の名前で答える問は、演習でくり返し解いて、よく出る溶剤から覚えましょう。
+  - id: kinzoku
+    name: 金属類（第1種の選択科目）
+    elective: true
+    after: 金属類は、後半の問が金属ごとに決まっている科目です。標準液の試薬、捕集のろ紙、溶かす酸のように、金属の名前で答える問は、演習でくり返し解いて、表ごと覚えましょう。
+  - id: tokka
+    name: 特定化学物質（第1種の選択科目）
+    elective: true
+    after: 特定化学物質は、物質の数が多く、物質の名前で答える問が多い科目です。捕集法、検出器、発色法、沸点のように物質ごとに決まるものは、演習でくり返し解いて、よく出る物質から覚えましょう。
 areas:
   - id: kanri
     subject: ippan
@@ -135,6 +143,38 @@ areas:
     subject: yuki
     name: 吸光光度と定量
     scene: 分光光度計と標準液のある実験台
+  - id: k-kagaku
+    subject: kinzoku
+    name: 金属の性質と試薬
+    scene: 酸と試薬びんの並ぶ前処理室
+  - id: k-kiki
+    subject: kinzoku
+    name: 分析法のしくみ
+    scene: 原子吸光と ICP の並ぶ機器室
+  - id: k-busshitsu
+    subject: kinzoku
+    name: 金属ごとの分析
+    scene: 金属ごとの手順書が並ぶ実験台
+  - id: k-keisan-a
+    subject: kinzoku
+    name: 計算
+    scene: 測定値をまとめる机
+  - id: t-kyuko-a
+    subject: tokka
+    name: 吸光光度分析
+    scene: 発色させた試験管の並ぶ実験台
+  - id: t-chroma
+    subject: tokka
+    name: ガスクロマトグラフ
+    scene: 検出器のちがう装置が並ぶ分析室
+  - id: t-hoshu
+    subject: tokka
+    name: 捕集と検知管
+    scene: 捕集器具をそろえる準備室
+  - id: t-bussei-a
+    subject: tokka
+    name: 標準・物性・構造式
+    scene: 標準ガスの発生装置と薬品棚
 themes:
   - id: ra
     area: kanri
@@ -1519,3 +1559,363 @@ themes:
       - 活性炭管の問は、脱着液の全量を掛けて、捕集量を出す。真空捕集びんの問は、標準ガスとの面積の比を掛ける。
     challenge: [2018-08-yuki-19, 2019-08-yuki-18, 2021-08-yuki-18, 2022-08-yuki-19, 2023-08-yuki-18]
     rematch: [2015-08-yuki-19, 2016-08-yuki-18, 2017-08-yuki-19, 2024-08-yuki-19]
+  - id: k-seishitsu
+    area: k-kagaku
+    title: 金属と酸化物の、酸への溶け方
+    hook: ろ紙に捕った金属を酸で溶かそうとしたら、溶け残りが出ました。金属や酸化物ごとに、どの酸なら溶けるのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0014]
+    points:
+      - クロムは、濃硝酸に溶けない（表面に膜ができる。不動態）。希硝酸には溶ける。
+      - 酸化マンガン(Ⅳ)と酸化鉄(Ⅲ)は、塩酸に溶ける。酸化クロム(Ⅲ)は、塩酸に溶けない。
+      - カドミウムは典型元素（遷移元素ではない）。原子半径は、周期の左から右へ、しだいに小さくなる。
+    challenge: [2024-08-kinzoku-01, 2022-08-kinzoku-01, 2022-08-kinzoku-02, 2019-08-kinzoku-02, 2016-08-kinzoku-02]
+    rematch: [2020-08-kinzoku-01, 2018-08-kinzoku-02, 2023-08-kinzoku-02]
+  - id: k-shiyaku
+    area: k-kagaku
+    title: 酸と試薬のはたらき、化学式
+    hook: 手順書に「硝酸を加える」「炭酸ナトリウム溶液で抽出する」とあります。それぞれの試薬は、何のために入れるのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-tp02, bk-kinzoku-forms, bk-kinzoku-tp01]
+    points:
+      - 硝酸は酸化力のある酸で、緩衝剤ではない。希硫酸には、酸化力がない。
+      - ろ紙からの溶出は、酸とはかぎらない。クロム酸は、炭酸ナトリウム溶液で抽出する。
+      - 化学式と酸化数は、全体の電荷から確かめる。硝酸鉛は Pb(NO₃)₂、二クロム酸カリウムのクロムは ＋6。
+    challenge: [2020-08-kinzoku-04, 2016-08-kinzoku-04, 2022-08-kinzoku-04, 2019-08-kinzoku-05, 2017-08-kinzoku-02]
+    rematch: [2024-08-kinzoku-02, 2015-08-kinzoku-10, 2024-08-kinzoku-04]
+  - id: k-teiryo-shiyaku
+    area: k-kagaku
+    title: キレート剤・マスキング剤・還元剤
+    hook: DDTC、酒石酸ナトリウムカリウム、塩酸ヒドロキシルアミン。名前の長い試薬が次々に出てきます。それぞれ、どの役目の試薬でしょうか。
+    learn:
+      chapters: [bk-kinzoku-0018, bk-kinzoku-0013, bk-kinzoku-tp04]
+    points:
+      - DDTC と APDC は、キレート剤（緩衝剤ではない）。緩衝剤は、酢酸塩。
+      - 酒石酸ナトリウムカリウムはマスキング剤、塩酸ヒドロキシルアミンは還元剤。どちらも、キレート剤ではない。
+      - ジフェニルカルバジドが反応する相手は、クロム(Ⅵ)。クロム(Ⅲ)ではない。
+    challenge: [2023-08-kinzoku-10, 2022-08-kinzoku-09, 2020-08-kinzoku-10, 2019-08-kinzoku-09, 2021-08-kinzoku-10]
+    rematch: [2018-08-kinzoku-09, 2018-08-kinzoku-10, 2016-08-kinzoku-10]
+  - id: k-chushutsu
+    area: k-kagaku
+    title: 溶媒抽出（MIBK へ移す）
+    hook: 水に溶けている金属イオンは、そのままでは有機溶媒に移りません。どうやって MIBK の層に移し、何が得になるのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0013, bk-kinzoku-tp05, bk-kinzoku-forms]
+    points:
+      - キレート剤で、水に溶けにくく有機溶媒に溶けやすい金属キレートにして、MIBK に移す。陰イオンなどの妨害は、水層に残る。
+      - MIBK と水は数％ずつ溶け合うので、MIBK は水で飽和させてから使う。硫酸アンモニウムは、抽出効率を高める塩析剤。
+      - 水相に残る量 ＝ 全量 ÷（1 ＋ 分配係数 × 有機相の体積 ÷ 水相の体積）。
+    challenge: [2020-08-kinzoku-05, 2022-08-kinzoku-08, 2023-08-kinzoku-04, 2024-08-kinzoku-19, 2017-08-kinzoku-10]
+    rematch: [2018-08-kinzoku-20, 2015-08-kinzoku-20]
+  - id: k-kyuko
+    area: k-kiki
+    title: 吸光光度分析法
+    hook: 発色させた液を分光光度計で測ります。ランプとセルは、測る波長によって替えます。どう選べばよいでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0001, bk-kinzoku-tp04]
+    points:
+      - 光源は、可視部がタングステンランプ、紫外部が重水素放電管。石英セルは、全波長領域に使える。
+      - 加熱して発色を促した試料は、常温に戻してから測る。
+      - 吸光度の読み取り誤差が最小になるのは、吸光度 0.4 付近。大きいほどよいわけではない。
+    challenge: [2023-08-kinzoku-05, 2022-08-kinzoku-05, 2018-08-kinzoku-05, 2022-08-kinzoku-03, 2020-08-kinzoku-03]
+    rematch: [2017-08-kinzoku-06, 2016-08-kinzoku-06, 2015-08-kinzoku-06]
+  - id: k-genshi
+    area: k-kiki
+    title: 原子吸光分析法のしくみ
+    hook: 原子吸光では、測る金属ごとにランプを取り替えます。なぜ、1本のランプで全部の金属を測れないのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0005]
+    points:
+      - 光を吸収するのは、基底状態の原子（励起状態ではない）。
+      - 光源は中空陰極ランプ。輝線の線幅は、吸収線の線幅より狭い。至適電流値で使う。
+      - バックグラウンドは、重水素ランプで補正する（タングステンランプではない）。
+    challenge: [2024-08-kinzoku-06, 2021-08-kinzoku-06, 2015-08-kinzoku-07, 2023-08-kinzoku-03, 2017-08-kinzoku-14]
+    rematch: [2020-08-kinzoku-06, 2019-08-kinzoku-03, 2020-08-kinzoku-14]
+  - id: k-icp
+    area: k-kiki
+    title: ICP 発光分析と ICP-MS
+    hook: ICP は、原子吸光より高温のプラズマに試料を吹き込みます。温度が高いと、何が得意になり、何に気をつけることになるのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0010, bk-kinzoku-tp06]
+    points:
+      - 多元素を同時に分析でき、原子吸光より、化学干渉やイオン化干渉が起こりにくい。
+      - 試料溶液の粘性は、霧にする量を変えるので、測定値に影響する（物理干渉）。
+      - 最終の試料液は、硝酸酸性にする（硫酸酸性は誤り）。
+    challenge: [2024-08-kinzoku-07, 2019-08-kinzoku-07, 2016-08-kinzoku-08, 2024-08-kinzoku-09, 2023-08-kinzoku-07]
+    rematch: [2018-08-kinzoku-07, 2017-08-kinzoku-08]
+  - id: k-keikou
+    area: k-kiki
+    title: 蛍光光度分析法
+    hook: 蛍光光度計では、光を当てる向きと、測る向きが直角になっています。なぜ、まっすぐ後ろで測らないのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0003, bk-kinzoku-0004, bk-kinzoku-tp04]
+    points:
+      - 蛍光は、励起光より波長が長い。入射光に対して直角方向で測るが、直角方向にだけ出るわけではない。
+      - 金属イオンは、そのままでは蛍光を出さない。キレート化剤で錯体にしてから測る。
+      - ベリリウムのモリン法は、アルカリの濃度の影響を強く受ける。塩化スズ(Ⅱ)は、モリンの酸化を防ぐ。
+    challenge: [2024-08-kinzoku-08, 2021-08-kinzoku-08, 2020-08-kinzoku-08, 2021-08-kinzoku-11, 2022-08-kinzoku-11]
+    rematch: [2019-08-kinzoku-08, 2017-08-kinzoku-09, 2016-08-kinzoku-09]
+  - id: k-be
+    area: k-busshitsu
+    title: ベリリウム
+    hook: ベリリウムは、吸光光度、蛍光光度、原子吸光のどれでも測れます。方法ごとに、試薬と条件のどこが違うのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-tp06, bk-kinzoku-tp04, bk-kinzoku-tp03]
+    points:
+      - 吸光光度はベリロンⅢ、蛍光光度はモリン。蛍光光度のほうが高感度。シアン化カリウムは、亜鉛イオンの妨害を抑えるために加える。
+      - 電気加熱式原子吸光の灰化は 1000 ℃ 以下。試料の溶解は、硝酸と硫酸（塩酸ではない）。
+      - 標準液は、硫酸ベリリウム（四水和物）を、乾燥させずにそのままはかり取る。
+    challenge: [2024-08-kinzoku-10, 2020-08-kinzoku-11, 2019-08-kinzoku-11, 2017-08-kinzoku-11, 2015-08-kinzoku-11]
+    rematch: [2018-08-kinzoku-11, 2016-08-kinzoku-11]
+  - id: k-cd
+    area: k-busshitsu
+    title: カドミウム
+    hook: カドミウムを APDC で MIBK に抽出したのに、回収率が上がりません。まず、試料液の何を確かめますか。
+    learn:
+      chapters: [bk-kinzoku-0013, bk-kinzoku-tp05, bk-kinzoku-tp03]
+    points:
+      - APDC 錯体は、pH 3.5〜4.0 の弱い酸性で MIBK に抽出する。pH 4 以上では不安定で、アルカリ性は誤り。
+      - 検量線は、試料と同じ操作（MIBK への抽出）をした溶液で作る。
+      - APDC は MIBK で処理して精製するが、長期保存はできない（用時調製）。
+    challenge: [2021-08-kinzoku-12, 2022-08-kinzoku-12, 2024-08-kinzoku-11, 2023-08-kinzoku-12, 2018-08-kinzoku-12]
+    rematch: [2020-08-kinzoku-12, 2019-08-kinzoku-12, 2017-08-kinzoku-12]
+  - id: k-cr
+    area: k-busshitsu
+    title: クロム
+    hook: クロム酸を、ほかの金属と同じ手順で酸に溶かすと、正しく測れません。クロム(Ⅵ)のまま測るには、何で捕り、何で溶かし出しますか。
+    learn:
+      chapters: [bk-kinzoku-tp04, bk-kinzoku-tp01, bk-kinzoku-tp02]
+    points:
+      - ろ過捕集はテフロンのメンブランフィルターで、炭酸ナトリウム溶液で抽出する（酸ではない）。
+      - ジフェニルカルバジドは、硫酸酸性でクロム(Ⅵ)と反応して赤紫色になる。543 nm で測る。
+      - 試料液の硫酸濃度は 0.025〜0.1 mol/L。発色は安定している。
+    challenge: [2024-08-kinzoku-12, 2023-08-kinzoku-13, 2021-08-kinzoku-13, 2019-08-kinzoku-13, 2016-08-kinzoku-13]
+    rematch: [2020-08-kinzoku-13, 2018-08-kinzoku-13, 2017-08-kinzoku-13]
+  - id: k-vni
+    area: k-busshitsu
+    title: バナジウムとニッケル
+    hook: バナジウムは、フレームではなく電気加熱式で測ることが多い金属です。ニッケルは、溶かす酸に決まりがあります。理由は何でしょうか。
+    learn:
+      chapters: [bk-kinzoku-0008, bk-kinzoku-tp02, bk-kinzoku-tp04]
+    points:
+      - バナジウムは、原子化に高温（約 2,700 ℃）が要る。フレーム法は、電気加熱式より定量下限値が大きい。
+      - バナジウムの湿式灰化は、原子吸光が硝酸＋過酸化水素水、NBPHA 吸光光度が硫酸＋過酸化水素水。NBPHA は、バナジウム(Ⅴ)と錯体をつくる。
+      - 粉状ニッケル化合物は、硝酸、塩酸、又はその混酸で溶かす。硫酸は使わない。
+    challenge: [2018-08-kinzoku-14, 2016-08-kinzoku-14, 2015-08-kinzoku-14, 2020-08-kinzoku-19, 2022-08-kinzoku-19]
+    rematch: [2017-08-kinzoku-19, 2023-08-kinzoku-19]
+  - id: k-mn
+    area: k-busshitsu
+    title: マンガン
+    hook: マンガンも、カドミウムと同じように MIBK に抽出して測ればよいでしょうか。マンガンだけの事情があります。
+    learn:
+      chapters: [bk-kinzoku-tp06, bk-kinzoku-0013, bk-kinzoku-tp02, bk-kinzoku-tp03]
+    points:
+      - マンガンの APDC・DDTC 錯体は、有機溶媒中で不安定。抽出して試料液にする方法は向かない。
+      - 分析線の近くに近接線があるので、スリット幅を狭くする。
+      - 試料液の調製は塩酸と硝酸の混酸。標準液は酸化マンガン(Ⅳ)から作る（過マンガン酸カリウムではない）。
+    challenge: [2023-08-kinzoku-15, 2020-08-kinzoku-15, 2018-08-kinzoku-15, 2015-08-kinzoku-15, 2021-08-kinzoku-15]
+    rematch: [2019-08-kinzoku-15, 2017-08-kinzoku-15, 2016-08-kinzoku-15]
+  - id: k-as
+    area: k-busshitsu
+    title: ヒ素（水素化物発生原子吸光）
+    hook: ヒ素は、溶液のままフレームに入れず、いちど気体にしてから測ります。その気体は、どうやって作るのでしょうか。
+    learn:
+      chapters: [bk-kinzoku-0011, bk-kinzoku-tp03]
+    points:
+      - 予備還元で、ヒ素を三価にそろえる。試薬は、塩化スズ(Ⅱ)とヨウ化カリウム（塩化スズ(Ⅳ)は誤り）。
+      - 水素化ホウ素ナトリウムで還元して、水素化ヒ素（アルシン）を発生させる。酸化ではない。
+      - 原子化は、水素-アルゴンフレームや加熱石英セル。標準原液は、三酸化二ヒ素をアルカリ溶液に溶かす（希硝酸ではない）。
+    challenge: [2023-08-kinzoku-16, 2022-08-kinzoku-16, 2021-08-kinzoku-16, 2020-08-kinzoku-16, 2024-08-kinzoku-15]
+    rematch: [2019-08-kinzoku-16, 2018-08-kinzoku-16, 2017-08-kinzoku-16]
+  - id: k-hg
+    area: k-busshitsu
+    title: 水銀
+    hook: 水銀の手順には、過マンガン酸カリウム、塩酸ヒドロキシルアミン、塩化スズ(Ⅱ)の3つが出てきます。入れる順と役目を言えますか。
+    learn:
+      chapters: [bk-kinzoku-0012, bk-kinzoku-tp03]
+    points:
+      - 捕集は、硫酸酸性の過マンガン酸カリウム溶液。余った過マンガン酸カリウムは、塩酸ヒドロキシルアミンで消す。
+      - 塩化スズ(Ⅱ)は、水銀(Ⅱ)を原子に還元して気化させる試薬。酸性で行う。
+      - 水銀は容器の壁に吸着しやすい。標準液は硬質ガラス容器に入れ、冷暗所で保存する（ポリエチレン・テフロンは不可）。
+    challenge: [2022-08-kinzoku-17, 2019-08-kinzoku-17, 2015-08-kinzoku-17, 2017-08-kinzoku-17, 2023-08-kinzoku-17]
+    rematch: [2020-08-kinzoku-17, 2021-08-kinzoku-17, 2016-08-kinzoku-17]
+  - id: k-pb
+    area: k-busshitsu
+    title: 鉛
+    hook: 鉛の分析線には 217.0 nm と 283.3 nm があります。吸収が強いのは 217.0 nm なのに、283.3 nm を使うことが多いのは、なぜでしょうか。
+    learn:
+      chapters: [bk-kinzoku-tp06, bk-kinzoku-0009]
+    points:
+      - 217.0 nm は、283.3 nm より感度は高いが、ノイズが大きい。S/N 比は 283.3 nm のほうが高い。
+      - 溶媒抽出によらないフレーム法では、鉄が多量にあると、測定値に負の誤差が出る。
+      - DDTC とのキレートは、弱アルカリ性でつくって MIBK に抽出する。
+    challenge: [2024-08-kinzoku-17, 2023-08-kinzoku-18, 2021-08-kinzoku-18, 2018-08-kinzoku-18, 2017-08-kinzoku-18]
+    rematch: [2020-08-kinzoku-18, 2019-08-kinzoku-18, 2016-08-kinzoku-18]
+  - id: k-keisan
+    area: k-keisan-a
+    title: 濃度と標準液の計算
+    hook: 原子吸光が出すのは、試料液の µg/mL です。これを作業場の空気の mg/m³ に直すには、何を掛けて、何で割りますか。
+    learn:
+      chapters: [bk-kinzoku-0020, bk-kinzoku-forms]
+    points:
+      - 空気中濃度〔mg/m³〕＝ 試料液の濃度〔µg/mL〕× 最終の液量〔mL〕÷ 吸引した空気量〔L〕。
+      - 液量は、最終的に定容した量を使う。空気量〔L〕＝ 流量〔L/min〕× 時間〔min〕。
+      - 標準液の計算は、化合物の質量に、金属の原子量 ÷ 化合物の式量を掛けて、金属の質量に直す。
+    challenge: [2024-08-kinzoku-20, 2022-08-kinzoku-20, 2020-08-kinzoku-20, 2017-08-kinzoku-20, 2019-08-kinzoku-20]
+    rematch: [2023-08-kinzoku-20, 2021-08-kinzoku-20, 2016-08-kinzoku-20]
+  - id: t-kyuko
+    area: t-kyuko-a
+    title: 吸光光度分析法のきまり
+    hook: 吸光度が 0.3 と出ました。光の3割が吸収された、と読んでよいでしょうか。
+    learn:
+      chapters: [bk-tokka-0001]
+    points:
+      - 吸光度は、濃度と光路長の積に比例し、入射光の強度には依存しない。検量線の傾きは、モル吸光係数と光路長で決まる。
+      - 透過光の強さは、濃度が増すと指数関数的に減少する。吸光度 0.3 は、透過率が約50％。
+      - ガラスは紫外部の光を吸収する。紫外部は石英セル、ガラスセルは可視部で使う。
+    challenge: [2023-08-tokka-01, 2022-08-tokka-01, 2020-08-tokka-02, 2024-08-tokka-01, 2018-08-tokka-01]
+    rematch: [2021-08-tokka-01, 2017-08-tokka-04, 2016-08-tokka-01]
+  - id: t-noudo
+    area: t-kyuko-a
+    title: 空気中の濃度の計算
+    hook: 捕集液の吸光度から、作業場の空気の ppm を出します。式を覚えていなくても、単位を追えば解けます。どの順で計算しますか。
+    learn:
+      chapters: [bk-tokka-forms, bk-tokka-0001]
+    points:
+      - 試料液の濃度は、吸光度 ÷（モル吸光係数 × 光路長）。
+      - 捕集した量 ＝ 試料液の濃度 × 液量。これを、吸引した空気量で割ると、空気中の濃度になる。
+      - mg/m³ から ppm へは、24.47 ÷ モル質量を掛ける（25 ℃、1気圧）。
+    challenge: [2024-08-tokka-02, 2023-08-tokka-02, 2021-08-tokka-12, 2020-08-tokka-04, 2018-08-tokka-10]
+    rematch: [2019-08-tokka-03, 2017-08-tokka-02, 2016-08-tokka-02]
+  - id: t-hasshoku
+    area: t-kyuko-a
+    title: シアン化水素・硫化水素の発色と、発色のいらない物質
+    hook: シアン化水素を捕集した液は、強いアルカリ性です。このまま発色試薬を入れてよいでしょうか。
+    learn:
+      chapters: [bk-tokka-tp01, bk-tokka-tp03, bk-tokka-0007]
+    points:
+      - シアン化水素は、水酸化ナトリウム溶液に捕集し、酢酸で中和してから、クロラミンTとピリジン-ピラゾロンで発色させる（塩酸は誤り）。
+      - 硫化水素の捕集液は、硫酸亜鉛の水溶液。メチレンブルー法で、塩化鉄(Ⅲ)は酸化剤として働く。
+      - 色素（マゼンタ、オーラミン）は、発色操作がいらない。芳香族アミンは、ジアゾカップリング反応で色素に変える。
+    challenge: [2019-08-tokka-04, 2021-08-tokka-04, 2023-08-tokka-04, 2022-08-tokka-04, 2021-08-tokka-03]
+    rematch: [2018-08-tokka-02, 2024-08-tokka-03, 2015-08-tokka-04]
+  - id: t-kenshutsu
+    area: t-chroma
+    title: ガスクロマトグラフの検出器
+    hook: FID、ECD、FPD。同じ試料でも、検出器を替えるとピークが出たり出なかったりします。物質のどこを見て、検出器を選びますか。
+    learn:
+      chapters: [bk-tokka-0004]
+    points:
+      - FID は、水素炎の中で燃えてイオンになる物質を検出する。ホルムアルデヒドは検出されない。
+      - ECD は、ハロゲン化合物のような、電子親和力の強い物質を高感度で検出する。
+      - FPD は、リンや硫黄を含む化合物に選択性がある。
+    challenge: [2024-08-tokka-06, 2021-08-tokka-05, 2019-08-tokka-08, 2018-08-tokka-07, 2015-08-tokka-08]
+    rematch: [2020-08-tokka-06, 2017-08-tokka-08]
+  - id: t-gc
+    area: t-chroma
+    title: カラム・試料の入れ方・ピークの幅
+    hook: 同じ保持時間なのに、カラムを替えたらピークが細くなりました。理論段数は、何倍になったのでしょうか。
+    learn:
+      chapters: [bk-tokka-tp03]
+    points:
+      - 理論段数 N ＝ 16 ×（保持時間 ÷ ピーク幅）²。保持時間が同じなら、ピーク幅の比は、理論段数の逆比の平方根。
+      - スプリット注入法は、試料の一部だけをカラムに入れる。低濃度の試料には適していない。
+      - 固定相液体は、蒸気圧が低く、試料成分をよく溶かすものを選ぶ。
+    challenge: [2024-08-tokka-07, 2023-08-tokka-07, 2022-08-tokka-06, 2018-08-tokka-06, 2016-08-tokka-06]
+    rematch: [2020-08-tokka-08, 2020-08-tokka-07, 2015-08-tokka-07]
+  - id: t-gc-busshitsu
+    area: t-chroma
+    title: 物質ごとのガスクロマトグラフ分析
+    hook: エチレンオキシドは、活性炭管でそのまま捕ろうとしても、うまく残りません。どんな工夫をして捕集するのでしょうか。
+    learn:
+      chapters: [bk-tokka-tp01, bk-tokka-0004, bk-tokka-tp02]
+    points:
+      - エチレンオキシドは、臭化水素酸を含浸した活性炭に、2-ブロモエタノールに誘導体化して捕集する。脱着は、トルエン／アセトニトリル。
+      - ベンゼンやエチルベンゼンの検出器は、FID。FPD や ECD ではない。
+      - アクリルアミドは、粒子と蒸気を、ガラス繊維ろ紙と活性炭フェルトで捕集する。
+    challenge: [2024-08-tokka-08, 2020-08-tokka-05, 2023-08-tokka-06, 2019-08-tokka-05, 2017-08-tokka-06]
+    rematch: [2021-08-tokka-08, 2016-08-tokka-08, 2015-08-tokka-05]
+  - id: t-kenchi
+    area: t-hoshu
+    title: 検知管の反応と妨害
+    hook: シアン化水素の検知管が、思ったより低い値を示しました。近くでアンモニアを使っています。関係はあるでしょうか。
+    learn:
+      chapters: [bk-tokka-tp02]
+    points:
+      - 検知管の反応は、物質ごとに決まっている。五酸化ヨウ素やリン酸ヒドロキシルアミンの反応は、フッ化水素用の検知管の反応ではない。
+      - シアン化水素用の検知管は、アンモニアがあると、マイナスの妨害を受ける。
+      - ベンゼン用の検知管の反応は、pH 指示薬の変色ではない。
+    challenge: [2024-08-tokka-09, 2023-08-tokka-10, 2021-08-tokka-10, 2016-08-tokka-09, 2022-08-tokka-10]
+    rematch: [2020-08-tokka-09, 2015-08-tokka-12]
+  - id: t-kotai
+    area: t-hoshu
+    title: 固体捕集・ろ過捕集・相補型ろ過捕集
+    hook: 活性炭管を持って行けば、どの特定化学物質も捕れるでしょうか。粒子で飛んでいる物質や、粒子と蒸気が両方ある物質は、どうしますか。
+    learn:
+      chapters: [bk-tokka-0006, bk-tokka-tp02]
+    points:
+      - 固体捕集法は、ガスと蒸気を吸着させる方法。粒子状の物質（マゼンタ、オーラミン、コールタール）は、ろ過捕集を用いる。
+      - 粒子と蒸気が両方ある o-フタロジニトリルとアクリルアミドは、ろ紙と固体捕集剤を組み合わせた、相補型ろ過捕集で捕る。
+      - 塩化ビニルのような気体は、ろ過捕集では捕れない。
+    challenge: [2023-08-tokka-18, 2019-08-tokka-18, 2022-08-tokka-19, 2017-08-tokka-19, 2018-08-tokka-20]
+    rematch: [2020-08-tokka-19, 2016-08-tokka-20, 2015-08-tokka-20]
+  - id: t-chokusetsu
+    area: t-hoshu
+    title: 捕集法の選び方と、必要最小吸引空気量
+    hook: 何リットル吸引すれば、管理濃度の10分の1まで測れるでしょうか。吸引する前に、計算で決めておきます。
+    learn:
+      chapters: [bk-tokka-tp02, bk-tokka-0006]
+    points:
+      - 必要最小吸引空気量 Q ＝（定量下限濃度 × 最終試料液の総量）÷（0.1 × 管理濃度）。0.1 は、管理濃度の10分の1まで測るための係数。
+      - 直接捕集では、真空捕集瓶のコックにグリースを使わない。
+      - 蒸気で存在する物質は、ろ過捕集法では捕れない。水にほとんど溶けない気体（塩化ビニル）は、液体捕集法に向かない。
+    challenge: [2023-08-tokka-20, 2024-08-tokka-20, 2017-08-tokka-18, 2016-08-tokka-19, 2021-08-tokka-20]
+    rematch: [2020-08-tokka-20, 2022-08-tokka-20, 2019-08-tokka-20]
+  - id: t-hyojun
+    area: t-bussei-a
+    title: 標準溶液と標定
+    hook: 標準液は、一度作れば、ずっと同じ濃度でしょうか。使うたびに濃度を確かめ直す標準液があります。
+    learn:
+      chapters: [bk-tokka-0008, bk-tokka-tp03]
+    points:
+      - 分析のつど標定が要るのは、次亜塩素酸ナトリウム溶液。時間とともに分解して、有効塩素が減る。
+      - 有効塩素の標定は、塩酸とヨウ化カリウムを加えて生じたヨウ素を、チオ硫酸ナトリウム溶液で滴定する。指示薬は、でんぷん。
+      - 標準物質の不適切な組合せは、塩素と塩化ナトリウム、硫酸ジメチルと硫酸ナトリウム、硫化水素と硫酸亜鉛。
+    challenge: [2024-08-tokka-16, 2021-08-tokka-17, 2020-08-tokka-16, 2022-08-tokka-16, 2023-08-tokka-17]
+    rematch: [2019-08-tokka-16, 2019-08-tokka-17, 2016-08-tokka-16]
+  - id: t-keisan
+    area: t-bussei-a
+    title: 標準ガス（拡散セル）と定量下限
+    hook: 拡散セルで標準ガスを作ります。チューブを太くすると、ガスは濃くなるでしょうか、薄くなるでしょうか。
+    learn:
+      chapters: [bk-tokka-0005, bk-tokka-tp02, bk-tokka-forms]
+    points:
+      - 拡散速度は、チューブの断面積（内径の2乗）に比例し、有効長に反比例する。温度が高いほど増える。
+      - 濃度は、液体の減少量 ÷ 時間 ÷ 流量で質量濃度を出し、24.47 ÷ モル質量を掛けて ppm にする。
+      - 定量下限は標準偏差の10倍、検出下限は3倍。
+    challenge: [2022-08-tokka-17, 2024-08-tokka-17, 2019-08-tokka-01, 2018-08-tokka-18, 2023-08-tokka-19]
+    rematch: [2017-08-tokka-16, 2020-08-tokka-17, 2016-08-tokka-03, 2015-08-tokka-19]
+  - id: t-bussei
+    area: t-bussei-a
+    title: 沸点・蒸気圧と、容器に残る液体の量
+    hook: ボンベから出した物質が、常温で気体のままか、液体になるか。物質の名前を見て、どう見当をつけますか。
+    learn:
+      chapters: [bk-tokka-0011, bk-tokka-forms]
+    points:
+      - 常温で気体か液体かは、沸点と 25 ℃の大小で決まる。沸点が 25 ℃より低ければ、気体。
+      - 分子量が大きいほど、分子間力が強いほど、沸点は高く、蒸気圧は小さい。蒸気圧が大きい物質ほど、沸点が低い。
+      - 水の融点 0 ℃と沸点 100 ℃を物差しにして、大小を判断する。
+    challenge: [2022-08-tokka-15, 2020-08-tokka-15, 2017-08-tokka-15, 2016-08-tokka-15, 2023-08-tokka-15]
+    rematch: [2015-08-tokka-14, 2021-08-tokka-15, 2018-08-tokka-14]
+  - id: t-kouzou
+    area: t-bussei-a
+    title: 構造式・分子式・官能基
+    hook: 名前の似た物質の構造式が5つ並んでいます。丸暗記ではなく、名前のどの部分を見れば、違う図を見つけられるでしょうか。
+    learn:
+      chapters: [bk-tokka-forms]
+    points:
+      - 誤りの図は、よく似た別の物質。o-フタロジニトリルは、ベンゼン環の隣り合った位置に、シアノ基（−CN）が2つ。
+      - ベンゾトリクロリドは、ベンゼン環に −CCl₃ が1つ。環に塩素が3つ付いた形（トリクロロベンゼン）ではない。
+      - イソシアネート基は −N＝C＝O（−O−C≡N は誤り）。アミド基は −CONH₂。
+    challenge: [2024-08-tokka-13, 2022-08-tokka-14, 2021-08-tokka-13, 2019-08-tokka-13, 2017-08-tokka-14]
+    rematch: [2023-08-tokka-14, 2020-08-tokka-13, 2018-08-tokka-13, 2016-08-tokka-14]
