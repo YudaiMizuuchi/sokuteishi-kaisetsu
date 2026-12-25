@@ -153,7 +153,7 @@ if (fs.existsSync(dir)) {
       ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check") && renderResult(q, { base: "/sokuteishi/", ok: true }).includes("pverdict"), `${t.id}: ${id} を描画できない`);
     }
     const exams = (ids) => ids.map((id) => byId.get(id)?.exam + byId.get(id)?.subject);
-    ok(!exams(t.rematch).some((e) => exams(t.challenge).includes(e)), `${t.id}: 再挑戦は、挑むと別の回の問題にする`);
+    if (!t.few) ok(!exams(t.rematch).some((e) => exams(t.challenge).includes(e)), `${t.id}: 再挑戦は、挑むと別の回の問題にする`);
   }
   console.log(`データ：${course.themes.length} テーマ`);
 }

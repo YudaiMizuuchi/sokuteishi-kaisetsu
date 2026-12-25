@@ -541,7 +541,10 @@ const course = (() => {
     if (!areaIds.has(t.area)) errs.push(`${at}: area ${t.area} がない`);
     for (const id of [...t.challenge, ...t.rematch]) if (!qById.has(id)) errs.push(`${at}: 問題 ${id} がない`);
     if (new Set([...t.challenge, ...t.rematch]).size !== t.challenge.length + t.rematch.length) errs.push(`${at}: challenge と rematch に、同じ問題がある`);
-    if (t.rematch.length < c.rules.rematch_size) errs.push(`${at}: rematch が ${c.rules.rematch_size} 問より少ない`);
+    // 問題が少ないテーマ（few: true）は、挑むが5問より少なくてもよく、再挑戦は、挑むと同じ問題から出す
+    if (t.few) { if (t.rematch.length || t.challenge.length < c.rules.rematch_size) errs.push(`${at}: few のテーマは、rematch を空にし、challenge を ${c.rules.rematch_size} 問以上にする`); }
+    else if (t.rematch.length < c.rules.rematch_size) errs.push(`${at}: rematch が ${c.rules.rematch_size} 問より少ない`);
+    else if (t.challenge.length !== 5) errs.push(`${at}: challenge は5問にする（足りないテーマは few: true）`);
     if ((t.points || []).length !== 3) errs.push(`${at}: points は3つにする`);
     const chs = (t.learn?.chapters || []).map((id) => {
       const ch = chapterOut[id];
@@ -553,8 +556,8 @@ const course = (() => {
     return {
       id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook, points: t.points, chapters: chs, url: `/step/${t.id}/`,
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
-      challenge: t.challenge, rematch: t.rematch,
-      items: [...t.challenge, ...t.rematch].map((id) => qById.get(id)).filter(Boolean).map(listItem),
+      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length),
+      items: [...new Set([...t.challenge, ...t.rematch])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
     };
   });
   // 科目。その科目のテーマを全部クリアした人に、地図で演習への案内（after）を見せる
@@ -572,7 +575,7 @@ const course = (() => {
     areas: c.areas.map((a) => ({ ...a, themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
-    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch })) },
+    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few })) },
   };
 })();
 
