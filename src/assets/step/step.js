@@ -104,9 +104,14 @@ function renderMap() {
     li.querySelector("[data-note]").textContent = note;
   }
   $("#s-today").innerHTML = s.due.length
-    ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。別の回の問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
+    ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
       s.due.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
     : "";
+  // 科目のテーマを全部クリアした人に、演習への案内を出す
+  const after = $("#s-after");
+  if (after) after.innerHTML = (course.subjects || [])
+    .filter((sj) => sj.themes.every((id) => ["cleared", "mastered"].includes(document.querySelector(`[data-theme="${id}"]`)?.dataset.state)))
+    .map((sj) => `<section class="s-today s-after"><h2>${esc(sj.name)}のテーマを、全部クリアしました</h2><p>${esc(sj.after)}</p><p><a class="more" href="${withBase(cfg.base, sj.url)}">${esc(sj.name)}の過去問を演習で解く</a></p></section>`).join("");
   if (!persistent) $("#s-wipe-msg").textContent = "この端末では、進み具合を保存できません（ページを閉じると消えます）。";
 }
 function wireMap() {
@@ -287,8 +292,8 @@ function renderClear() {
   const missed = tp.rematch?.lastAt ? `<p>${md(new Date(tp.rematch.lastAt))}の再挑戦は、全部の正解に届きませんでした。「<a href="#s4">4. 固める</a>」の要点を見直してから、もう一度どうぞ。</p>` : "";
   const running = !!tp.rematch?.run;
   box.innerHTML = cleared + missed + (due.due || running
-    ? `<p>再挑戦できます。同じ論点の、別の回の問題を${rules.rematch_size}問解きます。全部正解すると、印が「定着」に変わります。</p><p><button type="button" class="reveal-like s-go" id="s-rematch">${running ? "再挑戦の続きを解く" : `再挑戦する（${rules.rematch_size}問）`}</button></p>`
-    : `<p>再挑戦は、<b>${md(due.from)}</b>からできます。同じ論点の、別の回の問題を${rules.rematch_size}問解きます。全部正解すると、印が「定着」に変わります。</p>`);
+    ? `<p>再挑戦できます。${theme.few ? "このテーマは過去問が少ないので、同じ問題から" : "同じ論点の、別の回の問題を"}${rules.rematch_size}問解きます。全部正解すると、印が「定着」に変わります。</p><p><button type="button" class="reveal-like s-go" id="s-rematch">${running ? "再挑戦の続きを解く" : `再挑戦する（${rules.rematch_size}問）`}</button></p>`
+    : `<p>再挑戦は、<b>${md(due.from)}</b>からできます。${theme.few ? "このテーマは過去問が少ないので、同じ問題から" : "同じ論点の、別の回の問題を"}${rules.rematch_size}問解きます。全部正解すると、印が「定着」に変わります。</p>`);
   $("#s-rematch")?.addEventListener("click", () => begin("rematch"));
 }
 

@@ -43,7 +43,8 @@ eleventyComputed:
 
 <section class="s-step" id="s3" aria-labelledby="s3-t">
   <h2 id="s3-t"><span class="s-stepn">3</span>挑む</h2>
-  <p>過去問を{{ t.challenge | length }}問解きます。{{ db.course.rules.pass }}問以上の正解でクリアです。届かなければ、間違えた問題を解き直して、正解すればクリアです。</p>
+  <p>過去問を{{ t.challenge | length }}問解きます。{% if t.pass == t.challenge.length %}全部正解でクリアです。{% else %}{{ t.pass }}問以上の正解でクリアです。{% endif %}届かなければ、間違えた問題を解き直して、正解すればクリアです。</p>
+  <p class="hint">知らない記述が混じっていても、知っている記述から消していくと、2択か3択まで絞れます。答え合わせでは、選択肢ごとの説明で、消せた理由を確かめてください。</p>
   <div id="s-challenge" aria-live="polite"><p class="hint">読み込み中…</p></div>
   <div id="s-stage"></div>
   <noscript><p>問題を解くには、JavaScript が必要です。</p></noscript>
