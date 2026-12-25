@@ -78,10 +78,12 @@ function paintState(el, state) {
 // =====================================================================
 function renderMap() {
   const now = new Date();
-  const s = summary(progress, course.themes, rules, now);
+  // 称号と数は、共通の科目だけで数える（第1種の選択科目は、別に数える）
+  const s = summary(progress, course.themes.filter((t) => !t.elective), rules, now);
+  const el = summary(progress, course.themes.filter((t) => t.elective), rules, now);
   const r = rankOf(course.ranks, s.mastered, s.total);
   $("#s-sum").innerHTML = `<span class="s-rank"><span class="s-rank-l">称号</span><b>${esc(r.name)}</b>${r.next ? `<span class="s-rank-n">あと ${r.next.more} テーマの定着で「${esc(r.next.name)}」</span>` : `<span class="s-rank-n">すべてのテーマが定着しました</span>`}</span>`
-    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}</span>`;
+    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}${el.total ? `<br>選択科目　クリア <b>${el.cleared}</b> / ${el.total}　定着 <b>${el.mastered}</b> / ${el.total}` : ""}</span>`;
   const where = $("#s-where");
   if (where) where.innerHTML = cloud && cloudNote === "ok" ? "進み具合は、クラウドに保存しています（ログイン中）。別の端末でも、続きから進められます。"
     : cloud ? "クラウドの進み具合を読み込めませんでした。この端末の分で続けます（つながったら、再読み込みしてください）。"
@@ -103,9 +105,10 @@ function renderMap() {
     if ((state === "new" || state === "doing") && !nextShown) { nextShown = true; li.classList.add("s-next"); } else li.classList.remove("s-next");
     li.querySelector("[data-note]").textContent = note;
   }
-  $("#s-today").innerHTML = s.due.length
+  const dueAll = [...s.due, ...el.due];
+  $("#s-today").innerHTML = dueAll.length
     ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
-      s.due.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
+      dueAll.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
     : "";
   // 科目のテーマを全部クリアした人に、演習への案内を出す
   const after = $("#s-after");
