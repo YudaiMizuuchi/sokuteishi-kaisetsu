@@ -90,3 +90,148 @@
   questions: [2016-02-ippan-19, 2019-08-ippan-18, 2021-02-ippan-18, 2021-08-ippan-18]
   chapters:
     - { id: bk-ippan-fr16, after: 破過時間 }
+# 09〜24 は、労働衛生一般。ステップ学習の「固める」でも使う（data/master/course.yaml の short）
+- id: short-09-netsu
+  title: 汗をかいた後、水だけ飲むと足りない？熱けいれんの原因
+  youtube: BQugr2NqFpo
+  seconds: 51
+  poster: short-netsu.webp
+  blurb: 大量の汗のあと、水だけでは足りない理由
+  questions: [2022-08-ippan-09, 2023-02-ippan-09]
+  chapters:
+    - { id: bk-ippan-0024, after: 熱けいれん }
+- id: short-10-souon
+  title: 会話が聞こえるから大丈夫？騒音性難聴に気づきにくい理由
+  youtube: DsU6SnX1ODA
+  seconds: 56
+  poster: short-souon.webp
+  blurb: 4,000 Hz から始まる理由と、本人が気づきにくい理由
+  questions: [2016-08-ippan-11, 2018-08-ippan-11, 2020-02-ippan-11, 2021-08-ippan-11, 2023-08-ippan-13, 2025-08-ippan-13]
+  chapters:
+    - { id: bk-ippan-fr11, after: "4,000 Hz" }
+- id: short-11-ryukako
+  title: 硫化水素が出るのは、硫化鉱の倉庫？海水の暗きょ？
+  youtube: pRuObN8HutA
+  seconds: 51
+  poster: short-ryukako.webp
+  blurb: 名前の「硫」に引っぱられない、場所と危険の組合せ
+  questions: [2018-02-ippan-12, 2019-02-ippan-12, 2019-08-ippan-12, 2020-08-ippan-12, 2022-02-ippan-12, 2023-02-ippan-12]
+  chapters:
+    - { id: bk-ippan-fr12, after: 酸素が減る理由 }
+- id: short-12-me-hikari
+  title: 紫外線・赤外線・レーザー、目のどこが傷つく？
+  youtube: JYI04Ezzv04
+  seconds: 56
+  poster: short-me-hikari.webp
+  blurb: 光の種類で、目の中の届く深さが変わる
+  questions: [2017-08-ippan-13]
+  chapters:
+    - { id: bk-ippan-fr13, after: どこまで届いて }
+- id: short-13-nyou
+  title: トルエンを吸った量を、なぜ尿で調べられる？
+  youtube: H5Vvldt4jXI
+  seconds: 50
+  poster: short-nyou.webp
+  blurb: 吸った溶剤が、体の中で何に変わるか
+  questions: [2016-08-ippan-04, 2017-02-ippan-04, 2018-02-ippan-03, 2019-02-ippan-03, 2019-08-ippan-03, 2021-02-ippan-03, 2022-02-ippan-03]
+  chapters:
+    - { id: bk-ippan-fr04, after: 尿を調べる }
+- id: short-14-ishiwata
+  title: 胸膜の中皮腫、原因は石綿？遊離けい酸？
+  youtube: JcjV93Rn89k
+  seconds: 50
+  poster: short-ishiwata.webp
+  blurb: 胸膜の病変は石綿、肺の奥のけい肺は遊離けい酸
+  questions: [2016-02-ippan-06, 2017-02-ippan-06, 2017-08-ippan-06, 2019-08-ippan-06, 2020-02-ippan-06, 2021-02-ippan-06, 2022-02-ippan-06]
+  chapters:
+    - { id: bk-ippan-fr07, after: 胸膜の病変 }
+- id: short-15-shiroiyubi
+  title: 振動工具で指が白くなる。悪いのは神経？血管？
+  youtube: gyB0IL1rWQI
+  seconds: 48
+  poster: short-shiroiyubi.webp
+  blurb: 白くなるのは血管、しびれるのは神経
+  questions: [2016-02-ippan-12, 2018-02-ippan-10, 2019-02-ippan-10, 2020-02-ippan-10, 2021-08-ippan-10, 2022-08-ippan-10, 2023-08-ippan-12]
+  chapters:
+    - { id: bk-ippan-fr10, after: 障害の種類 }
+- id: short-16-alpha
+  title: 紙1枚で止まるα線は、弱いから安全？
+  youtube: c1geBy5vBp8
+  seconds: 58
+  poster: short-alpha.webp
+  blurb: すぐ止まる放射線ほど、短い距離にエネルギーを集める
+  questions: [2023-08-ippan-16]
+  chapters:
+    - { id: bk-ippan-fr14, after: 放射線の種類から }
+- id: short-17-kanrinoudo
+  title: 許容濃度より低いから、第1管理区分？許容濃度と管理濃度の違い
+  youtube: "1LwPmhgmCWA"
+  seconds: 53
+  poster: short-kanrinoudo.webp
+  blurb: 人に使う物差しと、場所に使う物差し
+  questions: [2015-08-ippan-20, 2016-02-ippan-20, 2018-02-ippan-20, 2018-08-ippan-01, 2021-02-ippan-01, 2025-02-ippan-01]
+  chapters:
+    - { id: bk-ippan-fr03, after: 許容濃度と管理濃度は }
+- id: short-18-boukougan
+  title: 染料の原料を吸い込んで、なぜ膀胱がん？
+  youtube: VDTiG1SSG9Q
+  seconds: 50
+  poster: short-boukougan.webp
+  blurb: ベンジジンは膀胱、ベンゼンは血液。行き先で考える
+  questions: [2015-08-ippan-07, 2022-02-ippan-05, 2022-08-ippan-05, 2023-02-ippan-05]
+  chapters:
+    - { id: bk-ippan-fr06, after: どこに溜まるか }
+- id: short-19-methanol
+  title: メタノールと二硫化炭素、目のどこが傷つく？
+  youtube: i-Ogvwk4Y0Q
+  seconds: 47
+  poster: short-methanol.webp
+  blurb: メタノールは視神経、二硫化炭素は網膜の血管
+  questions: [2017-08-ippan-09, 2018-08-ippan-04, 2019-08-ippan-08, 2020-02-ippan-08, 2021-02-ippan-08, 2022-02-ippan-08, 2022-08-ippan-08, 2023-02-ippan-08]
+  chapters:
+    - { id: bk-ippan-fr06, after: 眼・神経 }
+    - { id: bk-ippan-fr08, after: 物質ごとの }
+- id: short-20-junban
+  title: 有害な洗浄剤を使う。最初の対策は、マスク？
+  youtube: "7LCrBQCAb60"
+  seconds: 52
+  poster: short-junban.webp
+  blurb: 替える、設備、決まり、保護具の順で考える理由
+  chapters:
+    - { id: bk-ippan-fr01, after: 低減措置の優先順位 }
+- id: short-21-ghs
+  title: GHS の区分1と区分3、危ないのはどっち？
+  youtube: pOafK8TDzTY
+  seconds: 49
+  poster: short-ghs.webp
+  blurb: 区分の数字と、注意喚起語の読み方
+  questions: [2023-08-ippan-02, 2024-02-ippan-02, 2025-02-ippan-02, 2026-02-ippan-02]
+  chapters:
+    - { id: bk-ippan-fr02, after: 注意喚起語 }
+- id: short-22-nimotsu
+  title: 体重60 kg の男性、荷物は何 kg までが目安？
+  youtube: paH9UHZlekg
+  seconds: 51
+  poster: short-nimotsu.webp
+  blurb: 男性は体重の約40％、女性はその約60％
+  questions: [2017-08-ippan-03, 2021-02-ippan-19]
+  chapters:
+    - { id: bk-ippan-fr17, after: 腰痛予防 }
+- id: short-23-mangan
+  title: 歩きにくい、話しにくい。原因の金属は？
+  youtube: "5TAOlzpVB0w"
+  seconds: 49
+  poster: short-mangan.webp
+  blurb: マンガンは脳、カドミウムは腎臓、クロム酸は鼻と肺
+  questions: [2015-08-ippan-08, 2017-02-ippan-08, 2018-02-ippan-07, 2021-02-ippan-07, 2022-08-ippan-04, 2022-08-ippan-07]
+  chapters:
+    - { id: bk-ippan-fr06, after: 表B }
+- id: short-24-chinkou
+  title: 粉じんの粒が半分の大きさに。落ちる速さも半分？
+  youtube: BKab3ylM6Qs
+  seconds: 45
+  poster: short-chinkou.webp
+  blurb: 速さは粒径の2乗と、粒の密度に比例する
+  questions: [2017-08-ippan-15, 2020-02-ippan-15, 2022-08-ippan-06]
+  chapters:
+    - { id: bk-ippan-fr05, after: 沈降速度 }
