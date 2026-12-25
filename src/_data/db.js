@@ -572,7 +572,8 @@ const course = (() => {
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
   return {
     title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
-    areas: c.areas.map((a) => ({ ...a, themes: themes.filter((t) => t.area === a.id) })),
+    // 科目の最初の area には、科目名（subjectName）を付ける（地図の見出し）
+    areas: c.areas.map((a, i) => ({ ...a, subjectName: a.subject && (i === 0 || c.areas[i - 1].subject !== a.subject) ? (c.subjects || []).find((sj) => sj.id === a.subject)?.name : "", themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
     client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few })) },

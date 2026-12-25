@@ -13,7 +13,8 @@
 .s-today ul { margin: 0; padding-left: 1.2em; }
 
 .s-area { margin: 24px 0 0; max-width: 42em; }
-.s-area h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.s-area h3 { font-size: 1.2rem; margin: 0 0 10px; }
+.s-subject { margin: 34px 0 0; padding: 6px 12px; font-size: 1.1rem; border-left: 5px solid var(--accent, #1f4e5f); background: rgba(31, 78, 95, .07); max-width: 42em; }
 .s-scene { margin: 0; font-size: .85rem; color: var(--muted); }
 .s-path { list-style: none; margin: 0; padding: 0; }
 .s-node { position: relative; padding-bottom: 14px; }
