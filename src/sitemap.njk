@@ -16,7 +16,9 @@ eleventyExcludeFromCollections: true
 <url><loc>{{ "/exam/" | absUrl }}</loc></url>
 <url><loc>{{ "/practice/" | absUrl }}</loc></url>
 <url><loc>{{ "/practice/privacy/" | absUrl }}</loc></url>
-{% for e in db.examPages %}<url><loc>{{ e.url | absUrl }}</loc></url>
+{% if not db.course.trial %}<url><loc>{{ "/step/" | absUrl }}</loc></url>
+{% for a in db.course.areas %}{% for t in a.themes %}<url><loc>{{ t.url | absUrl }}</loc></url>
+{% endfor %}{% endfor %}{% endif %}{% for e in db.examPages %}<url><loc>{{ e.url | absUrl }}</loc></url>
 {% endfor %}{% for s in db.subjectPages %}<url><loc>{{ s.url | absUrl }}</loc></url>
 {% endfor %}
 <url><loc>{{ "/book/" | absUrl }}</loc></url>

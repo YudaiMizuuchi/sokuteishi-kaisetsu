@@ -36,7 +36,7 @@ eleventyComputed:
 <p class="exam-next" data-exam="{{ db.examGuide.next.dateIso }}">次の試験：<a href="/shiken/">{{ db.examGuide.next.label }}（{{ db.examGuide.next.kind }}）は {{ db.examGuide.next.date_ja }}</a><span class="cd-days"></span>　<a href="/shiken/">日程・合格率・合格基準・科目免除</a></p>
 <script>(function(){var e=document.querySelector(".exam-next");if(!e)return;var p=e.dataset.exam.split("-"),t=new Date();t.setHours(0,0,0,0);var n=Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5);if(n>0)e.querySelector(".cd-days").textContent="（あと "+n+" 日）";else if(n<0)e.hidden=true;})();</script>
 {% from "practice-cta.njk" import practiceCta %}
-{{ practiceCta("big") }}
+{{ practiceCta("big", db.course) }}
 <section class="about" aria-labelledby="about-title">
   <h2 id="about-title">このサイトについて</h2>
   <p>作業環境測定の業界を盛り上げたい。その一心で、趣味として運営しているサイトです。趣味とはいえ、自己研鑽も兼ねて、化学物質管理専門家の名に恥じない内容を心がけています。作業環境測定士を目指す方や、現場で測定に携わる方の学びの助けになれば、これほどうれしいことはありません。応援していただけると励みになります。どうぞよろしくお願いします。</p>
