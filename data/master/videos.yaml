@@ -235,3 +235,49 @@
   questions: [2017-08-ippan-15, 2020-02-ippan-15, 2022-08-ippan-06]
   chapters:
     - { id: bk-ippan-fr05, after: 沈降速度 }
+# 25 からは、デザイン・サンプリング。ステップ学習の「固める」でも使う（data/master/course.yaml の short）
+- id: short-25-kansan
+  title: mg/m³ を ppm に直すと？使うのは 24.47、それとも 22.4？
+  youtube: UrTjAIUwBMI
+  seconds: 54
+  poster: short-kansan.webp
+  blurb: 25℃の1モルは 24.47 L。割るか、掛けるかも1回で決める
+  questions: [2016-08-design-01, 2017-08-design-01, 2020-02-design-01, 2021-08-design-01, 2022-02-design-01, 2023-02-design-01, 2023-08-design-01, 2024-08-design-01, 2025-08-design-01, 2026-08-design-01]
+  chapters:
+    - { id: bk-design-0001, after: 「質量」の違い }
+- id: short-26-tani
+  title: 作業者は1人、部屋は2つ。単位作業場所は、いくつ？
+  youtube: zDf5HLtV-kE
+  seconds: 57
+  poster: short-tani.webp
+  blurb: 人数ではなく、行動範囲と有害物の分布で決める
+  questions: [2018-02-design-02, 2019-08-design-02, 2020-02-design-02, 2022-02-design-02, 2023-02-design-02, 2023-08-design-02, 2025-02-design-02, 2025-08-design-02, 2026-02-design-02]
+  chapters:
+    - { id: bk-design-tp05, after: 単位作業場所とは }
+- id: short-27-b-sokutei
+  title: 部屋の平均が低ければ、安心？A測定と B測定の違い
+  youtube: "0ImCY1qHe4c"
+  seconds: 52
+  poster: short-b-sokutei.webp
+  blurb: 平均では見えない、いちばん濃い所と時間を測る
+  questions: [2016-08-design-04, 2017-02-design-04, 2017-08-design-04, 2018-08-design-05, 2019-02-design-04, 2019-08-design-04, 2020-02-design-04, 2020-08-design-04, 2021-02-design-04, 2023-02-design-04, 2024-02-design-04, 2025-08-design-04, 2026-08-design-04]
+  chapters:
+    - { id: bk-design-tp03, after: いちばん高い10分間 }
+- id: short-28-kanrikubun
+  title: B測定が管理濃度の1.6倍。管理区分は、第いくつ？
+  youtube: TOFHty9oxRM
+  seconds: 55
+  poster: short-kanrikubun.webp
+  blurb: B測定値が管理濃度の1.5倍を超えたら、A測定がよくても第3
+  questions: [2016-02-design-20, 2016-08-design-20, 2017-02-design-20, 2017-08-design-20, 2018-02-design-20, 2020-02-design-20, 2021-02-design-20, 2021-08-design-20, 2022-02-design-20, 2022-08-design-20, 2023-08-design-20, 2024-08-design-20, 2025-02-design-20, 2026-02-design-20]
+  chapters:
+    - { id: bk-design-tp01, after: 管理区分の決め方 }
+- id: short-29-kikaheikin
+  title: 平均の 6.2 では、だめ？幾何平均を使う理由
+  youtube: xxoI3Vm4lMU
+  seconds: 57
+  poster: short-kikaheikin.webp
+  blurb: 高い値に引っぱられない、真ん中の値の取り方
+  questions: [2017-08-design-18, 2018-02-design-18, 2018-08-design-18, 2020-02-design-18, 2021-02-design-18, 2022-08-design-18, 2023-08-design-18, 2024-02-design-18, 2024-08-design-18, 2025-02-design-18]
+  chapters:
+    - { id: bk-design-tp02, after: 幾何平均と幾何標準偏差 }
