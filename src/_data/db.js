@@ -577,7 +577,13 @@ const course = (() => {
   return {
     title: c.title, lead: c.lead, trial: c.status === "trial", rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
     // 科目の最初の area には、科目名（subjectName）を付ける（地図の見出し）
-    areas: c.areas.map((a, i) => ({ ...a, subjectName: a.subject && (i === 0 || c.areas[i - 1].subject !== a.subject) ? (c.subjects || []).find((sj) => sj.id === a.subject)?.name : "", themes: themes.filter((t) => t.area === a.id) })),
+    areas: c.areas.map((a, i) => ({ ...a,
+      // 第1種の選択科目は、地図でたたんでおく（受ける科目だけ開く）。科目の最初と最後の area に印を付ける
+      elective: !!(c.subjects || []).find((sj) => sj.id === a.subject)?.elective,
+      subjectLast: !!a.subject && (i === c.areas.length - 1 || c.areas[i + 1].subject !== a.subject),
+      subjectCount: themes.filter((t) => areaSubject.get(t.area) === a.subject).length,
+      electiveFirst: !!(c.subjects || []).find((sj) => sj.id === a.subject)?.elective && !c.areas.slice(0, i).some((b) => (c.subjects || []).find((sj) => sj.id === b.subject)?.elective),
+      subjectName: a.subject && (i === 0 || c.areas[i - 1].subject !== a.subject) ? (c.subjects || []).find((sj) => sj.id === a.subject)?.name : "", themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
     client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few, elective: !!(c.subjects || []).find((sj) => sj.id === areaSubject.get(t.area))?.elective })) },
