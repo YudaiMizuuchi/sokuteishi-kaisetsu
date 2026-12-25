@@ -70,6 +70,14 @@ chapters:
   - pr-bunseki-0016
   status: draft
   part: prep
+- id: bk-bunseki-0014
+  subject: bunseki
+  title: 気体の状態方程式と計算（分子量・密度・分圧）
+  kind: 原理
+  principles:
+  - pr-bunseki-0014
+  status: written
+  part: analysis
 - id: bk-bunseki-0018
   subject: bunseki
   title: 化学平衡とルシャトリエの原理
@@ -3648,14 +3656,6 @@ chapters:
   - pt-hourei-0502
   status: written
   part: law
-- id: bk-bunseki-0014
-  subject: bunseki
-  title: 気体の状態方程式
-  kind: 原理
-  principles:
-  - pr-bunseki-0014
-  status: draft
-  part: analysis
 - id: bk-bunseki-0021
   subject: bunseki
   title: 希釈しても、溶質の物質量は変わらない
