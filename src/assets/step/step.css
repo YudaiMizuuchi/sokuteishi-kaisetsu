@@ -72,3 +72,14 @@
 .s-nav .more { margin: 0; text-decoration: none; background: var(--deep); color: var(--paper); font-weight: 700; }
 #s-stage:not(:empty), #s-rstage:not(:empty) { margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line); scroll-margin-top: 12px; }
 @media (max-width: 520px) { .s-step { padding: 14px 12px 16px; margin-left: -8px; margin-right: -8px; } }
+
+/* 第1種の選択科目：受ける科目だけ開く */
+.s-el-lead { margin: 34px 0 0; max-width: 42em; color: var(--muted, #555); }
+.s-elective { max-width: 42em; }
+.s-elective > summary { cursor: pointer; list-style: none; }
+.s-elective > summary::-webkit-details-marker { display: none; }
+.s-elective > summary .s-subject { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; }
+.s-elective > summary .s-subject::after { content: "開く"; margin-left: auto; font-size: .85rem; font-weight: 400; white-space: nowrap; }
+.s-elective[open] > summary .s-subject::after { content: "閉じる"; }
+.s-el-n { font-size: .85rem; font-weight: 400; white-space: nowrap; }
+.s-elective > summary:focus-visible .s-subject { outline: 3px solid var(--amber, #c98a00); outline-offset: 2px; }

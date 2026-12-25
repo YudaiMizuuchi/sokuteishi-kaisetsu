@@ -17,7 +17,9 @@ eleventyComputed:
 <div id="s-today"></div>
 <div id="s-after" aria-live="polite"></div>
 {% for a in db.course.areas %}
-{% if a.subjectName %}<h2 class="s-subject">{{ a.subjectName }}</h2>{% endif %}
+{% if a.electiveFirst %}<p class="s-el-lead" id="s-el-lead">ここから下は、第1種の選択科目です。受ける科目を開いてください。開いた科目は、この端末が覚えます。</p>{% endif %}
+{% if a.subjectName and a.elective %}<details class="s-elective" data-subject="{{ a.subject }}"><summary><h2 class="s-subject">{{ a.subjectName }}<span class="s-el-n">{{ a.subjectCount }}テーマ</span></h2></summary>
+{% elif a.subjectName %}<h2 class="s-subject">{{ a.subjectName }}</h2>{% endif %}
 <section class="s-area" aria-labelledby="area-{{ a.id }}">
   <p class="s-scene">現場：{{ a.scene }}</p>
   <h3 id="area-{{ a.id }}">{{ a.name }}</h3>
@@ -32,6 +34,7 @@ eleventyComputed:
   {% endfor %}
   </ol>
 </section>
+{% if a.elective and a.subjectLast %}</details>{% endif %}
 {% endfor %}
 <section class="s-how" aria-labelledby="s-how-t">
   <h2 id="s-how-t">進め方</h2>

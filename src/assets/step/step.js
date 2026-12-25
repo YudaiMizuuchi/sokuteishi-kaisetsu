@@ -76,12 +76,24 @@ function paintState(el, state) {
 // =====================================================================
 // 地図
 // =====================================================================
+// 第1種の選択科目は、受ける科目だけ開く。開け閉めは、この端末が覚える（進み具合がある科目は、はじめから開く）
+const OPEN_KEY = "sokuteishi.step.open.v1";
+function loadOpen() { try { const v = JSON.parse(localStorage.getItem(OPEN_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }
+function chosenSubjects() {
+  const saved = loadOpen();
+  return new Set((course.subjects || []).filter((sj) => sj.elective && (saved[sj.id] ?? sj.themes.some((id) => progress.themes[id]))).map((sj) => sj.id));
+}
 function renderMap() {
   const now = new Date();
-  const s = summary(progress, course.themes, rules, now);
+  const chosen = chosenSubjects();
+  const closed = new Set((course.subjects || []).filter((sj) => sj.elective && !chosen.has(sj.id)).flatMap((sj) => sj.themes));
+  document.querySelectorAll("details.s-elective").forEach((d) => { d.open = chosen.has(d.dataset.subject); });
+  // 称号と数は、共通の科目だけで数える（第1種の選択科目は、別に数える）
+  const s = summary(progress, course.themes.filter((t) => !t.elective), rules, now);
+  const el = summary(progress, course.themes.filter((t) => t.elective && !closed.has(t.id)), rules, now);
   const r = rankOf(course.ranks, s.mastered, s.total);
   $("#s-sum").innerHTML = `<span class="s-rank"><span class="s-rank-l">称号</span><b>${esc(r.name)}</b>${r.next ? `<span class="s-rank-n">あと ${r.next.more} テーマの定着で「${esc(r.next.name)}」</span>` : `<span class="s-rank-n">すべてのテーマが定着しました</span>`}</span>`
-    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}</span>`;
+    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}${el.total ? `<br>選択科目　クリア <b>${el.cleared}</b> / ${el.total}　定着 <b>${el.mastered}</b> / ${el.total}` : ""}</span>`;
   const where = $("#s-where");
   if (where) where.innerHTML = cloud && cloudNote === "ok" ? "進み具合は、クラウドに保存しています（ログイン中）。別の端末でも、続きから進められます。"
     : cloud ? "クラウドの進み具合を読み込めませんでした。この端末の分で続けます（つながったら、再読み込みしてください）。"
@@ -99,13 +111,14 @@ function renderMap() {
     if (due.due) note = "再挑戦できます";
     else if (state === "cleared" && due.from) note = `再挑戦は ${md(due.from)} から`;
     else if (state === "doing") { const c = challengeStatus(tp, t, rules); note = c.done ? `間違えた問題の解き直しが ${c.pending.length} 問` : `${c.answered} / ${c.total} 問まで`; }
-    else if (state === "new" && !nextShown) note = "次はここ";
-    if ((state === "new" || state === "doing") && !nextShown) { nextShown = true; li.classList.add("s-next"); } else li.classList.remove("s-next");
+    else if (state === "new" && !nextShown && !closed.has(t.id)) note = "次はここ";
+    if ((state === "new" || state === "doing") && !nextShown && !closed.has(t.id)) { nextShown = true; li.classList.add("s-next"); } else li.classList.remove("s-next");
     li.querySelector("[data-note]").textContent = note;
   }
-  $("#s-today").innerHTML = s.due.length
+  const dueAll = [...s.due, ...el.due];
+  $("#s-today").innerHTML = dueAll.length
     ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
-      s.due.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
+      dueAll.map((t) => `<li><a href="${withBase(cfg.base, t.url)}#s5">${esc(t.title)}</a></li>`).join("")}</ul></section>`
     : "";
   // 科目のテーマを全部クリアした人に、演習への案内を出す
   const after = $("#s-after");
@@ -115,6 +128,13 @@ function renderMap() {
   if (!persistent) $("#s-wipe-msg").textContent = "この端末では、進み具合を保存できません（ページを閉じると消えます）。";
 }
 function wireMap() {
+  document.querySelectorAll("details.s-elective").forEach((d) => d.addEventListener("toggle", () => {
+    const saved = loadOpen();
+    if (chosenSubjects().has(d.dataset.subject) === d.open) return;   // 画面を描いたときの開け閉めは、覚えない
+    saved[d.dataset.subject] = d.open;
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(saved)); } catch { /* 覚えられなくても、開け閉めはできる */ }
+    renderMap();
+  }));
   let armed = false;
   $("#s-wipe").addEventListener("click", () => {
     const msg = $("#s-wipe-msg");

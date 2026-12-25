@@ -149,7 +149,7 @@ if (fs.existsSync(dir)) {
       if (!q) continue;
       ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all", `${t.id}: ${id} は、問題文と1つの正答が要る`);
       ok(q.hasExplanation, `${t.id}: ${id} に解説がない`);
-      ok(q.exam >= "2019-02" && q.exam <= "2024-08", `${t.id}: ${id} は、2019年2月〜2024年8月の回から選ぶ`);
+      ok(q.exam >= (t.elective ? "2015-08" : "2019-02") && q.exam <= "2024-08", `${t.id}: ${id} は、${t.elective ? "2015年8月" : "2019年2月"}〜2024年8月の回から選ぶ`);
       ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check") && renderResult(q, { base: "/sokuteishi/", ok: true }).includes("pverdict"), `${t.id}: ${id} を描画できない`);
     }
     const exams = (ids) => ids.map((id) => byId.get(id)?.exam + byId.get(id)?.subject);
