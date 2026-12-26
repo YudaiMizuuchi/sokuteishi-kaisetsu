@@ -281,3 +281,102 @@
   questions: [2017-08-design-18, 2018-02-design-18, 2018-08-design-18, 2020-02-design-18, 2021-02-design-18, 2022-08-design-18, 2023-08-design-18, 2024-02-design-18, 2024-08-design-18, 2025-02-design-18]
   chapters:
     - { id: bk-design-tp02, after: 幾何平均と幾何標準偏差 }
+- id: short-30-kyuchaku
+  title: メタノールに向くのは、活性炭管？シリカゲル管？
+  youtube: OmtC7eze8FI
+  seconds: 53
+  poster: short-kyuchaku.webp
+  blurb: メタノールはシリカゲル、トルエンは活性炭。極性で選ぶ
+  questions: [2016-08-design-10, 2019-08-design-07, 2022-02-design-11, 2022-08-design-05, 2023-02-design-11]
+  chapters:
+    - { id: bk-design-0003, after: 似たものどうしが引き合う }
+- id: short-31-ryuryokei
+  title: 流量計の目盛りは 20 L/min。本当に、それだけ吸っている？
+  youtube: yobESQSvP34
+  seconds: 50
+  poster: short-ryuryokei.webp
+  blurb: ろ過材の後ろでは、目盛りが実際より大きく出る
+  questions: [2016-08-design-09, 2017-02-design-09, 2017-08-design-09, 2018-02-design-09, 2019-02-design-09, 2021-02-design-09, 2021-08-design-15, 2023-02-design-10, 2023-08-design-10, 2024-02-design-10, 2024-08-design-10]
+  chapters:
+    - { id: bk-design-tp07, after: 校正は、使う状態で }
+- id: short-32-kenchikan
+  title: 検知管の色が、斜めに変わった。目盛りは、どこを読む？
+  youtube: ZdXcukrB7Bk
+  seconds: 49
+  poster: short-kenchikan.webp
+  blurb: 斜めになったら中間の値。目盛りは 20 ℃ が基準
+  questions: [2015-08-design-14, 2017-02-design-14, 2017-02-design-15, 2018-08-design-15, 2019-02-design-14, 2020-02-design-14, 2021-02-design-14, 2022-02-design-15, 2022-08-design-15, 2026-02-design-15]
+  chapters:
+    - { id: bk-design-tp08, after: 読み取り方 }
+# 33 からは、分析に関する概論
+- id: short-33-yukosuji
+  title: 電卓は 234.0793。書くのは、なぜ 234.1？有効数字のそろえ方
+  youtube: Omy29OXZLWo
+  seconds: 50
+  poster: short-yukosuji.webp
+  blurb: 足し算は小数点からの位置、掛け算は有効数字の桁数
+  questions: [2015-08-bunseki-02, 2017-02-bunseki-02, 2017-08-bunseki-02, 2018-02-bunseki-02, 2018-08-bunseki-02, 2019-08-bunseki-02, 2020-02-bunseki-02, 2021-08-bunseki-02, 2024-08-bunseki-02]
+  chapters:
+    - { id: bk-bunseki-0024, after: 掛け算・割り算は、有効数字 }
+- id: short-34-kitai
+  title: 20 ℃ の空気を 40 ℃ に。体積も2倍になる？
+  youtube: lZxxofV8ka8
+  seconds: 51
+  poster: short-kitai.webp
+  blurb: 20 ℃ から 40 ℃ では、体積は約 7％ しか増えない
+  questions: [2017-08-bunseki-04, 2019-08-bunseki-03, 2020-02-bunseki-03, 2021-08-bunseki-03, 2023-02-bunseki-04]
+  chapters:
+    - { id: bk-bunseki-tp07, after: 気体の法則 }
+- id: short-35-hyotei
+  title: 置いておくだけで重さが増える？水酸化ナトリウムを標定する理由
+  youtube: NNlUiyIQEzA
+  seconds: 51
+  poster: short-hyotei.webp
+  blurb: 水分と二酸化炭素を吸うので、標定してから使う
+  questions: [2018-02-bunseki-12, 2019-08-bunseki-12, 2022-02-bunseki-12, 2023-08-bunseki-12, 2024-08-bunseki-12]
+  chapters:
+    - { id: bk-bunseki-0023, after: 一次標準物質と標定 }
+- id: short-36-hangenki
+  title: 半減期10日の放射能。5日後の残りは 75％？
+  youtube: L4yep7sPl4o
+  seconds: 50
+  poster: short-hangenki.webp
+  blurb: 半減期の半分で、残りは約7割。3倍で 1/8
+  questions: [2020-08-bunseki-20, 2022-08-bunseki-20, 2023-02-bunseki-20, 2024-08-bunseki-20]
+  chapters:
+    - { id: bk-bunseki-0026, after: 原理① }
+- id: short-37-genshi
+  title: 2,000 ℃ を超える炎の中。金属の原子は、みんな興奮状態？
+  youtube: irzvO4qfkCE
+  seconds: 49
+  poster: short-genshi.webp
+  blurb: 光を吸収するのは、基底状態の原子
+  questions: [2015-08-bunseki-15, 2016-02-bunseki-15, 2017-08-bunseki-15, 2018-02-bunseki-15, 2019-02-bunseki-15, 2020-02-bunseki-15, 2020-08-bunseki-15, 2021-02-bunseki-15, 2022-08-bunseki-15, 2023-02-bunseki-15, 2024-02-bunseki-15, 2024-08-bunseki-15, 2025-02-bunseki-15, 2025-08-bunseki-15]
+  chapters:
+    - { id: bk-bunseki-0008, after: 光源は線光源 }
+- id: short-38-keikou
+  title: 見えない紫外線を当てたら、青く光った。その光は、どこから？
+  youtube: "-2IKFoa0eE8"
+  seconds: 51
+  poster: short-keikou.webp
+  blurb: エネルギーを一部失うので、当てた光より長波長
+  questions: [2015-08-bunseki-16, 2017-02-bunseki-16, 2020-08-bunseki-16, 2022-08-bunseki-16, 2023-02-bunseki-16, 2023-08-bunseki-16, 2025-08-bunseki-16]
+  chapters:
+    - { id: bk-bunseki-0004, after: 直角方向で測る理由 }
+- id: short-39-kenryosen
+  title: 検量線をはみ出した。線を延ばして読んでいい？
+  youtube: kb6Pca7snSk
+  seconds: 46
+  poster: short-kenryosen.webp
+  blurb: 線は延ばさず、薄めて測り直す
+  chapters:
+    - { id: bk-bunseki-0032, after: 検量線法（絶対検量線法） }
+- id: short-40-kenshutsuki
+  title: ヘキサンを入れたのに、ピークが出ない。GC の故障？
+  youtube: KbB9VnNFTeU
+  seconds: 46
+  poster: short-kenshutsuki.webp
+  blurb: 炭化水素は FID、硫黄・リンは FPD、ハロゲンは ECD
+  questions: [2016-02-bunseki-17, 2016-08-bunseki-18, 2018-08-bunseki-17, 2019-08-bunseki-17, 2020-02-bunseki-17, 2020-08-bunseki-17, 2021-02-bunseki-17, 2021-08-bunseki-17, 2023-08-bunseki-18, 2024-08-bunseki-18, 2026-08-bunseki-17]
+  chapters:
+    - { id: bk-bunseki-0031, after: 組合せの考え方 }
