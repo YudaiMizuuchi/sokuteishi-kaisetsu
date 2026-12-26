@@ -449,6 +449,7 @@ themes:
       - 吸収缶の色は、有機ガス用が黒、一酸化炭素用が赤、アンモニア用が緑。
     challenge: [2019-08-ippan-18, 2020-02-ippan-18, 2022-02-ippan-18, 2023-08-ippan-19, 2024-08-ippan-19]
     rematch: [2021-02-ippan-18, 2023-02-ippan-18, 2024-02-ippan-19]
+    short: short-08-kyushukan
   - id: hogogu
     area: kanki-hogogu
     title: 耳栓と化学防護手袋
@@ -642,6 +643,7 @@ themes:
       - メンブランフィルターは、粒子を表面で捕集するので、粉じんが積もると通気抵抗が大きく増える。
     challenge: [2019-02-design-11, 2020-08-design-11, 2022-02-design-12, 2023-02-design-12, 2024-08-design-12]
     rematch: [2019-08-design-11, 2021-02-design-11, 2022-08-design-12, 2024-02-design-12]
+    short: short-02-filter
   - id: ekitai
     area: d-saishu
     title: 液体捕集法と直接捕集法
@@ -853,6 +855,7 @@ themes:
     few: true
     challenge: [2020-08-bunseki-10, 2021-08-bunseki-10, 2022-08-bunseki-10]
     rematch: []
+    short: short-32-kenchikan
   - id: b-teiryo
     area: b-kigu
     title: 検量線法・標準添加法・内標準法
@@ -980,6 +983,7 @@ themes:
       - 専属の産業医は、常時1,000人以上か、有害な業務に常時500人以上。衛生管理者は、1,000人を超えると1人以上を専任にする。
     challenge: [2019-02-hourei-01, 2019-08-hourei-01, 2021-08-hourei-01, 2023-08-hourei-01, 2024-08-hourei-01]
     rematch: [2020-08-hourei-01, 2022-02-hourei-01, 2022-08-hourei-01, 2024-02-hourei-01]
+    short: short-41-eisei-taisei
   - id: h-kenshin
     area: h-shikumi
     title: 健康診断
@@ -992,6 +996,7 @@ themes:
       - 健康診断個人票は、5年間保存する。異常の所見がある労働者については、3か月以内に医師の意見を聴く。特定業務の従事者は、6か月以内ごとに1回。
     challenge: [2019-02-hourei-02, 2020-08-hourei-02, 2021-08-hourei-02, 2022-02-hourei-02, 2024-08-hourei-02]
     rematch: [2019-08-hourei-02, 2021-02-hourei-02, 2022-08-hourei-02, 2024-02-hourei-02]
+    short: short-42-kenshin-hokoku
   - id: h-kyoiku
     area: h-shikumi
     title: 安全衛生教育
@@ -1004,6 +1009,7 @@ themes:
       - 職長等の教育は、政令で定める業種だけで、作業主任者は除く。雇入れ時と作業内容変更時の教育は、業種と規模を問わない。
     challenge: [2019-02-hourei-03, 2019-08-hourei-03, 2022-02-hourei-03, 2023-08-hourei-03, 2024-08-hourei-03]
     rematch: [2020-08-hourei-03, 2021-02-hourei-03, 2022-08-hourei-03, 2024-02-hourei-03]
+    short: short-43-tokubetsu-kyoiku
   - id: h-shunin
     area: h-shikumi
     title: 作業主任者と製造の許可
@@ -1028,6 +1034,7 @@ themes:
       - マスク以外では、潜水器、再圧室、エックス線装置、ガンマ線照射装置、チェーンソーが対象。放射線測定器と相対濃度計は、対象でない。
     challenge: [2019-02-hourei-07, 2020-02-hourei-07, 2020-08-hourei-07, 2022-02-hourei-07, 2024-08-hourei-07]
     rematch: [2019-08-hourei-07, 2021-08-hourei-07, 2023-02-hourei-07, 2023-08-hourei-07]
+    short: short-44-kentei
   - id: h-taisho
     area: h-sokutei
     title: 測定の頻度と記録の保存
@@ -1040,6 +1047,7 @@ themes:
       - 組合せの問は、頻度と保存の年数を、物質ごとに1つずつ確かめる。3年は有機溶剤、鉛、特定化学物質など。30年は特別管理物質だけ。
     challenge: [2019-02-hourei-04, 2020-08-hourei-04, 2022-02-hourei-04, 2023-02-hourei-04, 2024-08-hourei-04]
     rematch: [2019-08-hourei-04, 2021-02-hourei-04, 2022-08-hourei-04, 2024-02-hourei-04]
+    short: short-45-hozon
   - id: h-sokutei
     area: h-sokutei
     title: いろいろな作業場の測定
@@ -1064,6 +1072,7 @@ themes:
       - 測定結果の評価（管理区分の決定）は、作業環境測定士でない者にも行わせることができる。
     challenge: [2019-02-hourei-08, 2020-08-hourei-08, 2021-08-hourei-08, 2022-02-hourei-08, 2024-08-hourei-08]
     rematch: [2019-08-hourei-08, 2022-08-hourei-08, 2023-02-hourei-08, 2023-08-hourei-08]
+    short: short-48-shitei-sagyojo
   - id: h-kijun
     area: h-sokutei
     title: 作業環境測定基準
@@ -1136,6 +1145,7 @@ themes:
       - 区分の表示の色は、第1種が赤、第2種が黄、第3種が青。
     challenge: [2019-02-hourei-14, 2020-02-hourei-14, 2022-02-hourei-14, 2023-02-hourei-14, 2024-08-hourei-14]
     rematch: [2019-08-hourei-14, 2022-08-hourei-14, 2023-08-hourei-14]
+    short: short-46-kongo
   - id: h-yuki-soku
     area: h-kisoku
     title: 有機溶剤中毒予防規則
@@ -1184,6 +1194,7 @@ themes:
       - 気積は、床から4 mを超える空間を除いて、1人10 m³以上。
     challenge: [2019-02-hourei-11, 2020-08-hourei-11, 2022-02-hourei-18, 2023-08-hourei-18, 2024-08-hourei-18]
     rematch: [2019-08-hourei-11, 2021-02-hourei-11, 2022-08-hourei-18, 2024-02-hourei-18, 2020-02-hourei-18]
+    short: short-47-jimusho-co2
   - id: h-sanketsu
     area: h-kisoku
     title: 酸素欠乏症等防止規則
