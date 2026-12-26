@@ -616,6 +616,7 @@ themes:
       - 湿式ガスメーターは、原則として、ポンプの後（下流側）につなぐ。
     challenge: [2019-02-design-09, 2020-02-design-09, 2022-02-design-10, 2023-08-design-10, 2024-08-design-10]
     rematch: [2019-08-design-09, 2021-08-design-15, 2022-08-design-10, 2024-02-design-10]
+    short: short-31-ryuryokei
   - id: kotai
     area: d-saishu
     title: 固体捕集法
@@ -628,6 +629,7 @@ themes:
       - ポーラスポリマービーズは、活性炭に比べて捕集容量が小さい。その代わり、表面が不活性で、加熱脱着が容易。
     challenge: [2019-02-design-10, 2020-08-design-10, 2022-02-design-11, 2023-02-design-11, 2024-08-design-11]
     rematch: [2019-08-design-10, 2021-02-design-10, 2022-08-design-11, 2024-02-design-11]
+    short: short-30-kyuchaku
   - id: roka
     area: d-saishu
     title: ろ過捕集法
@@ -676,6 +678,7 @@ themes:
       - ガス採取器のピストンとシリンダーの内部には、漏れを防ぐためにグリースを塗る。有機溶剤は、管理濃度の10分の1を精度よく測れる検知管を使う。
     challenge: [2019-02-design-14, 2020-08-design-14, 2022-02-design-15, 2023-02-design-15, 2024-08-design-15]
     rematch: [2019-08-design-14, 2021-02-design-14, 2022-08-design-15, 2024-02-design-15]
+    short: short-32-kenchikan
   - id: hoshu-sogo
     area: d-saishu
     title: 捕集の総合問題
@@ -736,6 +739,7 @@ themes:
       - 精度はばらつきの程度、真度は平均値が真の値にどれだけ近いか。「誤差は、測定値の平均値と各測定値との差」は誤り。
     challenge: [2019-08-bunseki-02, 2021-02-bunseki-02, 2022-02-bunseki-02, 2023-08-bunseki-02, 2024-08-bunseki-02]
     rematch: [2020-02-bunseki-02, 2021-08-bunseki-02, 2023-02-bunseki-02, 2024-02-bunseki-02]
+    short: short-33-yukosuji
   - id: b-kitai
     area: b-kiso
     title: 気体の法則と分圧
@@ -748,6 +752,7 @@ themes:
       - 気体の水への溶解度は、「温度が高いほど高い」「絶対温度に比例する」が誤り。
     challenge: [2019-02-bunseki-03, 2020-02-bunseki-03, 2021-08-bunseki-03, 2023-02-bunseki-04, 2024-08-bunseki-04]
     rematch: [2019-08-bunseki-03, 2020-08-bunseki-03, 2022-08-bunseki-03, 2024-02-bunseki-04]
+    short: short-34-kitai
   - id: b-yukikagou
     area: b-kiso
     title: 有機化合物と溶けやすさ
@@ -809,6 +814,7 @@ themes:
     few: true
     challenge: [2019-02-bunseki-07, 2023-02-bunseki-07, 2024-08-bunseki-07]
     rematch: []
+    short: short-04-tomoarai
   - id: b-shiyaku
     area: b-kigu
     title: 標定と精製水
@@ -821,6 +827,7 @@ themes:
       - 精製水は、方法ごとに除けないものがある。蒸留は装置からのイオン、イオン交換は有機成分と粒子、逆浸透は溶存気体。逆浸透法は、浸透圧より大きい圧力をかける。
     challenge: [2020-02-bunseki-09, 2021-08-bunseki-09, 2022-02-bunseki-12, 2024-02-bunseki-12, 2024-08-bunseki-09]
     rematch: [2023-02-bunseki-09, 2023-08-bunseki-09]
+    short: short-35-hyotei
   - id: b-hyojun-gas
     area: b-kigu
     title: 標準ガスと流量計
@@ -859,6 +866,7 @@ themes:
     few: true
     challenge: [2020-02-bunseki-10, 2022-02-bunseki-10, 2023-08-bunseki-10]
     rematch: []
+    short: short-39-kenryosen
   - id: b-kyuko
     area: b-kiki
     title: 吸光光度分析法
@@ -895,6 +903,7 @@ themes:
       - ICP 発光分析法は、アルゴンのプラズマの中で励起された原子やイオンの発光を測る。ランプは要らず、多元素を同時に測れる。検量線の直線範囲は、原子吸光より広い。
     challenge: [2019-02-bunseki-10, 2020-08-bunseki-15, 2022-02-bunseki-15, 2023-02-bunseki-10, 2024-08-bunseki-10]
     rematch: [2019-08-bunseki-15, 2021-02-bunseki-15, 2022-08-bunseki-15, 2024-02-bunseki-10]
+    short: short-37-genshi
   - id: b-keikou
     area: b-kiki
     title: 蛍光光度分析法
@@ -907,6 +916,7 @@ themes:
       - 蛍光は、励起光に対して直角方向で測る。
     challenge: [2019-02-bunseki-16, 2020-08-bunseki-16, 2022-02-bunseki-16, 2023-02-bunseki-16, 2024-08-bunseki-16]
     rematch: [2019-08-bunseki-16, 2021-02-bunseki-16, 2022-08-bunseki-16, 2024-02-bunseki-16]
+    short: short-38-keikou
   - id: b-gc-kenshutsu
     area: b-kiki
     title: ガスクロマトグラフの検出器
@@ -919,6 +929,7 @@ themes:
       - 「不適切な組合せを1つ選ぶ」形が多い。「ECD は飽和炭化水素」「FPD は臭素・塩素」「PID は赤外線でイオン化」は誤り。
     challenge: [2019-02-bunseki-17, 2020-02-bunseki-17, 2021-08-bunseki-17, 2023-08-bunseki-18, 2024-08-bunseki-18]
     rematch: [2019-08-bunseki-17, 2021-02-bunseki-17, 2022-02-bunseki-17, 2024-02-bunseki-17]
+    short: short-40-kenshutsuki
   - id: b-gc-column
     area: b-kiki
     title: ガスクロマトグラフのカラム
@@ -931,6 +942,7 @@ themes:
       - 理論段数は、カラム内径が小さいほど大きい。流速で変わり、最適値がある（H＝A＋B/v＋Cv）。キャリヤーガスの種類でも変わる。
     challenge: [2019-02-bunseki-18, 2020-08-bunseki-18, 2022-02-bunseki-18, 2023-02-bunseki-18, 2024-08-bunseki-17]
     rematch: [2019-08-bunseki-18, 2021-02-bunseki-18, 2022-08-bunseki-18, 2024-02-bunseki-18]
+    short: short-05-column
   - id: b-xrd
     area: b-kiki
     title: X線回折分析法
@@ -955,6 +967,7 @@ themes:
       - 放射能の単位 Bq は、単位時間当たりの壊変数。放射線の数ではない。
     challenge: [2019-02-bunseki-20, 2020-08-bunseki-20, 2022-02-bunseki-20, 2023-02-bunseki-20, 2024-08-bunseki-20]
     rematch: [2019-08-bunseki-20, 2021-02-bunseki-20, 2022-08-bunseki-20, 2024-02-bunseki-20]
+    short: short-36-hangenki
   - id: h-taisei
     area: h-shikumi
     title: 衛生管理体制
