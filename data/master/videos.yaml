@@ -453,3 +453,102 @@
   questions: [2019-02-hourei-08, 2019-08-hourei-08, 2020-08-hourei-08, 2021-08-hourei-08, 2022-02-hourei-08, 2022-08-hourei-08, 2023-02-hourei-08, 2023-08-hourei-08]
   chapters:
     - { id: bk-hourei-th04, after: 物差し1 }
+- id: normal-02-duct
+  kind: normal
+  title: "ダクトを細くしたら吸わない？圧力損失・搬送速度・ファンの位置"
+  youtube: "tpE2Ji1C5yY"
+  seconds: 390
+  poster: normal-duct.webp
+  blurb: "ダクトの圧力損失、搬送速度、ファンを置く位置を順に見ます"
+  chapters:
+    - { id: bk-ippan-fr15, after: "装置の流れと、機器の並び" }
+- id: normal-03-boujin
+  kind: normal
+  title: "防じんマスクで酸欠のタンクに入れる？ろ過式と給気式・RS2の読み方"
+  youtube: "uPUpmBVAO1M"
+  seconds: 425
+  poster: normal-boujin.webp
+  blurb: "防じんマスクの記号の読み方と、給気式マスクを選ぶ場面を見ます"
+  chapters:
+    - { id: bk-ippan-fr16, after: "ろ過式と給気式" }
+- id: normal-04-boudoku
+  kind: normal
+  title: "夏の吸収缶、冬と同じ間隔で交換していい？防毒マスクの破過・使用限度時間・色"
+  youtube: "ewrqByxrIEI"
+  seconds: 405
+  poster: normal-boudoku.webp
+  blurb: "吸収缶が効くしくみと、破過、使ってはいけない場所を見ます"
+  chapters:
+    - { id: bk-ippan-fr16, after: "ろ過式と給気式" }
+- id: normal-05-d-hyoka
+  kind: normal
+  title: "測った値は全部、管理濃度より低い。なのに第1管理区分にならない？A測定・B測定と管理区分"
+  youtube: "vtMZ7Td_fFU"
+  seconds: 413
+  poster: normal-d-hyoka.webp
+  blurb: "A測定とB測定の値から、第1〜第3管理区分を決める手順を見ます"
+  chapters:
+    - { id: bk-design-tp01, after: "評価値は、「平均」と「ばらつき」から決まる" }
+- id: normal-06-yuki
+  kind: normal
+  title: "吸い込むのは同じ蒸気。なのに、目・骨髄・神経と、傷つく場所がちがうのはなぜ？有機溶剤の健康障害"
+  youtube: "uW_27rpV8r8"
+  seconds: 367
+  poster: normal-yuki.webp
+  blurb: "有機溶剤が体のどこで何に変わり、どこを傷つけるのかを見ます"
+  chapters:
+    - { id: bk-ippan-fr08, after: "有機溶剤は、脂に溶け、肺から入る" }
+- id: normal-07-sanketsu
+  kind: normal
+  title: "1人が倒れ、助けに入った人も倒れた。中で何が起きている？酸素欠乏と硫化水素"
+  youtube: "iXwdF_U3ZXI"
+  seconds: 388
+  poster: normal-sanketsu.webp
+  blurb: "酸素が減るしくみと、硫化水素が出る場所の見分け方を見ます"
+  chapters:
+    - { id: bk-ippan-fr12, after: "酸素が減る理由と、硫化水素が出る理由" }
+- id: normal-08-gan
+  kind: normal
+  title: "23回の試験で23回出た「物質とがんの組合せ」。20以上あるのに、丸暗記しない覚え方とは？職業がん"
+  youtube: "y7AiY_69QO4"
+  seconds: 342
+  poster: normal-gan.webp
+  blurb: "物質が体の中を通る道すじから、がんのできる臓器を考えます"
+  chapters:
+    - { id: bk-ippan-fr06, after: "「どこに溜まるか・何を壊すか」で分ける" }
+- id: normal-09-onnetsu
+  kind: normal
+  title: "気温は同じ 30 ℃。なのに、右の人だけが危ないのはなぜ？温熱環境と WBGT"
+  youtube: "h012cuRvZrU"
+  seconds: 323
+  poster: normal-onnetsu.webp
+  blurb: "気温のほかに何が暑さを決めるのか、暑さをどうやって1つの数字にするのか、同じ数字でも危ない人はだれか"
+  chapters:
+    - { id: bk-ippan-fr09, after: "暑さを決める4つの要素" }
+- id: normal-10-souon
+  kind: normal
+  title: "85 dB の機械を2台並べたら、170 dB ではなく 88 dB。なぜ？騒音性難聴と騒音の測定"
+  youtube: "OsiNKOvWr1w"
+  seconds: 329
+  poster: normal-souon.webp
+  blurb: "騒音は耳のどこを傷つけるのか、なぜ85 と 85 で88 なのか、どう測ってどう判定するのか"
+  chapters:
+    - { id: bk-ippan-fr11, after: "耳のつくりと、難聴の2種類" }
+- id: normal-11-denjiha
+  kind: normal
+  title: "溶接の光を見た日の夜、目が痛みだした。傷ついたのは、目のどこ？電磁波と健康障害"
+  youtube: "R1cqi7Ev6nw"
+  seconds: 337
+  poster: normal-denjiha.webp
+  blurb: "電磁波の名前は何で決まるのか、目のどこがなぜ傷つくのか、レーザー光線は何が特別なのか"
+  chapters:
+    - { id: bk-ippan-fr13, after: "電磁波は、波長で名前が変わるだけ" }
+- id: normal-12-houshasen
+  kind: normal
+  title: "放射線で、髪が抜ける。白血病も起こる。「ここまでなら現れない」線量があるのは、どっち？電離放射線"
+  youtube: "RhpzSG-3G70"
+  seconds: 341
+  poster: normal-houshasen.webp
+  blurb: "通り抜ける力と電離させる力はなぜ逆なのか、なぜ境目のある影響とない影響があるのか、影響はいつどこに出やすいのか"
+  chapters:
+    - { id: bk-ippan-fr14, after: "放射線の種類から、透過力と電離作用の順がわかる" }
