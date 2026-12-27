@@ -259,6 +259,7 @@ themes:
     title: 職業がんの組合せ
     hook: 化学物質の一覧を見ながら、どの物質がどのがんに結びつくかを確かめています。ベンゼンの欄に「肺がん」と書いてあります。このままでよいですか。
     learn:
+      video: normal-08-gan
       chapters: [bk-ippan-fr06]
     points:
       - ベンゼンは白血病。肺がんや膀胱がんと組み合わせた記述は誤り。
@@ -285,6 +286,7 @@ themes:
     title: 有機溶剤の性質と健康障害
     hook: 洗浄剤をトルエンから別の溶剤に替える相談を受けました。候補の溶剤ごとに、気をつける臓器が違います。どこを見て説明しますか。
     learn:
+      video: normal-06-yuki
       chapters: [bk-ippan-fr08, bk-ippan-fr06]
     points:
       - 造血器障害（再生不良性貧血）は、ベンゼン。トルエンではない。
@@ -324,6 +326,7 @@ themes:
     title: 温熱環境と熱中症
     hook: 夏の炉前で、水をこまめに飲んでいた人の足がつりました。水分は足りているはずです。何が足りなかったのですか。
     learn:
+      video: normal-09-onnetsu
       chapters: [bk-ippan-fr09, bk-ippan-0024]
     points:
       - 熱けいれんは、大量の発汗のあとに水分だけを補給して、血液の塩分濃度が下がって起こる。水分の不足ではない。
@@ -350,6 +353,7 @@ themes:
     title: 騒音
     hook: プレス工場の聴力検査で、会話には困っていないのに、4,000 Hz だけ聞こえにくい人が見つかりました。耳のどこで、何が起きていますか。
     learn:
+      video: normal-10-souon
       chapters: [bk-ippan-fr11, bk-ippan-0011]
     points:
       - 騒音性難聴は、内耳の障害による感音性難聴。4,000 Hz 付近の聴力低下から始まり、初期には自覚しにくい。
@@ -363,6 +367,7 @@ themes:
     title: 酸素欠乏と硫化水素
     hook: 海水がたまった暗きょに入る作業と、硫化鉱の貯蔵庫に入る作業があります。どちらも酸素欠乏の危険がありますが、硫化水素まで心配するのは、どちらですか。
     learn:
+      video: normal-07-sanketsu
       chapters: [bk-ippan-fr12]
     points:
       - 海水が滞留している暗きょなどは、酸素欠乏症と硫化水素中毒の両方の危険がある。硫化鉱や魚油の貯蔵施設は、酸素欠乏症だけ。
@@ -376,6 +381,7 @@ themes:
     title: 電磁波
     hook: アーク溶接をした日の夜に、眼が痛くて眠れなかった人がいます。ガラス炉の前で長く働いた人には、別の眼の障害があります。それぞれ、どの光のせいですか。
     learn:
+      video: normal-11-denjiha
       chapters: [bk-ippan-fr13, bk-ippan-0016]
     points:
       - 波長の短い順に、γ線・X線、紫外線、可視光線、赤外線、マイクロ波、電波。
@@ -389,6 +395,7 @@ themes:
     title: 電離放射線
     hook: 非破壊検査の現場で、「少しの被ばくなら、影響はまったく出ない」と言う人がいます。脱毛と発がんとで、同じことが言えますか。
     learn:
+      video: normal-12-houshasen
       chapters: [bk-ippan-fr14, bk-ippan-0021, bk-ippan-0016]
     points:
       - 確定的影響（脱毛、白内障、皮膚障害など）には、しきい値があり、線量が増えるほど重くなる。確率的影響（発がん、白血病、遺伝的影響）には、しきい値がなく、線量が増えるほど起こる確率が高まる。
@@ -416,6 +423,7 @@ themes:
     title: ダクトと機器の並び
     hook: 溶接の作業場で、ダクトを継ぎ足して曲がりを増やしたら、吸い込みが弱くなりました。除じん装置も、取り替えの時期です。何を確かめますか。
     learn:
+      video: normal-02-duct
       chapters: [bk-ippan-fr15, bk-ippan-0026, bk-hourei-th11]
     points:
       - 流れは、フード、ダクト、空気清浄装置、排風機、排気口の順。排風機は、空気清浄装置の後に置く。
@@ -429,6 +437,7 @@ themes:
     title: 防じんマスクと給気式マスク
     hook: タンクの中の清掃に、防じんマスクを着けて入ろうとしている人がいます。中の酸素の濃度は、まだ測っていません。止めますか。
     learn:
+      video: normal-03-boujin
       chapters: [bk-ippan-fr16, bk-ippan-0029]
     points:
       - 酸素の濃度が18％未満の場所で使えるのは、給気式（送気マスク、空気呼吸器、酸素呼吸器）だけ。ろ過式の防じんマスク、防毒マスク、電動ファン付き呼吸用保護具は使えない。
@@ -442,6 +451,7 @@ themes:
     title: 防毒マスクと吸収缶
     hook: 夏の塗装ブースで、有機ガス用の防毒マスクを使っています。吸収缶は、冬と同じ間隔で交換しています。このままでよいですか。
     learn:
+      video: normal-04-boudoku
       chapters: [bk-ippan-fr16]
     points:
       - 吸収缶の破過時間は、温度と湿度が高いほど短い。交換は、あらかじめ決めた使用限度時間で行う。
@@ -467,7 +477,6 @@ themes:
     few: true
     challenge: [2023-08-ippan-18, 2024-02-ippan-18, 2024-08-ippan-18]
     rematch: []
-    short: short-08-kyushukan
   - id: d-noudo
     area: d-sekkei
     title: 濃度の表し方と換算
@@ -511,6 +520,7 @@ themes:
     title: B測定
     hook: 発散源のすぐそばで、投入の作業を1日に何度か行う人がいます。A測定の測定点は、その位置から離れています。この作業は、どう測りますか。
     learn:
+      video: normal-05-d-hyoka
       chapters: [bk-design-tp03]
     points:
       - B測定は、発散源に近接する場所で作業が行われるときや、発散源とともに労働者が移動するときに行う。全ての単位作業場所で行うものではない。
@@ -549,6 +559,7 @@ themes:
     title: 管理区分の決め方
     hook: A測定の結果はよかったのに、B測定の値が管理濃度の1.5倍を超えました。報告書の管理区分の欄に、何と書きますか。
     learn:
+      video: normal-05-d-hyoka
       chapters: [bk-design-tp01]
     points:
       - 第1評価値と B測定値が、ともに管理濃度より小さければ、第1管理区分。
@@ -1090,6 +1101,7 @@ themes:
     title: 作業環境評価基準
     hook: A測定の第1評価値は管理濃度より低かったのに、B測定値が管理濃度の2倍でした。第1管理区分と報告してよいですか。
     learn:
+      video: normal-05-d-hyoka
       chapters: [bk-hourei-th06]
     points:
       - 第1管理区分は、第1評価値とB測定値が、どちらも管理濃度未満のときだけ。
