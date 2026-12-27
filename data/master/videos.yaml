@@ -380,3 +380,76 @@
   questions: [2016-02-bunseki-17, 2016-08-bunseki-18, 2018-08-bunseki-17, 2019-08-bunseki-17, 2020-02-bunseki-17, 2020-08-bunseki-17, 2021-02-bunseki-17, 2021-08-bunseki-17, 2023-08-bunseki-18, 2024-08-bunseki-18, 2026-08-bunseki-17]
   chapters:
     - { id: bk-bunseki-0031, after: 組合せの考え方 }
+# 41 からは、関係法令
+- id: short-41-eisei-taisei
+  title: 120人の製造業の工場。総括安全衛生管理者は、要る？
+  youtube: lDoUjL3n8fc
+  seconds: 50
+  poster: short-eisei-taisei.webp
+  blurb: 製造業などは300人から。産業医は、どの業種も50人から
+  questions: [2019-02-hourei-01, 2019-08-hourei-01, 2020-08-hourei-01, 2021-08-hourei-01, 2022-02-hourei-01, 2024-02-hourei-01, 2024-08-hourei-01]
+  chapters:
+    - { id: bk-hourei-th15, after: 業種で変わるもの、変わらないもの }
+- id: short-42-kenshin-hokoku
+  title: 雇入れのときの健康診断。監督署への報告は、要る？
+  youtube: p9KL9Zxe3Ok
+  seconds: 49
+  poster: short-kenshin-hokoku.webp
+  blurb: 報告が要るのは、常時50人以上の事業場の、定期の健診
+  questions: [2019-02-hourei-02, 2019-08-hourei-02, 2020-08-hourei-02, 2021-02-hourei-02, 2021-08-hourei-02, 2022-02-hourei-02, 2022-08-hourei-02, 2024-02-hourei-02, 2024-08-hourei-02]
+  chapters:
+    - { id: bk-hourei-th07, after: 雇入時と定期 }
+- id: short-43-tokubetsu-kyoiku
+  title: 有機溶剤を使うのに、特別教育の義務がない。なぜ？
+  youtube: vmZ_BehHjC0
+  seconds: 48
+  poster: short-tokubetsu-kyoiku.webp
+  blurb: 特別教育は、省令に並ぶ業務だけ。有機溶剤は入っていない
+  questions: [2019-02-hourei-03, 2019-08-hourei-03, 2020-08-hourei-03, 2021-02-hourei-03, 2022-02-hourei-03, 2022-08-hourei-03, 2023-08-hourei-03, 2024-02-hourei-03, 2024-08-hourei-03]
+  chapters:
+    - { id: bk-hourei-th09, after: 特別教育：並んでいる業務だけ }
+- id: short-44-kentei
+  title: 硫化水素用の防毒マスクに、合格標章がない。不良品？
+  youtube: "9Xqu7CPh9nw"
+  seconds: 52
+  poster: short-kentei.webp
+  blurb: 検定の対象の防毒マスクは5種類。硫化水素用は入らない
+  questions: [2019-02-hourei-07, 2020-02-hourei-07, 2020-08-hourei-07, 2021-08-hourei-07, 2022-02-hourei-07, 2023-02-hourei-07, 2023-08-hourei-07, 2024-08-hourei-07]
+  chapters:
+    - { id: bk-hourei-tp07, after: 呼吸用保護具 }
+- id: short-45-hozon
+  title: 40年、捨ててはいけない測定の記録。何の記録？
+  youtube: nEF0IlibyNU
+  seconds: 48
+  poster: short-hozon.webp
+  blurb: 3年が基本。放射線5年、粉じん7年、特別管理物質30年、石綿40年
+  questions: [2019-02-hourei-04, 2019-08-hourei-04, 2020-08-hourei-04, 2021-02-hourei-04, 2022-02-hourei-04, 2022-08-hourei-04, 2023-02-hourei-04, 2024-02-hourei-04, 2024-08-hourei-04]
+  chapters:
+    - { id: bk-hourei-th03, after: 保存期間は }
+- id: short-46-kongo
+  title: 第1種4％＋第2種6％の混合溶剤。この液は、第何種？
+  youtube: uOdlg2kMO5I
+  seconds: 53
+  poster: short-kongo.webp
+  blurb: 強いほうから足して、5％を超えた所が、その液の種別
+  questions: [2024-08-hourei-14]
+  chapters:
+    - { id: bk-hourei-th12, after: 表示の色と、混合物の区分 }
+- id: short-47-jimusho-co2
+  title: 事務所の二酸化炭素が 2,000 ppm。基準を超えている？
+  youtube: QIuH8nizTqQ
+  seconds: 48
+  poster: short-jimusho-co2.webp
+  blurb: 部屋は5,000 ppm、空調が送り出す空気は1,000 ppm
+  questions: [2020-02-hourei-18, 2022-02-hourei-18, 2022-08-hourei-18, 2023-08-hourei-18, 2024-02-hourei-18]
+  chapters:
+    - { id: bk-hourei-th01, after: 基準は2段になっている }
+- id: short-48-shitei-sagyojo
+  title: 騒音の測定に、作業環境測定士の資格は要る？
+  youtube: PpcrdDbuZCE
+  seconds: 57
+  poster: short-shitei-sagyojo.webp
+  blurb: 測定士でなければ測れないのは、指定作業場。騒音は入らない
+  questions: [2019-02-hourei-08, 2019-08-hourei-08, 2020-08-hourei-08, 2021-08-hourei-08, 2022-02-hourei-08, 2022-08-hourei-08, 2023-02-hourei-08, 2023-08-hourei-08]
+  chapters:
+    - { id: bk-hourei-th04, after: 物差し1 }
