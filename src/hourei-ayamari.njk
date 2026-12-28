@@ -1,0 +1,21 @@
+---
+layout: base.njk
+permalink: "/hourei-ayamari/"
+title: 労働衛生関係法令の「誤りの記述」47（正しくはどう言うか）
+description: 作業環境測定士試験の労働衛生関係法令で正答になった誤りの記述を47個、正しい決まりと条番号を並べてまとめました。衛生管理者試験や労働衛生コンサルタント試験の公表問題でも問われる決まりが中心です。
+ogType: article
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "労働衛生関係法令の「誤りの記述」"}]) }}
+<article class="book ayamari">
+  <h1>労働衛生関係法令の「誤りの記述」</h1>
+  {% if db.houreiAyamariPage.toc.length %}
+  <nav class="toc" aria-label="このページの内容">
+    <p class="toc-title">このページの内容</p>
+    <ol>{% for t in db.houreiAyamariPage.toc %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+  <div class="book-body">{{ db.houreiAyamariPage.html | safe }}</div>
+</article>
+{% from "practice-cta.njk" import practiceCta %}
+{{ practiceCta("slim") }}

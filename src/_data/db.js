@@ -823,6 +823,7 @@ function renderPage(name) {
 }
 const keisanPage = renderPage("keisan");
 const ippanAyamariPage = renderPage("ippan-ayamari");
+const houreiAyamariPage = renderPage("hourei-ayamari");
 // 各項目（{#id}）の終わり（次の h2 の前）に、note の記事への案内を入れる
 if (keisanPage) for (const a of noteArticles) if (a.keisan) {
   const h = `<h2 id="${a.keisan}">`, i = keisanPage.html.indexOf(h);
@@ -855,6 +856,7 @@ export default {
   examGuide,
   keisanPage,
   ippanAyamariPage,
+  houreiAyamariPage,
   policyPage,
   kaiseiPage,
   changelog,
