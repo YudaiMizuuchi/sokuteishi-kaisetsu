@@ -11,6 +11,12 @@ const cfg = window.STEP_CONFIG, course = cfg.course, rules = course.rules;
 const $ = (s) => document.querySelector(s);
 const theme = cfg.theme ? course.themes.find((t) => t.id === cfg.theme) : null;
 
+// ---- 「そもそも」の動画へのリンク。公開の日時が来たものだけを見せる（予約投稿なので、それまでは再生できない）
+{
+  const box = $("#s-basics"), links = box ? [...box.querySelectorAll("[data-from]")] : [];
+  for (const a of links) if (Date.parse(a.dataset.from) <= Date.now()) { a.hidden = false; box.hidden = false; }
+}
+
 // ---- 進み具合（この端末）。保存できない端末では、ページを開いている間だけ覚える。
 let persistent = true;
 function loadProgress() {

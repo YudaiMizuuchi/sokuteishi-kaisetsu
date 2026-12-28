@@ -56,6 +56,9 @@
 .s-step > p { max-width: 42em; margin: 0 0 10px; }
 .s-hook { font-size: 1.05rem; padding: 10px 14px; background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 6px; }
 .s-books { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.s-basics { margin: 14px 0 0; font-size: .92rem; color: var(--muted); }
+.s-basics a { display: inline-block; margin-right: 1em; }
+.s-basics[hidden], .s-basics a[hidden] { display: none; }
 .s-points { margin: 0 0 12px; padding-left: 1.5em; max-width: 42em; }
 .s-points li { margin: 6px 0; padding-left: 2px; }
 .s-points li::marker { font-weight: 700; color: var(--deep); }

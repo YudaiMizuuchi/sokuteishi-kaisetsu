@@ -45,6 +45,7 @@ eleventyComputed:
     {% for so in t.sources %}<li><a class="book-link" href="{{ so.url }}" target="_blank" rel="noopener">{{ so.label }}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></li>{% endfor %}
     {% for c in t.chapters %}<li><a class="book-link" href="{{ c.url }}" target="_blank" rel="noopener">参考書「{{ c.label }}」<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></li>{% endfor %}
   </ul>
+  {% if t.basics.length %}<p class="s-basics" id="s-basics" hidden>ここでつまずいたら（そもそもから学ぶ動画）：{% for b in t.basics %}<a href="{{ b.url }}" target="_blank" rel="noopener" data-from="{{ b.from }}" hidden>{{ b.title }}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a>{% endfor %}</p>{% endif %}
 </section>
 
 <section class="s-step" id="s3" aria-labelledby="s3-t">
