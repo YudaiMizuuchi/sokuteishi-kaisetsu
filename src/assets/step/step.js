@@ -4,7 +4,7 @@ import { createLocalStore, createStore } from "../practice/store.js";
 import { SUPABASE } from "../practice/config.js";
 import { gradeAnswer, makeAttempt, pruneIds } from "../practice/logic.js";
 import { esc, withBase, renderQuestion, renderResult } from "../practice/render.js";
-import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, mergeProgress, rankOf } from "./logic.js";
+import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, mergeProgress, rankOf, round2Status, startRound2, recordRound2 } from "./logic.js";
 import { fetchProgress, saveThemes, deleteProgress } from "./cloud.js";
 
 const cfg = window.STEP_CONFIG, course = cfg.course, rules = course.rules;
@@ -93,7 +93,7 @@ function renderMap() {
   const el = summary(progress, course.themes.filter((t) => t.elective && !closed.has(t.id)), rules, now);
   const r = rankOf(course.ranks, s.mastered, s.total);
   $("#s-sum").innerHTML = `<span class="s-rank"><span class="s-rank-l">称号</span><b>${esc(r.name)}</b>${r.next ? `<span class="s-rank-n">あと ${r.next.more} テーマの定着で「${esc(r.next.name)}」</span>` : `<span class="s-rank-n">すべてのテーマが定着しました</span>`}</span>`
-    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}${el.total ? `<br>選択科目　クリア <b>${el.cleared}</b> / ${el.total}　定着 <b>${el.mastered}</b> / ${el.total}` : ""}</span>`;
+    + `<span class="s-counts">クリア <b>${s.cleared}</b> / ${s.total}　定着 <b>${s.mastered}</b> / ${s.total}${s.r2Total ? `<br>2周目　クリア <b>${s.r2Cleared}</b> / ${s.r2Total}` : ""}${el.total ? `<br>選択科目　クリア <b>${el.cleared}</b> / ${el.total}　定着 <b>${el.mastered}</b> / ${el.total}` : ""}</span>`;
   const where = $("#s-where");
   if (where) where.innerHTML = cloud && cloudNote === "ok" ? "進み具合は、クラウドに保存しています（ログイン中）。別の端末でも、続きから進められます。"
     : cloud ? "クラウドの進み具合を読み込めませんでした。この端末の分で続けます（つながったら、再読み込みしてください）。"
@@ -112,6 +112,9 @@ function renderMap() {
     else if (state === "cleared" && due.from) note = `再挑戦は ${md(due.from)} から`;
     else if (state === "doing") { const c = challengeStatus(tp, t, rules); note = c.done ? `間違えた問題の解き直しが ${c.pending.length} 問` : `${c.answered} / ${c.total} 問まで`; }
     else if (state === "new" && !nextShown && !closed.has(t.id)) note = "次はここ";
+    const r2 = round2Status(tp, t, rules, now);
+    if (r2.has && r2.cleared) li.dataset.r2 = "cleared"; else delete li.dataset.r2;
+    if (r2.has && !note) note = r2.cleared ? "2周目もクリア" : r2.due ? "2周目に挑めます" : r2.open && r2.from ? `2周目は ${md(r2.from)} から` : "";
     if ((state === "new" || state === "doing") && !nextShown && !closed.has(t.id)) { nextShown = true; li.classList.add("s-next"); } else li.classList.remove("s-next");
     li.querySelector("[data-note]").textContent = note;
   }
@@ -210,13 +213,18 @@ function renderChallenge() {
 
 async function begin(kind) {
   const tp = themeProgress(progress, theme.id);
-  const stage = kind === "rematch" ? $("#s-rstage") : $("#s-stage");
+  const stage = kind === "rematch" ? $("#s-rstage") : kind === "round2" ? $("#s-r2stage") : $("#s-stage");
   stage.innerHTML = `<p class="hint">読み込み中…</p>`;
   try { await loadItems(); }
   catch { stage.innerHTML = `<p class="warn">問題を読み込めませんでした。通信の状態を確かめて、もう一度お試しください。</p>`; return; }
   let ids, done = 0, total;
   if (kind === "first") { const c = challengeStatus(tp, theme, rules); ids = theme.challenge.filter((id) => !(id in tp.first)); done = c.answered; total = c.total; }
   else if (kind === "retry") { ids = [...challengeStatus(tp, theme, rules).pending]; total = ids.length; }
+  else if (kind === "round2") {
+    if (!tp.r2?.run) { startRound2(tp, theme); saveProgress(theme.id); }
+    const r = tp.r2.run;
+    ids = r.ids.filter((id) => !(id in r.res)); done = r.ids.length - ids.length; total = r.ids.length;
+  }
   else {
     if (!tp.rematch?.run) { startRematch(tp, pickRematch(tp, theme, rules)); saveProgress(theme.id); }
     const r = tp.rematch.run;
@@ -225,7 +233,7 @@ async function begin(kind) {
   ids = ids.filter((id) => items.has(id));
   if (!ids.length) { stage.innerHTML = ""; return; }
   run = { kind, ids, pos: 0, stage, done, total, checked: false };
-  (kind === "rematch" ? $("#s-clear") : $("#s-challenge")).innerHTML = "";
+  (kind === "rematch" ? $("#s-clear") : kind === "round2" ? $("#s-r2") : $("#s-challenge")).innerHTML = "";
   show();
 }
 
@@ -265,6 +273,7 @@ async function check() {
   const tp = themeProgress(progress, theme.id);
   if (run.kind === "first") recordFirst(tp, theme, rules, q.id, ok, new Date(), sel.join(","));
   else if (run.kind === "retry") { recordRetry(tp, theme, rules, q.id, ok); if (!ok) run.ids.push(q.id); }   // 間違えたら、最後にもう一度出す
+  else if (run.kind === "round2") run.result = recordRound2(tp, theme, rules, q.id, ok);
   else run.result = recordRematch(tp, theme, q.id, ok);
   saveProgress(theme.id); refreshState();
 
@@ -289,8 +298,8 @@ function next() {
   const kind = run.kind;
   run.stage.innerHTML = "";
   run = null;
-  renderChallenge(); renderClear();
-  (kind === "rematch" ? $("#s5") : $("#s3")).scrollIntoView({ block: "start", behavior: "smooth" });
+  renderChallenge(); renderClear(); renderRound2();
+  (kind === "rematch" ? $("#s5") : kind === "round2" ? $("#s6") : $("#s3")).scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
 // ---- クリアと再挑戦
@@ -317,6 +326,25 @@ function renderClear() {
   $("#s-rematch")?.addEventListener("click", () => begin("rematch"));
 }
 
+// ---- 2周目
+function renderRound2() {
+  const box = $("#s-r2");
+  if (!box) return;
+  const tp = progress.themes[theme.id];
+  const r = round2Status(tp, theme, rules);
+  const last = r.last ? `${r.last.n}問中 ${r.last.ok} 問の正解` : "";
+  if (!r.open) { box.innerHTML = `<p class="hint">1周目の「挑む」をクリアすると、挑めるようになります。</p>`; return; }
+  if (r.cleared) {
+    box.innerHTML = `<p class="s-badge" data-state="mastered"><b>2周目クリア</b><span>${md(new Date(r.clearedAt))}にクリア（${last}）</span></p>`;
+    return;
+  }
+  const missed = r.last ? `<p>${md(new Date(r.last.at))}の2周目は、${last}でした。間違えた問題の説明と「<a href="#s4">4. 固める</a>」の要点を見直してから、もう一度どうぞ。</p>` : "";
+  box.innerHTML = missed + (r.due
+    ? `<p><button type="button" class="reveal-like s-go" id="s-r2go">${r.running ? "2周目の続きを解く" : `2周目の${r.total}問に挑む`}</button></p>`
+    : `<p>次は、<b>${md(r.from)}</b>から挑めます。</p>`);
+  $("#s-r2go")?.addEventListener("click", () => begin("round2"));
+}
+
 // ---- キーボード：数字キーで選択、Enter で答え合わせ／次へ（演習と同じ）
 function wireKeys() {
   document.addEventListener("keydown", (e) => {
@@ -334,8 +362,8 @@ function wireKeys() {
 
 if (theme) {
   // クラウドと合わせたあとに描き直す。解いている途中の問題は、そのままにする
-  rerender = () => { refreshState(); if (!run) { renderChallenge(); renderClear(); } renderRecordNote(); };
-  refreshState(); renderChallenge(); renderClear(); wireKeys(); renderRecordNote();
+  rerender = () => { refreshState(); if (!run) { renderChallenge(); renderClear(); renderRound2(); } renderRecordNote(); };
+  refreshState(); renderChallenge(); renderClear(); renderRound2(); wireKeys(); renderRecordNote();
   initCloud();
 } else {
   rerender = renderMap;
