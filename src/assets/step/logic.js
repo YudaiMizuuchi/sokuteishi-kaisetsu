@@ -5,6 +5,7 @@
 //   clearedAt ：クリアした日時（ISO）
 //   rematch   ：再挑戦 { run: { ids, res }, lastAt, used }。run は解いている途中の分、lastAt は直近に外した日時、used は出し終えた問題
 //   masteredAt：定着した日時（ISO）
+//   r2        ：2周目 { run: { ids, res }（解いている途中）, lastAt（届かなかった日時）, tries: [{ at, ok, n }], clearedAt（2周目をクリアした日時） }
 // あとで苦手や伸びを見せるための履歴も、同じ所に持つ（解答の記録は古い分から間引かれるが、ここは間引かれない）。
 //   startedAt ：最初の1問に答えた日時（ISO）
 //   sel       ：挑む問題の、1回目に選んだ選択肢 { 問題ID: "3" }
@@ -105,15 +106,47 @@ export function recordRematch(tp, theme, qid, ok, now = new Date()) {
   return all ? "mastered" : "missed";
 }
 
+// =====================================================================
+// 2周目：クリアしたテーマに、1周目に出していない問題で挑み直す。解き直しでのクリアはなく、届かなければ翌日からもう一度。
+// =====================================================================
+/** 2周目の状況。has：このテーマに2周目があるか／open：挑めるか（1周目をクリア済み）／due：いま始められるか */
+export function round2Status(tp, theme, rules, now = new Date()) {
+  const total = theme.round2?.length || 0;
+  if (!total) return { has: false };
+  const r = tp?.r2 || {};
+  const open = !!tp?.clearedAt;
+  const from = r.lastAt && !r.clearedAt ? addDays(r.lastAt, 1) : null;
+  return {
+    has: true, open, total, pass: Math.min(rules.pass, total), cleared: !!r.clearedAt, clearedAt: r.clearedAt || null, running: !!r.run, from,
+    due: open && !r.clearedAt && (!!r.run || !from || dayStart(now) >= from), last: (r.tries || []).at(-1) || null,
+  };
+}
+export function startRound2(tp, theme) {
+  tp.r2 = { ...(tp.r2 || {}), run: { ids: [...theme.round2], res: {} } };
+}
+/** 2周目の1問の答えを記録する。全部答え終えたら、結果（"cleared"／"missed"）を返す。途中は null。 */
+export function recordRound2(tp, theme, rules, qid, ok, now = new Date()) {
+  const run = tp.r2?.run;
+  if (!run || !run.ids.includes(qid)) return null;
+  run.res[qid] = !!ok;
+  if (run.ids.some((id) => !(id in run.res))) return null;
+  const n = run.ids.length, good = run.ids.filter((id) => run.res[id]).length;
+  const pass = good >= Math.min(rules.pass, n);
+  const tries = [...(tp.r2.tries || []), { at: now.toISOString(), ok: good, n }].slice(-HIST_KEEP);
+  tp.r2 = pass ? { tries, clearedAt: tp.r2.clearedAt || now.toISOString() } : { tries, lastAt: now.toISOString(), ...(tp.r2.clearedAt ? { clearedAt: tp.r2.clearedAt } : {}) };
+  return pass ? "cleared" : "missed";
+}
+
 /** 地図の上のまとめ */
 export function summary(p, themes, rules, now = new Date()) {
-  const out = { total: themes.length, cleared: 0, mastered: 0, due: [] };
+  const out = { total: themes.length, cleared: 0, mastered: 0, due: [], r2Total: 0, r2Cleared: 0 };
   for (const t of themes) {
     const tp = p.themes[t.id];
     const s = themeState(tp, t, rules);
     if (s === "cleared" || s === "mastered") out.cleared++;
     if (s === "mastered") out.mastered++;
     if (rematchDue(tp, rules, now).due) out.due.push(t);
+    if (t.round2?.length) { out.r2Total++; if (tp?.r2?.clearedAt) out.r2Cleared++; }
   }
   return out;
 }
@@ -147,6 +180,17 @@ export function mergeTheme(a, b) {
     const byAt = new Map();
     for (const h of [...(a.hist || []), ...(b.hist || [])]) { const x = byAt.get(h.at); if (!x || canon(h) > canon(x)) byAt.set(h.at, h); }
     out.hist = [...byAt.values()].sort((x, y) => (x.at < y.at ? -1 : 1)).slice(-HIST_KEEP);
+  }
+  if (a.r2 || b.r2) {
+    // 2周目：クリアは早いほう。挑んだ記録は、日時で1つにまとめる。解いている途中の分（run）は、クリアのあとには残さない
+    const qa = a.r2 || {}, qb = b.r2 || {};
+    const c2 = minIso(qa.clearedAt, qb.clearedAt);
+    const byAt = new Map();
+    for (const h of [...(qa.tries || []), ...(qb.tries || [])]) byAt.set(h.at, h);
+    const tries = [...byAt.values()].sort((x, y) => (x.at < y.at ? -1 : 1)).slice(-HIST_KEEP);
+    const lastAt = [qa.lastAt, qb.lastAt].filter(Boolean).sort().at(-1);
+    const run = c2 ? undefined : (stamp(qa) >= stamp(qb) ? qa.run || qb.run : qb.run || qa.run);
+    out.r2 = { ...(tries.length ? { tries } : {}), ...(c2 ? { clearedAt: c2 } : lastAt ? { lastAt } : {}), ...(run ? { run } : {}) };
   }
   const ra = a.rematch, rb = b.rematch;
   if (ra || rb) {

@@ -545,6 +545,10 @@ const course = (() => {
     if (t.few) { if (t.rematch.length || t.challenge.length < c.rules.rematch_size) errs.push(`${at}: few のテーマは、rematch を空にし、challenge を ${c.rules.rematch_size} 問以上にする`); }
     else if (t.rematch.length < c.rules.rematch_size) errs.push(`${at}: rematch が ${c.rules.rematch_size} 問より少ない`);
     else if (t.challenge.length !== 5) errs.push(`${at}: challenge は5問にする（足りないテーマは few: true）`);
+    // 2周目（round2）：1周目に出していない5問
+    const r2 = t.round2 || [];
+    for (const id of r2) if (!qById.has(id)) errs.push(`${at}: 2周目の問題 ${id} がない`);
+    if (r2.length && (r2.length !== 5 || new Set(r2).size !== 5 || r2.some((id) => t.challenge.includes(id) || t.rematch.includes(id)))) errs.push(`${at}: round2 は、challenge・rematch にない5問にする`);
     if ((t.points || []).length !== 3) errs.push(`${at}: points は3つにする`);
     const chs = (t.learn?.chapters || []).map((id) => {
       const ch = chapterOut[id];
@@ -562,8 +566,8 @@ const course = (() => {
       // ページの題に添える科目名（別の科目に同じ題のテーマがあるので）。「（第1種の選択科目）」は外す
       subjectShort: ((c.subjects || []).find((sj) => sj.id === (c.areas.find((a) => a.id === t.area) || {}).subject)?.name || "").replace(/（.*$/, ""), points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
-      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length),
-      items: [...new Set([...t.challenge, ...t.rematch])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
+      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2,
+      items: [...new Set([...t.challenge, ...t.rematch, ...r2])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
     };
   });
   // 科目。その科目のテーマを全部クリアした人に、地図で演習への案内（after）を見せる
@@ -578,7 +582,7 @@ const course = (() => {
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
   return {
     title: c.title, lead: c.lead, trial: c.status === "trial",
-    counts: { core: subjectsOut.filter((sj) => !sj.elective).reduce((n, sj) => n + sj.themes.length, 0), elective: subjectsOut.filter((sj) => sj.elective).reduce((n, sj) => n + sj.themes.length, 0) }, rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml),
+    counts: { core: subjectsOut.filter((sj) => !sj.elective).reduce((n, sj) => n + sj.themes.length, 0), elective: subjectsOut.filter((sj) => sj.elective).reduce((n, sj) => n + sj.themes.length, 0) }, rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml), hasRound2: themes.some((t) => t.round2.length),
     // 科目の最初の area には、科目名（subjectName）を付ける（地図の見出し）
     areas: c.areas.map((a, i) => ({ ...a,
       // 第1種の選択科目は、地図でたたんでおく（受ける科目だけ開く）。科目の最初と最後の area に印を付ける
@@ -589,7 +593,7 @@ const course = (() => {
       subjectName: a.subject && (i === 0 || c.areas[i - 1].subject !== a.subject) ? (c.subjects || []).find((sj) => sj.id === a.subject)?.name : "", themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
-    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few, elective: !!(c.subjects || []).find((sj) => sj.id === areaSubject.get(t.area))?.elective })) },
+    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few, round2: t.round2, elective: !!(c.subjects || []).find((sj) => sj.id === areaSubject.get(t.area))?.elective })) },
   };
 })();
 
