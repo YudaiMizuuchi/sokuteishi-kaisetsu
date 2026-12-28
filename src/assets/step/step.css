@@ -83,3 +83,5 @@
 .s-elective[open] > summary .s-subject::after { content: "閉じる"; }
 .s-el-n { font-size: .85rem; font-weight: 400; white-space: nowrap; }
 .s-elective > summary:focus-visible .s-subject { outline: 3px solid var(--amber, #c98a00); outline-offset: 2px; }
+/* 2周目をクリアしたテーマの印（地図） */
+.s-node[data-r2="cleared"] .s-title::after { content: "2周目"; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; background: var(--amber); color: var(--ink); font-size: .72rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }

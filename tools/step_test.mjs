@@ -1,6 +1,6 @@
 // ステップ学習の決まりのテスト（node tools/step_test.mjs）。ビルド後（_site/data/step があるとき）は、問題のデータも確かめる。
 import fs from "node:fs";
-import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf, HIST_KEEP } from "../src/assets/step/logic.js";
+import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf, round2Status, startRound2, recordRound2, HIST_KEEP } from "../src/assets/step/logic.js";
 import { fetchProgress, saveThemes, deleteProgress } from "../src/assets/step/cloud.js";
 import { renderQuestion, renderResult } from "../src/assets/practice/render.js";
 
@@ -135,11 +135,38 @@ eq(daysBetween(at("2026-12-25T23:50"), at("2026-12-26T00:10")), 1, "日付で数
   eq(calls, [["select", "course_progress", "theme_id,data"], ["upsert", "course_progress", [["U", "t", true]], { onConflict: "user_id,theme_id" }], ["delete", "course_progress", ["theme_id", "is", null]]], "クラウドの呼び方");
 }
 
+// --- 2周目：クリアのあとに挑める。4問正解でクリア。届かなければ、翌日から
+{
+  const t2 = { ...theme, round2: ["x1", "x2", "x3", "x4", "x5"] };
+  const tp = { first: {}, fixed: [] };
+  eq(round2Status(tp, theme, rules).has, false, "round2 のないテーマには、2周目がない");
+  eq([round2Status(tp, t2, rules).open, round2Status(tp, t2, rules).due], [false, false], "クリアの前は、挑めない");
+  tp.clearedAt = at("2026-12-25T10:00").toISOString();
+  eq(round2Status(tp, t2, rules, at("2026-12-25T10:01")).due, true, "クリアしたら、すぐ挑める");
+  startRound2(tp, t2);
+  ["x1", "x2", "x3"].forEach((id) => eq(recordRound2(tp, t2, rules, id, true, at("2026-12-25T11:00")), null, "途中は null"));
+  recordRound2(tp, t2, rules, "x4", false, at("2026-12-25T11:00"));
+  eq(recordRound2(tp, t2, rules, "x5", false, at("2026-12-25T11:00")), "missed", "3問正解は、届かない");
+  eq([round2Status(tp, t2, rules, at("2026-12-25T23:00")).due, round2Status(tp, t2, rules, at("2026-12-26T00:01")).due], [false, true], "届かなかった当日はできず、翌日からできる");
+  const half = JSON.parse(JSON.stringify(tp));
+  startRound2(tp, t2);
+  ["x1", "x2", "x3", "x4"].forEach((id) => recordRound2(tp, t2, rules, id, true, at("2026-12-26T09:00")));
+  eq(recordRound2(tp, t2, rules, "x5", false, at("2026-12-26T09:00")), "cleared", "4問正解で、2周目クリア");
+  const st = round2Status(tp, t2, rules, at("2026-12-27T09:00"));
+  eq([st.cleared, st.due, tp.r2.tries.map((h) => h.ok), tp.r2.run, tp.r2.lastAt], [true, false, [3, 4], undefined, undefined], "クリアのあとは出さず、挑んだ記録が残る");
+  const m = mergeTheme(half, tp);
+  eq([m.r2.clearedAt, m.r2.tries.length, m.r2.lastAt, m.r2.run], [tp.r2.clearedAt, 2, undefined, undefined], "端末どうしを合わせると、2周目のクリアと記録が残る");
+  eq(canon(mergeTheme(tp, half)), canon(m), "合わせる順を入れ替えても、同じ");
+  const s2 = summary({ themes: { t: tp } }, [t2, theme], rules, at("2026-12-27T09:00"));
+  eq([s2.r2Total, s2.r2Cleared], [1, 1], "地図のまとめに、2周目の数");
+}
+
 // --- ビルド後のデータ：テーマの問題が全部そろい、正答が1つあり、描画できる
 const dir = new URL("../_site/data/step/", import.meta.url);
 if (fs.existsSync(dir)) {
   const page = fs.readFileSync(new URL("../_site/step/index.html", import.meta.url), "utf8");
   const course = JSON.parse(page.match(/course: (\{.*\}) \};<\/script>/)[1]);
+  const used1 = new Set(course.themes.flatMap((t) => [...t.challenge, ...t.rematch]));
   for (const t of course.themes) {
     const items = JSON.parse(fs.readFileSync(new URL(`${t.id}.json`, dir), "utf8"));
     const byId = new Map(items.map((q) => [q.id, q]));
@@ -151,6 +178,15 @@ if (fs.existsSync(dir)) {
       ok(q.hasExplanation, `${t.id}: ${id} に解説がない`);
       ok(q.exam >= (t.elective ? "2015-08" : "2019-02") && q.exam <= "2024-08", `${t.id}: ${id} は、${t.elective ? "2015年8月" : "2019年2月"}〜2024年8月の回から選ぶ`);
       ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check") && renderResult(q, { base: "/sokuteishi/", ok: true }).includes("pverdict"), `${t.id}: ${id} を描画できない`);
+    }
+    for (const id of t.round2 || []) {
+      const q = byId.get(id);
+      ok(q, `${t.id}: 2周目の ${id} がデータにない`);
+      if (!q) continue;
+      ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all" && q.hasExplanation, `${t.id}: 2周目の ${id} は、問題文と1つの正答と解説が要る`);
+      ok(q.exam >= "2019-02" && q.exam <= "2025-08", `${t.id}: 2周目の ${id} は、2025年8月までの回から選ぶ（2026年の回は、模擬試験に取っておく）`);
+      ok(!used1.has(id), `${t.id}: 2周目の ${id} は、1周目（どこかのテーマの挑む・再挑戦）に出ている`);
+      ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check"), `${t.id}: 2周目の ${id} を描画できない`);
     }
     const exams = (ids) => ids.map((id) => byId.get(id)?.exam + byId.get(id)?.subject);
     if (!t.few) ok(!exams(t.rematch).some((e) => exams(t.challenge).includes(e)), `${t.id}: 再挑戦は、挑むと別の回の問題にする`);

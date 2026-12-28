@@ -13,6 +13,7 @@
 title: 測定士への近道
 lead: 見習いの測定士として、現場を1つずつ回ります。学んで、過去問を5問解いて、要点を固めたら、その現場はクリアです。
 status: public     # public＝公開。trial にすると、試作（検索に出さず、「（試作）」と表示する）に戻る
+# round2（2周目）：クリアしたテーマに、1周目（challenge・rematch）に出していない5問で挑み直す。2025年の回までから選ぶ（2026年の回は、模擬試験のために使わない）。round2 のないテーマには、2周目を出さない。
 rules:
   pass: 4            # 挑む5問のうち、この数以上の正解でクリア（届かなければ、間違えた問題を解き直して正解する）
   rematch_days: 3    # クリアから再挑戦までの日数
@@ -188,6 +189,7 @@ themes:
       - 低減措置の優先順位は、代替や運転条件の変更、工学的な対策、管理的な対策、個人用保護具の順。個人用保護具は、いちばん最後。
     challenge: [2019-02-ippan-01, 2020-08-ippan-02, 2022-02-ippan-01, 2023-02-ippan-01, 2024-08-ippan-01]
     rematch: [2019-08-ippan-01, 2021-02-ippan-01, 2022-08-ippan-01, 2024-02-ippan-01]
+    round2: [2020-02-ippan-01, 2021-08-ippan-01, 2023-08-ippan-01, 2025-02-ippan-01, 2025-08-ippan-01]
     short: short-20-junban
   - id: ghs
     area: kanri
@@ -241,6 +243,7 @@ themes:
       - 誤りは、物質と代謝物の入れ替え（キシレンにエチル馬尿酸など）と、測る場所の入れ替え（赤血球中のδ-アミノレブリン酸など）の形で出る。
     challenge: [2019-02-ippan-03, 2020-08-ippan-03, 2022-02-ippan-03, 2023-02-ippan-03, 2024-08-ippan-04]
     rematch: [2019-08-ippan-03, 2021-02-ippan-03, 2022-08-ippan-03, 2024-02-ippan-04]
+    round2: [2020-02-ippan-03, 2021-08-ippan-03, 2023-08-ippan-04, 2025-02-ippan-04, 2025-08-ippan-04]
     short: short-13-nyou
   - id: kenkou
     area: yugai
@@ -254,6 +257,7 @@ themes:
       - カドミウムは、主として腎臓皮質に蓄積する。物質と症状の入れ替えが、誤りの形。
     challenge: [2019-02-ippan-04, 2020-08-ippan-04, 2022-02-ippan-04, 2023-02-ippan-04, 2024-08-ippan-06]
     rematch: [2019-08-ippan-04, 2021-02-ippan-04, 2022-08-ippan-04, 2024-02-ippan-06]
+    round2: [2020-02-ippan-04, 2021-08-ippan-04, 2023-08-ippan-06, 2025-02-ippan-06, 2025-08-ippan-06]
   - id: gan
     area: yugai
     title: 職業がんの組合せ
@@ -267,6 +271,7 @@ themes:
       - n-ヘキサンは末梢神経障害（多発性神経炎）で、がんとの組合せは誤り。o-フタロジニトリルと皮膚がん・肺がんの組合せも、誤りとしてくり返し出る。
     challenge: [2019-02-ippan-05, 2020-08-ippan-05, 2022-02-ippan-05, 2023-02-ippan-05, 2024-08-ippan-07]
     rematch: [2019-08-ippan-05, 2021-02-ippan-05, 2022-08-ippan-05, 2024-02-ippan-07]
+    round2: [2020-02-ippan-05, 2021-08-ippan-05, 2023-08-ippan-07, 2025-02-ippan-07, 2025-08-ippan-07]
     short: short-18-boukougan
   - id: kinzoku
     area: yugai
@@ -280,6 +285,7 @@ themes:
       - カドミウムは、主として腎臓皮質に蓄積して腎障害を起こす。ヒ素は、角化症と黒皮症。
     challenge: [2019-02-ippan-07, 2020-08-ippan-07, 2022-02-ippan-07, 2023-02-ippan-07, 2024-08-ippan-09]
     rematch: [2019-08-ippan-07, 2021-02-ippan-07, 2022-08-ippan-07, 2024-02-ippan-09]
+    round2: [2020-02-ippan-07, 2021-08-ippan-07, 2023-08-ippan-09, 2025-02-ippan-09, 2025-08-ippan-09]
     short: short-23-mangan
   - id: yuki
     area: yugai
@@ -294,6 +300,7 @@ themes:
       - ハロゲン化炭化水素は、肝臓への毒性が強い。n-ヘキサンは、多発性神経炎。
     challenge: [2019-02-ippan-08, 2020-08-ippan-08, 2022-02-ippan-08, 2023-02-ippan-08, 2024-08-ippan-10]
     rematch: [2019-08-ippan-08, 2021-02-ippan-08, 2022-08-ippan-08, 2024-02-ippan-10]
+    round2: [2020-02-ippan-08, 2021-08-ippan-08, 2023-08-ippan-10, 2025-02-ippan-10, 2025-08-ippan-10]
     short: short-19-methanol
   - id: funjin
     area: yugai
@@ -307,6 +314,7 @@ themes:
       - 胸膜の中皮腫と胸膜プラークは、石綿による。遊離けい酸ではない。
     challenge: [2019-02-ippan-06, 2020-08-ippan-06, 2022-02-ippan-06, 2023-02-ippan-06, 2024-08-ippan-08]
     rematch: [2019-08-ippan-06, 2021-02-ippan-06, 2022-08-ippan-06, 2024-02-ippan-08]
+    round2: [2020-02-ippan-06, 2021-08-ippan-06, 2023-08-ippan-08, 2025-02-ippan-08, 2025-08-ippan-08]
     short: short-14-ishiwata
   - id: seijo
     area: yugai
@@ -334,6 +342,7 @@ themes:
       - 温度感覚を左右するのは、気温、湿度、気流、ふく射熱の4つ。飽和水蒸気量との比（％）で表すのは、相対湿度。
     challenge: [2019-02-ippan-09, 2020-08-ippan-09, 2022-02-ippan-09, 2023-02-ippan-09, 2024-08-ippan-11]
     rematch: [2019-08-ippan-09, 2021-02-ippan-09, 2022-08-ippan-09, 2024-02-ippan-11]
+    round2: [2020-02-ippan-09, 2021-08-ippan-09, 2023-08-ippan-11, 2025-02-ippan-11, 2025-08-ippan-11]
     short: short-09-netsu
   - id: shindo
     area: butsuri
@@ -347,6 +356,7 @@ themes:
       - 日振動ばく露量は、周波数補正振動加速度実効値の3軸合成値と、振動ばく露時間から求める。限界値は5.0 m/s²、対策値は2.5 m/s²。
     challenge: [2019-02-ippan-10, 2020-08-ippan-10, 2022-02-ippan-10, 2023-02-ippan-10, 2024-08-ippan-12]
     rematch: [2019-08-ippan-10, 2021-02-ippan-10, 2022-08-ippan-10, 2024-02-ippan-12]
+    round2: [2020-02-ippan-10, 2021-08-ippan-10, 2023-08-ippan-12, 2025-02-ippan-12, 2025-08-ippan-12]
     short: short-15-shiroiyubi
   - id: souon
     area: butsuri
@@ -403,6 +413,7 @@ themes:
       - X線とγ線は、どちらも電磁波で、発生の過程の違いで区別する。α線、β線、中性子線は、粒子線。
     challenge: [2019-02-ippan-14, 2020-08-ippan-14, 2022-02-ippan-14, 2023-02-ippan-14, 2024-02-ippan-16]
     rematch: [2019-08-ippan-14, 2021-02-ippan-14, 2022-08-ippan-14, 2024-08-ippan-16]
+    round2: [2020-02-ippan-14, 2021-08-ippan-14, 2023-08-ippan-16, 2025-02-ippan-16, 2025-08-ippan-16]
     short: short-16-alpha
   - id: hood
     area: kanki-hogogu
