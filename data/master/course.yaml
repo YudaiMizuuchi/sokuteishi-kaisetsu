@@ -1017,6 +1017,7 @@ themes:
       - 専属の産業医は、常時1,000人以上か、有害な業務に常時500人以上。衛生管理者は、1,000人を超えると1人以上を専任にする。
     challenge: [2019-02-hourei-01, 2019-08-hourei-01, 2021-08-hourei-01, 2023-08-hourei-01, 2024-08-hourei-01]
     rematch: [2020-08-hourei-01, 2022-02-hourei-01, 2022-08-hourei-01, 2024-02-hourei-01]
+    round2: [2025-02-hourei-01, own-h-taisei-11, 2023-02-hourei-01, 2025-08-hourei-01, 2020-02-hourei-01]
     short: short-41-eisei-taisei
   - id: h-kenshin
     area: h-shikumi
@@ -1030,6 +1031,7 @@ themes:
       - 健康診断個人票は、5年間保存する。異常の所見がある労働者については、3か月以内に医師の意見を聴く。特定業務の従事者は、6か月以内ごとに1回。
     challenge: [2019-02-hourei-02, 2020-08-hourei-02, 2021-08-hourei-02, 2022-02-hourei-02, 2024-08-hourei-02]
     rematch: [2019-08-hourei-02, 2021-02-hourei-02, 2022-08-hourei-02, 2024-02-hourei-02]
+    round2: [2025-02-hourei-02, 2020-02-hourei-02, own-h-kenshin-11, 2023-02-hourei-02, 2025-08-hourei-03]
     short: short-42-kenshin-hokoku
   - id: h-kyoiku
     area: h-shikumi
@@ -1043,6 +1045,7 @@ themes:
       - 職長等の教育は、政令で定める業種だけで、作業主任者は除く。雇入れ時と作業内容変更時の教育は、業種と規模を問わない。
     challenge: [2019-02-hourei-03, 2019-08-hourei-03, 2022-02-hourei-03, 2023-08-hourei-03, 2024-08-hourei-03]
     rematch: [2020-08-hourei-03, 2021-02-hourei-03, 2022-08-hourei-03, 2024-02-hourei-03]
+    round2: [2020-02-hourei-03, own-h-kyoiku-11, 2021-08-hourei-03, own-h-kyoiku-12, 2023-02-hourei-03]
     short: short-43-tokubetsu-kyoiku
   - id: h-shunin
     area: h-shikumi
@@ -1056,6 +1059,7 @@ themes:
       - 第1類物質は、製造に厚生労働大臣の許可が要る。取り扱うだけなら、許可は要らない。
     challenge: [2019-02-hourei-06, 2020-08-hourei-06, 2022-02-hourei-06, 2024-02-hourei-06, 2024-08-hourei-06]
     rematch: [2021-02-hourei-06, 2021-08-hourei-06, 2023-02-hourei-06, 2023-08-hourei-06]
+    round2: [2025-08-hourei-05, own-h-shunin-01, 2020-02-hourei-06, own-h-shunin-02, 2022-08-hourei-06]
   - id: h-jouto
     area: h-shikumi
     title: 譲渡の制限と型式検定
@@ -1068,6 +1072,7 @@ themes:
       - マスク以外では、潜水器、再圧室、エックス線装置、ガンマ線照射装置、チェーンソーが対象。放射線測定器と相対濃度計は、対象でない。
     challenge: [2019-02-hourei-07, 2020-02-hourei-07, 2020-08-hourei-07, 2022-02-hourei-07, 2024-08-hourei-07]
     rematch: [2019-08-hourei-07, 2021-08-hourei-07, 2023-02-hourei-07, 2023-08-hourei-07]
+    round2: [2025-02-hourei-05, 2021-02-hourei-07, own-h-jouto-01, 2022-08-hourei-07, 2024-02-hourei-07]
     short: short-44-kentei
   - id: h-taisho
     area: h-sokutei
@@ -1081,6 +1086,7 @@ themes:
       - 組合せの問は、頻度と保存の年数を、物質ごとに1つずつ確かめる。3年は有機溶剤、鉛、特定化学物質など。30年は特別管理物質だけ。
     challenge: [2019-02-hourei-04, 2020-08-hourei-04, 2022-02-hourei-04, 2023-02-hourei-04, 2024-08-hourei-04]
     rematch: [2019-08-hourei-04, 2021-02-hourei-04, 2022-08-hourei-04, 2024-02-hourei-04]
+    round2: [2025-02-hourei-06, 2020-02-hourei-04, 2021-08-hourei-04, 2023-08-hourei-04, 2025-08-hourei-07]
     short: short-45-hozon
   - id: h-sokutei
     area: h-sokutei
@@ -1094,6 +1100,7 @@ themes:
       - 騒音は6か月以内ごとに等価騒音レベル。坑内は、炭酸ガスが1か月以内ごと、気温と通気量が半月以内ごと。事務所は2か月以内ごと。
     challenge: [2019-02-hourei-05, 2020-08-hourei-05, 2022-08-hourei-05, 2023-02-hourei-05, 2024-08-hourei-05]
     rematch: [2021-02-hourei-05, 2022-02-hourei-05, 2023-08-hourei-05, 2024-02-hourei-05]
+    round2: [2025-02-hourei-07, 2020-02-hourei-05, own-h-sokutei-11, 2021-08-hourei-05, 2025-08-hourei-08]
   - id: h-sokuteishi
     area: h-sokutei
     title: 作業環境測定士と指定作業場
@@ -1106,6 +1113,7 @@ themes:
       - 測定結果の評価（管理区分の決定）は、作業環境測定士でない者にも行わせることができる。
     challenge: [2019-02-hourei-08, 2020-08-hourei-08, 2021-08-hourei-08, 2022-02-hourei-08, 2024-08-hourei-08]
     rematch: [2019-08-hourei-08, 2022-08-hourei-08, 2023-02-hourei-08, 2023-08-hourei-08]
+    round2: [2025-08-hourei-06, 2020-02-hourei-08, own-h-sokuteishi-01, 2021-02-hourei-08, 2024-02-hourei-08]
     short: short-48-shitei-sagyojo
   - id: h-kijun
     area: h-sokutei
@@ -1119,6 +1127,7 @@ themes:
       - ろ過捕集方法のろ過材は、0.3 μmの粒子を95％以上捕集するもの。遊離けい酸の含有率は、エックス線回折分析方法又は重量分析方法で求める。
     challenge: [2019-02-hourei-09, 2022-02-hourei-09, 2022-08-hourei-09, 2024-02-hourei-09, 2024-08-hourei-09]
     rematch: [2019-08-hourei-09, 2020-08-hourei-09, 2021-08-hourei-09, 2023-08-hourei-09]
+    round2: [2025-02-hourei-10, 2020-02-hourei-09, 2025-08-hourei-10, 2021-02-hourei-09, 2023-02-hourei-09]
   - id: h-hyoka
     area: h-sokutei
     title: 作業環境評価基準
@@ -1132,6 +1141,7 @@ themes:
       - 評価値は、A測定の測定値の幾何平均値と幾何標準偏差から計算する。換算値を使うのは、有機溶剤（特別有機溶剤を含む）の混合物だけ。
     challenge: [2019-02-hourei-10, 2020-02-hourei-10, 2022-02-hourei-10, 2023-08-hourei-10, 2024-08-hourei-10]
     rematch: [2019-08-hourei-10, 2021-02-hourei-10, 2022-08-hourei-10, 2024-02-hourei-10]
+    round2: [2025-02-hourei-11, 2020-08-hourei-10, own-h-hyoka-01, 2021-08-hourei-10, 2023-02-hourei-10]
   - id: h-kojin
     area: h-sokutei
     title: 個人サンプリング法（法令）
@@ -1156,6 +1166,7 @@ themes:
       - 特別管理物質でない物質は、測定の記録3年、健康診断個人票5年。
     challenge: [2019-02-hourei-12, 2020-08-hourei-12, 2022-02-hourei-12, 2023-02-hourei-12, 2024-08-hourei-12]
     rematch: [2019-08-hourei-12, 2021-02-hourei-12, 2022-08-hourei-12, 2024-02-hourei-12]
+    round2: [2025-02-hourei-12, 2020-02-hourei-12, 2021-08-hourei-12, 2023-08-hourei-12, 2025-08-hourei-12]
   - id: h-tokka
     area: h-kisoku
     title: 特定化学物質障害予防規則
@@ -1168,6 +1179,7 @@ themes:
       - 特定化学物質の濃度の測定は、6か月以内ごと。特別管理物質でない物質は、測定の記録3年、健康診断個人票5年。
     challenge: [2019-02-hourei-13, 2020-08-hourei-13, 2022-02-hourei-13, 2022-08-hourei-13, 2024-08-hourei-13]
     rematch: [2019-08-hourei-13, 2021-02-hourei-13, 2023-02-hourei-13, 2024-02-hourei-13]
+    round2: [2025-02-hourei-13, 2020-02-hourei-13, 2021-08-hourei-13, 2023-08-hourei-13, 2025-08-hourei-13]
   - id: h-yuki-kubun
     area: h-kisoku
     title: 有機溶剤の区分
@@ -1180,6 +1192,7 @@ themes:
       - 区分の表示の色は、第1種が赤、第2種が黄、第3種が青。
     challenge: [2019-02-hourei-14, 2020-02-hourei-14, 2022-02-hourei-14, 2023-02-hourei-14, 2024-08-hourei-14]
     rematch: [2019-08-hourei-14, 2022-08-hourei-14, 2023-08-hourei-14]
+    round2: [2025-02-hourei-14, 2020-08-hourei-14, 2021-08-hourei-14, 2024-02-hourei-14, 2025-08-hourei-14]
     short: short-46-kongo
   - id: h-yuki-soku
     area: h-kisoku
@@ -1193,6 +1206,7 @@ themes:
       - 第3種でも、作業主任者は要る。第3種は、作業環境測定が要らない。第2種の測定と健康診断は、どちらも6か月以内ごと。
     challenge: [2019-02-hourei-15, 2020-02-hourei-15, 2022-02-hourei-15, 2023-08-hourei-15, 2024-08-hourei-15]
     rematch: [2019-08-hourei-15, 2021-08-hourei-15, 2023-02-hourei-15, 2024-02-hourei-15]
+    round2: [2025-08-hourei-15, own-h-yuki-soku-11, 2021-02-hourei-14, own-h-yuki-soku-12, 2022-08-hourei-15]
   - id: h-denri
     area: h-kisoku
     title: 電離放射線障害防止規則
@@ -1205,6 +1219,7 @@ themes:
       - 管理区域は、実効線量の合計が、3か月間につき1.3 mSvを超えるおそれのある区域。放射線の測定は、1か月以内ごと。
     challenge: [2020-02-hourei-16, 2020-08-hourei-16, 2022-02-hourei-16, 2024-02-hourei-16, 2024-08-hourei-16]
     rematch: [2022-08-hourei-16, 2023-02-hourei-16, 2023-08-hourei-16]
+    round2: [2025-02-hourei-16, own-h-denri-11, 2021-02-hourei-15, own-h-denri-12, 2025-08-hourei-16]
   - id: h-funjin
     area: h-kisoku
     title: 粉じん障害防止規則
@@ -1217,6 +1232,7 @@ themes:
       - 測定は、常時特定粉じん作業が行われる屋内作業場で、6か月以内ごと。記録は7年。特定粉じん作業には、特別教育は要るが、作業主任者の定めはない。
     challenge: [2019-02-hourei-17, 2020-02-hourei-17, 2020-08-hourei-17, 2021-08-hourei-17, 2024-08-hourei-17]
     rematch: [2022-08-hourei-17, 2023-02-hourei-17, 2023-08-hourei-17, 2024-02-hourei-17]
+    round2: [2025-02-hourei-17, 2019-08-hourei-17, own-h-funjin-01, 2021-02-hourei-16, 2025-08-hourei-17]
   - id: h-jimusho
     area: h-kisoku
     title: 事務所と作業場の衛生基準
@@ -1229,6 +1245,7 @@ themes:
       - 気積は、床から4 mを超える空間を除いて、1人10 m³以上。
     challenge: [2019-02-hourei-11, 2020-08-hourei-11, 2022-02-hourei-18, 2023-08-hourei-18, 2024-08-hourei-18]
     rematch: [2019-08-hourei-11, 2021-02-hourei-11, 2022-08-hourei-18, 2024-02-hourei-18, 2020-02-hourei-18]
+    round2: [2025-02-hourei-20, 2019-02-hourei-18, 2020-02-hourei-11, 2021-08-hourei-18, 2023-02-hourei-18]
     short: short-47-jimusho-co2
   - id: h-sanketsu
     area: h-kisoku
@@ -1242,6 +1259,7 @@ themes:
       - 作業開始前の濃度の測定は、作業環境測定士でなくてよい。特別教育と監視人が要る。
     challenge: [2019-08-hourei-19, 2020-08-hourei-19, 2021-08-hourei-19, 2023-08-hourei-19, 2024-08-hourei-19]
     rematch: [2019-02-hourei-19, 2021-02-hourei-18, 2022-08-hourei-19, 2024-02-hourei-19, 2023-02-hourei-19]
+    round2: [2025-02-hourei-19, own-h-sanketsu-11, 2022-02-hourei-19, own-h-sanketsu-12, 2025-08-hourei-19]
   - id: h-sekimen-namari
     area: h-kisoku
     title: 石綿則と鉛則
