@@ -547,7 +547,7 @@ const course = (() => {
       subject: sj?.id || "", subjectName: (sj?.name || "").replace(/（.*$/, ""), num: Number(o.id.slice(-2)), rank: null, chapters: [], chapterLabels: [], books: [],
       stemHtml: render(o.stem), choices: (o.choices || []).map((x) => renderInline(x)), answer: [o.answer],
       choiceNotes: (o.notes || []).map((n, i) => ({ html: renderInline(n), isAnswer: i + 1 === o.answer })),
-      explanationHtml: `<p>このサイトのオリジナル問題です。国の指針や法令で確かめた事実から作りました（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、次のとおりです。</p>`, hasExplanation: true, noteHtml: "",
+      explanationHtml: `<p>このサイトのオリジナル問題です。このサイトの参考書や、国の指針・法令で確かめた事実から作りました（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、次のとおりです。</p>`, hasExplanation: true, noteHtml: "",
       source: `このサイトのオリジナル問題（根拠：${o.basis}）`, figures: [], drill: null,
     });
   }
