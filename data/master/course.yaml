@@ -203,6 +203,7 @@ themes:
       - 注意喚起語は、「危険」と「警告」の2種類。重大なほうが「危険」。どくろの絵表示を付けたら、感嘆符は付けない。
     few: true
     challenge: [2023-08-ippan-02, 2024-02-ippan-02, 2024-08-ippan-02]
+    round2: [own-ghs-01, 2025-02-ippan-02, own-ghs-02, 2025-08-ippan-02, own-ghs-03]
     rematch: []
     short: short-21-ghs
   - id: noudo-shihyo
@@ -217,6 +218,7 @@ themes:
       - 許容濃度等の勧告の発がん性の分類は、第1群、第2群A、第2群Bの3種類。第3群はない。
     challenge: [2019-02-ippan-20, 2020-08-ippan-20, 2021-08-ippan-20, 2022-02-ippan-20, 2023-02-ippan-20]
     rematch: [2019-08-ippan-20, 2021-02-ippan-20, 2022-08-ippan-20, 2023-08-ippan-20]
+    round2: [own-noudo-shihyo-01, 2020-02-ippan-20, 2025-02-ippan-20, own-noudo-shihyo-02, 2025-08-ippan-20]
     short: short-17-kanrinoudo
   - id: youtsu-joho
     area: kanri
@@ -230,6 +232,7 @@ themes:
       - 一連続作業時間は、1時間を超えない。次の連続作業までに10〜15分の作業休止をとり、一連続作業時間の中にも1〜2回の小休止を入れる。
     challenge: [2019-08-ippan-02, 2020-02-ippan-02, 2021-02-ippan-19, 2022-02-ippan-02, 2023-02-ippan-02]
     rematch: [2021-08-ippan-02, 2022-08-ippan-11, 2019-02-ippan-02]
+    round2: [own-youtsu-joho-01, own-youtsu-joho-03, own-youtsu-joho-02, own-youtsu-joho-04, own-youtsu-joho-05]   # 過去問が足りないので、オリジナル問題（course_own.yaml）
     short: short-22-nimotsu
   - id: taisha
     area: yugai
@@ -328,6 +331,7 @@ themes:
       - 環境空気中の有害物質の濃度の分布は、正規分布ではなく、対数正規分布に近い。ヒュームの一次粒子は、粒径1 µm 以下。
     challenge: [2019-02-ippan-15, 2020-08-ippan-15, 2022-02-ippan-15, 2023-02-ippan-15, 2024-08-ippan-05]
     rematch: [2019-08-ippan-15, 2021-02-ippan-15, 2022-08-ippan-15, 2024-02-ippan-05]
+    round2: [2021-08-ippan-15, 2023-08-ippan-05, own-seijo-01, 2025-02-ippan-05, 2025-08-ippan-05]
     short: short-24-chinkou
   - id: onnetsu
     area: butsuri
@@ -371,6 +375,7 @@ themes:
       - 点音源からの距離が2倍になると、音圧レベルは約6 dB 小さくなる。同じ騒音の機械が2台になると、約3 dB 大きくなる。
     challenge: [2019-02-ippan-11, 2020-02-ippan-11, 2021-02-ippan-11, 2023-08-ippan-13, 2024-08-ippan-13]
     rematch: [2019-08-ippan-11, 2020-08-ippan-11, 2022-02-ippan-11, 2024-02-ippan-13]
+    round2: [2021-08-ippan-11, own-souon-01, 2025-02-ippan-13, own-souon-02, 2025-08-ippan-13]
     short: short-10-souon
   - id: sanketsu
     area: butsuri
@@ -385,6 +390,7 @@ themes:
       - 硫化水素は、意識消失や呼吸麻痺を起こす。酸素の濃度が15〜16％の酸素欠乏では、頭痛や吐き気が出る。
     challenge: [2019-02-ippan-12, 2020-02-ippan-12, 2021-08-ippan-12, 2023-08-ippan-14, 2024-08-ippan-14]
     rematch: [2019-08-ippan-12, 2021-02-ippan-12, 2022-02-ippan-12, 2024-02-ippan-14]
+    round2: [own-sanketsu-01, 2025-02-ippan-14, own-sanketsu-02, 2025-08-ippan-14, own-sanketsu-03]
     short: short-11-ryukako
   - id: denjiha
     area: butsuri
@@ -399,6 +405,7 @@ themes:
       - マイクロ波は、赤外線より波長が長く、組織を加熱する。レーザー光線は、単一波長で位相のそろった人工の光で、可視光線に限らない。
     challenge: [2019-02-ippan-13, 2020-08-ippan-13, 2021-02-ippan-13, 2022-02-ippan-13, 2023-02-ippan-13]
     rematch: [2019-08-ippan-13, 2022-08-ippan-13, 2024-02-ippan-15, 2024-08-ippan-15]
+    round2: [own-denjiha-01, 2025-02-ippan-15, own-denjiha-02, 2025-08-ippan-15, own-denjiha-03]
     short: short-12-me-hikari
   - id: houshasen
     area: butsuri
@@ -428,6 +435,7 @@ themes:
       - フードの開口部にフランジを付けると、少ない排風量ですむ。
     challenge: [2019-08-ippan-16, 2020-08-ippan-16, 2022-02-ippan-16, 2023-02-ippan-16, 2023-08-ippan-17]
     rematch: [2024-08-ippan-17, 2022-08-ippan-16, 2019-02-ippan-16, 2021-08-ippan-16]
+    round2: [own-hood-01, 2025-02-ippan-17, own-hood-02, 2025-08-ippan-17, own-hood-03]
     short: short-01-hood
   - id: duct
     area: kanki-hogogu
