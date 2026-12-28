@@ -184,8 +184,9 @@ if (fs.existsSync(dir)) {
       ok(q, `${t.id}: 2周目の ${id} がデータにない`);
       if (!q) continue;
       ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all" && q.hasExplanation, `${t.id}: 2周目の ${id} は、問題文と1つの正答と解説が要る`);
-      ok(q.exam >= "2019-02" && q.exam <= "2025-08", `${t.id}: 2周目の ${id} は、2025年8月までの回から選ぶ（2026年の回は、模擬試験に取っておく）`);
+      ok(q.own || (q.exam >= "2019-02" && q.exam <= "2025-08"), `${t.id}: 2周目の ${id} は、2025年8月までの回から選ぶ（2026年の回は、模擬試験に取っておく）`);
       ok(!used1.has(id), `${t.id}: 2周目の ${id} は、1周目（どこかのテーマの挑む・再挑戦）に出ている`);
+      if (q.own) ok(q.choices.length === 5 && q.choiceNotes.length === 5 && q.choiceNotes.filter((n) => n.isAnswer).length === 1 && /誤っているもの/.test(q.stemHtml) && /^誤り/.test(q.choiceNotes[q.answer[0] - 1].html.replace(/<[^>]+>/g, "")) && q.choiceNotes.filter((n) => /^正しい/.test(n.html.replace(/<[^>]+>/g, ""))).length === 4, `${t.id}: オリジナル問題 ${id} は、誤りの選択肢が1つで、説明がそれと合うこと`);
       ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check"), `${t.id}: 2周目の ${id} を描画できない`);
     }
     const exams = (ids) => ids.map((id) => byId.get(id)?.exam + byId.get(id)?.subject);

@@ -284,7 +284,8 @@ async function check() {
   run.stage.querySelector("#p-next2").addEventListener("click", next);
   chk_label(label);
   const v = run.stage.querySelector(".pverdict"); v?.setAttribute("tabindex", "-1"); v?.focus({ preventScroll: false });
-  if (graded !== null) await record(makeAttempt(q, sel, graded, new Date(), undefined, run.kind === "first" ? "exam" : "review"));
+  if (q.own) run.stage.querySelector(".plink")?.remove();   // オリジナル問題には、解説ページがない
+  if (graded !== null && !q.own) await record(makeAttempt(q, sel, graded, new Date(), undefined, run.kind === "first" ? "exam" : "review"));
 }
 function chk_label(text) {
   const chk = run.stage.querySelector("#p-check"), hint = run.stage.querySelector("#p-hint");

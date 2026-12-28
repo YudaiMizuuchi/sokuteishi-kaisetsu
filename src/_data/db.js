@@ -530,8 +530,29 @@ const course = (() => {
   if (!fs.existsSync(f)) return null;
   const c = load(f);
   const qById = new Map(questions.map((q) => [q.id, q]));
+  // 2周目で使う、このサイトのオリジナル問題（過去問ではない）。問題と同じ形にして、同じ部品で出す
+  const ownFile = path.join(ROOT, "master/course_own.yaml");
+  const ownItems = new Map();
+  const ownErrs = [];
+  for (const o of fs.existsSync(ownFile) ? load(ownFile) || [] : []) {
+    const at = `course_own.yaml「${o.id}」`;
+    const th = c.themes.find((t) => t.id === o.theme);
+    if (!/^own-[a-z0-9-]+-\d\d$/.test(o.id || "") || ownItems.has(o.id) || qById.has(o.id)) ownErrs.push(`${at}: id は own-<テーマID>-<2けたの番号> で、重ならないようにする`);
+    if (!th) ownErrs.push(`${at}: theme ${o.theme} がない`);
+    if ((o.choices || []).length !== 5 || (o.notes || []).length !== 5 || !(o.answer >= 1 && o.answer <= 5) || !o.stem || !o.basis) ownErrs.push(`${at}: stem・basis と、5つの choices・notes、1〜5の answer が要る`);
+    if (!th) continue;
+    const sj = (c.subjects || []).find((s) => s.id === (c.areas.find((a) => a.id === th.area) || {}).subject);
+    ownItems.set(o.id, {
+      id: o.id, own: true, url: `/step/${th.id}/`, exam: "", examLabel: "オリジナル問題", held: "測定士試験の過去問ではありません",
+      subject: sj?.id || "", subjectName: (sj?.name || "").replace(/（.*$/, ""), num: Number(o.id.slice(-2)), rank: null, chapters: [], chapterLabels: [], books: [],
+      stemHtml: render(o.stem), choices: (o.choices || []).map((x) => renderInline(x)), answer: [o.answer],
+      choiceNotes: (o.notes || []).map((n, i) => ({ html: renderInline(n), isAnswer: i + 1 === o.answer })),
+      explanationHtml: `<p>このサイトのオリジナル問題です。国の指針や法令で確かめた事実から作りました（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、次のとおりです。</p>`, hasExplanation: true, noteHtml: "",
+      source: `このサイトのオリジナル問題（根拠：${o.basis}）`, figures: [], drill: null,
+    });
+  }
   const vById = new Map(videos.map((v) => [v.id, v]));
-  const errs = [];
+  const errs = [...ownErrs];
   const areaIds = new Set(c.areas.map((a) => a.id));
   const seen = new Set();
   const themes = c.themes.map((t, i) => {
@@ -547,7 +568,7 @@ const course = (() => {
     else if (t.challenge.length !== 5) errs.push(`${at}: challenge は5問にする（足りないテーマは few: true）`);
     // 2周目（round2）：1周目に出していない5問
     const r2 = t.round2 || [];
-    for (const id of r2) if (!qById.has(id)) errs.push(`${at}: 2周目の問題 ${id} がない`);
+    for (const id of r2) if (!qById.has(id) && ownItems.get(id)?.url !== `/step/${t.id}/`) errs.push(`${at}: 2周目の問題 ${id} がない`);
     if (r2.length && (r2.length !== 5 || new Set(r2).size !== 5 || r2.some((id) => t.challenge.includes(id) || t.rematch.includes(id)))) errs.push(`${at}: round2 は、challenge・rematch にない5問にする`);
     if ((t.points || []).length !== 3) errs.push(`${at}: points は3つにする`);
     const chs = (t.learn?.chapters || []).map((id) => {
@@ -566,8 +587,8 @@ const course = (() => {
       // ページの題に添える科目名（別の科目に同じ題のテーマがあるので）。「（第1種の選択科目）」は外す
       subjectShort: ((c.subjects || []).find((sj) => sj.id === (c.areas.find((a) => a.id === t.area) || {}).subject)?.name || "").replace(/（.*$/, ""), points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
-      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2,
-      items: [...new Set([...t.challenge, ...t.rematch, ...r2])].map((id) => qById.get(id)).filter(Boolean).map(listItem),
+      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2, round2Own: r2.some((id) => ownItems.has(id)),
+      items: [...new Set([...t.challenge, ...t.rematch, ...r2])].map((id) => (ownItems.has(id) ? ownItems.get(id) : qById.get(id) && listItem(qById.get(id)))).filter(Boolean),
     };
   });
   // 科目。その科目のテーマを全部クリアした人に、地図で演習への案内（after）を見せる
