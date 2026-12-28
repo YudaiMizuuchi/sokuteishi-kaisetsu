@@ -153,6 +153,23 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .book-body table { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; margin: 12px 0; font-size: .92rem; }
 .book-body th, .book-body td { border: 1px solid var(--line); padding: 5px 10px; vertical-align: top; }
 .book-body th { background: var(--deep-soft); }
+/* 「誤りの記述」の表。スマホでは、1行を縦に並べる */
+.ayamari .book-body td:nth-child(3) { white-space: nowrap; font-size: .85em; }
+.ayamari .book-body td:nth-child(4) { font-size: .85em; }
+@media (max-width: 640px) {
+  .ayamari .book-body table, .ayamari .book-body tbody, .ayamari .book-body tr, .ayamari .book-body td { display: block; }
+  .ayamari .book-body thead { display: none; }
+  .ayamari .book-body tr { border: 1px solid var(--line); margin: 0 0 12px; padding: 6px 10px; }
+  .ayamari .book-body td { border: 0; padding: 3px 0; }
+  .ayamari .book-body td:nth-child(3) { white-space: normal; }
+  .ayamari .book-body td:nth-child(3) br { display: none; }
+  .ayamari .book-body td:nth-child(3) a { margin-right: .8em; white-space: nowrap; }
+  .ayamari .book-body td::before { font-weight: 700; margin-right: .5em; }
+  .ayamari .book-body td:nth-child(1)::before { content: "誤り："; }
+  .ayamari .book-body td:nth-child(2)::before { content: "正しくは："; }
+  .ayamari .book-body td:nth-child(3)::before { content: "測定士："; }
+  .ayamari .book-body td:nth-child(4)::before { content: "ほかの試験："; }
+}
 .book-body pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
 .book-body blockquote { margin: 12px 0; padding: 8px 16px; background: var(--amber-soft); border-left: 4px solid var(--amber); }
 .book-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 8px; }
