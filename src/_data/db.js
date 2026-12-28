@@ -539,16 +539,16 @@ const course = (() => {
     const th = c.themes.find((t) => t.id === o.theme);
     if (!/^own-[a-z0-9-]+-\d\d$/.test(o.id || "") || ownItems.has(o.id) || qById.has(o.id)) ownErrs.push(`${at}: id は own-<テーマID>-<2けたの番号> で、重ならないようにする`);
     if (!th) ownErrs.push(`${at}: theme ${o.theme} がない`);
-    if ((o.choices || []).length !== 5 || (o.notes || []).length !== 5 || !(o.answer >= 1 && o.answer <= 5) || !o.stem || !o.basis) ownErrs.push(`${at}: stem・basis と、5つの choices・notes、1〜5の answer が要る`);
+    if ((o.choices || []).length !== 5 || (o.notes || []).length !== 5 || !(o.answer >= 1 && o.answer <= 5) || !o.stem || !(o.basis || o.from)) ownErrs.push(`${at}: stem・basis（ほかの試験の問題は from）と、5つの choices・notes、1〜5の answer が要る`);
     if (!th) continue;
     const sj = (c.subjects || []).find((s) => s.id === (c.areas.find((a) => a.id === th.area) || {}).subject);
     ownItems.set(o.id, {
-      id: o.id, own: true, url: `/step/${th.id}/`, exam: "", examLabel: "オリジナル問題", held: "測定士試験の過去問ではありません",
-      subject: sj?.id || "", subjectName: (sj?.name || "").replace(/（.*$/, ""), num: Number(o.id.slice(-2)), rank: null, chapters: [], chapterLabels: [], books: [],
+      id: o.id, own: true, ext: !!o.from, url: `/step/${th.id}/`, exam: "", examLabel: o.from || "オリジナル問題", held: "測定士試験の過去問ではありません",
+      subject: sj?.id || "", subjectName: (sj?.name || "").replace(/（.*$/, ""), num: Number((/問(\d+)$/.exec(o.from || "") || [])[1] || o.id.slice(-2)), rank: null, chapters: [], chapterLabels: [], books: [],
       stemHtml: render(o.stem), choices: (o.choices || []).map((x) => renderInline(x)), answer: [o.answer],
       choiceNotes: (o.notes || []).map((n, i) => ({ html: renderInline(n), isAnswer: i + 1 === o.answer })),
-      explanationHtml: `<p>このサイトのオリジナル問題です。このサイトの参考書や、国の指針・法令で確かめた事実から作りました（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、次のとおりです。</p>`, hasExplanation: true, noteHtml: "",
-      source: `このサイトのオリジナル問題（根拠：${o.basis}）`, figures: [], drill: null,
+      explanationHtml: o.from ? `<p>${o.from}の公表問題です（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、このサイトで書きました。</p>` : `<p>このサイトのオリジナル問題です。このサイトの参考書や、国の指針・法令で確かめた事実から作りました（作業環境測定士試験の過去問ではありません）。選択肢ごとの説明は、次のとおりです。</p>`, hasExplanation: true, noteHtml: "",
+      source: o.from ? `公益財団法人 安全衛生技術試験協会 公表試験問題（${o.from}）` : `このサイトのオリジナル問題（根拠：${o.basis}）`, figures: [], drill: null,
     });
   }
   const vById = new Map(videos.map((v) => [v.id, v]));
