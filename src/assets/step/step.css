@@ -88,3 +88,27 @@
 .s-elective > summary:focus-visible .s-subject { outline: 3px solid var(--amber, #c98a00); outline-offset: 2px; }
 /* 2周目をクリアしたテーマの印（地図） */
 .s-node[data-r2="cleared"] .s-title::after { content: "2周目"; display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; background: var(--amber); color: var(--ink); font-size: .72rem; font-weight: 700; vertical-align: middle; white-space: nowrap; }
+
+/* ---- 3周目（本番の形） */
+.s-r3 { margin-top: 28px; }
+.s-r3list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; max-width: 42em; }
+.s-r3list a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: inherit; text-decoration: none; }
+.s-r3list a:hover { border-color: var(--deep); }
+.s-r3exam { font-size: .88rem; color: var(--muted, #555); }
+.s-r3list li[data-state="cleared"] a { border-color: var(--deep); background: var(--deep-soft); }
+.r3-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 8px 12px; margin: 12px 0; background: var(--paper); border: 2px solid var(--deep); border-radius: 8px; font-size: .95rem; }
+.r3-time { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--deep); }
+.r3-time[data-low] { color: #b3261e; }
+.r3-bar a { margin-left: auto; }
+.r3-q { margin: 18px 0; padding-top: 6px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.r3-nums { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 0; list-style: none; }
+.r3-nums a { display: inline-block; min-width: 2.4em; padding: 6px 0; text-align: center; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: inherit; background: var(--surface); }
+.r3-nums a[data-done] { background: var(--deep-soft); border-color: var(--deep); }
+.r3-nums a[data-ok="1"] { background: var(--deep); color: var(--paper); border-color: var(--deep); }
+.r3-nums a[data-ok="0"] { border-color: #b3261e; color: #b3261e; font-weight: 700; }
+.r3-end { margin: 24px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); scroll-margin-top: 64px; }
+.r3-rq { margin: 14px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; scroll-margin-top: 12px; }
+.r3-rq > summary { cursor: pointer; font-weight: 700; }
+.r3-rq[data-ok="0"] { border-left: 4px solid #b3261e; }
+.r3-rq[data-ok="1"] { border-left: 4px solid var(--deep); }
+.r3-hist { font-size: .9rem; }

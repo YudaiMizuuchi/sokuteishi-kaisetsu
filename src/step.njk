@@ -36,6 +36,17 @@ eleventyComputed:
 </section>
 {% if a.elective and a.subjectLast %}</details>{% endif %}
 {% endfor %}
+{% if db.course.mocks.length %}
+<section class="s-r3" id="r3" aria-labelledby="r3-t">
+  <h2 class="s-subject" id="r3-t">3周目（本番の形）</h2>
+  <p>1科目の20問を、本番と同じ{{ db.course.mocks[0].minutes }}分で、通して解きます。{{ db.course.mocks[0].pass }}問以上の正解でクリアです。1周目と2周目には使っていない、いちばん新しい回の問題です。その科目のテーマをひととおり終えてから挑むのが、おすすめです。</p>
+  <ul class="s-r3list">
+  {% for m in db.course.mocks %}
+    <li data-r3="{{ m.id }}"{% if m.elective %} data-subject="{{ m.subject }}" hidden{% endif %}><a href="{{ m.url }}"><b>{{ m.subjectName }}</b><span class="s-r3exam">{{ m.examLabel }}の問題</span><span class="s-state" data-state>まだ</span><span class="s-note" data-note></span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
 <section class="s-how" aria-labelledby="s-how-t">
   <h2 id="s-how-t">進め方</h2>
   <ol>
@@ -45,6 +56,7 @@ eleventyComputed:
     <li><b>固める</b>：要点を3つ、確かめます。</li>
     <li><b>再挑戦</b>：クリアから{{ db.course.rules.rematch_days }}日たつと、別の回の問題を{{ db.course.rules.rematch_size }}問解けます。全部正解すると、印が「定着」に変わります。</li>
     {% if db.course.hasRound2 %}<li><b>2周目</b>：クリアしたテーマに、1周目には出ていない5問で挑み直せます（共通4科目の全82テーマと、第1種の選択科目の58テーマで使えます。過去問が足りないテーマは、ほかの資格の公表問題と、このサイトのオリジナル問題で補っています）。{{ db.course.rules.pass }}問以上の正解でクリアです。</li>{% endif %}
+    {% if db.course.mocks.length %}<li><b>3周目</b>：1科目の20問を、本番と同じ{{ db.course.mocks[0].minutes }}分で通して解きます。{{ db.course.mocks[0].pass }}問以上の正解でクリアです（<a href="#r3">3周目の一覧</a>）。</li>{% endif %}
   </ol>
   <p>称号は、定着したテーマが増えると変わります（{% for r in db.course.ranks %}{{ r.name }}{% if not loop.last %}、{% endif %}{% endfor %}）。</p>
   <p class="hint">どのテーマからでも始められます。<span id="s-where">進み具合は、この端末のブラウザに残ります。</span></p>

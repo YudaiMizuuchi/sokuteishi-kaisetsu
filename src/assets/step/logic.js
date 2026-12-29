@@ -137,6 +137,34 @@ export function recordRound2(tp, theme, rules, qid, ok, now = new Date()) {
   return pass ? "cleared" : "missed";
 }
 
+// =====================================================================
+// 3周目：本番と同じ形で、1科目の問題を、時間をはかって通して解く。進み具合は、themes の「r3-<科目>-<回>」に、r3 として持つ。
+//   r3：{ run: { at（始めた日時）, sel: { 問の番号: "3" } }, tries: [{ at, start, ok, n, sec, sel（直近の1回だけ） }], clearedAt, lastAt（届かなかった日時） }
+// =====================================================================
+/** 3周目の状況。due：いま始められるか（届かなかったときは、翌日から） */
+export function round3Status(tp, mock, now = new Date()) {
+  const r = tp?.r3 || {};
+  const from = r.lastAt && !r.clearedAt ? addDays(r.lastAt, 1) : null;
+  const left = r.run ? mock.minutes * 60000 - (now - new Date(r.run.at)) : null;
+  return { cleared: !!r.clearedAt, clearedAt: r.clearedAt || null, running: !!r.run, left, from, due: !!r.run || !from || dayStart(now) >= from, last: (r.tries || []).at(-1) || null, best: Math.max(0, ...(r.tries || []).map((t) => t.ok)) };
+}
+export function startRound3(tp, now = new Date()) {
+  tp.r3 = { ...(tp.r3 || {}), run: { at: now.toISOString(), sel: {} } };
+}
+/** 3周目を採点して、記録する。graded は { 問の番号: true/false }（答えていない問は false）。戻り値は "cleared"／"missed"。 */
+export function finishRound3(tp, mock, graded, now = new Date()) {
+  const run = tp.r3?.run;
+  if (!run) return null;
+  const good = Object.values(graded).filter(Boolean).length;
+  const limit = mock.minutes * 60, sec = Math.max(0, Math.min(limit, Math.round((now - new Date(run.at)) / 1000)));
+  const pass = good >= mock.pass;
+  // 選んだ答え（sel）は、直近の1回分だけを残す（結果の見直しに使う）
+  const tries = [...(tp.r3.tries || []).map(({ sel, ...t }) => t), { at: now.toISOString(), start: run.at, ok: good, n: mock.n, sec, sel: run.sel }].slice(-HIST_KEEP);
+  const clearedAt = tp.r3.clearedAt || (pass ? now.toISOString() : undefined);
+  tp.r3 = { tries, ...(clearedAt ? { clearedAt } : { lastAt: now.toISOString() }) };
+  return pass ? "cleared" : "missed";
+}
+
 /** 地図の上のまとめ */
 export function summary(p, themes, rules, now = new Date()) {
   const out = { total: themes.length, cleared: 0, mastered: 0, due: [], r2Total: 0, r2Cleared: 0 };
@@ -191,6 +219,18 @@ export function mergeTheme(a, b) {
     const lastAt = [qa.lastAt, qb.lastAt].filter(Boolean).sort().at(-1);
     const run = c2 ? undefined : (stamp(qa) >= stamp(qb) ? qa.run || qb.run : qb.run || qa.run);
     out.r2 = { ...(tries.length ? { tries } : {}), ...(c2 ? { clearedAt: c2 } : lastAt ? { lastAt } : {}), ...(run ? { run } : {}) };
+  }
+  if (a.r3 || b.r3) {
+    // 3周目：クリアは早いほう。解いた記録は、日時で1つにまとめる。解いている途中の分（run）は、あとで始めたほうを残し、採点が済んでいれば残さない
+    const qa = a.r3 || {}, qb = b.r3 || {};
+    const c3 = minIso(qa.clearedAt, qb.clearedAt);
+    const byAt = new Map();
+    for (const h of [...(qa.tries || []), ...(qb.tries || [])]) byAt.set(h.at, h);
+    const tries = [...byAt.values()].sort((x, y) => (x.at < y.at ? -1 : 1)).slice(-HIST_KEEP).map((t, i, all) => { if (i === all.length - 1) return t; const { sel, ...rest } = t; return rest; });
+    const lastAt = [qa.lastAt, qb.lastAt].filter(Boolean).sort().at(-1);
+    let run = !qb.run ? qa.run : !qa.run ? qb.run : qa.run.at >= qb.run.at ? qa.run : qb.run;
+    if (run && tries.some((t) => t.start >= run.at)) run = undefined;
+    out.r3 = { ...(tries.length ? { tries } : {}), ...(c3 ? { clearedAt: c3 } : lastAt ? { lastAt } : {}), ...(run ? { run } : {}) };
   }
   const ra = a.rematch, rb = b.rematch;
   if (ra || rb) {
