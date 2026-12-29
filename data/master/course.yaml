@@ -568,6 +568,7 @@ themes:
       - D測定は、発散源に近接する作業の、濃度が最も高くなると思われる時間に、連続した15分間。測定値が複数あれば、最大値を採る。
     challenge: [2021-08-design-07, 2022-02-design-07, 2022-08-design-07, 2023-08-design-07, 2024-08-design-06]
     rematch: [2023-02-design-08, 2024-02-design-08]
+    round2: [2025-02-design-07, own-d-kojin-01, 2025-08-design-07, own-d-kojin-02, own-d-kojin-03]
   - id: bunpu
     area: d-sekkei
     title: 正規分布と対数正規分布
@@ -609,6 +610,7 @@ themes:
       - 騒音の測定点の高さは、床上120 cm 以上150 cm 以下。有害物質（50 cm 以上150 cm 以下）とは違う。
     challenge: [2019-08-design-05, 2020-08-design-05, 2021-08-design-05, 2022-02-design-05, 2024-02-design-07]
     rematch: [2021-02-design-05, 2023-02-design-06]
+    round2: [2025-02-design-06, own-d-souon-01, own-d-souon-02, own-d-souon-03, own-d-souon-04]
   - id: jouki
     area: d-saishu
     title: 蒸気圧・沸点とガス・蒸気の状態
@@ -621,6 +623,7 @@ themes:
       - 沸点が最も低いのは、選択肢にあればエチレンオキシド。アクリルアミドは、常温・常圧で固体。
     challenge: [2019-02-design-05, 2020-02-design-05, 2021-02-design-06, 2023-08-design-05, 2024-08-design-07]
     rematch: [2019-08-design-06, 2020-08-design-06, 2023-02-design-05, 2024-02-design-05]
+    round2: [2019-02-design-06, own-jouki-01, 2020-02-design-06, own-jouki-02, 2022-08-design-08]
   - id: bussei
     area: d-saishu
     title: 有害物質の物性と極性
@@ -741,6 +744,7 @@ themes:
       - 繊維ろ紙の微細な粒子の捕集では、ろ過流速が遅いほど、拡散による捕集率が大きくなる。
     challenge: [2019-02-design-19, 2020-08-design-19, 2021-08-design-19, 2022-08-design-19, 2023-08-design-19]
     rematch: [2019-08-design-19, 2021-02-design-19, 2022-02-design-19, 2023-02-design-19]
+    round2: [own-hoshu-sogo-01, own-hoshu-sogo-02, own-hoshu-sogo-03, own-hoshu-sogo-04, own-hoshu-sogo-05]
   - id: rad-hoshu
     area: d-rad
     title: 放射性物質の試料捕集
@@ -779,6 +783,7 @@ themes:
       - この形の問は、誤りの組合せが正答。左の量を式に直して、右の単位と合うかを1つずつ確かめる。
     challenge: [2020-08-bunseki-01, 2021-08-bunseki-01, 2023-02-bunseki-01, 2023-08-bunseki-01, 2024-08-bunseki-01]
     rematch: [2019-02-bunseki-01, 2019-08-bunseki-01]
+    round2: [own-b-si-01, own-b-si-02, own-b-si-03, own-b-si-04, own-b-si-05]
   - id: b-yukosuji
     area: b-kiso
     title: 有効数字と誤差
@@ -791,6 +796,7 @@ themes:
       - 精度はばらつきの程度、真度は平均値が真の値にどれだけ近いか。「誤差は、測定値の平均値と各測定値との差」は誤り。
     challenge: [2019-08-bunseki-02, 2021-02-bunseki-02, 2022-02-bunseki-02, 2023-08-bunseki-02, 2024-08-bunseki-02]
     rematch: [2020-02-bunseki-02, 2021-08-bunseki-02, 2023-02-bunseki-02, 2024-02-bunseki-02]
+    round2: [own-b-yukosuji-01, own-b-yukosuji-02, own-b-yukosuji-03, own-b-yukosuji-04, own-b-yukosuji-05]
     short: short-33-yukosuji
   - id: b-kitai
     area: b-kiso
@@ -804,6 +810,7 @@ themes:
       - 気体の水への溶解度は、「温度が高いほど高い」「絶対温度に比例する」が誤り。
     challenge: [2019-02-bunseki-03, 2020-02-bunseki-03, 2021-08-bunseki-03, 2023-02-bunseki-04, 2024-08-bunseki-04]
     rematch: [2019-08-bunseki-03, 2020-08-bunseki-03, 2022-08-bunseki-03, 2024-02-bunseki-04]
+    round2: [2022-02-bunseki-04, own-b-kitai-01, 2019-02-bunseki-04, own-b-kitai-02, own-b-kitai-03]
     short: short-34-kitai
   - id: b-yukikagou
     area: b-kiso
@@ -817,6 +824,7 @@ themes:
       - pH は、強酸ほど小さい。弱酸の塩（酢酸ナトリウムなど）の水溶液は、塩基性で pH が高い。
     challenge: [2019-08-bunseki-04, 2020-08-bunseki-04, 2021-08-bunseki-04, 2023-08-bunseki-03, 2024-08-bunseki-03]
     rematch: [2020-02-bunseki-04, 2021-02-bunseki-03, 2023-02-bunseki-03, 2024-02-bunseki-03]
+    round2: [2025-02-bunseki-03, own-b-yukikagou-01, 2022-08-bunseki-04, own-b-yukikagou-02, 2023-08-bunseki-04]
   - id: b-ph
     area: b-kiso
     title: pH と中和滴定
@@ -829,6 +837,7 @@ themes:
       - 中和は、H⁺ と OH⁻ の物質量が等しい。酸と塩基を混ぜた溶液は、物質量をくらべて、残ったほうを全体の体積で割る。
     challenge: [2019-02-bunseki-05, 2020-02-bunseki-11, 2021-02-bunseki-11, 2022-08-bunseki-11, 2024-02-bunseki-05]
     rematch: [2019-08-bunseki-05, 2020-08-bunseki-05, 2022-02-bunseki-05, 2023-02-bunseki-05]
+    round2: [2024-02-bunseki-11, own-b-ph-01, 2019-02-bunseki-11, own-b-ph-02, 2019-08-bunseki-11]
   - id: b-noudo
     area: b-kiso
     title: 物質量と濃度の換算
@@ -841,6 +850,7 @@ themes:
       - 水で薄める問は、体積を質量に直してから計算する（体積×密度）。希釈しても、溶質の量は変わらない。
     challenge: [2019-08-bunseki-06, 2020-02-bunseki-12, 2021-02-bunseki-12, 2022-08-bunseki-06, 2024-08-bunseki-06]
     rematch: [2020-08-bunseki-06, 2022-02-bunseki-06, 2023-08-bunseki-05]
+    round2: [2021-08-bunseki-06, own-b-noudo-01, 2019-02-bunseki-06, own-b-noudo-02, own-b-noudo-03]
   - id: b-heikou
     area: b-kiso
     title: 化学平衡と溶媒抽出
@@ -867,6 +877,7 @@ themes:
     few: true
     challenge: [2019-02-bunseki-07, 2023-02-bunseki-07, 2024-08-bunseki-07]
     rematch: []
+    round2: [2020-02-bunseki-07, own-b-kigu-01, own-b-kigu-02, own-b-kigu-03, own-b-kigu-04]
     short: short-04-tomoarai
   - id: b-shiyaku
     area: b-kigu
@@ -880,6 +891,7 @@ themes:
       - 精製水は、方法ごとに除けないものがある。蒸留は装置からのイオン、イオン交換は有機成分と粒子、逆浸透は溶存気体。逆浸透法は、浸透圧より大きい圧力をかける。
     challenge: [2020-02-bunseki-09, 2021-08-bunseki-09, 2022-02-bunseki-12, 2024-02-bunseki-12, 2024-08-bunseki-09]
     rematch: [2023-02-bunseki-09, 2023-08-bunseki-09]
+    round2: [2024-08-bunseki-12, own-b-shiyaku-01, 2019-08-bunseki-12, own-b-shiyaku-02, 2023-08-bunseki-12]
     short: short-35-hyotei
   - id: b-hyojun-gas
     area: b-kigu
@@ -907,6 +919,7 @@ themes:
     few: true
     challenge: [2020-08-bunseki-10, 2021-08-bunseki-10, 2022-08-bunseki-10]
     rematch: []
+    round2: [2019-08-bunseki-10, own-b-kenchikan-01, own-b-kenchikan-02, own-b-kenchikan-03, own-b-kenchikan-04]
     short: short-32-kenchikan
   - id: b-teiryo
     area: b-kigu
@@ -921,6 +934,7 @@ themes:
     few: true
     challenge: [2020-02-bunseki-10, 2022-02-bunseki-10, 2023-08-bunseki-10]
     rematch: []
+    round2: [2025-08-bunseki-10, own-b-teiryo-01, own-b-teiryo-02, own-b-teiryo-03, own-b-teiryo-04]
     short: short-39-kenryosen
   - id: b-kyuko
     area: b-kiki
@@ -974,6 +988,7 @@ themes:
       - 蛍光は、励起光に対して直角方向で測る。
     challenge: [2019-02-bunseki-16, 2020-08-bunseki-16, 2022-02-bunseki-16, 2023-02-bunseki-16, 2024-08-bunseki-16]
     rematch: [2019-08-bunseki-16, 2021-02-bunseki-16, 2022-08-bunseki-16, 2024-02-bunseki-16]
+    round2: [2025-02-bunseki-16, own-b-keikou-01, 2020-02-bunseki-16, own-b-keikou-02, 2021-08-bunseki-16]
     short: short-38-keikou
   - id: b-gc-kenshutsu
     area: b-kiki
@@ -987,6 +1002,7 @@ themes:
       - 「不適切な組合せを1つ選ぶ」形が多い。「ECD は飽和炭化水素」「FPD は臭素・塩素」「PID は赤外線でイオン化」は誤り。
     challenge: [2019-02-bunseki-17, 2020-02-bunseki-17, 2021-08-bunseki-17, 2023-08-bunseki-18, 2024-08-bunseki-18]
     rematch: [2019-08-bunseki-17, 2021-02-bunseki-17, 2022-02-bunseki-17, 2024-02-bunseki-17]
+    round2: [2025-08-bunseki-18, own-b-gc-kenshutsu-01, 2020-08-bunseki-17, own-b-gc-kenshutsu-02, 2022-08-bunseki-17]
     short: short-40-kenshutsuki
   - id: b-gc-column
     area: b-kiki
@@ -1027,6 +1043,7 @@ themes:
       - 放射能の単位 Bq は、単位時間当たりの壊変数。放射線の数ではない。
     challenge: [2019-02-bunseki-20, 2020-08-bunseki-20, 2022-02-bunseki-20, 2023-02-bunseki-20, 2024-08-bunseki-20]
     rematch: [2019-08-bunseki-20, 2021-02-bunseki-20, 2022-08-bunseki-20, 2024-02-bunseki-20]
+    round2: [2025-02-bunseki-20, own-b-houshanou-01, 2023-08-bunseki-20, own-b-houshanou-02, own-b-houshanou-03]
     short: short-36-hangenki
   - id: h-taisei
     area: h-shikumi
@@ -1177,6 +1194,7 @@ themes:
       - C測定は全時間（短縮しても2時間以上）、D測定は15分間。C測定とD測定も、A測定とB測定と同じ表で管理区分を決める。
     challenge: [2021-08-hourei-11, 2022-08-hourei-11, 2023-02-hourei-11, 2023-08-hourei-11, 2024-08-hourei-11]
     rematch: [2022-02-hourei-11, 2024-02-hourei-11]
+    round2: [2025-02-hourei-09, own-h-kojin-01, 2025-08-hourei-09, own-h-kojin-02, own-h-kojin-03]
   - id: h-tokka-kubun
     area: h-kisoku
     title: 特定化学物質の区分
@@ -1295,6 +1313,7 @@ themes:
       - 石綿の特別教育は、解体等の作業に係る業務だけ。除じん装置は、粉じんの粒径で方式が決まり、ろ過除じん方式と電気除じん方式は、粒径にかかわらず使える。
     challenge: [2020-02-hourei-19, 2021-02-hourei-19, 2022-02-hourei-20, 2023-08-hourei-20, 2024-08-hourei-20]
     rematch: [2024-02-hourei-20, 2019-08-hourei-20, 2023-02-hourei-20]
+    round2: [2025-02-hourei-18, own-h-sekimen-namari-01, 2025-08-hourei-20, own-h-sekimen-namari-02, own-h-sekimen-namari-03]
   - id: f-chinko
     area: f-ryushi
     title: 沈降速度の計算
