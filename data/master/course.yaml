@@ -512,6 +512,7 @@ themes:
       - 1％は 10,000 ppm。蒸気が空気より重いかどうかは、分子量が約29より大きいかどうかで決まる。
     challenge: [2019-08-design-01, 2020-08-design-01, 2022-02-design-01, 2023-02-design-01, 2024-08-design-01]
     rematch: [2019-02-design-01, 2021-02-design-01, 2022-08-design-01, 2024-02-design-01]
+    round2: [2025-02-design-01, 2020-02-design-01, 2021-08-design-01, 2023-08-design-01, 2025-08-design-01]
     short: short-25-kansan
   - id: tani
     area: d-sekkei
@@ -525,6 +526,7 @@ themes:
       - A測定は、採取の間隔を調整して、開始から終了までを1時間以上にする。
     challenge: [2019-02-design-02, 2020-08-design-02, 2022-02-design-02, 2023-02-design-02, 2024-08-design-02]
     rematch: [2019-08-design-02, 2021-02-design-02, 2022-08-design-02, 2024-02-design-02]
+    round2: [2025-02-design-02, 2020-02-design-02, 2021-08-design-02, 2023-08-design-02, 2025-08-design-02]
     short: short-26-tani
   - id: a-sokutei
     area: d-sekkei
@@ -538,6 +540,7 @@ themes:
       - 1測定点の測定時間は、原則として継続した10分間以上。検知管や相対濃度計などでは、10分未満でもよい。
     challenge: [2019-02-design-03, 2020-08-design-03, 2022-02-design-03, 2023-02-design-03, 2024-08-design-03]
     rematch: [2019-08-design-03, 2021-02-design-03, 2022-08-design-03, 2024-02-design-03]
+    round2: [2025-02-design-03, 2020-02-design-03, 2021-08-design-03, 2023-08-design-03, 2025-08-design-03]
   - id: b-sokutei
     area: d-sekkei
     title: B測定
@@ -551,6 +554,7 @@ themes:
       - 検知管は、10分の間に均等な間隔をおいて測り、算術平均値をB測定値とする。圧電天秤方式の粉じん計は、測定時間を2分に合わせて連続5回測り、算術平均値をとる。
     challenge: [2019-02-design-04, 2020-08-design-04, 2022-02-design-04, 2023-02-design-04, 2024-08-design-04]
     rematch: [2019-08-design-04, 2021-02-design-04, 2022-08-design-04, 2024-02-design-04]
+    round2: [2025-02-design-04, 2020-02-design-04, 2021-08-design-04, 2023-08-design-04, 2025-08-design-04]
     short: short-27-b-sokutei
   - id: d-kojin
     area: d-sekkei
@@ -576,6 +580,7 @@ themes:
       - 正規分布で、μ±σ の範囲に入る確率は約68％、μ±2σ は約95％。
     challenge: [2019-02-design-18, 2020-08-design-18, 2022-02-design-18, 2023-02-design-18, 2024-08-design-18]
     rematch: [2019-08-design-18, 2021-02-design-18, 2022-08-design-18, 2024-02-design-18]
+    round2: [2025-02-design-18, 2020-02-design-18, 2021-08-design-18, 2023-08-design-18, 2025-08-design-18]
     short: short-29-kikaheikin
   - id: d-hyoka
     area: d-sekkei
@@ -590,6 +595,7 @@ themes:
       - 第2評価値は、算術平均濃度の推定値。第1評価値は、算術平均ではない。どちらも、幾何平均値と幾何標準偏差から求める。
     challenge: [2019-02-design-20, 2020-08-design-20, 2022-02-design-20, 2023-02-design-20, 2024-08-design-20]
     rematch: [2019-08-design-20, 2021-02-design-20, 2022-08-design-20, 2024-02-design-20]
+    round2: [2025-02-design-20, 2020-02-design-20, 2021-08-design-20, 2023-08-design-20, 2025-08-design-20]
     short: short-28-kanrikubun
   - id: d-souon
     area: d-sekkei
@@ -627,6 +633,7 @@ themes:
       - 有機溶剤の蒸気は、空気より重い。コールタールは、常温・常圧で液体。
     challenge: [2019-08-design-07, 2020-08-design-07, 2022-02-design-08, 2023-08-design-08, 2024-08-design-08]
     rematch: [2020-02-design-07, 2021-08-design-08, 2022-08-design-05, 2024-02-design-06]
+    round2: [2025-02-design-05, 2020-08-design-09, own-bussei-01, 2021-02-design-07, 2025-08-design-08]
   - id: hoshuki
     area: d-saishu
     title: 物質ごとの捕集器具
@@ -639,6 +646,7 @@ themes:
       - 固体捕集管は、ガスと蒸気のためのもの。ミストやヒュームなどの粒子状物質には使わない。
     challenge: [2019-02-design-08, 2020-08-design-08, 2022-02-design-09, 2023-02-design-09, 2024-08-design-09]
     rematch: [2019-08-design-08, 2021-02-design-08, 2022-08-design-09, 2024-02-design-09]
+    round2: [2025-02-design-09, 2020-02-design-08, 2021-08-design-09, 2023-08-design-09, 2025-08-design-09]
   - id: ryuryo
     area: d-saishu
     title: 流量計
@@ -651,6 +659,7 @@ themes:
       - 湿式ガスメーターは、原則として、ポンプの後（下流側）につなぐ。
     challenge: [2019-02-design-09, 2020-02-design-09, 2022-02-design-10, 2023-08-design-10, 2024-08-design-10]
     rematch: [2019-08-design-09, 2021-08-design-15, 2022-08-design-10, 2024-02-design-10]
+    round2: [2025-02-design-10, 2021-02-design-09, 2021-02-bunseki-08, 2023-02-design-10, 2025-08-design-10]
     short: short-31-ryuryokei
   - id: kotai
     area: d-saishu
@@ -664,6 +673,7 @@ themes:
       - ポーラスポリマービーズは、活性炭に比べて捕集容量が小さい。その代わり、表面が不活性で、加熱脱着が容易。
     challenge: [2019-02-design-10, 2020-08-design-10, 2022-02-design-11, 2023-02-design-11, 2024-08-design-11]
     rematch: [2019-08-design-10, 2021-02-design-10, 2022-08-design-11, 2024-02-design-11]
+    round2: [2025-02-design-11, 2020-02-design-10, 2021-08-design-10, 2023-08-design-11, 2025-08-design-11]
     short: short-30-kyuchaku
   - id: roka
     area: d-saishu
@@ -677,6 +687,7 @@ themes:
       - メンブランフィルターは、粒子を表面で捕集するので、粉じんが積もると通気抵抗が大きく増える。
     challenge: [2019-02-design-11, 2020-08-design-11, 2022-02-design-12, 2023-02-design-12, 2024-08-design-12]
     rematch: [2019-08-design-11, 2021-02-design-11, 2022-08-design-12, 2024-02-design-12]
+    round2: [2025-02-design-12, 2020-02-design-11, own-roka-01, 2021-08-design-11, 2023-08-design-12]
     short: short-02-filter
   - id: ekitai
     area: d-saishu
@@ -690,6 +701,7 @@ themes:
       - ガス状物質の液体捕集は、流量が大きいほど捕集率が低く、捕集液の温度が低いほど捕集率が高い。捕集液には、測定対象物質を溶かすか、反応する液を使う。
     challenge: [2019-02-design-12, 2020-08-design-12, 2022-02-design-13, 2023-02-design-13, 2024-08-design-13]
     rematch: [2019-08-design-12, 2021-02-design-12, 2022-08-design-13, 2024-02-design-13]
+    round2: [2025-02-design-13, 2020-02-design-12, own-ekitai-01, 2021-08-design-12, 2023-08-design-13]
   - id: soutai
     area: d-saishu
     title: 相対濃度計
@@ -702,6 +714,7 @@ themes:
       - 相対濃度の単位は、光散乱方式が cpm、圧電天秤方式が mg/m³。
     challenge: [2019-02-design-13, 2020-02-design-15, 2021-02-design-13, 2023-08-design-14, 2024-08-design-14]
     rematch: [2019-08-design-13, 2020-08-design-13, 2022-08-design-14]
+    round2: [2025-02-design-14, 2020-02-design-13, 2021-08-design-13, 2022-02-design-14, 2025-08-design-14]
   - id: kenchi
     area: d-saishu
     title: 検知管
@@ -714,6 +727,7 @@ themes:
       - ガス採取器のピストンとシリンダーの内部には、漏れを防ぐためにグリースを塗る。有機溶剤は、管理濃度の10分の1を精度よく測れる検知管を使う。
     challenge: [2019-02-design-14, 2020-08-design-14, 2022-02-design-15, 2023-02-design-15, 2024-08-design-15]
     rematch: [2019-08-design-14, 2021-02-design-14, 2022-08-design-15, 2024-02-design-15]
+    round2: [2025-02-design-15, 2020-02-design-14, 2021-02-bunseki-10, 2021-08-design-14, 2023-08-design-15]
     short: short-32-kenchikan
   - id: hoshu-sogo
     area: d-saishu
@@ -739,6 +753,7 @@ themes:
       - トリチウム化水蒸気は、水として集める（液体捕集、冷却凝縮捕集、固体捕集）。
     challenge: [2019-02-design-16, 2020-08-design-16, 2022-02-design-16, 2023-02-design-16, 2024-08-design-16]
     rematch: [2019-08-design-16, 2021-02-design-16, 2022-08-design-16, 2024-02-design-16]
+    round2: [2025-02-design-16, 2020-02-design-16, own-rad-hoshu-01, 2021-08-design-16, 2023-08-design-16]
   - id: rad-keisan
     area: d-rad
     title: 放射能濃度の計算
@@ -751,6 +766,7 @@ themes:
       - 最小試料採取時間の問は、測りたい濃度が「濃度限度の10分の1（または100分の1）」。これを式に入れ忘れない。
     challenge: [2019-02-design-17, 2020-08-design-17, 2022-02-design-17, 2023-02-design-17, 2024-08-design-17]
     rematch: [2019-08-design-17, 2021-02-design-17, 2022-08-design-17, 2024-02-design-17]
+    round2: [2025-02-design-17, 2020-02-design-17, 2021-08-design-17, 2023-08-design-17, 2025-08-design-17]
   - id: b-si
     area: b-kiso
     title: SI 単位と物理量
@@ -837,6 +853,7 @@ themes:
       - 溶媒抽出は、分配係数＝有機相の濃度÷水相の濃度。水に残る量＝全量÷（1＋分配係数×有機相の体積÷水相の体積）。
     challenge: [2019-02-bunseki-12, 2020-02-bunseki-05, 2021-02-bunseki-05, 2023-08-bunseki-06, 2024-08-bunseki-05]
     rematch: [2021-08-bunseki-05, 2022-08-bunseki-05, 2023-02-bunseki-06, 2024-02-bunseki-06]
+    round2: [2025-02-bunseki-06, 2020-02-bunseki-06, 2025-08-bunseki-11, 2021-02-bunseki-06, 2021-08-bunseki-11]
   - id: b-kigu
     area: b-kigu
     title: ガラス製の体積計
@@ -876,6 +893,7 @@ themes:
       - 袋で作る標準ガスの濃度は、質量を物質量に直し、体積（×24.47 L/mol）に直し、袋の体積で割って ppm にする。
     challenge: [2019-02-bunseki-08, 2020-02-bunseki-08, 2022-02-bunseki-08, 2023-08-bunseki-08, 2024-08-bunseki-08]
     rematch: [2022-08-bunseki-07, 2024-02-bunseki-07]
+    round2: [2025-02-bunseki-08, 2019-08-bunseki-08, 2021-08-bunseki-08, 2023-02-bunseki-08, 2024-02-bunseki-08]
   - id: b-kenchikan
     area: b-kigu
     title: 検知管
@@ -916,6 +934,7 @@ themes:
       - モル吸光係数の単位は mol⁻¹·L·cm⁻¹。物質と波長で決まる定数で、溶媒の種類によって異なることがある。濃度や光路長には比例しない。
     challenge: [2019-02-bunseki-14, 2020-08-bunseki-14, 2022-02-bunseki-13, 2023-02-bunseki-13, 2024-08-bunseki-13]
     rematch: [2019-08-bunseki-14, 2021-02-bunseki-14, 2022-08-bunseki-13, 2024-02-bunseki-13]
+    round2: [2025-02-bunseki-13, 2020-02-bunseki-13, own-b-kyuko-01, 2021-08-bunseki-13, 2025-08-bunseki-13]
   - id: b-lb
     area: b-kiki
     title: ランベルト・ベールの法則の計算
@@ -928,6 +947,7 @@ themes:
       - 比例するのは吸光度。透過光の強さは、比例も反比例もしない。同じ物質と波長なら、吸光度の比から濃度や光路長を求められる。
     challenge: [2019-02-bunseki-13, 2020-08-bunseki-13, 2022-02-bunseki-14, 2023-02-bunseki-14, 2024-08-bunseki-14]
     rematch: [2019-08-bunseki-13, 2021-02-bunseki-13, 2022-08-bunseki-14, 2024-02-bunseki-14]
+    round2: [2025-02-bunseki-14, 2020-02-bunseki-14, 2021-08-bunseki-14, 2023-08-bunseki-14, 2025-08-bunseki-14]
   - id: b-genshi
     area: b-kiki
     title: 原子吸光と ICP 発光分析
@@ -940,6 +960,7 @@ themes:
       - ICP 発光分析法は、アルゴンのプラズマの中で励起された原子やイオンの発光を測る。ランプは要らず、多元素を同時に測れる。検量線の直線範囲は、原子吸光より広い。
     challenge: [2019-02-bunseki-10, 2020-08-bunseki-15, 2022-02-bunseki-15, 2023-02-bunseki-10, 2024-08-bunseki-10]
     rematch: [2019-08-bunseki-15, 2021-02-bunseki-15, 2022-08-bunseki-15, 2024-02-bunseki-10]
+    round2: [2025-02-bunseki-15, 2021-08-bunseki-15, 2023-08-bunseki-15, 2024-02-bunseki-15, 2025-08-bunseki-15]
     short: short-37-genshi
   - id: b-keikou
     area: b-kiki
@@ -979,6 +1000,7 @@ themes:
       - 理論段数は、カラム内径が小さいほど大きい。流速で変わり、最適値がある（H＝A＋B/v＋Cv）。キャリヤーガスの種類でも変わる。
     challenge: [2019-02-bunseki-18, 2020-08-bunseki-18, 2022-02-bunseki-18, 2023-02-bunseki-18, 2024-08-bunseki-17]
     rematch: [2019-08-bunseki-18, 2021-02-bunseki-18, 2022-08-bunseki-18, 2024-02-bunseki-18]
+    round2: [2025-02-bunseki-18, 2020-02-bunseki-18, own-b-gc-column-01, 2021-08-bunseki-18, 2025-08-bunseki-17]
     short: short-05-column
   - id: b-xrd
     area: b-kiki
@@ -992,6 +1014,7 @@ themes:
       - X線検出器は、スペクトル分析ができるものである必要はない。測定試料は、粒径 1〜10 µm の粉末が適当。回折角の測定には、ゴニオメーターを使う。
     challenge: [2019-02-bunseki-19, 2021-02-bunseki-19, 2022-02-bunseki-19, 2023-02-bunseki-19, 2024-08-bunseki-19]
     rematch: [2019-08-bunseki-19, 2020-08-bunseki-19, 2022-08-bunseki-19, 2024-02-bunseki-19]
+    round2: [2025-02-bunseki-19, 2020-02-bunseki-19, own-b-xrd-01, 2021-08-bunseki-19, 2023-08-bunseki-19]
   - id: b-houshanou
     area: b-kiki
     title: 放射能と壊変
