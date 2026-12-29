@@ -472,9 +472,26 @@ const videos = (() => {
   if (errors.length) throw new Error("データの不整合があります:\n  " + errors.join("\n  "));
   return list.filter((v) => v.youtube);
 })();
+// 通常の動画の専用ページ（/video/<slug>/）の材料（data/master/video_pages.yaml）。videos.yaml にある（公開済みの）動画だけをページにする
+const videoPageById = (() => {
+  const f = path.join(ROOT, "master/video_pages.yaml");
+  const list = fs.existsSync(f) ? load(f) || [] : [], out = new Map(), slugs = new Set();
+  for (const p of list) {
+    const at = `video_pages.yaml「${p.id}」`;
+    if (!/^[a-z0-9-]+$/.test(p.slug || "") || slugs.has(p.slug)) errors.push(`${at}: slug は、半角の英小文字・数字・ハイフンで、重ならないようにする`);
+    slugs.add(p.slug);
+    if (!subjectById[p.subject]) errors.push(`${at}: 科目 ${p.subject} がない`);
+    if (!p.title || !p.theme || !p.lead || !(p.points || []).length || !(p.toc || []).length || isNaN(Date.parse(p.uploaded))) errors.push(`${at}: title・theme・lead・points・toc・uploaded を書く`);
+    out.set(p.id, p);
+  }
+  if (errors.length) throw new Error("データの不整合があります:\n  " + errors.join("\n  "));
+  return out;
+})();
+// 専用ページがある動画は、題を YouTube の題とそろえ、枠からページへつなぐ
+for (const v of videos) { const p = videoPageById.get(v.id); if (p) { v.title = p.title; v.pageUrl = `/video/${p.slug}/`; } }
 // 長さの表示。通常の動画（kind: normal）は「6分12秒」、ショートは「57秒」
 const videoLen = (v) => (v.kind === "normal" && v.seconds >= 60 ? `${Math.floor(v.seconds / 60)}分${v.seconds % 60 ? `${v.seconds % 60}秒` : ""}` : `${v.seconds}秒`);
-const videoBox = (v, poster) => `<details class="video-box${poster ? " has-poster" : ""}"><summary>${poster ? `<img src="/assets/figures/video/${escH(v.poster)}" ${v.kind === "normal" ? 'width="640" height="360" class="video-box-pw"' : 'width="270" height="480"'} loading="lazy" decoding="async" alt="">` : ""}<span class="video-box-t"><span class="video-box-l">▶ 動画で見る（${videoLen(v)}・音声つき）</span><b>${escH(v.title)}</b>${v.blurb ? `<span class="video-box-d">${escH(v.blurb)}</span>` : ""}</span></summary><div class="video-box-f${v.kind === "normal" ? " video-box-w" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&amp;playsinline=1" title="${escH(v.title)}（動画）" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-box-n"><a href="https://www.youtube.com/${v.kind === "normal" ? "watch?v=" : "shorts/"}${v.youtube}" target="_blank" rel="noopener">YouTube で見る<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p></details>`;
+const videoBox = (v, poster) => `<details class="video-box${poster ? " has-poster" : ""}"><summary>${poster ? `<img src="/assets/figures/video/${escH(v.poster)}" ${v.kind === "normal" ? 'width="640" height="360" class="video-box-pw"' : 'width="270" height="480"'} loading="lazy" decoding="async" alt="">` : ""}<span class="video-box-t"><span class="video-box-l">▶ 動画で見る（${videoLen(v)}・音声つき）</span><b>${escH(v.title)}</b>${v.blurb ? `<span class="video-box-d">${escH(v.blurb)}</span>` : ""}</span></summary><div class="video-box-f${v.kind === "normal" ? " video-box-w" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&amp;playsinline=1" title="${escH(v.title)}（動画）" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-box-n">${v.pageUrl ? `<a href="${v.pageUrl}">要点と文字起こし</a>　` : ""}<a href="https://www.youtube.com/${v.kind === "normal" ? "watch?v=" : "shorts/"}${v.youtube}" target="_blank" rel="noopener">YouTube で見る<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p></details>`;
 for (const v of videos) for (const q of questions) if ((v.questions || []).includes(q.id)) q.noteHtml = videoBox(v) + q.noteHtml;
 // 章の本文の、after の語を含む見出し（h2・h3）の節の終わりに入れる
 const withVideos = (id, html) => {
@@ -787,6 +804,43 @@ const subjectPages = subjects
   .filter((x) => x.count);
 questions.forEach((q) => { q.examUrl = `/exam/${q.exam.key}/`; q.subjectUrl = `/subject/${q.subject}/`; });
 
+// ---- 動画の専用ページ（/video/<slug>/）と一覧（/video/）
+const absU = (p) => site.origin + site.pathPrefix.replace(/\/$/, "") + p;
+const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+const videoThemes = new Map();
+for (const t of course ? load(path.join(ROOT, "master/course.yaml")).themes : []) if (t.learn?.video) videoThemes.set(t.learn.video, [...(videoThemes.get(t.learn.video) || []), t.id]);
+const videoQ = new Map(questions.map((q) => [q.id, q]));
+const videoPages = videos.filter((v) => v.pageUrl).map((v) => {
+  const p = videoPageById.get(v.id), url = v.pageUrl, sj = subjectById[p.subject];
+  const themes = course ? course.themes.filter((t) => (videoThemes.get(v.id) || []).includes(t.id)) : [];
+  const embed = `https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0&playsinline=1`;
+  const desc = `${p.points.join("")}`.length > 110 ? p.points.join("").slice(0, 108) + "…" : p.points.join("");
+  return {
+    ...v, url, theme: p.theme, lead: p.lead, points: p.points, basis: p.basis || "", embed, len: videoLen(v),
+    subjectId: p.subject, subjectName: sj.name, subjectUrl: `/subject/${p.subject}/`,
+    uploadedJa: p.uploaded.slice(0, 10).replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, "$1年$2月$3日"),
+    description: `作業環境測定士試験「${sj.name}」の「${p.theme}」を、${videoLen(v)}の図解の動画で解説。${desc}`,
+    toc: p.toc.map((t) => ({ ...t, clock: clock(t.at) })),
+    books: (v.chapters || []).map((c) => chapterOut[c.id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })),
+    steps: course && !course.trial ? themes.map((t) => ({ title: t.title, url: t.url })) : [],
+    questions: [...new Set(themes.flatMap((t) => t.challenge))].map((id) => videoQ.get(id)).filter(Boolean).slice(0, 5).map((q) => ({ url: q.url, label: `${q.exam.label}　問${q.num}`, title: shortTitle(q) })),
+    jsonld: {
+      "@context": "https://schema.org", "@type": "VideoObject",
+      name: v.title, description: p.lead, inLanguage: "ja",
+      thumbnailUrl: [absU(`/assets/figures/video/${v.poster}`)],
+      uploadDate: p.uploaded, duration: `PT${Math.floor(v.seconds / 60)}M${v.seconds % 60}S`,
+      embedUrl: embed, url: absU(url),
+      publisher: { "@type": "Organization", name: site.author, url: site.origin + "/" },
+      hasPart: p.toc.map((t, i) => ({ "@type": "Clip", name: t.label, startOffset: t.at, endOffset: p.toc[i + 1] ? p.toc[i + 1].at : v.seconds, url: absU(url) + `?t=${t.at}` })),
+    },
+  };
+});
+// YouTube の再生リスト（科目ごとの解説動画）
+const videoLists = { ippan: "PLPwbYIKfuiPc", design: "PLMnpQlsoj9wI", bunseki: "PLBref-A7V7zM", hourei: "PLESRd2e840sQ", funjin: "PLBk6mz2QC49w", yuki: "PLWl23PnjmTTo", kinzoku: "PLXOJ6GF056-A", tokka: "PLQP-dVdkmATw" };
+const videoSubjects = subjects.map((sj) => ({ id: sj.id, name: sj.name, list: videoLists[sj.id] ? `https://www.youtube.com/playlist?list=${videoLists[sj.id]}` : "", videos: videoPages.filter((v) => v.subjectId === sj.id) })).filter((x) => x.videos.length);
+for (const v of videoPages) v.others = videoPages.filter((o) => o !== v && o.subjectId === v.subjectId).slice(0, 6).map((o) => ({ title: o.title, url: o.url }));
+const videosBySubject = Object.fromEntries(videoSubjects.map((x) => [x.id, x]));
+
 // 確認中の解説の一覧（/review/ ページ用）
 const reviewQuestions = questions.filter((q) => q.reviewNote);
 const minorQuestions = questions.filter((q) => q.minorNote);
@@ -900,6 +954,9 @@ const examGuide = (() => {
 
 export default {
   course,
+  videoPages,
+  videoSubjects,
+  videosBySubject,
   examGuide,
   keisanPage,
   ippanAyamariPage,

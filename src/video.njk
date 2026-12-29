@@ -1,0 +1,47 @@
+---
+layout: base.njk
+pagination:
+  data: db.videoPages
+  size: 1
+  alias: v
+permalink: "{{ v.url }}"
+eleventyExcludeFromCollections: true
+ogType: video.other
+eleventyComputed:
+  fulltitle: "{{ v.title }}【動画】｜作業環境測定士試験"
+  description: "{{ v.description }}"
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "解説動画", url: "/video/"}, {name: v.theme}]) }}
+<script type="application/ld+json">{{ v.jsonld | json | safe }}</script>
+<h1>{{ v.title }}</h1>
+<div class="vplay"><iframe id="vplay" src="{{ v.embed }}" title="{{ v.title }}（動画）" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="hint">{{ v.len }}・音声つき・{{ v.uploadedJa }}公開　<a href="https://www.youtube.com/watch?v={{ v.youtube }}" target="_blank" rel="noopener">YouTube で見る<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>
+<p>{{ v.lead }}</p>
+<section>
+  <h2>この動画の要点</h2>
+  <ul>{% for p in v.points %}<li>{{ p }}</li>{% endfor %}</ul>
+</section>
+<section>
+  <h2>目次</h2>
+  <ol class="vtoc">{% for t in v.toc %}<li><a href="?t={{ t.at }}" data-t="{{ t.at }}"><span>{{ t.clock }}</span>{{ t.label }}</a></li>{% endfor %}</ol>
+</section>
+{% if v.questions.length %}<section>
+  <h2>このテーマの過去問</h2>
+  <ol class="qindex">{% for q in v.questions %}<li><a href="{{ q.url }}">{{ q.label }}　{{ q.title }}</a></li>{% endfor %}</ol>
+</section>{% endif %}
+{% if v.books.length or v.steps.length %}<section>
+  <h2>くわしく学ぶ</h2>
+  <ul>{% for b in v.books %}<li>参考書：<a href="{{ b.url }}">{{ b.label }}</a></li>{% endfor %}{% for t in v.steps %}<li>ステップ学習：<a href="{{ t.url }}">{{ t.title }}</a></li>{% endfor %}</ul>
+</section>{% endif %}
+<section class="vtext">
+  <h2>文字起こし</h2>
+  {% for t in v.toc %}{% if t.text %}<details{% if loop.first %} open{% endif %}><summary>{{ t.clock }}　{{ t.label }}</summary><p>{{ t.text }}</p></details>{% endif %}{% endfor %}
+</section>
+{% if v.others.length %}<section>
+  <h2>「{{ v.subjectName }}」のほかの動画</h2>
+  <ul>{% for o in v.others %}<li><a href="{{ o.url }}">{{ o.title }}</a></li>{% endfor %}</ul>
+  <p><a href="/video/">解説動画の一覧</a>　<a href="{{ v.subjectUrl }}">{{ v.subjectName }}の過去問と解説</a></p>
+</section>{% endif %}
+<p class="hint">{% if v.basis %}根拠：{{ v.basis }}　{% endif %}音声：VOICEVOX:四国めたん</p>
+<script>(function(){var f=document.getElementById("vplay"),b=f.getAttribute("src");function go(t,p){f.src=b+"&start="+t+(p?"&autoplay=1":"");}var m=/[?&]t=(\d+)/.exec(location.search);if(m&&+m[1])go(m[1]);document.querySelectorAll(".vtoc a").forEach(function(a){a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(a.dataset.t,1);f.scrollIntoView({block:"center"});});});})();</script>

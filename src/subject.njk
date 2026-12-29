@@ -15,6 +15,13 @@ eleventyComputed:
 <p class="lead">作業環境測定士試験「{{ s.name }}」の過去問{{ s.count }}問を、新しい回から順に並べています。各問題のページで、解いてから解説を確認できます。</p>
 {% if s.id == "ippan" %}<p><a href="/ippan-ayamari/">労働衛生一般の「誤りの記述」</a>：衛生管理者などの試験でも問われる63個を、正しい言い方と並べたページです。</p>{% endif %}
 {% if s.id == "hourei" %}<p><a href="/hourei-ayamari/">労働衛生関係法令の「誤りの記述」</a>：正答になった47個を、正しい決まりと条番号と並べたページです。</p>{% endif %}
+{% set vs = db.videosBySubject[s.id] %}{% if vs %}
+<section class="videos">
+  <h2>動画で学ぶ</h2>
+  <p class="hint">1本5〜7分で、1つのテーマを図で解説しています。ページには、要点と文字起こしもあります。</p>
+  <ol class="qindex">{% for v in vs.videos %}<li><a href="{{ v.url }}">{{ v.title }}</a>（{{ v.len }}）</li>{% endfor %}</ol>
+</section>
+{% endif %}
 {% if s.substances.length %}
 <section class="substances">
   <h2>物質から探す（ガイドブックの物質別各論）</h2>
