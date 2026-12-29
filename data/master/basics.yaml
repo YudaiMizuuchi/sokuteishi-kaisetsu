@@ -1,0 +1,43 @@
+# 「そもそも」シリーズ（計算と化学の土台の動画）。ステップ学習のテーマの「学ぶ」に、「ここでつまずいたら」の1行リンクで出す。
+#   youtube：動画の ID（11文字）　from：公開の日時。それまでは、リンクを見せない（予約投稿なので、再生できない）
+#   themes ：リンクを出すテーマ（course.yaml の id）。1つのテーマに、多くても3本まで
+- id: somosomo-01-kakeru-10
+  title: 10の−6乗って、どれくらい？
+  youtube: "zaL45yv4zmw"
+  from: "2027-01-04T19:00:00+09:00"
+  themes: [rad-keisan]
+- id: somosomo-02-tani
+  title: 単位は、どうやってそろえる？
+  youtube: "xVYO4psonn4"
+  from: "2027-01-05T19:00:00+09:00"
+  themes: [b-si, d-noudo]
+- id: somosomo-03-shiki
+  title: 式の「求めたいもの」を、どう取り出す？
+  youtube: "20krAuWsHBY"
+  from: "2027-01-06T19:00:00+09:00"
+  themes: [b-lb, b-kitai]
+- id: somosomo-04-kagakushiki
+  title: CuSO₄・5H₂O って、何と読む？
+  youtube: "7FflCtnlOsY"
+  from: "2027-01-07T19:00:00+09:00"
+  themes: [b-noudo]
+- id: somosomo-05-mol
+  title: mol って、何の数？
+  youtube: "EFWbW6lqXnc"
+  from: "2027-01-08T19:00:00+09:00"
+  themes: [b-noudo, b-kitai]
+- id: somosomo-06-noudo-taiseki
+  title: 濃度 × 体積で、何が分かる？
+  youtube: "TSBUlkT9BwY"
+  from: "2027-01-09T19:00:00+09:00"
+  themes: [b-noudo, b-ph, k-chushutsu]
+- id: somosomo-07-ion
+  title: イオンの「2＋」って、何が2つ？
+  youtube: "ghbuxznvsto"
+  from: "2027-01-10T19:00:00+09:00"
+  themes: [b-shiyaku, k-teiryo-shiyaku, k-as]
+- id: somosomo-08-log
+  title: log って、何をしている？
+  youtube: "l467bwTvKi8"
+  from: "2027-01-11T19:00:00+09:00"
+  themes: [b-ph, b-kyuko, bunpu]

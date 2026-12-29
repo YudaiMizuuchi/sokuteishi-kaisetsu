@@ -555,6 +555,14 @@ const course = (() => {
   const errs = [...ownErrs];
   const areaIds = new Set(c.areas.map((a) => a.id));
   const seen = new Set();
+  // 「そもそも」シリーズ（計算と化学の土台の動画）。テーマの「学ぶ」に、1行のリンクで出す
+  const basicsFile = path.join(ROOT, "master/basics.yaml");
+  const basics = fs.existsSync(basicsFile) ? load(basicsFile) || [] : [];
+  for (const b of basics) {
+    const at = `basics.yaml「${b.id}」`;
+    if (!b.title || !/^[\w-]{11}$/.test(b.youtube || "") || isNaN(Date.parse(b.from))) errs.push(`${at}: title と youtube（11文字の ID）、from（公開の日時）を書く`);
+    for (const id of b.themes || []) if (!c.themes.some((t) => t.id === id)) errs.push(`${at}: テーマ ${id} がない`);
+  }
   const themes = c.themes.map((t, i) => {
     const at = `course.yaml「${t.id}」`;
     if (!/^[a-z0-9-]+$/.test(t.id) || seen.has(t.id)) errs.push(`${at}: id は、半角の英小文字・数字・ハイフンで、重ならないようにする`);
@@ -586,6 +594,7 @@ const course = (() => {
       id: t.id, n: i + 1, area: t.area, title: t.title, hook: t.hook,
       // ページの題に添える科目名（別の科目に同じ題のテーマがあるので）。「（第1種の選択科目）」は外す
       subjectShort: ((c.subjects || []).find((sj) => sj.id === (c.areas.find((a) => a.id === t.area) || {}).subject)?.name || "").replace(/（.*$/, ""), points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
+      basics: basics.filter((b) => (b.themes || []).includes(t.id)).map((b) => ({ title: b.title, url: `https://youtu.be/${b.youtube}`, from: b.from })),
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
       challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2, round2Own: r2.some((id) => ownItems.has(id)),
       items: [...new Set([...t.challenge, ...t.rematch, ...r2])].map((id) => (ownItems.has(id) ? ownItems.get(id) : qById.get(id) && listItem(qById.get(id)))).filter(Boolean),
