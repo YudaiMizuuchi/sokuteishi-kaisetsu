@@ -1,0 +1,42 @@
+---
+layout: base.njk
+katex: true
+pagination:
+  data: db.course.mocks
+  size: 1
+  alias: m
+permalink: "/step/{{ m.id }}/"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "3周目 {{ m.subjectName }}（{{ m.examLabel }}の問題）｜{{ db.course.title }}"
+  description: "{{ m.subjectName }}の{{ m.n }}問を、本番と同じ{{ m.minutes }}分で通して解きます。{{ m.pass }}問以上の正解でクリアです。"
+  noindex: "{% if db.course.trial %}1{% endif %}"
+---
+<link rel="stylesheet" href="/assets/practice/practice.css">
+<link rel="stylesheet" href="/assets/step/step.css">
+<p class="crumbs"><a href="/step/">{{ db.course.title }}</a> › 3周目</p>
+<div class="intro">
+  <p class="s-kicker">3周目（本番の形）</p>
+  <h1>{{ m.subjectName }}</h1>
+  <p>{{ m.examLabel }}（{{ m.held }}）の{{ m.n }}問を、問の番号の順に、そのまま出します。1周目と2周目には、使っていない回です。</p>
+</div>
+<section class="s-step" id="r3-rule" aria-labelledby="r3-rule-t">
+  <h2 id="r3-rule-t">決まり</h2>
+  <ul>
+    <li>時間は、本番と同じ<b>{{ m.minutes }}分</b>です。始めると、時計は止まりません。ページを閉じても進みます。</li>
+    <li>答え合わせは、最後にまとめて行います。途中で、前の問に戻って答えを変えられます。</li>
+    <li><b>{{ m.n }}問中{{ m.pass }}問以上</b>の正解で、クリアです（本番の合格基準と同じ、60％）。</li>
+    <li>時間が来ると、そこまでの答えで採点します。答えていない問は、不正解に数えます。</li>
+    <li>届かなかったときは、翌日から、もう一度挑めます。</li>
+  </ul>
+  <p class="hint">分からない問も、消せる選択肢を消して、2択か3択から選んでおきましょう。本番でも、空欄にはしません。</p>
+  <div id="r3-box" aria-live="polite"><p class="hint">読み込み中…</p></div>
+</section>
+<div id="r3-bar" class="r3-bar" hidden><span id="r3-time" class="r3-time" role="timer"></span><span id="r3-count"></span><a href="#r3-end">採点へ</a></div>
+<div id="r3-stage"></div>
+<div id="r3-result" aria-live="polite"></div>
+<p class="s-nav"><a href="/step/">地図に戻る</a></p>
+<p class="hint" id="s-record"></p>
+<noscript><p>問題を解くには、JavaScript が必要です。</p></noscript>
+<script>window.STEP_CONFIG = { base: "{{ site.pathPrefix }}", theme: null, mock: "{{ m.id }}", course: {{ db.course.client | json | safe }} };</script>
+<script type="module" src="/assets/step/step.js"></script>

@@ -1,6 +1,6 @@
 // ステップ学習の決まりのテスト（node tools/step_test.mjs）。ビルド後（_site/data/step があるとき）は、問題のデータも確かめる。
 import fs from "node:fs";
-import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf, round2Status, startRound2, recordRound2, HIST_KEEP } from "../src/assets/step/logic.js";
+import { emptyProgress, themeProgress, challengeStatus, themeState, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, daysBetween, mergeTheme, mergeProgress, canon, rankOf, round2Status, startRound2, recordRound2, round3Status, startRound3, finishRound3, HIST_KEEP } from "../src/assets/step/logic.js";
 import { fetchProgress, saveThemes, deleteProgress } from "../src/assets/step/cloud.js";
 import { renderQuestion, renderResult } from "../src/assets/practice/render.js";
 
@@ -162,6 +162,38 @@ eq(daysBetween(at("2026-12-25T23:50"), at("2026-12-26T00:10")), 1, "日付で数
 }
 
 // --- ビルド後のデータ：テーマの問題が全部そろい、正答が1つあり、描画できる
+// ---- 3周目（本番の形）
+{
+  const at = (x) => new Date(x);
+  const mock = { id: "r3-x-2026-02", n: 20, pass: 12, minutes: 60 };
+  const all = (k) => Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i + 1, i < k]));
+  const tp = { first: {}, fixed: [] };
+  eq(round3Status(tp, mock).due, true, "3周目は、はじめから挑める");
+  startRound3(tp, at("2026-12-29T10:00:00"));
+  tp.r3.run.sel[1] = "3";
+  ok(Math.abs(round3Status(tp, mock, at("2026-12-29T10:20:00")).left - 40 * 60000) < 1000, "残りの時間は、始めた時刻から数える");
+  ok(round3Status(tp, mock, at("2026-12-29T11:00:01")).left < 0, "60分を過ぎると、残りが負になる");
+  eq(finishRound3(tp, mock, all(11), at("2026-12-29T10:50:00")), "missed", "11問は、届かない");
+  eq([tp.r3.tries.length, tp.r3.tries[0].ok, tp.r3.tries[0].sec, tp.r3.tries[0].sel[1], !!tp.r3.run, !!tp.r3.lastAt], [1, 11, 3000, "3", false, true], "解いた記録と、選んだ答えが残る");
+  eq(round3Status(tp, mock, at("2026-12-29T23:00:00")).due, false, "届かなかった日は、もう挑めない");
+  eq(round3Status(tp, mock, at("2026-12-30T00:01:00")).due, true, "翌日から挑める");
+  startRound3(tp, at("2026-12-30T09:00:00"));
+  eq(finishRound3(tp, mock, all(12), at("2026-12-30T11:00:00")), "cleared", "12問でクリア");
+  eq([tp.r3.tries.length, tp.r3.tries[1].sec, "sel" in tp.r3.tries[0], !!tp.r3.clearedAt, tp.r3.lastAt], [2, 3600, false, true, undefined], "時間は上限まで。選んだ答えは、直近の1回だけ");
+  eq(round3Status(tp, mock, at("2026-12-30T12:00:00")).best, 12, "最高の正解数");
+  startRound3(tp, at("2026-12-31T09:00:00"));
+  eq(finishRound3(tp, mock, all(5), at("2026-12-31T09:30:00")), "missed", "クリアのあとに届かなくても");
+  eq([!!tp.r3.clearedAt, round3Status(tp, mock, at("2026-12-31T10:00:00")).due], [true, true], "クリアは消えず、すぐに挑める");
+  // 端末どうし：途中の分は、採点が済んでいれば残さない
+  const a = { first: {}, fixed: [], r3: { run: { at: "2026-12-29T10:00:00.000Z", sel: { 2: "1" } } } };
+  const b = { first: {}, fixed: [], r3: { tries: [{ at: "2026-12-29T10:40:00.000Z", start: "2026-12-29T10:00:00.000Z", ok: 13, n: 20, sec: 2400, sel: {} }], clearedAt: "2026-12-29T10:40:00.000Z" } };
+  const m = mergeTheme(a, b);
+  eq([!!m.r3.run, m.r3.clearedAt, m.r3.tries.length], [false, "2026-12-29T10:40:00.000Z", 1], "別の端末で採点を終えたら、途中の分は残さない");
+  const c = { first: {}, fixed: [], r3: { run: { at: "2026-12-30T10:00:00.000Z", sel: {} } } };
+  eq(mergeTheme(c, b).r3.run?.at, "2026-12-30T10:00:00.000Z", "あとで始めた分は、残す");
+  eq(canon(mergeTheme(a, b)), canon(mergeTheme(b, a)), "3周目の合わせ方は、順によらない");
+}
+
 const dir = new URL("../_site/data/step/", import.meta.url);
 if (fs.existsSync(dir)) {
   const page = fs.readFileSync(new URL("../_site/step/index.html", import.meta.url), "utf8");
@@ -193,7 +225,21 @@ if (fs.existsSync(dir)) {
     const exams = (ids) => ids.map((id) => byId.get(id)?.exam + byId.get(id)?.subject);
     if (!t.few) ok(!exams(t.rematch).some((e) => exams(t.challenge).includes(e)), `${t.id}: 再挑戦は、挑むと別の回の問題にする`);
   }
+  // 3周目：1科目の20問。1周目・2周目に出ていない回の問題で、問題文・1つの正答・解説がある
+  const usedAll = new Set(course.themes.flatMap((t) => [...t.challenge, ...t.rematch, ...(t.round2 || [])]));
+  for (const m of course.mocks || []) {
+    const items = JSON.parse(fs.readFileSync(new URL(`${m.id}.json`, dir), "utf8"));
+    ok(items.length === m.n && m.n === 20 && m.pass === 12 && m.minutes === 60, `${m.id}: 20問・12問でクリア・60分にする`);
+    eq(items.map((q) => q.num), Array.from({ length: items.length }, (_, i) => i + 1), `${m.id}: 問の番号の順`);
+    for (const q of items) {
+      ok(q.subject === m.subject && q.exam === m.exam && !usedAll.has(q.id), `${m.id}: ${q.id} は、その回・その科目の、1周目・2周目に出ていない問題にする`);
+      ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all" && q.hasExplanation, `${m.id}: ${q.id} は、問題文と1つの正答と解説が要る`);
+      ok(renderResult(q, { base: "/sokuteishi/", ok: false }).includes("pverdict"), `${m.id}: ${q.id} を描画できない`);
+    }
+  }
+  ok((course.mocks || []).filter((m) => !m.elective).length === 8 && (course.mocks || []).filter((m) => m.elective).length === 4, "3周目は、共通4科目が2回分ずつ、選択科目が1回分ずつ");
   console.log(`データ：${course.themes.length} テーマ`);
+  console.log(`3周目：${(course.mocks || []).length} 回分`);
 }
 console.log(fail ? `失敗 ${fail} 件` : "すべて成功");
 process.exit(fail ? 1 : 0);

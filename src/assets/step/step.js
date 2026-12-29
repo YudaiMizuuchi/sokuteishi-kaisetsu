@@ -3,13 +3,14 @@
 import { createLocalStore, createStore } from "../practice/store.js";
 import { SUPABASE } from "../practice/config.js";
 import { gradeAnswer, makeAttempt, pruneIds } from "../practice/logic.js";
-import { esc, withBase, renderQuestion, renderResult } from "../practice/render.js";
-import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, mergeProgress, rankOf, round2Status, startRound2, recordRound2 } from "./logic.js";
+import { esc, withBase, renderQuestion, renderResult, isMulti } from "../practice/render.js";
+import { KEY, emptyProgress, themeProgress, challengeStatus, themeState, STATE_LABEL, recordFirst, recordRetry, rematchDue, pickRematch, startRematch, recordRematch, summary, mergeProgress, rankOf, round2Status, startRound2, recordRound2, round3Status, startRound3, finishRound3 } from "./logic.js";
 import { fetchProgress, saveThemes, deleteProgress } from "./cloud.js";
 
 const cfg = window.STEP_CONFIG, course = cfg.course, rules = course.rules;
 const $ = (s) => document.querySelector(s);
 const theme = cfg.theme ? course.themes.find((t) => t.id === cfg.theme) : null;
+const mock = cfg.mock ? (course.mocks || []).find((m) => m.id === cfg.mock) : null;   // 3周目（本番の形）のページ
 
 // ---- 「そもそも」の動画へのリンク。公開の日時が来たものだけを見せる（予約投稿なので、それまでは再生できない）
 {
@@ -57,7 +58,7 @@ async function initCloud() {
     if (!user) return;
     cloud = { client, userId: user.id };
     store.setUser(client, user.id);
-    if (theme) await store.syncAfterLogin();
+    if (theme || mock) await store.syncAfterLogin();
   } catch { cloud = null; return; }
   try {
     const remote = await fetchProgress(cloud.client);
@@ -124,6 +125,21 @@ function renderMap() {
     if ((state === "new" || state === "doing") && !nextShown && !closed.has(t.id)) { nextShown = true; li.classList.add("s-next"); } else li.classList.remove("s-next");
     li.querySelector("[data-note]").textContent = note;
   }
+  // 3周目（本番の形）。選択科目の分は、開いた科目だけを見せる
+  let r3n = 0, r3c = 0;
+  for (const m of course.mocks || []) {
+    const li = document.querySelector(`[data-r3="${m.id}"]`);
+    if (!li) continue;
+    if (m.elective) li.hidden = !chosen.has(m.subject);
+    if (li.hidden) continue;
+    const st = round3Status(progress.themes[m.id], m, now);
+    r3n++; if (st.cleared) r3c++;
+    const state = st.cleared ? "cleared" : st.running || st.last ? "doing" : "new";
+    li.dataset.state = state;
+    paintState(li.querySelector("[data-state]"), state);
+    li.querySelector("[data-note]").textContent = st.running ? "解いている途中です" : st.last ? `前回は ${st.last.n}問中 ${st.last.ok} 問${st.due ? "" : `。次は ${md(st.from)} から`}` : "";
+  }
+  if (r3n) $("#s-sum .s-counts")?.insertAdjacentHTML("beforeend", `<br>3周目　クリア <b>${r3c}</b> / ${r3n}`);
   const dueAll = [...s.due, ...el.due];
   $("#s-today").innerHTML = dueAll.length
     ? `<section class="s-today" aria-labelledby="s-today-t"><h2 id="s-today-t">今日の再挑戦</h2><p>クリアから日がたったテーマです。問題を${rules.rematch_size}問解いて、全部正解すると「定着」に変わります。</p><ul>${
@@ -164,7 +180,7 @@ let run = null;           // いま解いている並び { kind: "first"|"retry"
 
 async function loadItems() {
   if (items) return items;
-  const r = await fetch(withBase(cfg.base, `/data/step/${theme.id}.json`));
+  const r = await fetch(withBase(cfg.base, `/data/step/${(theme || mock).id}.json`));
   if (!r.ok) throw new Error("load");
   items = new Map((await r.json()).map((q) => [q.id, q]));
   return items;
@@ -367,7 +383,145 @@ function wireKeys() {
   });
 }
 
-if (theme) {
+// =====================================================================
+// 3周目（本番の形）：1科目の問題を、時間をはかって通して解く。答え合わせは、最後にまとめて行う
+// =====================================================================
+let r3timer = null;
+const r3run = () => progress.themes[mock.id]?.r3?.run || null;
+const r3clock = (sec) => `${Math.floor(sec / 60)}分${String(sec % 60).padStart(2, "0")}秒`;
+function stopR3() { if (r3timer) clearInterval(r3timer); r3timer = null; $("#r3-bar").hidden = true; }
+
+/** 問題文と選択肢。sel は選んだ番号（"3"）。done のときは、押せない形で、正答と選んだ答えに印を付ける */
+function r3Body(q, sel, done) {
+  const type = isMulti(q) ? "checkbox" : "radio", picked = new Set(String(sel || "").split(",").filter(Boolean)), ans = new Set(q.answer.map(String));
+  const input = (n) => `<input type="${type}" name="r3-${q.num}" value="${n}" id="r3-${q.num}-${n}"${picked.has(String(n)) ? " checked" : ""}${done ? " disabled" : ""}>`;
+  const cls = (n) => (!done ? "" : ans.has(String(n)) ? ' class="p-correct"' : picked.has(String(n)) ? ' class="p-wrong"' : "");
+  const mark = (n) => (!done ? "" : ans.has(String(n)) ? `<span class="p-mark">✓ 正答</span>` : picked.has(String(n)) ? `<span class="p-mark">✗ あなたの選択</span>` : "");
+  const figs = (q.figures || []).map((f) => `<figure class="fig"><img src="${withBase(cfg.base, f.src)}" alt="${esc(f.alt)}" loading="lazy"></figure>`).join("");
+  const choices = q.columns
+    ? `<div class="choice-table-wrap"><table class="choices choice-table pchoices-table"><thead><tr><th></th>${q.columns.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+      q.choiceCells.map((row, i) => `<tr data-n="${i + 1}"${cls(i + 1)}><th scope="row" class="n"><label for="r3-${q.num}-${i + 1}">${input(i + 1)} (${i + 1})${mark(i + 1)}</label></th>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+    : `<ol class="pchoices">${(q.choices || []).map((c, i) => `<li data-n="${i + 1}"${cls(i + 1)}><label for="r3-${q.num}-${i + 1}">${input(i + 1)}<span class="n">(${i + 1})</span><span class="ctext">${c}</span>${mark(i + 1)}</label></li>`).join("")}</ol>`;
+  return `<div class="qtext">${q.stemHtml}</div>${figs}<fieldset class="pfield"><legend class="sr-only">問${q.num}の選択肢</legend>${choices}</fieldset>`;
+}
+
+/** 始める前と、終わったあとの表示（結果の履歴と、始めるボタン） */
+function renderR3() {
+  const tp = progress.themes[mock.id];
+  const st = round3Status(tp, mock);
+  if (st.running) return st.left <= 0 ? finishR3(true) : runR3();
+  stopR3();
+  $("#r3-stage").innerHTML = "";
+  const badge = st.cleared ? `<p class="s-badge" data-state="mastered"><b>3周目クリア</b><span>${md(new Date(st.clearedAt))}にクリア（これまでの最高は、${mock.n}問中 ${st.best} 問）</span></p>` : "";
+  const missed = !st.cleared && st.last ? `<p>${md(new Date(st.last.at))}は、${st.last.n}問中 ${st.last.ok} 問でした。クリアまで、あと ${mock.pass - st.last.ok} 問です。</p>` : "";
+  const go = st.due
+    ? `<p><button type="button" class="reveal-like s-go" id="r3-go">${st.last ? "もう一度、" : ""}${mock.n}問に挑む（${mock.minutes}分）</button></p>`
+    : `<p>次は、<b>${md(st.from)}</b>から挑めます。それまでは、下の結果で、間違えた問の説明を読み直しましょう。</p>`;
+  const hist = (tp?.r3?.tries || []).slice(-5).reverse().map((t) => `<li>${md(new Date(t.at))}：${t.n}問中 ${t.ok} 問（${r3clock(t.sec)}）${t.ok >= mock.pass ? "　クリア" : ""}</li>`).join("");
+  $("#r3-box").innerHTML = badge + missed + go + (hist ? `<p>これまでの結果（新しい順）</p><ul class="r3-hist">${hist}</ul>` : "");
+  $("#r3-go")?.addEventListener("click", () => { startRound3(themeProgress(progress, mock.id)); saveProgress(mock.id); $("#r3-result").innerHTML = ""; runR3(); });
+}
+
+/** 解いている途中の画面（20問を1ページに並べる。時計は、始めた時刻から数える） */
+async function runR3() {
+  const stage = $("#r3-stage"), box = $("#r3-box");
+  if (r3timer) return;
+  box.innerHTML = `<p class="hint">読み込み中…</p>`;
+  try { await loadItems(); }
+  catch { box.innerHTML = `<p class="warn">問題を読み込めませんでした。通信の状態を確かめて、ページを読み込み直してください（時計は進んでいます）。</p>`; return; }
+  const run0 = r3run();
+  if (!run0 || r3timer) return renderR3();
+  const qs = [...items.values()];
+  box.innerHTML = `<p>解いている途中です。${mock.n}問に答えて、いちばん下の「採点する」を押します。</p>`;
+  stage.innerHTML = `<ol class="r3-nums" aria-label="問の番号（答えた問に色が付きます）">${qs.map((q) => `<li><a href="#r3-q${q.num}" data-num="${q.num}">${q.num}</a></li>`).join("")}</ol>`
+    + qs.map((q) => `<article class="q pq r3-q" id="r3-q${q.num}" data-num="${q.num}"><h2 class="qtitle">問${q.num}</h2>${r3Body(q, run0.sel[q.num], false)}</article>`).join("")
+    + `<div class="r3-end" id="r3-end"><p id="r3-left"></p><p><button type="button" class="reveal-like s-go" id="r3-fin">採点する</button> <span class="hint" id="r3-fin-msg" aria-live="polite"></span></p></div>`;
+  let armed = false;
+  const paint = () => {
+    const run = r3run(); if (!run) return;
+    const n = qs.filter((q) => run.sel[q.num]).length;
+    stage.querySelectorAll(".r3-nums a").forEach((a) => { if (run.sel[a.dataset.num]) a.dataset.done = "1"; else delete a.dataset.done; });
+    $("#r3-count").textContent = `答えた問 ${n} / ${mock.n}`;
+    $("#r3-left").textContent = n < mock.n ? `まだ答えていない問が、${mock.n - n}問あります。` : "全部の問に答えました。";
+  };
+  stage.addEventListener("change", (e) => {
+    const art = e.target.closest?.(".r3-q"), run = r3run();
+    if (!art || !run) return;
+    const v = [...art.querySelectorAll("input:checked")].map((i) => i.value).join(",");
+    if (v) run.sel[art.dataset.num] = v; else delete run.sel[art.dataset.num];
+    saveLocal(); armed = false; $("#r3-fin-msg").textContent = ""; paint();
+  });
+  $("#r3-fin").addEventListener("click", () => {
+    const run = r3run(); if (!run) return renderR3();
+    const blank = qs.filter((q) => !run.sel[q.num]).length;
+    if (blank && !armed) { armed = true; $("#r3-fin-msg").textContent = `答えていない問が ${blank} 問あります（不正解に数えます）。もう一度押すと、採点します。`; return; }
+    finishR3(false);
+  });
+  const tick = () => {
+    const run = r3run();
+    if (!run) { stopR3(); return renderR3(); }   // 別の端末で採点を終えたとき
+    const left = mock.minutes * 60000 - (Date.now() - new Date(run.at).getTime());
+    if (left <= 0) return finishR3(true);
+    const el = $("#r3-time"), sec = Math.ceil(left / 1000);
+    el.textContent = `残り ${r3clock(sec)}`;
+    if (sec <= 300) el.dataset.low = "1"; else delete el.dataset.low;
+  };
+  $("#r3-bar").hidden = false;
+  paint(); tick();
+  r3timer = setInterval(tick, 1000);
+}
+
+/** 採点して、記録する（timeup は、時間切れ） */
+let r3busy = false;
+async function finishR3(timeup) {
+  if (r3busy) return;
+  r3busy = true;
+  stopR3();
+  try { await loadItems(); }
+  catch { r3busy = false; $("#r3-box").innerHTML = `<p class="warn">問題を読み込めず、採点できませんでした。通信の状態を確かめて、ページを読み込み直してください。答えは残っています。</p>`; return; }
+  const tp = themeProgress(progress, mock.id), run = tp.r3?.run;
+  if (!run) { r3busy = false; return renderR3(); }
+  const now = new Date(), graded = {}, atts = [];
+  for (const q of items.values()) {
+    const sel = String(run.sel[q.num] || "").split(",").filter(Boolean);
+    const g = sel.length ? gradeAnswer(q, sel) : false;
+    graded[q.num] = g !== false;
+    if (sel.length && g !== null) atts.push(makeAttempt(q, sel, g, now, undefined, "exam"));
+  }
+  finishRound3(tp, mock, graded, now);
+  saveProgress(mock.id);
+  r3busy = false;
+  renderR3(); renderR3Result(timeup);
+  $("#r3-result").scrollIntoView({ block: "start", behavior: "smooth" });
+  for (const a of atts) await record(a);
+}
+
+/** 直近の1回の結果（問ごとの正誤と、説明） */
+function renderR3Result(timeup) {
+  const box = $("#r3-result"), r = progress.themes[mock.id]?.r3, t = r?.tries?.at(-1);
+  if (!items || !t?.sel || r.run) { if (!r?.run) box.innerHTML = ""; return; }
+  const qs = [...items.values()];
+  const rows = qs.map((q) => { const sel = String(t.sel[q.num] || "").split(",").filter(Boolean); return { q, sel, ok: sel.length ? gradeAnswer(q, sel) !== false : false }; });
+  const pass = t.ok >= mock.pass;
+  box.innerHTML = `<section class="s-step" aria-labelledby="r3-res-t"><h2 id="r3-res-t">結果（${md(new Date(t.at))}）</h2>
+    ${timeup || t.sec >= mock.minutes * 60 ? `<p>時間になったので、そこまでの答えで採点しました。</p>` : ""}
+    <p class="s-score">${t.n}問中 <b>${t.ok}</b> 問の正解でした（かかった時間 ${r3clock(t.sec)}）。</p>
+    <p>${pass ? `${mock.pass}問以上なので、クリアです。本番でも、この科目は合格基準に届く力です。間違えた問は、説明を読んで、取りこぼしを減らしましょう。` : `クリアの${mock.pass}問まで、あと ${mock.pass - t.ok} 問です。間違えた問の説明を読み、参考書の章に戻ってから、もう一度挑みましょう。`}</p>
+    <ol class="r3-nums" aria-label="問ごとの正誤">${rows.map((x) => `<li><a href="#r3-r${x.q.num}" data-ok="${x.ok ? 1 : 0}">${x.q.num}</a></li>`).join("")}</ol>
+    ${rows.map((x) => `<details class="r3-rq" id="r3-r${x.q.num}" data-ok="${x.ok ? 1 : 0}"><summary>問${x.q.num}　${x.ok ? "✓ 正解" : x.sel.length ? "✗ 不正解" : "✗ 答えていない"}</summary>${r3Body(x.q, x.sel.join(","), true)}${renderResult(x.q, { base: cfg.base, ok: x.sel.length ? gradeAnswer(x.q, x.sel) : false })}</details>`).join("")}
+  </section>`;
+  // 番号を押したら、その問を開く
+  box.querySelectorAll(".r3-nums a").forEach((a) => a.addEventListener("click", () => { const d = box.querySelector(a.getAttribute("href")); if (d) d.open = true; }));
+}
+
+if (mock) {
+  rerender = () => { if (!r3timer && !r3busy) { renderR3(); renderR3Result(false); } renderRecordNote(); };
+  renderR3(); renderRecordNote();
+  loadItems().then(() => renderR3Result(false)).catch(() => {});
+  initCloud();
+  // 画面に戻ってきたときに、時計を合わせ直す（時間が過ぎていれば、採点する）
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && r3run() && Date.now() - new Date(r3run().at).getTime() >= mock.minutes * 60000) finishR3(true); });
+} else if (theme) {
   // クラウドと合わせたあとに描き直す。解いている途中の問題は、そのままにする
   rerender = () => { refreshState(); if (!run) { renderChallenge(); renderClear(); renderRound2(); } renderRecordNote(); };
   refreshState(); renderChallenge(); renderClear(); renderRound2(); wireKeys(); renderRecordNote();
