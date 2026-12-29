@@ -1,0 +1,9 @@
+---
+pagination:
+  data: db.course.mocks
+  size: 1
+  alias: m
+permalink: "/data/step/{{ m.id }}.json"
+eleventyExcludeFromCollections: true
+---
+{{ m.items | json | safe }}

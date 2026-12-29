@@ -607,12 +607,29 @@ const course = (() => {
     if (!sj.name || !sj.after || !ids.length) errs.push(`course.yaml: subjects「${sj.id}」は、name・after と、その科目の area が要る`);
     return { id: sj.id, name: sj.name, after: sj.after, url: `/practice/#tab=exam&subject=${sj.id}`, themes: ids, elective: !!sj.elective };
   });
+  // 3周目（本番の形）：round3.exams の回の、その科目の問題を、問の番号の順にそのまま出す
+  const r3 = c.round3 || null;
+  const mocks = [];
+  if (r3) {
+    if (!(r3.minutes > 0) || !(r3.pass > 0) || !Array.isArray(r3.exams) || !r3.exams.length) errs.push("course.yaml: round3 は、exams・minutes・pass を書く");
+    const used = new Set(c.themes.flatMap((t) => [...t.challenge, ...t.rematch, ...(t.round2 || [])]));
+    for (const sj of subjectsOut) for (const ex of r3.exams || []) {
+      const qs = questions.filter((q) => q.subject === sj.id && q.exam.key === ex).sort((x, y) => x.num - y.num);
+      if (!qs.length) continue;   // 第2回（2月）は第二種だけなので、選択科目の問題はない
+      const id = `r3-${sj.id}-${ex}`;
+      if (seen.has(id)) errs.push(`course.yaml: テーマの id ${id} は、3周目と重なる`);
+      if (qs.some((q) => used.has(q.id))) errs.push(`course.yaml: round3 の ${ex} の回（${sj.id}）の問題が、1周目か2周目に出ている`);
+      if (r3.pass > qs.length) errs.push(`course.yaml: round3 の pass が、${id} の問題数より多い`);
+      mocks.push({ id, subject: sj.id, subjectName: sj.name.replace(/（.*$/, ""), elective: sj.elective, exam: ex, examLabel: qs[0].exam.label, held: qs[0].exam.held, url: `/step/${id}/`, n: qs.length, pass: r3.pass, minutes: r3.minutes, items: qs.map(listItem) });
+    }
+    if (!mocks.length) errs.push("course.yaml: round3 の exams に、問題のある回がない");
+  }
   if (!Array.isArray(c.ranks) || !c.ranks.length || c.ranks[0].share !== 0 || c.ranks.some((r, i) => !r.name || (i && r.share <= c.ranks[i - 1].share) || r.share > 1)) errs.push("course.yaml: ranks は、share が 0 から始まり、小さい順で、1 以下にする");
   if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
   themes.forEach((t, i) => { t.next = themes[i + 1] ? { title: themes[i + 1].title, url: themes[i + 1].url } : null; });
   return {
     title: c.title, lead: c.lead, trial: c.status === "trial",
-    counts: { core: subjectsOut.filter((sj) => !sj.elective).reduce((n, sj) => n + sj.themes.length, 0), elective: subjectsOut.filter((sj) => sj.elective).reduce((n, sj) => n + sj.themes.length, 0) }, rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml), hasRound2: themes.some((t) => t.round2.length),
+    counts: { core: subjectsOut.filter((sj) => !sj.elective).reduce((n, sj) => n + sj.themes.length, 0), elective: subjectsOut.filter((sj) => sj.elective).reduce((n, sj) => n + sj.themes.length, 0) }, rules: c.rules, ranks: c.ranks, hasVideo: themes.some((t) => t.videoHtml), hasRound2: themes.some((t) => t.round2.length), mocks,
     // 科目の最初の area には、科目名（subjectName）を付ける（地図の見出し）
     areas: c.areas.map((a, i) => ({ ...a,
       // 第1種の選択科目は、地図でたたんでおく（受ける科目だけ開く）。科目の最初と最後の area に印を付ける
@@ -623,7 +640,7 @@ const course = (() => {
       subjectName: a.subject && (i === 0 || c.areas[i - 1].subject !== a.subject) ? (c.subjects || []).find((sj) => sj.id === a.subject)?.name : "", themes: themes.filter((t) => t.area === a.id) })),
     themes,
     // ページの JS に渡す分（問題の本文は /data/step/<id>.json から読む）
-    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few, round2: t.round2, elective: !!(c.subjects || []).find((sj) => sj.id === areaSubject.get(t.area))?.elective })) },
+    client: { rules: c.rules, ranks: c.ranks, subjects: subjectsOut, mocks: mocks.map(({ items, ...m }) => m), themes: themes.map((t) => ({ id: t.id, title: t.title, url: t.url, challenge: t.challenge, rematch: t.rematch, few: t.few, round2: t.round2, elective: !!(c.subjects || []).find((sj) => sj.id === areaSubject.get(t.area))?.elective })) },
   };
 })();
 
