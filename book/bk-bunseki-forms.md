@@ -54,6 +54,8 @@
 - 一酸化炭素 ＝ 98 ÷ 28 ＝ 3.5 mol。二酸化炭素 ＝ 66 ÷ 44 ＝ 1.5 mol。
 - 分圧 ＝ 1.0 × 3.5 ÷（3.5 ＋ 1.5）＝ **0.70気圧**。質量の比（98 ÷ 164）で出すと、誤りです。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-bunatsu.svg" width="440" height="262" loading="lazy" decoding="async" alt="帯グラフ2本。質量では一酸化炭素98 g と二酸化炭素66 g、物質量では28と44で割って3.5 mol と1.5 mol。分圧＝1.0×3.5÷（3.5＋1.5）＝0.70気圧。質量の比98÷164≒0.60で出すと誤り。"><figcaption>図　分圧は、物質量の比で出す</figcaption></figure>
+
 `2025-08|bunseki|4` の密度は、1.3 × 2.0 ×（300 ÷ 390）＝ 2.0 g/L。`2026-08|bunseki|4` の分子量は、n ＝ 1.0 × 1.23 ÷（0.082 × 370）≒ 0.0405 mol、2.3 ÷ 0.0405 ≒ 57 です。
 
 ## 4. 濃度の換算、希釈、pH
@@ -71,6 +73,8 @@
 - 硫酸の溶液の質量 ＝ 100 × 1.30 ＝ 130 g。溶質 ＝ 130 × 0.400 ＝ 52 g。
 - 10.0％にするには、全体が 520 g。加える水 ＝ 520 − 130 ＝ 390 g ＝ **390 mL**。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-kishaku.svg" width="440" height="274" loading="lazy" decoding="async" alt="帯グラフ。40.0％の硫酸100 mL は密度1.30で130 g、溶質は52 g。10.0％にするには全体を520 g にするので、加える水は390 g（390 mL）。密度を忘れて水300 mL とするのは誤り。"><figcaption>図　薄める計算は、体積を質量に直してから</figcaption></figure>
+
 2倍に薄める問で「10.0％ → 5.0％」とならないのは、塩酸と水の密度がちがうからです（`2016-02|bunseki|5` は 5.1％）。
 
 ## 5. 溶媒抽出（分配係数）
@@ -87,6 +91,8 @@
 
 求めるのが「残った量」か「抽出された量」かを、先に確かめます。K を求める `2021-08|bunseki|5` は、（0.045 ÷ 5）÷（0.005 ÷ 200）＝ 360 です。
 
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-chushutsu.svg" width="440" height="316" loading="lazy" decoding="async" alt="有機相10 mL と水相100 mL、K＝90。K×有機相÷水相＝9 なので、0.20 g を10等分すると9が有機相へ、1が水に残る。残る量は0.020 g、抽出された量は0.18 g。K は濃度の比なので体積を掛ける。"><figcaption>図　溶媒抽出：K×有機相÷水相の比で分かれる</figcaption></figure>
+
 ## 6. 中和滴定、混合した溶液、水和物
 
 - **滴定**：酸の物質量 ＝ 水酸化ナトリウムの濃度 × 滴下した量。濃度は、**もとの試料の体積**で割ります。滴定の前に水で薄めていても、酸の物質量は変わりません。
@@ -97,6 +103,8 @@
 
 - 塩酸 0.10 mmol、水酸化ナトリウム 0.30 mmol。塩基が 0.20 mmol 多い。
 - [OH⁻] ＝ 0.20 ÷ 20 ＝ 1.0 × 10⁻² mol/L。[H⁺] ＝ **1.0 × 10⁻¹² mol/L**。
+
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-chuwa.svg" width="440" height="302" loading="lazy" decoding="async" alt="塩酸の H⁺ 0.10 mmol と水酸化ナトリウムの OH⁻ 0.30 mmol が打ち消し合い、OH⁻ が0.20 mmol 残る。混ぜたあとの体積20 mL で割って [OH⁻]＝1.0×10⁻² mol/L、[H⁺]＝1.0×10⁻¹² mol/L。片方の体積10 mL で割るのは誤り。"><figcaption>図　混ぜた溶液は、打ち消し合った残りを、混ぜたあとの体積で割る</figcaption></figure>
 
 **水和物の溶液の金属の質量**：濃度が mol/L で与えられているので、物質量（濃度 × 体積）に、**金属の原子量**を掛けるだけです。水和水は、関係しません。1.00 × 10⁻⁴ mol/L の 1.00 mL なら 1.00 × 10⁻⁷ mol で、マンガン（54.9）は 5.49 µg、銅（63.5）は 6.35 µg です。
 
