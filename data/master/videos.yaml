@@ -552,3 +552,467 @@
   blurb: "通り抜ける力と電離させる力はなぜ逆なのか、なぜ境目のある影響とない影響があるのか、影響はいつどこに出やすいのか"
   chapters:
     - { id: bk-ippan-fr14, after: "放射線の種類から、透過力と電離作用の順がわかる" }
+- id: normal-13-funjin
+  kind: normal
+  title: "粉じんの仕事をやめた。なのに、肺の病気が進んでいく。なぜ？粉じんとじん肺"
+  youtube: "E9MEBXTx67c"
+  seconds: 332
+  poster: normal-funjin.webp
+  blurb: "どんな粒が肺の奥まで届くのか、なぜ仕事をやめても進むのか、なぜ粉じんの種類で害がちがうのか"
+  chapters:
+    - { id: bk-ippan-fr07, after: "粒子の大きさで、どこまで入るかが決まる" }
+- id: normal-14-taisha
+  kind: normal
+  title: "飲み物を飲んだだけ。なのに、トルエンを吸った人と同じ物質が尿に増えた。なぜ？生物学的モニタリング"
+  youtube: "hZb6FSTbD1s"
+  seconds: 316
+  poster: normal-taisha.webp
+  blurb: "なぜ吸った量が尿で分かるのか、いつ尿を採ればよいのか、鉛はなぜ3つも指標があるのか"
+  chapters:
+    - { id: bk-ippan-fr04, after: "体に入ってからの流れ：吸収 → 分布 → 代謝 → 排せつ" }
+- id: normal-15-shindo
+  kind: normal
+  title: "振動が2倍の工具に替えた。使う時間を半分にすれば、同じ？答えは、4分の1。なぜ？振動障害"
+  youtube: "zr2pCtDhs1M"
+  seconds: 328
+  poster: normal-shindo.webp
+  blurb: "振動は手の何を傷つけるのか、振動の量はどう求めるのか、どこまで来たら手を打つのか"
+  chapters:
+    - { id: bk-ippan-fr10, after: "日振動ばく露量：加速度と時間の「エネルギー」で数える" }
+- id: normal-16-noudo-shihyo
+  kind: normal
+  title: "許容濃度 10 ppm と 50 ppm。毒が強いのは、10 ppm のほう？許容濃度と管理濃度のちがい"
+  youtube: "R9mYjeLfvTY"
+  seconds: 323
+  poster: normal-noudo-shihyo.webp
+  blurb: "2つの濃度は何と比べるのか、許容濃度はどんな前提の数字か、管理濃度はどう使うのか"
+  chapters:
+    - { id: bk-ippan-fr03, after: "許容濃度と管理濃度は、何が違うか" }
+- id: normal-17-seijo
+  kind: normal
+  title: "冷えた炭酸水と、ぬるい炭酸水。ガスがよく溶けるのは？蒸気と粒の動き方"
+  youtube: "u2H0FuSUvaU"
+  seconds: 315
+  poster: normal-seijo.webp
+  blurb: "液から何が出ていくのか、空気の中で蒸気と粒はどう動くのか、濃度はどうばらつくのか"
+  chapters:
+    - { id: bk-ippan-fr05, after: "① 蒸気は、なぜ低いところに溜まるか" }
+- id: normal-18-hoshuki
+  kind: normal
+  title: "クロム酸のミストを、シリカゲル管で吸ってはいけない。なぜ？捕集器具の選び方"
+  youtube: "npBbBB1gTDc"
+  seconds: 289
+  poster: normal-hoshuki.webp
+  blurb: "相手は粒か気体か、気体は何でつかまえるのか、器具にはどんなくせがあるのか"
+  chapters:
+    - { id: bk-design-tp10, after: "① 粒子か、蒸気・ガスか" }
+- id: normal-19-b-kyuko
+  kind: normal
+  title: "光を10％だけ通す液。濃さを2倍にすると、通る光は半分の5％？吸光光度分析"
+  youtube: "d8GfwX_LVZk"
+  seconds: 304
+  poster: normal-b-kyuko.webp
+  blurb: "何が濃度に比例するのか、どの波長で測るのか、装置は何を選べばいいのか"
+  chapters:
+    - { id: bk-bunseki-tp04, after: "吸光度は、濃度に比例する" }
+- id: normal-20-b-gc-kenshutsu
+  kind: normal
+  title: "同じ試料なのに、片方のガスクロだけピークが出ない。故障？検出器とカラムの選び方"
+  youtube: "j_irTqe1UdQ"
+  seconds: 335
+  poster: normal-b-gc-kenshutsu.webp
+  blurb: "検出器は何を見ているのか、カラムを長くすると何が変わるのか、ガスは速く流すほどよいのか"
+  chapters:
+    - { id: bk-bunseki-tp05, after: "検出器：それぞれに「得意な物質」がある" }
+- id: normal-21-h-taisho
+  kind: normal
+  title: "名前はそっくりなのに、記録を残す年数は30年と3年。なぜ？測定の頻度と保存期間"
+  youtube: "iL-YsIoUsFo"
+  seconds: 299
+  poster: normal-h-taisho.webp
+  blurb: "どのくらいの間隔で測るのか、記録を何年残すのか、何を測るのか"
+  chapters:
+    - { id: bk-hourei-th03, after: "頻度は、「どれだけ早く変わるか・どれだけ急に危ないか」で決まる" }
+- id: normal-22-h-taisei
+  kind: normal
+  title: "80人の工場に、衛生管理者と産業医は要る。では、総括安全衛生管理者は？関係法令の問1"
+  youtube: "t_00f4eU25g"
+  seconds: 307
+  poster: normal-h-taisei.webp
+  blurb: "業種で人数が変わるのはだれか、専属と専任はどうちがうのか、だれが何をするのか"
+  chapters:
+    - { id: bk-hourei-th15, after: "業種で変わるもの、変わらないもの" }
+- id: normal-23-h-tokka-kubun
+  kind: normal
+  title: "硫化水素とアンモニア、どちらも漏れると危ない気体。なのに、第2類と第3類に分かれるのはなぜ？"
+  youtube: "_4vcgQhj2w8"
+  seconds: 302
+  poster: normal-h-tokka-kubun.webp
+  blurb: "3つの類は何で分かれるのか、類によって何をするのか、30年残すのはどんな物質か"
+  chapters:
+    - { id: bk-hourei-th13, after: "3つの類は、「何を防ぎたいか」で分かれる" }
+- id: normal-24-h-yuki-kubun
+  kind: normal
+  title: "測定は要らないのに、作業主任者は要る。なぜ？有機溶剤の第1種・第2種・第3種"
+  youtube: "lPmJxbDAiCw"
+  seconds: 309
+  poster: normal-h-yuki-kubun.webp
+  blurb: "第何種かはどう決まるのか、種別で何が変わるのか、設備とマスクはどう選ぶのか"
+  chapters:
+    - { id: bk-hourei-th12, after: "毒性の強さで3つに分け、義務の重さを変える" }
+- id: normal-25-h-kenshin
+  kind: normal
+  title: "定期健診の結果は監督署へ報告。では、新入社員の健診は？健康診断の決まり"
+  youtube: "reBgY9TG5BA"
+  seconds: 303
+  poster: normal-h-kenshin.webp
+  blurb: "雇入時と定期は何がちがうのか、健診のあとだれに何をするのか、6か月ごとの健診はだれが受けるのか"
+  chapters:
+    - { id: bk-hourei-th07, after: "健康診断の種類は、「いつ・だれに」で決まる" }
+- id: normal-26-h-denri
+  kind: normal
+  title: "放射線の限度は、全身50 mSv、皮膚500 mSv。なぜ10倍もちがう？線量限度と管理区域"
+  youtube: "aDgbsB_jXTE"
+  seconds: 309
+  poster: normal-h-denri.webp
+  blurb: "限度の数字は何で決まるのか、女性はなぜ3か月で区切るのか、管理区域ではだれに何をするのか"
+  chapters:
+    - { id: bk-hourei-th17, after: "2つの線量は、守るものがちがう" }
+- id: normal-27-h-funjin
+  kind: normal
+  title: "据え置きの機械は換気扇では足りない。手持ちの工具は換気扇でよい。なぜ？粉じん則の「特定粉じん作業」"
+  youtube: "RIVplNNJxiA"
+  seconds: 292
+  poster: normal-h-funjin.webp
+  blurb: "特定粉じん作業とそれ以外は何がちがうのか、測定と教育はどちらに付くのか、集めた粉じんと床の粉じんはどうするのか"
+  chapters:
+    - { id: bk-hourei-th14, after: "「発生源が決まっているか」で、対策が変わる" }
+- id: normal-28-h-kyoiku
+  kind: normal
+  title: "新人には、必ず教育。なのに、新しい職長には教育の義務がない会社がある。なぜ？特別教育と職長教育"
+  youtube: "u9Eu5CVZeZk"
+  seconds: 294
+  poster: normal-h-kyoiku.webp
+  blurb: "3つの教育はだれに行うのか、特別教育はどの業務に要るのか、だれが教えて何を残すのか"
+  chapters:
+    - { id: bk-hourei-th09, after: "3つの教育は、「だれに」がちがう" }
+- id: normal-29-h-sokuteishi
+  kind: normal
+  title: "同じ硫化水素を測るのに、測定士が要る場所と要らない場所がある。なぜ？作業環境測定士の仕事"
+  youtube: "eg9RJWww4YQ"
+  seconds: 296
+  poster: normal-h-sokuteishi.webp
+  blurb: "測定士が要るのはどの作業場か、測定士が行うのはどの仕事か、第1種と第2種は何がちがうのか"
+  chapters:
+    - { id: bk-hourei-th04, after: "物差し1：指定作業場か" }
+- id: normal-30-kenchi
+  kind: normal
+  title: "びんのコックにグリースは禁物。なのに、検知管のポンプには塗る。なぜ？検知管の使い方"
+  youtube: "SoFEsXbHjzA"
+  seconds: 291
+  poster: normal-kenchi.webp
+  blurb: "グリースはなぜ塗ってよいのか、変わった色をどう読むのか、どこまで低い濃度を測れるのか"
+  chapters:
+    - { id: bk-design-tp08, after: "検知管のしくみ：吸うほど、色の層が伸びていく" }
+- id: short-49-ph
+  title: "pH 2 の塩酸を2倍に薄めたら、pH は 4 になる？"
+  youtube: "XDBCypOfrq0"
+  seconds: 46
+  poster: short-ph.webp
+  blurb: "強い酸を2倍に薄めても、pH は0.3しか変わらない理由"
+  chapters:
+    - { id: bk-bunseki-0036, after: "原理3" }
+- id: short-50-hansuu
+  title: "光を半分だけ通す液。2つ重ねたら、光はゼロ？"
+  youtube: "7uMr0W5JhIo"
+  seconds: 49
+  poster: short-hansuu.webp
+  blurb: "半分が2回で4分の1。光の減り方と、吸光度の足し算"
+  chapters:
+    - { id: bk-bunseki-0001, after: "2. しくみ（原理）" }
+- id: short-51-co
+  title: "酸素は21％ あるのに、体は酸素不足。なぜ？"
+  youtube: "tlEiubXTXY4"
+  seconds: 48
+  poster: short-co.webp
+  blurb: "一酸化炭素が、酸素の運び手をふさぐしくみ"
+  chapters:
+    - { id: bk-ippan-0008, after: "一酸化炭素と" }
+- id: short-52-kyokusei
+  title: "塩素が4つもついた四塩化炭素。なのに、極性がない？"
+  youtube: "hFq5lyPXmW0"
+  seconds: 48
+  poster: short-kyokusei.webp
+  blurb: "結合にかたよりがあっても、形が対称なら打ち消し合う"
+  chapters:
+    - { id: bk-design-tp13, after: "極性は" }
+- id: short-53-youso
+  title: "放射性のヨウ素とセシウム。同じろ紙で集められる？"
+  youtube: "9iKZlKe_dRQ"
+  seconds: 47
+  poster: short-youso.webp
+  blurb: "粒子のセシウムはろ紙、気体になるヨウ素は固体捕集"
+  chapters:
+    - { id: bk-design-tp14, after: "状態で決まる" }
+- id: short-54-souon-heikin
+  title: "騒音の測定値が5つ。足して5で割ると、まちがい？"
+  youtube: "yvtA2R91pS0"
+  seconds: 51
+  poster: short-souon-heikin.webp
+  blurb: "デシベルは、足して個数で割らない。エネルギーで平均する"
+  chapters:
+    - { id: bk-ippan-fr11, after: "A測定の平均値" }
+- id: short-55-ryuryo-ooi
+  title: "粉じんの測定で、流量が多すぎた。測定値は、高い？ 低い？"
+  youtube: "tnmKJmHve74"
+  seconds: 50
+  poster: short-ryuryo-ooi.webp
+  blurb: "流量が多すぎると、大きい粒が先に落ち、値は低く出る"
+  chapters:
+    - { id: bk-design-tp06, after: "分粒装置と吸引流量" }
+- id: short-56-grease
+  title: "コックにグリースを塗ったら、測定値が下がった"
+  youtube: "awaYdk2lP-k"
+  seconds: 45
+  poster: short-grease.webp
+  blurb: "コックに塗ったグリースが、測りたい蒸気を吸ってしまう"
+  chapters:
+    - { id: bk-design-tp09, after: "直接捕集" }
+- id: short-57-a-tokan
+  title: "濃そうな場所ばかり5か所測ったA測定。なぜ、やり直し？"
+  youtube: "NS2jYVsfZ6A"
+  seconds: 55
+  poster: short-a-tokan.webp
+  blurb: "A測定の点は、濃そうな場所を選ばず、等間隔に置く"
+  chapters:
+    - { id: bk-design-tp04, after: "等間隔" }
+- id: short-58-jouhatsu
+  title: "トルエンの沸点は111 ℃。25 ℃ の部屋で、なぜ空気に出ていく？"
+  youtube: "ewYrW5Llpfo"
+  seconds: 52
+  poster: short-jouhatsu.webp
+  blurb: "沸点より低い温度でも、蒸気圧の分だけ空気に出ていく"
+  chapters:
+    - { id: bk-design-0014, after: "沸点と蒸気圧" }
+- id: short-59-shio
+  title: "すんだ水に食塩を入れたら、白くにごった。なぜ？"
+  youtube: "znewq24vGdY"
+  seconds: 46
+  poster: short-shio.webp
+  blurb: "同じイオンを足すと、溶けていた塩が出てくる（共通イオン効果）"
+  chapters:
+    - { id: bk-bunseki-0018, after: "溶解度積" }
+- id: short-60-atsuryoku
+  title: "画びょうを押す。指は平気なのに、壁に刺さるのはなぜ？"
+  youtube: "BbwiCqCfvuE"
+  seconds: 48
+  poster: short-atsuryoku.webp
+  blurb: "同じ力でも、面積が小さいほど圧力は大きい。単位の組み立て方"
+  chapters:
+    - { id: bk-bunseki-tp11, after: "式で組み立てる" }
+- id: short-61-senryokei
+  title: "放射線の管理区域に10分だけ立ち入る。線量計は、要る？"
+  youtube: "jWtfscEtsJc"
+  seconds: 49
+  poster: short-senryokei.webp
+  blurb: "線量計は、時間の長さではなく、管理区域に入るかどうかで決まる"
+  chapters:
+    - { id: bk-hourei-th17, after: "場所の測定と" }
+- id: short-62-sabi
+  title: "空っぽの鉄のタンクで、人が倒れた。毒ガスはないのに、なぜ？"
+  youtube: "YNlm591AHp4"
+  seconds: 53
+  poster: short-sabi.webp
+  blurb: "鉄のさびが酸素を使う。毒ガスがなくても倒れる理由"
+  chapters:
+    - { id: bk-hourei-th16, after: "空気から酸素が減る" }
+- id: short-63-houki
+  title: "鉛の作業場を、ほうきで掃いてはいけない。なぜ？"
+  youtube: "OyW7AtJ0F7M"
+  seconds: 49
+  poster: short-houki.webp
+  blurb: "ほうきは、積もった鉛を空気に戻す。真空掃除機か水洗で"
+  chapters:
+    - { id: bk-hourei-tp06, after: "清掃と手洗い" }
+- id: short-64-molar
+  title: "水1 L に食塩1 mol。これは、1 mol/L ではない？"
+  youtube: "QIBTdzA-7ig"
+  seconds: 52
+  poster: short-molar.webp
+  blurb: "水1 L に溶かすのではなく、溶かしてから全体を1 L にする"
+  chapters:
+    - { id: bk-bunseki-0019, after: "物質量" }
+- id: short-65-kchi
+  title: "粉じん計の目盛りは163。でも、まだ濃度ではない？"
+  youtube: "Li1ZKB3bfA0"
+  seconds: 58
+  poster: short-kchi.webp
+  blurb: "粉じん計の数字は相対値。K値を掛けて、はじめて濃度になる"
+  chapters:
+    - { id: bk-design-tp06, after: "相対濃度と質量濃度" }
+- id: short-66-c-ninzu
+  title: "5人以上に着けるC測定。作業者が1人しかいないときは？"
+  youtube: "yKGiQ0qmEhc"
+  seconds: 54
+  poster: short-c-ninzu.webp
+  blurb: "C測定は5人以上が原則。1人しかいないときの分け方"
+  chapters:
+    - { id: bk-design-tp15, after: "C測定：だれに" }
+- id: short-67-xrd-yama
+  title: "見た目が同じ白い粉。石英かどうかを、どうやって見分ける？"
+  youtube: "qNvxfOI2Sog"
+  seconds: 55
+  poster: short-xrd-yama.webp
+  blurb: "X線を当てると、結晶の並び方のちがいが、山の位置に出る"
+  chapters:
+    - { id: bk-bunseki-tp03, after: "同定と定量" }
+- id: short-68-cell
+  title: "中身はただの水。なのに、紫外線が出てこない。なぜ？"
+  youtube: "GE5Zlmc2KjY"
+  seconds: 51
+  poster: short-cell.webp
+  blurb: "ガラスは紫外線を通さない。石英セルを使う理由"
+  chapters:
+    - { id: bk-bunseki-tp04, after: "光源" }
+- id: short-69-chuuwa
+  title: "酢酸と水酸化ナトリウムをちょうど中和。なのに、中性にならない？"
+  youtube: "xs8eK0pi0HY"
+  seconds: 53
+  poster: short-chuuwa.webp
+  blurb: "弱い酸の塩は、水に溶けるとアルカリ性。ちょうど中和でも7にならない"
+  chapters:
+    - { id: bk-bunseki-0036, after: "原理3" }
+- id: short-70-ammonia
+  title: "アンモニアは特定化学物質。なのに、測定の義務がないのはなぜ？"
+  youtube: "MYIjwDGPOkw"
+  seconds: 52
+  poster: short-ammonia.webp
+  blurb: "第3類は、大量に漏れる事故を防ぐ類。測定の義務は第1類と第2類"
+  chapters:
+    - { id: bk-hourei-th13, after: "3つの類は" }
+- id: short-71-cyclone
+  title: "サイクロンを、金属の煙がすり抜けた。なぜ？"
+  youtube: "UgASnVLXN4s"
+  seconds: 51
+  poster: short-cyclone.webp
+  blurb: "サイクロンは大きい粒向き。ヒュームは、ろ過か電気で捕る"
+  chapters:
+    - { id: bk-hourei-th14, after: "除じん装置は" }
+- id: short-72-fukuro
+  title: "10 L の袋を 100 ppm にするトルエンは、何 µL？"
+  youtube: "pSMVmh-31TY"
+  seconds: 53
+  poster: short-fukuro.webp
+  blurb: "体積の割合から、入れる液の量を逆算する"
+  chapters:
+    - { id: bk-bunseki-0033, after: "濃度の計算" }
+- id: short-73-hoshuki
+  title: "水銀は金属。なのに、ろ紙ではつかまらない。なぜ？"
+  youtube: "xeJ0bFAmfN8"
+  seconds: 45
+  poster: short-hoshuki.webp
+  blurb: "ろ紙が捕れるのは粒だけ。蒸気になる水銀は、通り抜ける"
+  chapters:
+    - { id: bk-design-tp10, after: "① 粒子か、蒸気・ガスか" }
+- id: short-74-rad-keisan
+  title: "1秒に40個数えた。でも、放射能は 200 Bq？"
+  youtube: "qy6dVlK4zdQ"
+  seconds: 56
+  poster: short-rad-keisan.webp
+  blurb: "数えられるのは一部だけ。計数効率で割って、放射能にする"
+  chapters:
+    - { id: bk-design-0013, after: "空気中の放射能が、計数率になるまで" }
+- id: short-75-h-shunin
+  title: "粉じんが舞う職場に、作業主任者がいない。違反？"
+  youtube: "bBO9WXfU0gU"
+  seconds: 53
+  poster: short-h-shunin.webp
+  blurb: "作業主任者が要る作業は、政令に並んだものだけ。粉じんは入っていない"
+  chapters:
+    - { id: bk-hourei-th02, after: "作業主任者は、「その場で、まちがえるとすぐ事故になる作業」に置く" }
+- id: short-76-h-sokutei
+  title: "寒い作業場で測るのは、2つだけ。なぜ？"
+  youtube: "LDqhQe-EMqQ"
+  seconds: 49
+  poster: short-h-sokutei.webp
+  blurb: "暑熱・寒冷・多湿の作業場で測る項目と、ふく射熱を測る場所"
+  chapters:
+    - { id: bk-hourei-th03, after: "頻度は、「どれだけ早く変わるか・どれだけ急に危ないか」で決まる" }
+- id: short-77-h-kijun
+  title: "1点につき10分間以上。例外の測り方は、どれ？"
+  youtube: "fCsOdQeCUv0"
+  seconds: 54
+  poster: short-h-kijun.webp
+  blurb: "10分間以上が原則。続けて吸うと、揺れる濃度の平均が分かる"
+  chapters:
+    - { id: bk-hourei-th05, after: "粉じんの測定が、ひな形になっている" }
+- id: short-78-h-hyoka
+  title: "部屋の平均は合格。それでも、第3管理区分になる？"
+  youtube: "bk6icr7A_Lo"
+  seconds: 54
+  poster: short-h-hyoka.webp
+  blurb: "B測定の値が管理濃度の1.5倍を超えると、第3管理区分"
+  chapters:
+    - { id: bk-hourei-th06, after: "評価値は、「高いほうの端」と「平均」の推定値" }
+- id: short-79-h-kojin
+  title: "胸に機器を着けて測る。第2種の測定士でもできる？"
+  youtube: "Rhmy0_tI2u8"
+  seconds: 49
+  poster: short-h-kojin.webp
+  blurb: "個人サンプリング法は、第1種・第2種ではなく、登録で決まる"
+  chapters:
+    - { id: bk-hourei-th05, after: "粉じんの測定が、ひな形になっている" }
+- id: short-80-h-tokka
+  title: "毎月書いて、30年しまう。どんな物質の記録？"
+  youtube: "AcughEGuejc"
+  seconds: 51
+  poster: short-h-tokka.webp
+  blurb: "特別管理物質の記録は、30年間の保存。作業の記録は1か月以内ごとに"
+  chapters:
+    - { id: bk-hourei-th13, after: "3つの類は、「何を防ぎたいか」で分かれる" }
+- id: short-81-h-yuki-soku
+  title: "大きな換気扇を回しても、だめ？ トルエンの職場"
+  youtube: "k2y2RxWyP5U"
+  seconds: 55
+  poster: short-h-yuki-soku.webp
+  blurb: "換気扇は薄めるだけ。第1種・第2種の有機溶剤に要る3つの設備"
+  chapters:
+    - { id: bk-hourei-th12, after: "毒性の強さで3つに分け、義務の重さを変える" }
+- id: short-82-hogogu
+  title: "穴も傷もない手袋。なのに、溶剤が手に届いた"
+  youtube: "PM0ZICPS30M"
+  seconds: 49
+  poster: short-hogogu.webp
+  blurb: "溶剤が手袋の材料に溶け込み、反対側へ抜ける「透過」"
+- id: short-83-f-chinko
+  title: "粒を半分の大きさに砕いた。落ちる速さも、半分になる？"
+  youtube: "RO62PqMsFcU"
+  seconds: 46
+  poster: short-f-chinko.webp
+  blurb: "落ちる速さは、大きさの2乗に比例する"
+  chapters:
+    - { id: bk-funjin-0021, after: "粒子は、「重力」と「抵抗」がつり合うと、一定の速さで落ちる" }
+- id: short-84-f-kyodo
+  title: "片側が熱く、片側が冷たい空気。漂う粒は、どちらへ寄る？"
+  youtube: "SHsuEoyc_fs"
+  seconds: 46
+  poster: short-f-kyodo.webp
+  blurb: "粒は、熱い側から押されて、冷たい側へ寄る（熱泳動）"
+  chapters:
+    - { id: bk-funjin-0001, after: "ブラウン運動と拡散" }
+- id: short-85-f-filter
+  title: "フィルターに通す空気を、ゆっくりにした。なのに、捕まりにくくなる粒がある？"
+  youtube: "u9Nq5ODN9Q8"
+  seconds: 49
+  poster: short-f-filter.webp
+  blurb: "大きい粒は、勢いがあるほど繊維にぶつかる（慣性）"
+  chapters:
+    - { id: bk-funjin-0004, after: "4つの機構" }
+- id: short-86-f-roka
+  title: "ろ紙に通す空気を2倍に。圧力損失は、4倍になる？"
+  youtube: "gQyRReGzIeQ"
+  seconds: 48
+  poster: short-f-roka.webp
+  blurb: "ろ紙の圧力損失は、速さにほぼ比例。ダクトは、およそ2乗"
+  chapters:
+    - { id: bk-funjin-0017, after: "フィルターの2つの種類：多孔質と繊維層" }

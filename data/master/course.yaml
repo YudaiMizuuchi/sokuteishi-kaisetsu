@@ -217,6 +217,7 @@ themes:
     title: 管理濃度と許容濃度
     hook: 測定の報告書を見た担当者に、「うちの結果は許容濃度より低いから、第1管理区分ですよね」と聞かれました。どこが違うと説明しますか。
     learn:
+      video: normal-16-noudo-shihyo
       chapters: [bk-ippan-fr03]
     points:
       - 許容濃度は、日本産業衛生学会の勧告で、個人のばく露濃度と比べる。経皮吸収がないことを前提にした数値で、物質どうしの毒性の強さを比べる尺度には使えない。
@@ -245,6 +246,7 @@ themes:
     title: 吸収・代謝と生物学的モニタリング
     hook: 有機溶剤の健康診断で、尿を採ることになりました。キシレンを使う職場とスチレンを使う職場では、尿の中の何を測りますか。
     learn:
+      video: normal-14-taisha
       chapters: [bk-ippan-fr04]
     points:
       - 有機溶剤は、物質ごとに決まった尿中代謝物で見る。スチレンはマンデル酸、キシレンはメチル馬尿酸、n-ヘキサンは2,5-ヘキサンジオン、テトラクロロエチレンはトリクロロ酢酸・総三塩化物。
@@ -266,6 +268,7 @@ themes:
       - カドミウムは、主として腎臓皮質に蓄積する。物質と症状の入れ替えが、誤りの形。
     challenge: [2019-02-ippan-04, 2020-08-ippan-04, 2022-02-ippan-04, 2023-02-ippan-04, 2024-08-ippan-06]
     rematch: [2019-08-ippan-04, 2021-02-ippan-04, 2022-08-ippan-04, 2024-02-ippan-06]
+    short: short-51-co
     round2: [2020-02-ippan-04, 2021-08-ippan-04, 2023-08-ippan-06, 2025-02-ippan-06, 2025-08-ippan-06]
   - id: gan
     area: yugai
@@ -316,6 +319,7 @@ themes:
     title: 粉じんとじん肺
     hook: 石材の加工場で、粉じんの粒の大きさを顕微鏡で測って、肺の奥まで届くかどうかを判断しようとしています。その測り方でよいですか。
     learn:
+      video: normal-13-funjin
       chapters: [bk-ippan-fr07, bk-ippan-fr05]
     points:
       - 粉じんが肺のどこに沈着するかは、空気力学相当径で決まる。空気力学相当径は、光学顕微鏡では求められない。
@@ -330,6 +334,7 @@ themes:
     title: 化学物質の性状と挙動
     hook: 有機溶剤を使うピットで、「蒸気は軽いから、上に抜けるはず」と言う人がいます。測定点を決める前に、何を伝えますか。
     learn:
+      video: normal-17-seijo
       chapters: [bk-ippan-fr05, bk-ippan-fr07]
     points:
       - 有機溶剤の蒸気は、空気より重く、低い所にたまりやすい。
@@ -359,6 +364,7 @@ themes:
     title: 振動障害
     hook: チェーンソーを使う人が、冬の朝に指が白くなると言っています。しびれもあるそうです。この2つは、同じ障害ですか。
     learn:
+      video: normal-15-shindo
       chapters: [bk-ippan-fr10]
     points:
       - しびれは末梢神経障害、レイノー現象は末梢循環障害。この2つの入れ替えが、ひっかけの定番。
@@ -506,6 +512,7 @@ themes:
     challenge: [2023-08-ippan-18, 2024-02-ippan-18, 2024-08-ippan-18]
     round2: [2025-02-ippan-18, own-hogogu-01, own-hogogu-11, own-hogogu-02, 2025-08-ippan-18]
     rematch: []
+    short: short-82-hogogu
   - id: d-noudo
     area: d-sekkei
     title: 濃度の表し方と換算
@@ -546,6 +553,7 @@ themes:
       - 1測定点の測定時間は、原則として継続した10分間以上。検知管や相対濃度計などでは、10分未満でもよい。
     challenge: [2019-02-design-03, 2020-08-design-03, 2022-02-design-03, 2023-02-design-03, 2024-08-design-03]
     rematch: [2019-08-design-03, 2021-02-design-03, 2022-08-design-03, 2024-02-design-03]
+    short: short-57-a-tokan
     round2: [2025-02-design-03, 2020-02-design-03, 2021-08-design-03, 2023-08-design-03, 2025-08-design-03]
   - id: b-sokutei
     area: d-sekkei
@@ -574,6 +582,7 @@ themes:
       - D測定は、発散源に近接する作業の、濃度が最も高くなると思われる時間に、連続した15分間。測定値が複数あれば、最大値を採る。
     challenge: [2021-08-design-07, 2022-02-design-07, 2022-08-design-07, 2023-08-design-07, 2024-08-design-06]
     rematch: [2023-02-design-08, 2024-02-design-08]
+    short: short-66-c-ninzu
     round2: [2025-02-design-07, own-d-kojin-01, 2025-08-design-07, own-d-kojin-02, own-d-kojin-03]
   - id: bunpu
     area: d-sekkei
@@ -616,12 +625,14 @@ themes:
       - 騒音の測定点の高さは、床上120 cm 以上150 cm 以下。有害物質（50 cm 以上150 cm 以下）とは違う。
     challenge: [2019-08-design-05, 2020-08-design-05, 2021-08-design-05, 2022-02-design-05, 2024-02-design-07]
     rematch: [2021-02-design-05, 2023-02-design-06]
+    short: short-54-souon-heikin
     round2: [2025-02-design-06, own-d-souon-01, own-d-souon-02, own-d-souon-03, own-d-souon-04]
   - id: jouki
     area: d-saishu
     title: 蒸気圧・沸点とガス・蒸気の状態
     hook: 測る物質が、空気中にガスでいるのか、蒸気でいるのか、粒子でいるのかで、捕集の道具が変わります。物質の一覧のどの数字を見れば、見当がつきますか。
     learn:
+      video: normal-17-seijo
       chapters: [bk-design-0014, bk-design-tp13]
     points:
       - 沸点が低い物質ほど、同じ温度での飽和蒸気圧が高い。「25 ℃で飽和蒸気圧が最も高い」は、沸点が最も低い物質を選ぶ。
@@ -629,6 +640,7 @@ themes:
       - 沸点が最も低いのは、選択肢にあればエチレンオキシド。アクリルアミドは、常温・常圧で固体。
     challenge: [2019-02-design-05, 2020-02-design-05, 2021-02-design-06, 2023-08-design-05, 2024-08-design-07]
     rematch: [2019-08-design-06, 2020-08-design-06, 2023-02-design-05, 2024-02-design-05]
+    short: short-58-jouhatsu
     round2: [2019-02-design-06, own-jouki-01, 2020-02-design-06, own-jouki-02, 2022-08-design-08]
   - id: bussei
     area: d-saishu
@@ -642,12 +654,14 @@ themes:
       - 有機溶剤の蒸気は、空気より重い。コールタールは、常温・常圧で液体。
     challenge: [2019-08-design-07, 2020-08-design-07, 2022-02-design-08, 2023-08-design-08, 2024-08-design-08]
     rematch: [2020-02-design-07, 2021-08-design-08, 2022-08-design-05, 2024-02-design-06]
+    short: short-52-kyokusei
     round2: [2025-02-design-05, 2020-08-design-09, own-bussei-01, 2021-02-design-07, 2025-08-design-08]
   - id: hoshuki
     area: d-saishu
     title: 物質ごとの捕集器具
     hook: 明日の測定は、粉状のニッケル化合物と、塩化ビニルです。車に積む捕集器具を選んでいます。それぞれ、何で捕まえますか。
     learn:
+      video: normal-18-hoshuki
       chapters: [bk-design-tp10, bk-design-tp12]
     points:
       - 捕集器具は、物質の状態で選ぶ。粒子（粉じん、ヒューム、ミスト）は、ろ過捕集。蒸気とガスは、固体捕集、液体捕集、直接捕集。
@@ -655,6 +669,7 @@ themes:
       - 固体捕集管は、ガスと蒸気のためのもの。ミストやヒュームなどの粒子状物質には使わない。
     challenge: [2019-02-design-08, 2020-08-design-08, 2022-02-design-09, 2023-02-design-09, 2024-08-design-09]
     rematch: [2019-08-design-08, 2021-02-design-08, 2022-08-design-09, 2024-02-design-09]
+    short: short-73-hoshuki
     round2: [2025-02-design-09, 2020-02-design-08, 2021-08-design-09, 2023-08-design-09, 2025-08-design-09]
   - id: ryuryo
     area: d-saishu
@@ -675,6 +690,7 @@ themes:
     title: 固体捕集法
     hook: 湿度の高い日に、メタノールをシリカゲル管で捕集します。いつもと同じ時間だけ吸引してよいですか。
     learn:
+      video: normal-18-hoshuki
       chapters: [bk-design-tp12, bk-design-0003]
     points:
       - 活性炭管は、極性の小さい有機溶剤に適している。シリカゲル管は、極性の大きい物質に適している。
@@ -689,6 +705,7 @@ themes:
     title: ろ過捕集法
     hook: ポアサイズ0.8 µm のメンブランフィルターで、溶接ヒュームを捕集します。「0.8 µm より小さい粒は、素通りするのでは」と聞かれました。どう答えますか。
     learn:
+      video: normal-18-hoshuki
       chapters: [bk-design-tp10, bk-design-0012]
     points:
       - メンブランフィルターのポアサイズは、捕集できる粒子の大きさの下限ではない。0.1 µm より小さい粒子は主に拡散で、1 µm より大きい粒子は慣性、重力、さえぎりで捕まる。
@@ -703,6 +720,7 @@ themes:
     title: 液体捕集法と直接捕集法
     hook: 真空捕集びんのコックが固いので、グリースを塗ろうとしている人がいます。検知管のガス採取器には塗っているそうです。同じ扱いでよいですか。
     learn:
+      video: normal-18-hoshuki
       chapters: [bk-design-tp09, bk-design-0004]
     points:
       - 真空捕集びんのコックには、グリースを使わない。検知管のガス採取器には、漏れを防ぐためにグリースを塗る。
@@ -710,6 +728,7 @@ themes:
       - ガス状物質の液体捕集は、流量が大きいほど捕集率が低く、捕集液の温度が低いほど捕集率が高い。捕集液には、測定対象物質を溶かすか、反応する液を使う。
     challenge: [2019-02-design-12, 2020-08-design-12, 2022-02-design-13, 2023-02-design-13, 2024-08-design-13]
     rematch: [2019-08-design-12, 2021-02-design-12, 2022-08-design-13, 2024-02-design-13]
+    short: short-56-grease
     round2: [2025-02-design-13, 2020-02-design-12, own-ekitai-01, 2021-08-design-12, 2023-08-design-13]
   - id: soutai
     area: d-saishu
@@ -723,12 +742,14 @@ themes:
       - 相対濃度の単位は、光散乱方式が cpm、圧電天秤方式が mg/m³。
     challenge: [2019-02-design-13, 2020-02-design-15, 2021-02-design-13, 2023-08-design-14, 2024-08-design-14]
     rematch: [2019-08-design-13, 2020-08-design-13, 2022-08-design-14]
+    short: short-65-kchi
     round2: [2025-02-design-14, 2020-02-design-13, 2021-08-design-13, 2022-02-design-14, 2025-08-design-14]
   - id: kenchi
     area: d-saishu
     title: 検知管
     hook: 検知管の変色層が、斜めに出ました。いちばん先まで進んだ所の目盛りを読んだ人がいます。その読み方でよいですか。
     learn:
+      video: normal-30-kenchi
       chapters: [bk-design-tp08]
     points:
       - 変色層が斜めのときは、中間の値を読む。最先端を読むのは誤り。
@@ -750,6 +771,7 @@ themes:
       - 繊維ろ紙の微細な粒子の捕集では、ろ過流速が遅いほど、拡散による捕集率が大きくなる。
     challenge: [2019-02-design-19, 2020-08-design-19, 2021-08-design-19, 2022-08-design-19, 2023-08-design-19]
     rematch: [2019-08-design-19, 2021-02-design-19, 2022-02-design-19, 2023-02-design-19]
+    short: short-55-ryuryo-ooi
     round2: [own-hoshu-sogo-01, own-hoshu-sogo-02, own-hoshu-sogo-03, own-hoshu-sogo-04, own-hoshu-sogo-05]
   - id: rad-hoshu
     area: d-rad
@@ -763,6 +785,7 @@ themes:
       - トリチウム化水蒸気は、水として集める（液体捕集、冷却凝縮捕集、固体捕集）。
     challenge: [2019-02-design-16, 2020-08-design-16, 2022-02-design-16, 2023-02-design-16, 2024-08-design-16]
     rematch: [2019-08-design-16, 2021-02-design-16, 2022-08-design-16, 2024-02-design-16]
+    short: short-53-youso
     round2: [2025-02-design-16, 2020-02-design-16, own-rad-hoshu-01, 2021-08-design-16, 2023-08-design-16]
   - id: rad-keisan
     area: d-rad
@@ -776,6 +799,7 @@ themes:
       - 最小試料採取時間の問は、測りたい濃度が「濃度限度の10分の1（または100分の1）」。これを式に入れ忘れない。
     challenge: [2019-02-design-17, 2020-08-design-17, 2022-02-design-17, 2023-02-design-17, 2024-08-design-17]
     rematch: [2019-08-design-17, 2021-02-design-17, 2022-08-design-17, 2024-02-design-17]
+    short: short-74-rad-keisan
     round2: [2025-02-design-17, 2020-02-design-17, 2021-08-design-17, 2023-08-design-17, 2025-08-design-17]
   - id: b-si
     area: b-kiso
@@ -789,6 +813,7 @@ themes:
       - この形の問は、誤りの組合せが正答。左の量を式に直して、右の単位と合うかを1つずつ確かめる。
     challenge: [2020-08-bunseki-01, 2021-08-bunseki-01, 2023-02-bunseki-01, 2023-08-bunseki-01, 2024-08-bunseki-01]
     rematch: [2019-02-bunseki-01, 2019-08-bunseki-01]
+    short: short-60-atsuryoku
     round2: [own-b-si-01, own-b-si-02, own-b-si-03, own-b-si-04, own-b-si-05]
   - id: b-yukosuji
     area: b-kiso
@@ -830,6 +855,7 @@ themes:
       - pH は、強酸ほど小さい。弱酸の塩（酢酸ナトリウムなど）の水溶液は、塩基性で pH が高い。
     challenge: [2019-08-bunseki-04, 2020-08-bunseki-04, 2021-08-bunseki-04, 2023-08-bunseki-03, 2024-08-bunseki-03]
     rematch: [2020-02-bunseki-04, 2021-02-bunseki-03, 2023-02-bunseki-03, 2024-02-bunseki-03]
+    short: short-69-chuuwa
     round2: [2025-02-bunseki-03, own-b-yukikagou-01, 2022-08-bunseki-04, own-b-yukikagou-02, 2023-08-bunseki-04]
   - id: b-ph
     area: b-kiso
@@ -843,6 +869,7 @@ themes:
       - 中和は、H⁺ と OH⁻ の物質量が等しい。酸と塩基を混ぜた溶液は、物質量をくらべて、残ったほうを全体の体積で割る。
     challenge: [2019-02-bunseki-05, 2020-02-bunseki-11, 2021-02-bunseki-11, 2022-08-bunseki-11, 2024-02-bunseki-05]
     rematch: [2019-08-bunseki-05, 2020-08-bunseki-05, 2022-02-bunseki-05, 2023-02-bunseki-05]
+    short: short-49-ph
     round2: [2024-02-bunseki-11, own-b-ph-01, 2019-02-bunseki-11, own-b-ph-02, 2019-08-bunseki-11]
   - id: b-noudo
     area: b-kiso
@@ -856,6 +883,7 @@ themes:
       - 水で薄める問は、体積を質量に直してから計算する（体積×密度）。希釈しても、溶質の量は変わらない。
     challenge: [2019-08-bunseki-06, 2020-02-bunseki-12, 2021-02-bunseki-12, 2022-08-bunseki-06, 2024-08-bunseki-06]
     rematch: [2020-08-bunseki-06, 2022-02-bunseki-06, 2023-08-bunseki-05]
+    short: short-64-molar
     round2: [2021-08-bunseki-06, own-b-noudo-01, 2019-02-bunseki-06, own-b-noudo-02, own-b-noudo-03]
   - id: b-heikou
     area: b-kiso
@@ -869,6 +897,7 @@ themes:
       - 溶媒抽出は、分配係数＝有機相の濃度÷水相の濃度。水に残る量＝全量÷（1＋分配係数×有機相の体積÷水相の体積）。
     challenge: [2019-02-bunseki-12, 2020-02-bunseki-05, 2021-02-bunseki-05, 2023-08-bunseki-06, 2024-08-bunseki-05]
     rematch: [2021-08-bunseki-05, 2022-08-bunseki-05, 2023-02-bunseki-06, 2024-02-bunseki-06]
+    short: short-59-shio
     round2: [2025-02-bunseki-06, 2020-02-bunseki-06, 2025-08-bunseki-11, 2021-02-bunseki-06, 2021-08-bunseki-11]
   - id: b-kigu
     area: b-kigu
@@ -911,12 +940,14 @@ themes:
       - 袋で作る標準ガスの濃度は、質量を物質量に直し、体積（×24.47 L/mol）に直し、袋の体積で割って ppm にする。
     challenge: [2019-02-bunseki-08, 2020-02-bunseki-08, 2022-02-bunseki-08, 2023-08-bunseki-08, 2024-08-bunseki-08]
     rematch: [2022-08-bunseki-07, 2024-02-bunseki-07]
+    short: short-72-fukuro
     round2: [2025-02-bunseki-08, 2019-08-bunseki-08, 2021-08-bunseki-08, 2023-02-bunseki-08, 2024-02-bunseki-08]
   - id: b-kenchikan
     area: b-kigu
     title: 検知管
     hook: 検知管で吸引を終えたあと、片付けをしてから目盛りを読みました。変色層の先は、斜めになっています。この読み取りでよいですか。
     learn:
+      video: normal-30-kenchi
       chapters: [bk-bunseki-tp09]
     points:
       - 濃度は、吸引が終わったら速やかに読み取る。「所定の時間がたってから読む」は誤り。
@@ -947,6 +978,7 @@ themes:
     title: 吸光光度分析法
     hook: 紫外部の吸光度を測るのに、可視部で使っているランプとガラスのセルを、そのまま使おうとしています。測れますか。
     learn:
+      video: normal-19-b-kyuko
       chapters: [bk-bunseki-tp04, bk-bunseki-0002, bk-bunseki-0003]
     points:
       - 光源は、可視部がタングステンランプ、紫外部が重水素放電管（重水素ランプ）。吸光度は、通常、極大吸収波長で測る。
@@ -954,12 +986,14 @@ themes:
       - モル吸光係数の単位は mol⁻¹·L·cm⁻¹。物質と波長で決まる定数で、溶媒の種類によって異なることがある。濃度や光路長には比例しない。
     challenge: [2019-02-bunseki-14, 2020-08-bunseki-14, 2022-02-bunseki-13, 2023-02-bunseki-13, 2024-08-bunseki-13]
     rematch: [2019-08-bunseki-14, 2021-02-bunseki-14, 2022-08-bunseki-13, 2024-02-bunseki-13]
+    short: short-68-cell
     round2: [2025-02-bunseki-13, 2020-02-bunseki-13, own-b-kyuko-01, 2021-08-bunseki-13, 2025-08-bunseki-13]
   - id: b-lb
     area: b-kiki
     title: ランベルト・ベールの法則の計算
     hook: 光路長 1 cm のセルを 2 cm のセルに替えたら、吸光度が2倍になりました。透過率も半分になったと言えますか。
     learn:
+      video: normal-19-b-kyuko
       chapters: [bk-bunseki-0001, bk-bunseki-0002, bk-bunseki-forms]
     points:
       - 吸光度＝モル吸光係数×濃度×光路長。吸光度は、濃度にも光路長にも比例する。
@@ -967,6 +1001,7 @@ themes:
       - 比例するのは吸光度。透過光の強さは、比例も反比例もしない。同じ物質と波長なら、吸光度の比から濃度や光路長を求められる。
     challenge: [2019-02-bunseki-13, 2020-08-bunseki-13, 2022-02-bunseki-14, 2023-02-bunseki-14, 2024-08-bunseki-14]
     rematch: [2019-08-bunseki-13, 2021-02-bunseki-13, 2022-08-bunseki-14, 2024-02-bunseki-14]
+    short: short-50-hansuu
     round2: [2025-02-bunseki-14, 2020-02-bunseki-14, 2021-08-bunseki-14, 2023-08-bunseki-14, 2025-08-bunseki-14]
   - id: b-genshi
     area: b-kiki
@@ -1001,6 +1036,7 @@ themes:
     title: ガスクロマトグラフの検出器
     hook: 塩素を含む溶剤を、ごく低い濃度まで測りたいと言われました。いつもの FID のままでよいですか。
     learn:
+      video: normal-20-b-gc-kenshutsu
       chapters: [bk-bunseki-0031, bk-bunseki-tp05]
     points:
       - FID は水素炎でイオン化し、ほとんどの有機化合物に使える。「無機ガスや希ガスに使う」は誤り。
@@ -1015,6 +1051,7 @@ themes:
     title: ガスクロマトグラフのカラム
     hook: 2つのピークが重なるので、カラムを2倍の長さのものに替えました。分離度は2倍になりますか。
     learn:
+      video: normal-20-b-gc-kenshutsu
       chapters: [bk-bunseki-tp05, bk-bunseki-0028]
     points:
       - 理論段数＝カラムの長さ÷理論段相当高さ。理論段相当高さが小さいほど、理論段数は大きい。理論段相当高さは、カラムの長さを変えても変わらない。
@@ -1036,6 +1073,7 @@ themes:
       - X線検出器は、スペクトル分析ができるものである必要はない。測定試料は、粒径 1〜10 µm の粉末が適当。回折角の測定には、ゴニオメーターを使う。
     challenge: [2019-02-bunseki-19, 2021-02-bunseki-19, 2022-02-bunseki-19, 2023-02-bunseki-19, 2024-08-bunseki-19]
     rematch: [2019-08-bunseki-19, 2020-08-bunseki-19, 2022-08-bunseki-19, 2024-02-bunseki-19]
+    short: short-67-xrd-yama
     round2: [2025-02-bunseki-19, 2020-02-bunseki-19, own-b-xrd-01, 2021-08-bunseki-19, 2023-08-bunseki-19]
   - id: b-houshanou
     area: b-kiki
@@ -1056,6 +1094,7 @@ themes:
     title: 衛生管理体制
     hook: 労働者が120人の製造業の工場で、「100人を超えたから、総括安全衛生管理者を置かないといけない」と言われました。本当に要りますか。
     learn:
+      video: normal-22-h-taisei
       chapters: [bk-hourei-th15]
     points:
       - 総括安全衛生管理者は、業種で人数がちがう。林業や建設業などは100人以上、製造業などは300人以上、それ以外は1,000人以上。事業の実施を統括管理する者を充てる。
@@ -1070,6 +1109,7 @@ themes:
     title: 健康診断
     hook: 新しく10人を雇い入れて、雇入時の健康診断をしました。結果を、労働基準監督署に報告する必要はありますか。
     learn:
+      video: normal-25-h-kenshin
       chapters: [bk-hourei-th07]
     points:
       - 結果の報告は、常時50人以上の事業者が、定期の健康診断を行ったとき。雇入時の健康診断は、規模にかかわらず、報告は要らない。
@@ -1084,6 +1124,7 @@ themes:
     title: 安全衛生教育
     hook: 有機溶剤を使う職場に、新しい人が入ります。「特別教育をしておいて」と頼まれました。有機溶剤の業務は、特別教育の対象ですか。
     learn:
+      video: normal-28-h-kyoiku
       chapters: [bk-hourei-th09]
     points:
       - 特別教育は、省令に並んでいる業務だけ。特定化学物質、有機溶剤、鉛の業務は、特別教育の対象でない。
@@ -1105,6 +1146,7 @@ themes:
       - 第1類物質は、製造に厚生労働大臣の許可が要る。取り扱うだけなら、許可は要らない。
     challenge: [2019-02-hourei-06, 2020-08-hourei-06, 2022-02-hourei-06, 2024-02-hourei-06, 2024-08-hourei-06]
     rematch: [2021-02-hourei-06, 2021-08-hourei-06, 2023-02-hourei-06, 2023-08-hourei-06]
+    short: short-75-h-shunin
     round2: [2025-08-hourei-05, own-h-shunin-01, 2020-02-hourei-06, own-h-shunin-02, 2022-08-hourei-06]
   - id: h-jouto
     area: h-shikumi
@@ -1125,6 +1167,7 @@ themes:
     title: 測定の頻度と記録の保存
     hook: 有機溶剤と同じつもりで、鉛の測定も半年ごとに予定を組みました。記録は、どれも3年で捨ててよいですか。
     learn:
+      video: normal-21-h-taisho
       chapters: [bk-hourei-th03]
     points:
       - 有害物質（特定化学物質、有機溶剤、粉じん、石綿）の濃度は、6か月以内ごと。鉛だけ1年以内ごと。放射線は1か月以内ごと。
@@ -1139,6 +1182,7 @@ themes:
     title: いろいろな作業場の測定
     hook: ドライアイスを大量に扱う寒い作業場で、気温と湿度に加えて、ふく射熱も測るように言われました。ふく射熱は要りますか。
     learn:
+      video: normal-21-h-taisho
       chapters: [bk-hourei-th03, bk-hourei-th01]
     points:
       - 暑熱、寒冷、多湿の屋内作業場は、半月以内ごとに気温と湿度を測る。ふく射熱を測るのは、暑熱だけ。
@@ -1146,12 +1190,14 @@ themes:
       - 騒音は6か月以内ごとに等価騒音レベル。坑内は、炭酸ガスが1か月以内ごと、気温と通気量が半月以内ごと。事務所は2か月以内ごと。
     challenge: [2019-02-hourei-05, 2020-08-hourei-05, 2022-08-hourei-05, 2023-02-hourei-05, 2024-08-hourei-05]
     rematch: [2021-02-hourei-05, 2022-02-hourei-05, 2023-08-hourei-05, 2024-02-hourei-05]
+    short: short-76-h-sokutei
     round2: [2025-02-hourei-07, 2020-02-hourei-05, own-h-sokutei-11, 2021-08-hourei-05, 2025-08-hourei-08]
   - id: h-sokuteishi
     area: h-sokutei
     title: 作業環境測定士と指定作業場
     hook: 騒音の測定を頼まれた事業場から、「作業環境測定士でないと測れませんよね」と聞かれました。どう答えますか。
     learn:
+      video: normal-29-h-sokuteishi
       chapters: [bk-hourei-th04]
     points:
       - 作業環境測定士でなければならないのは、指定作業場の測定だけ。騒音、気温と湿度、酸素欠乏、管理区域の線量当量率は、だれが測ってもよい。
@@ -1173,6 +1219,7 @@ themes:
       - ろ過捕集方法のろ過材は、0.3 μmの粒子を95％以上捕集するもの。遊離けい酸の含有率は、エックス線回折分析方法又は重量分析方法で求める。
     challenge: [2019-02-hourei-09, 2022-02-hourei-09, 2022-08-hourei-09, 2024-02-hourei-09, 2024-08-hourei-09]
     rematch: [2019-08-hourei-09, 2020-08-hourei-09, 2021-08-hourei-09, 2023-08-hourei-09]
+    short: short-77-h-kijun
     round2: [2025-02-hourei-10, 2020-02-hourei-09, 2025-08-hourei-10, 2021-02-hourei-09, 2023-02-hourei-09]
   - id: h-hyoka
     area: h-sokutei
@@ -1187,6 +1234,7 @@ themes:
       - 評価値は、A測定の測定値の幾何平均値と幾何標準偏差から計算する。換算値を使うのは、有機溶剤（特別有機溶剤を含む）の混合物だけ。
     challenge: [2019-02-hourei-10, 2020-02-hourei-10, 2022-02-hourei-10, 2023-08-hourei-10, 2024-08-hourei-10]
     rematch: [2019-08-hourei-10, 2021-02-hourei-10, 2022-08-hourei-10, 2024-02-hourei-10]
+    short: short-78-h-hyoka
     round2: [2025-02-hourei-11, 2020-08-hourei-10, own-h-hyoka-01, 2021-08-hourei-10, 2023-02-hourei-10]
   - id: h-kojin
     area: h-sokutei
@@ -1200,12 +1248,14 @@ themes:
       - C測定は全時間（短縮しても2時間以上）、D測定は15分間。C測定とD測定も、A測定とB測定と同じ表で管理区分を決める。
     challenge: [2021-08-hourei-11, 2022-08-hourei-11, 2023-02-hourei-11, 2023-08-hourei-11, 2024-08-hourei-11]
     rematch: [2022-02-hourei-11, 2024-02-hourei-11]
+    short: short-79-h-kojin
     round2: [2025-02-hourei-09, own-h-kojin-01, 2025-08-hourei-09, own-h-kojin-02, own-h-kojin-03]
   - id: h-tokka-kubun
     area: h-kisoku
     title: 特定化学物質の区分
     hook: 取り扱う物質が、第1類、第2類、第3類のどれかで、要る手続きが変わると聞きました。3つは、何で分けていますか。
     learn:
+      video: normal-23-h-tokka-kubun
       chapters: [bk-hourei-th13]
     points:
       - 特定化学物質は、第1類（製造に許可が要る）、第2類（慢性の障害を防ぐ）、第3類（大量漏えいによる急性中毒を防ぐ）の3つ。
@@ -1213,12 +1263,14 @@ themes:
       - 特別管理物質でない物質は、測定の記録3年、健康診断個人票5年。
     challenge: [2019-02-hourei-12, 2020-08-hourei-12, 2022-02-hourei-12, 2023-02-hourei-12, 2024-08-hourei-12]
     rematch: [2019-08-hourei-12, 2021-02-hourei-12, 2022-08-hourei-12, 2024-02-hourei-12]
+    short: short-70-ammonia
     round2: [2025-02-hourei-12, 2020-02-hourei-12, 2021-08-hourei-12, 2023-08-hourei-12, 2025-08-hourei-12]
   - id: h-tokka
     area: h-kisoku
     title: 特定化学物質障害予防規則
     hook: アンモニアは第3類だから、作業主任者は要らないと言う人がいます。第3類なら、選任しなくてよいですか。
     learn:
+      video: normal-23-h-tokka-kubun
       chapters: [bk-hourei-th13, bk-hourei-th03]
     points:
       - 作業主任者は、第3類も要る。除かれるのは、試験研究のため取り扱う作業だけ。
@@ -1226,12 +1278,14 @@ themes:
       - 特定化学物質の濃度の測定は、6か月以内ごと。特別管理物質でない物質は、測定の記録3年、健康診断個人票5年。
     challenge: [2019-02-hourei-13, 2020-08-hourei-13, 2022-02-hourei-13, 2022-08-hourei-13, 2024-08-hourei-13]
     rematch: [2019-08-hourei-13, 2021-02-hourei-13, 2023-02-hourei-13, 2024-02-hourei-13]
+    short: short-80-h-tokka
     round2: [2025-02-hourei-13, 2020-02-hourei-13, 2021-08-hourei-13, 2023-08-hourei-13, 2025-08-hourei-13]
   - id: h-yuki-kubun
     area: h-kisoku
     title: 有機溶剤の区分
     hook: 第1種を4％、第2種を6％含む混合物があります。どちらも5％の前後です。これは第何種として扱いますか。
     learn:
+      video: normal-24-h-yuki-kubun
       chapters: [bk-hourei-th12, bk-hourei-th13]
     points:
       - 第1種は、二硫化炭素と1,2-ジクロルエチレン。第3種は、ガソリンなど石油系の7物質。ほかは第2種。
@@ -1246,6 +1300,7 @@ themes:
     title: 有機溶剤中毒予防規則
     hook: トルエンで部品を洗う屋内の職場に、全体換気装置を付けました。設備は、これで足りますか。
     learn:
+      video: normal-24-h-yuki-kubun
       chapters: [bk-hourei-th12]
     points:
       - 第1種と第2種の屋内作業場の設備は、密閉、局所排気装置、プッシュプル型換気装置。全体換気装置では足りない。
@@ -1253,12 +1308,14 @@ themes:
       - 第3種でも、作業主任者は要る。第3種は、作業環境測定が要らない。第2種の測定と健康診断は、どちらも6か月以内ごと。
     challenge: [2019-02-hourei-15, 2020-02-hourei-15, 2022-02-hourei-15, 2023-08-hourei-15, 2024-08-hourei-15]
     rematch: [2019-08-hourei-15, 2021-08-hourei-15, 2023-02-hourei-15, 2024-02-hourei-15]
+    short: short-81-h-yuki-soku
     round2: [2025-08-hourei-15, own-h-yuki-soku-11, 2021-02-hourei-14, own-h-yuki-soku-12, 2022-08-hourei-15]
   - id: h-denri
     area: h-kisoku
     title: 電離放射線障害防止規則
     hook: 管理区域に、設備の修理の人が1時間だけ入ります。放射線業務ではないので、線量は測らなくてよいですか。
     learn:
+      video: normal-26-h-denri
       chapters: [bk-hourei-th17, bk-hourei-th03]
     points:
       - 線量の測定は、一時的に立ち入る労働者も対象。健康診断は、放射線業務に常時従事する人だけ。
@@ -1266,12 +1323,14 @@ themes:
       - 管理区域は、実効線量の合計が、3か月間につき1.3 mSvを超えるおそれのある区域。放射線の測定は、1か月以内ごと。
     challenge: [2020-02-hourei-16, 2020-08-hourei-16, 2022-02-hourei-16, 2024-02-hourei-16, 2024-08-hourei-16]
     rematch: [2022-08-hourei-16, 2023-02-hourei-16, 2023-08-hourei-16]
+    short: short-61-senryokei
     round2: [2025-02-hourei-16, own-h-denri-11, 2021-02-hourei-15, own-h-denri-12, 2025-08-hourei-16]
   - id: h-funjin
     area: h-kisoku
     title: 粉じん障害防止規則
     hook: 特定粉じん発生源のある職場で、全体換気装置を回して対策を済ませたことにしています。これで足りますか。
     learn:
+      video: normal-27-h-funjin
       chapters: [bk-hourei-th14, bk-hourei-th02]
     points:
       - 全体換気装置は、特定粉じん作業以外の粉じん作業を行う屋内作業場の措置。特定粉じん発生源には、密閉、局所排気装置、プッシュプル型換気装置、湿潤化のどれかを講じる。
@@ -1279,6 +1338,7 @@ themes:
       - 測定は、常時特定粉じん作業が行われる屋内作業場で、6か月以内ごと。記録は7年。特定粉じん作業には、特別教育は要るが、作業主任者の定めはない。
     challenge: [2019-02-hourei-17, 2020-02-hourei-17, 2020-08-hourei-17, 2021-08-hourei-17, 2024-08-hourei-17]
     rematch: [2022-08-hourei-17, 2023-02-hourei-17, 2023-08-hourei-17, 2024-02-hourei-17]
+    short: short-71-cyclone
     round2: [2025-02-hourei-17, 2019-08-hourei-17, own-h-funjin-01, 2021-02-hourei-16, 2025-08-hourei-17]
   - id: h-jimusho
     area: h-kisoku
@@ -1306,6 +1366,7 @@ themes:
       - 作業開始前の濃度の測定は、作業環境測定士でなくてよい。特別教育と監視人が要る。
     challenge: [2019-08-hourei-19, 2020-08-hourei-19, 2021-08-hourei-19, 2023-08-hourei-19, 2024-08-hourei-19]
     rematch: [2019-02-hourei-19, 2021-02-hourei-18, 2022-08-hourei-19, 2024-02-hourei-19, 2023-02-hourei-19]
+    short: short-62-sabi
     round2: [2025-02-hourei-19, own-h-sanketsu-11, 2022-02-hourei-19, own-h-sanketsu-12, 2025-08-hourei-19]
   - id: h-sekimen-namari
     area: h-kisoku
@@ -1319,6 +1380,7 @@ themes:
       - 石綿の特別教育は、解体等の作業に係る業務だけ。除じん装置は、粉じんの粒径で方式が決まり、ろ過除じん方式と電気除じん方式は、粒径にかかわらず使える。
     challenge: [2020-02-hourei-19, 2021-02-hourei-19, 2022-02-hourei-20, 2023-08-hourei-20, 2024-08-hourei-20]
     rematch: [2024-02-hourei-20, 2019-08-hourei-20, 2023-02-hourei-20]
+    short: short-63-houki
     round2: [2025-02-hourei-18, own-h-sekimen-namari-01, 2025-08-hourei-20, own-h-sekimen-namari-02, own-h-sekimen-namari-03]
   - id: f-chinko
     area: f-ryushi
@@ -1332,6 +1394,7 @@ themes:
       - 空気中の粒子では、媒質（空気）の密度は、式に入らないものとして扱う。「空気の密度に反比例」は誤り。
     challenge: [2019-08-funjin-01, 2021-08-funjin-03, 2022-08-funjin-03, 2023-08-funjin-02, 2024-08-funjin-01]
     rematch: [2016-08-funjin-03, 2017-08-funjin-03, 2018-08-funjin-03, 2020-08-funjin-02]
+    short: short-83-f-chinko
     round2: [2021-08-funjin-01, 2019-08-funjin-03, 2025-08-funjin-01, 2024-08-funjin-03, 2022-08-funjin-01]
   - id: f-kyodo
     area: f-ryushi
@@ -1345,6 +1408,7 @@ themes:
       - 遠心力場の加速度は、回転半径に比例し、角速度の2乗に比例する。空気力学相当径は、粒子の密度の平方根に比例する。
     challenge: [2019-08-funjin-02, 2020-08-funjin-01, 2022-08-funjin-02, 2023-08-funjin-01, 2024-08-funjin-02]
     rematch: [2015-08-funjin-02, 2016-08-funjin-02, 2017-08-funjin-02, 2018-08-funjin-01]
+    short: short-84-f-kyodo
     round2: [2021-08-funjin-02, own-f-kyodo-01, 2025-08-funjin-02, own-f-kyodo-02, own-f-kyodo-03]
   - id: f-bunryu
     area: f-ryushi
@@ -1358,6 +1422,7 @@ themes:
       - 多段平行板式の50％分粒粒径は、吸引流量の平方根に比例する。流量を大きくすると、大きくなる。
     challenge: [2019-08-funjin-04, 2020-08-funjin-03, 2022-08-funjin-04, 2023-08-funjin-03, 2024-08-funjin-04]
     rematch: [2015-08-funjin-04, 2017-08-funjin-04, 2018-08-funjin-04, 2021-08-funjin-04]
+    short: short-55-ryuryo-ooi
     round2: [2016-08-funjin-04, own-f-bunryu-01, own-f-bunryu-02, own-f-bunryu-03, own-f-bunryu-04]
   - id: f-filter
     area: f-hoshu
@@ -1371,6 +1436,7 @@ themes:
       - 繊維径は、どの機構でも、小さいほど捕集率が高い。ろ過速度が大きいほど高くなるのは、慣性だけ。メンブランフィルターは帯電しやすく、質量濃度の測定には向かない。
     challenge: [2019-08-funjin-06, 2020-08-funjin-05, 2021-08-funjin-05, 2023-08-funjin-05, 2024-08-funjin-05]
     rematch: [2015-08-funjin-06, 2016-08-funjin-06, 2022-08-funjin-06]
+    short: short-85-f-filter
     round2: [2025-08-funjin-06, own-f-filter-01, own-f-filter-02, own-f-filter-03, own-f-filter-04]
   - id: f-roka
     area: f-hoshu
@@ -1384,6 +1450,7 @@ themes:
       - ろ過材は、粒径0.3 µmの粒子を95％以上捕集するものを使う。1 µmより大きい粒子は、重力・慣性・さえぎりで捕集される。
     challenge: [2015-08-funjin-05, 2017-08-funjin-05, 2017-08-funjin-06, 2020-08-funjin-04, 2021-08-funjin-06]
     rematch: [2018-08-funjin-05, 2019-08-funjin-05, 2022-08-funjin-05, 2023-08-funjin-04]
+    short: short-86-f-roka
     round2: [2016-08-funjin-05, own-f-roka-01, 2025-08-funjin-05, own-f-roka-02, own-f-roka-03]
   - id: f-ryuryo
     area: f-hoshu
