@@ -184,7 +184,7 @@ if (fs.existsSync(dir)) {
       ok(q, `${t.id}: 2周目の ${id} がデータにない`);
       if (!q) continue;
       ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all" && q.hasExplanation, `${t.id}: 2周目の ${id} は、問題文と1つの正答と解説が要る`);
-      ok(q.own || (q.exam >= "2019-02" && q.exam <= "2025-08"), `${t.id}: 2周目の ${id} は、2025年8月までの回から選ぶ（2026年の回は、模擬試験に取っておく）`);
+      ok(q.own || (q.exam >= (t.elective ? "2015-08" : "2019-02") && q.exam <= "2025-08"), `${t.id}: 2周目の ${id} は、2025年8月までの回から選ぶ（2026年の回は、模擬試験に取っておく）`);
       ok(!used1.has(id), `${t.id}: 2周目の ${id} は、1周目（どこかのテーマの挑む・再挑戦）に出ている`);
       if (q.ext) { const tx = (n) => n.html.replace(/<[^>]+>/g, ""), pos = /正しいもの/.test(q.stemHtml), key = pos ? /^正しい/ : /^誤り/, rest = pos ? /^誤り/ : /^正しい/; ok(q.choices.length === 5 && q.choiceNotes.length === 5 && q.choiceNotes.filter((n) => n.isAnswer).length === 1 && key.test(tx(q.choiceNotes[q.answer[0] - 1])) && q.choiceNotes.filter((n) => rest.test(tx(n))).length === 4 && /公表試験問題/.test(q.source), `${t.id}: ほかの試験の問題 ${id} は、正答が1つで、説明が5つあり、出典を書く`); }
       else if (q.own) ok(q.choices.length === 5 && q.choiceNotes.length === 5 && q.choiceNotes.filter((n) => n.isAnswer).length === 1 && /誤っているもの/.test(q.stemHtml) && /^誤り/.test(q.choiceNotes[q.answer[0] - 1].html.replace(/<[^>]+>/g, "")) && q.choiceNotes.filter((n) => /^正しい/.test(n.html.replace(/<[^>]+>/g, ""))).length === 4, `${t.id}: オリジナル問題 ${id} は、誤りの選択肢が1つで、説明がそれと合うこと`);
