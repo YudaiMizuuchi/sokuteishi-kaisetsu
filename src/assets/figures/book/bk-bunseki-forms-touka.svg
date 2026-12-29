@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 354" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="354" fill="#fff"/>
+<text x="220" y="26" font-size="15" fill="#1C2B30" font-weight="bold">吸光度は比例、透過率は「乗」になる</text>
+<rect x="16" y="46" width="408" height="104" rx="6" fill="#F6F8FA" stroke="#8A9A9F"/><text x="28" y="70" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="start">光路長 1 → 2 cm</text>
+<text x="412" y="70" font-size="13" fill="#174EA6" font-weight="bold" text-anchor="end">吸光度 ×2</text>
+<text x="28" y="100" font-size="13" fill="#1C2B30" text-anchor="start">透過率：</text>
+<text x="92" y="100" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">0.80² ＝ 0.64 → 約65％</text>
+<text x="28" y="130" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">× 40％（半分）× 60％（80−20）</text>
+<rect x="16" y="162" width="408" height="104" rx="6" fill="#F6F8FA" stroke="#8A9A9F"/><text x="28" y="186" font-size="14" fill="#1C2B30" font-weight="bold" text-anchor="start">濃度を半分に</text>
+<text x="412" y="186" font-size="13" fill="#174EA6" font-weight="bold" text-anchor="end">吸光度 ×1/2</text>
+<text x="28" y="216" font-size="13" fill="#1C2B30" text-anchor="start">透過率：</text>
+<text x="92" y="216" font-size="14" fill="#174EA6" font-weight="bold" text-anchor="start">√0.50 ≒ 0.71 → 約70％</text>
+<text x="28" y="246" font-size="13" fill="#D9480F" font-weight="bold" text-anchor="start">× 25％（半分）</text>
+<rect x="16" y="278" width="408" height="62" rx="6" fill="#DCE8F8"/><text x="220" y="302" font-size="13" fill="#174EA6" font-weight="bold">A ＝ 2 − log T（％）。50％→0.30、20％→0.70</text>
+<text x="220" y="324" font-size="13" fill="#1C2B30">「透過光が20％減少」は、透過率80％のこと</text>
+</svg>
