@@ -43,11 +43,11 @@
 
 ### 毒性の強さを表す数字
 
-LD₅₀・LC₅₀は、**動物の半数が死亡する量（濃度）**なので、**小さいほど急性毒性が強い**。NOAELは、影響が認められない最大量で、しきい値のある影響の評価に使います。しきい値のない発がん性物質には、NOAELを求められません。
+LD₅₀・LC₅₀は、**動物の半数が死亡する量（濃度）**なので、**小さいほど急性毒性が強い**。NOAEL（無毒性量）は、くり返しばく露の試験で、**有害な影響**が認められなかった最高の量で、しきい値のある影響の評価に使います。しきい値のない発がん性物質には、NOAELを求められません。NOEL・LOAEL などとの違いは、`bk-ippan-fr03` で扱います。
 
 ある量で、集団のうち何割の個体に反応が出るかを見た関係を、**量-反応関係**といいます。量を横軸、反応が出た割合を縦軸にとると、ふつう、S字の形の曲線になります。LD₅₀・LC₅₀は、この見方で、死亡する割合が半数になる量（濃度）を表した数字です。
 
-<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0021-ld50.svg" width="440" height="366" loading="lazy" decoding="async" alt="横軸が量、縦軸が死亡の割合のS字の曲線を、物質AとBで描いた模式図。割合が50％になる量がLD₅₀で、Aのほうが小さい。LD₅₀が小さいAのほうが急性毒性が強い。NOAELは、影響が認められない最大の量。"><figcaption>図　量-反応関係と LD₅₀（模式図）</figcaption></figure>
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-ippan-0021-ld50.svg" width="440" height="366" loading="lazy" decoding="async" alt="横軸が量、縦軸が死亡の割合のS字の曲線を、物質AとBで描いた模式図。割合が50％になる量がLD₅₀で、Aのほうが小さい。LD₅₀が小さいAのほうが急性毒性が強い。NOAELは、有害な影響が認められなかった最高の量。"><figcaption>図　量-反応関係と LD₅₀（模式図）</figcaption></figure>
 
 ## 3. 頻出の表
 
