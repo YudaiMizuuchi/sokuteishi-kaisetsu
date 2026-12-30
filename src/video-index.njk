@@ -1,0 +1,18 @@
+---
+layout: base.njk
+permalink: "/video/"
+eleventyExcludeFromCollections: true
+fulltitle: "作業環境測定士試験の解説動画（科目別・無料）"
+description: "作業環境測定士試験の論点を、1本5〜7分の図解で学べる動画の一覧です。労働衛生一般・関係法令・デザイン・分析に関する概論と、第1種の選択科目を、科目ごとに並べています。"
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "解説動画"}]) }}
+<h1>作業環境測定士試験の解説動画</h1>
+<p class="lead">1本で1つのテーマを、図と音声で解説します。動画のページには、要点、目次、文字起こしと、そのテーマの過去問があります。新しい動画は、公開しだい足していきます。</p>
+{% for s in db.videoSubjects %}
+<section id="{{ s.id }}">
+  <h2>{{ s.name }}</h2>
+  <ul class="vlist">{% for v in s.videos %}<li><a href="{{ v.url }}"><img src="/assets/figures/video/{{ v.poster }}" width="640" height="360" loading="lazy" decoding="async" alt=""><span><b>{{ v.title }}</b><small>{{ v.len }}</small></span></a></li>{% endfor %}</ul>
+  {% if s.list %}<p class="hint"><a href="{{ s.list }}" target="_blank" rel="noopener">YouTube の再生リストで続けて見る<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>{% endif %}
+</section>
+{% endfor %}

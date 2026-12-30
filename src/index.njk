@@ -51,6 +51,11 @@ eleventyComputed:
     <li><strong>放射性物質</strong>：第1種の選択科目「放射性物質」は、取得者や測定機関が少ないことから、しばらくは対象外とさせてください。</li>
   </ul>
 </section>
+{% if db.videoPages.length %}<section aria-labelledby="video-title">
+  <h2 id="video-title">動画で学ぶ</h2>
+  <p>1本5〜7分で、1つのテーマを図と音声で解説しています。いま{{ db.videoPages.length }}本を公開中です。<a href="/video/">解説動画の一覧</a></p>
+  <p>{% for x in db.videoSubjects %}<a href="/video/#{{ x.id }}">{{ x.name }}</a>（{{ x.videos.length }}本）{% if not loop.last %}　{% endif %}{% endfor %}</p>
+</section>{% endif %}
 <section class="entry" aria-label="探し方">
   <div class="entry-col">
     <h2>科目から探す</h2>

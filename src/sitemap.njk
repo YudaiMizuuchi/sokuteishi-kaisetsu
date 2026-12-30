@@ -3,7 +3,7 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <url><loc>{{ "/" | absUrl }}</loc></url>
 <url><loc>{{ "/chapter/" | absUrl }}</loc></url>
 <url><loc>{{ "/guide/" | absUrl }}</loc></url>
@@ -30,4 +30,6 @@ eleventyExcludeFromCollections: true
 {% endfor %}{% for t in db.traps %}{% if t.url and not t.dupOf %}<url><loc>{{ t.url | absUrl }}</loc></url>
 {% endif %}{% endfor %}{% for b in db.substances %}<url><loc>{{ b.url | absUrl }}</loc></url>{% endfor %}{% for p in db.principles %}<url><loc>{{ p.url | absUrl }}</loc></url>
 {% endfor %}{% for q in db.questions %}<url><loc>{{ q.url | absUrl }}</loc>{% if q.lastmod %}<lastmod>{{ q.lastmod.iso }}</lastmod>{% endif %}</url>
+{% endfor %}{% if db.videoPages.length %}<url><loc>{{ "/video/" | absUrl }}</loc></url>
+{% endif %}{% for v in db.videoPages %}<url><loc>{{ v.url | absUrl }}</loc><video:video><video:thumbnail_loc>{{ v.jsonld.thumbnailUrl[0] }}</video:thumbnail_loc><video:title>{{ v.title }}</video:title><video:description>{{ v.lead }}</video:description><video:player_loc>{{ v.embed }}</video:player_loc><video:duration>{{ v.seconds }}</video:duration><video:publication_date>{{ v.jsonld.uploadDate }}</video:publication_date></video:video></url>
 {% endfor %}</urlset>
