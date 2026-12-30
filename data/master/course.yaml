@@ -241,6 +241,20 @@ themes:
     rematch: [2021-08-ippan-02, 2022-08-ippan-11, 2019-02-ippan-02]
     round2: [own-youtsu-joho-11, own-youtsu-joho-02, own-youtsu-joho-13, own-youtsu-joho-04, own-youtsu-joho-12]
     short: short-22-nimotsu
+  - id: yugai-shihyo
+    area: yugai
+    title: 有害性の指標（LD₅₀・NOAEL）
+    hook: 新しく使う溶剤の資料に、「LD₅₀は大きいので安全です」と書いてありました。毎日、少しずつ吸う職場です。この数字だけで、安全と言えますか。
+    learn:
+      chapters: [bk-ippan-fr03]
+    points:
+      - 量-影響関係は、個体について、影響の大きさを見る。量-反応関係は、集団について、影響が現れた人の割合を見る。
+      - LD₅₀・LC₅₀は、急性毒性の指標。NOEL・LOEL・NOAEL・LOAEL は、慢性毒性の指標。N は「なかった」最高の量、L は「あった」最低の量。
+      - しきい値がないとされる発がん物質には、NOAEL ではなく、実質安全量（VSD）などを使う。変異原性試験は遺伝子の突然変異、催奇形性試験は胎児への影響を調べる。
+    few: true
+    challenge: [2023-08-ippan-03, 2024-02-ippan-03, 2024-08-ippan-03]
+    round2: [own-yugai-shihyo-01, 2025-02-ippan-03, own-yugai-shihyo-02, 2025-08-ippan-03, own-yugai-shihyo-03]
+    rematch: []
   - id: taisha
     area: yugai
     title: 吸収・代謝と生物学的モニタリング

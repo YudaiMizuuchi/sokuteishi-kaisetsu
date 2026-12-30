@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
+<rect width="440" height="372" fill="#fff"/>
+<text x="220" y="24" font-size="14" fill="#1C2B30" font-weight="bold">くり返し与える試験で、量を4段階に分けると（模式図）</text>
+<text x="220" y="50" font-size="12" fill="#5B6B76">与える量が多い →</text>
+<rect x="14" y="60" width="96" height="84" rx="8" fill="#E3F2E9" stroke="#2E8B57" stroke-width="1.5"/>
+<text x="62" y="80" font-size="12" fill="#5B6B76">量1</text>
+<text x="62" y="104" font-size="14" fill="#1E6B40" font-weight="bold">変化</text>
+<text x="62" y="124" font-size="13" fill="#1E6B40" font-weight="bold">なし</text>
+<rect x="119" y="60" width="96" height="84" rx="8" fill="#FFF4E0" stroke="#E8862A" stroke-width="1.5"/>
+<text x="167" y="80" font-size="12" fill="#5B6B76">量2</text>
+<text x="167" y="104" font-size="14" fill="#B45F00" font-weight="bold">変化あり</text>
+<text x="167" y="124" font-size="13" fill="#B45F00" font-weight="bold">害ではない</text>
+<rect x="224" y="60" width="96" height="84" rx="8" fill="#FBEDEB" stroke="#D9483B" stroke-width="1.5"/>
+<text x="272" y="80" font-size="12" fill="#5B6B76">量3</text>
+<text x="272" y="104" font-size="14" fill="#B3261E" font-weight="bold">害あり</text>
+<rect x="329" y="60" width="96" height="84" rx="8" fill="#F6CFCA" stroke="#D9483B" stroke-width="1.5"/>
+<text x="377" y="80" font-size="12" fill="#5B6B76">量4</text>
+<text x="377" y="104" font-size="14" fill="#B3261E" font-weight="bold">害が</text>
+<text x="377" y="124" font-size="13" fill="#B3261E" font-weight="bold">大きい</text>
+<text x="14" y="170" font-size="12" fill="#1C2B30"></text>
+<path d="M62 174L62.0 152.0" stroke="#1E6B40" stroke-width="2"/><path d="M62 146L58.5 153.2L65.5 153.2Z" fill="#1E6B40"/>
+<rect x="14" y="176" width="96" height="44" rx="6" fill="#fff" stroke="#1E6B40" stroke-width="1.5"/>
+<text x="62" y="194" font-size="14" fill="#1E6B40" font-weight="bold">NOEL</text>
+<text x="62" y="212" font-size="12" fill="#1C2B30">無影響量</text>
+<path d="M167 174L167.0 152.0" stroke="#B45F00" stroke-width="2"/><path d="M167 146L163.5 153.2L170.5 153.2Z" fill="#B45F00"/>
+<rect x="119" y="176" width="96" height="44" rx="6" fill="#fff" stroke="#B45F00" stroke-width="1.5"/>
+<text x="167" y="194" font-size="14" fill="#B45F00" font-weight="bold">LOEL</text>
+<text x="167" y="212" font-size="12" fill="#1C2B30">最小影響量</text>
+<path d="M167 222V240" stroke="#1F55A8" stroke-width="2"/><rect x="119" y="240" width="96" height="44" rx="6" fill="#fff" stroke="#1F55A8" stroke-width="1.5"/>
+<text x="167" y="258" font-size="14" fill="#1F55A8" font-weight="bold">NOAEL</text>
+<text x="167" y="276" font-size="12" fill="#1C2B30">無毒性量</text>
+<path d="M272 238L272.0 152.0" stroke="#B3261E" stroke-width="2"/><path d="M272 146L268.5 153.2L275.5 153.2Z" fill="#B3261E"/>
+<rect x="224" y="240" width="96" height="44" rx="6" fill="#fff" stroke="#B3261E" stroke-width="1.5"/>
+<text x="272" y="258" font-size="14" fill="#B3261E" font-weight="bold">LOAEL</text>
+<text x="272" y="276" font-size="12" fill="#1C2B30">最小毒性量</text>
+<text x="377" y="190" font-size="12" fill="#5B6B76">上の段：</text>
+<text x="377" y="206" font-size="12" fill="#1C2B30" font-weight="bold">影響の有無</text>
+<text x="377" y="254" font-size="12" fill="#5B6B76">下の段：</text>
+<text x="377" y="270" font-size="12" fill="#1C2B30" font-weight="bold">害の有無</text>
+<rect x="14" y="300" width="412" height="58" rx="8" fill="#F1F3F5" stroke="none" stroke-width="1.5"/>
+<text x="220" y="323" font-size="13" fill="#1C2B30" font-weight="bold">N は「なかった」最高の量、L は「あった」最低の量</text>
+<text x="220" y="345" font-size="13" fill="#1C2B30" font-weight="bold">A が入ると、「影響」が「有害な影響」に変わる</text>
+</svg>
