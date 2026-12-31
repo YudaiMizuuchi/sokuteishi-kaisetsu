@@ -436,12 +436,13 @@ if (fs.existsSync(new URL("meta.json", dir))) {
           c.phrase++;
           ok(!!q.stemHtml, `${q.id}：語句の問なのに、問題文がない`);
           ok(q.drill.items.every((it) => typeof it.isAnswer === "boolean"), `${q.id}：語句の問なのに、isAnswer がない選択肢がある`);
-          const ans = q.answer.map(String);
+          const ans = (q.sankou ? q.sankou.now : q.answer).map(String);   // 参考問題は、いまの規定での正答の番号
           ok(q.answer[0] === "all" || q.drill.items.every((it) => it.isAnswer === ans.includes(String(it.n))), `${q.id}：isAnswer が、問題の正答（${q.answer}）と合わない`);
         }
         for (const item of q.drill.items) {
           c.drill++;
           if (typeof item.isAnswer === "boolean") c.isAnswer++;
+          if (q.sankou && !phrase) ok(item.isAnswer === q.sankou.now.includes(item.n), `${q.id}#${item.n}：参考問題の一問一答が、いまの規定での正誤でない`);
           if (phrase) {
             const hp = renderDrill(q, item, { base: "/sokuteishi/", index: 1, total: 1 });
             ok(hp.includes("正答（これが答え）") && !hp.includes("<details") && hp.includes("pstem-open"), `${q.id}#${item.n}：語句の問の表示（問題文・ボタン）`);

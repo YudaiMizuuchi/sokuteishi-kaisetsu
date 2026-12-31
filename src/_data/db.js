@@ -206,7 +206,9 @@ const WHY = {
   none: "正答の選択肢は初見で、その後の回にも再出題されていません。問題のテーマとしても頻出テーマではないからです。",
 };
 const TAGS = { ans_subst: "正答（物質の表で解ける）", ans_seen: "正答（過去に1回出題）", ans_near: "正答（似た記述が既出）", ans_trend: "正答（直近のトレンド）", ans_pr: "正答（原理から解ける）", ans_pat: "正答（ひっかけパターンに該当）", ans_hi: "正答（出題頻度が高い）", ans_b: "正答（過去に複数回出題）", ans_new: "正答（初見）", ans_fresh: "正答（新出：最近の回に初めて出題）", odo: "頻出のおとり", new: "初見", "": "" };
-function freqOut(f, answers = [], qTraps = [], showTraps = true) {
+// 参考問題（sankou.now＝いまの規定で正答に当たる番号）で、出題当時と正誤が変わった選択肢か
+const flipped = (answers, now, n) => !!now && answers.includes(n) !== now.includes(n);
+function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   if (!f || !f.denom) return null;
   const lv = LEVELS[f.level] || null;
   let reason = "";
@@ -256,7 +258,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true) {
       const tag = (f.tags || [])[i] || "";
       const prCell = (f.prnames && f.prnames[i]) ? `<a href="/principle/${f.principles[i]}/">${esc(f.prnames[i])}</a>（${f.prcounts[i]}回）` : "";
       const trapCell = i === ai ? qTraps.map((t) => `${t.url ? `<a href="${t.url}">${esc(t.name)}</a>` : esc(t.name)}（${t.count}回）`).join("<br>") : "";
-      return `<tr${i === ai ? ' class="ans"' : ""}><td class="n">(${i + 1})</td><td>${f.truths[i] === "正" ? "正" : "誤"}</td><td class="num"><span class="lbl">通算 </span>${m}回</td><td class="num"><span class="lbl">直近 </span>${recentN ? `${tr}回${trending ? '<span class="tagt t-trend">トレンド</span>' : ""}` : "－"}</td><td class="pr">${prCell ? `<span class="lbl">原理 </span>${prCell}` : ""}</td>${showTraps ? `<td class="pr">${trapCell ? `<span class="lbl">ひっかけ </span>${trapCell}` : ""}</td>` : ""}<td>${tag ? `<span class="tagt t-${tag}">${TAG[tag] || ""}</span>` : ""}</td></tr>`;
+      return `<tr${i === ai ? ' class="ans"' : ""}><td class="n">(${i + 1})</td><td>${flipped(answers, now, i + 1) ? (f.truths[i] === "正" ? "誤（当時は正）" : "正（当時は誤）") : f.truths[i] === "正" ? "正" : "誤"}</td><td class="num"><span class="lbl">通算 </span>${m}回</td><td class="num"><span class="lbl">直近 </span>${recentN ? `${tr}回${trending ? '<span class="tagt t-trend">トレンド</span>' : ""}` : "－"}</td><td class="pr">${prCell ? `<span class="lbl">原理 </span>${prCell}` : ""}</td>${showTraps ? `<td class="pr">${trapCell ? `<span class="lbl">ひっかけ </span>${trapCell}` : ""}</td>` : ""}<td>${tag ? `<span class="tagt t-${tag}">${TAG[tag] || ""}</span>` : ""}</td></tr>`;
     }).join("");
   } else {
     const trapCell = qTraps.map((t) => `${t.url ? `<a href="${t.url}">${esc(t.name)}</a>` : esc(t.name)}（${t.count}回）`).join("<br>");
@@ -298,6 +300,10 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
       }
       if (q.columns && (q.choices || []).some((c) => String(c).split(/\s*／\s*/).length !== q.columns.length))
         errors.push(`${where} 問${q.num}: 組合せの列の数が見出し（${q.columns.join(" ")}）と合わない選択肢がある`);
+      if (q.sankou && !q.sankou.stem && !Object.keys(q.sankou.choices || {}).length) errors.push(`${where} 問${q.num}: sankou に stem も choices もない`);
+      if (q.sankou && !(Array.isArray(q.sankou.now) && q.sankou.now.length !== 1 && q.sankou.now.every((n) => n >= 1 && n <= (q.choices || []).length))) errors.push(`${where} 問${q.num}: sankou.now（いまの規定で正答に当たる番号。0個か2個以上）がない`);
+      if (q.columns && q.sankou?.choices) errors.push(`${where} 問${q.num}: 表の組合せの問では、sankou は stem に書く`);
+      for (const n of Object.keys(q.sankou?.choices || {})) if (!(n >= 1 && n <= (q.choices || []).length)) errors.push(`${where} 問${q.num}: sankou.choices の ${n} が選択肢の範囲外`);
       if ((q.choice_notes || []).length && q.choices?.length && q.choice_notes.length !== q.choices.length)
         errors.push(`${where} 問${q.num}: choice_notes の数が選択肢の数と違う`);
 
@@ -305,7 +311,7 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
       if (!published && !site.showDrafts) continue;
 
       const qTraps = (q.traps || []).map((id) => trapOut[id] || trapById[id]).filter(Boolean);
-      const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通");
+      const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通", q.sankou?.now);
       const rank = freqInfo?.level?.code || null;   // 問題のランク＝出題頻度から決めた区分（S：得点必須／B：何とか得点／C：失点やむなし）
       const id = `${exam}-${doc.subject}-${String(q.num).padStart(2, "0")}`;
       questions.push({
@@ -350,6 +356,13 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
         figures: (q.figures || []).map((f) => (typeof f === "string" ? { file: f, alt: "" } : f))
           .map((f) => ({ src: `/assets/figures/${f.file}`, alt: f.alt || "" })),
         lawNote: q.law_note || null,
+        // 参考問題：法改正で、いまの規定では正答が1つに決まらなくなった問題。解く前から見える補足（問題文 stem、選択肢 choices: {番号: 文}）
+        // now は、いまの規定で正答に当たる番号（0個か2個以上）。五肢択一の採点は出題当時の正答（answer）、一問一答の正誤は now による
+        sankou: q.sankou ? {
+          now: q.sankou.now,
+          stemHtml: q.sankou.stem ? renderInline(q.sankou.stem) : "",
+          choices: Object.fromEntries(Object.entries(q.sankou.choices || {}).map(([n, t]) => [n, renderInline(t)])),
+        } : null,
         examNote: q.exam_note || null, // 協会による正答の注記（複数正答など）
         textNote: q.text_note || null, // 原本の印字（誤植など）をそのまま掲載している箇所の注記
         reviewNote: q.review_note || null, // 管理者が確認中の点（確認が済んだら消す）
@@ -383,7 +396,7 @@ for (const g of Object.values(groups)) {
 // 問題ページの構造化データ（schema.org Quiz）
 for (const q of questions) {
   const a = q.answer[0];
-  if (!q.stemPlain || !q.choicesPlain.length || !Number.isInteger(a)) continue;
+  if (!q.stemPlain || !q.choicesPlain.length || !Number.isInteger(a) || q.sankou) continue;   // 参考問題は、いまの規定で正答が1つに決まらないので出さない
   q.jsonld = {
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -512,7 +525,7 @@ const listItem = (q) => ({
   chapters: q.chapters.map((c) => c.id), chapterLabels: q.chapters.map((c) => c.label),
   books: q.books,
   summary: q.summary, stemHtml: q.stemHtml, choices: q.choices, columns: q.columns, choiceCells: q.choiceCells, choiceNotes: q.choiceNotes, answer: q.answer,
-  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, noteHtml: q.noteHtml || "", lawNote: q.lawNote, examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
+  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, noteHtml: q.noteHtml || "", lawNote: q.lawNote, ...(q.sankou ? { sankou: q.sankou } : {}), examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
   figures: q.figures,
   // 演習機能用：選択肢ごとの正誤・論点・出題回数・原理（選択肢を1つずつ判定できる問題だけ。穴埋め・組合せ・計算は null）
   drill: drillOf(q),
@@ -530,8 +543,8 @@ function drillOf(q) {
     phrase,
     items: [...f.truths].map((t, i) => ({
       n: i + 1,
-      truth: t === "正",
-      isAnswer: ansSet.has(i + 1),
+      truth: (t === "正") !== flipped(q.answer, q.sankou?.now, i + 1),
+      isAnswer: q.sankou ? q.sankou.now.includes(i + 1) : ansSet.has(i + 1),
       point: (f.points || [])[i] || null,
       pointName: (f.pnames || [])[i] || null,
       count: (f.pcounts || [])[i] ?? null,
