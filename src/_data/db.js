@@ -298,6 +298,9 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
       }
       if (q.columns && (q.choices || []).some((c) => String(c).split(/\s*／\s*/).length !== q.columns.length))
         errors.push(`${where} 問${q.num}: 組合せの列の数が見出し（${q.columns.join(" ")}）と合わない選択肢がある`);
+      if (q.sankou && !q.sankou.stem && !Object.keys(q.sankou.choices || {}).length) errors.push(`${where} 問${q.num}: sankou に stem も choices もない`);
+      if (q.columns && q.sankou?.choices) errors.push(`${where} 問${q.num}: 表の組合せの問では、sankou は stem に書く`);
+      for (const n of Object.keys(q.sankou?.choices || {})) if (!(n >= 1 && n <= (q.choices || []).length)) errors.push(`${where} 問${q.num}: sankou.choices の ${n} が選択肢の範囲外`);
       if ((q.choice_notes || []).length && q.choices?.length && q.choice_notes.length !== q.choices.length)
         errors.push(`${where} 問${q.num}: choice_notes の数が選択肢の数と違う`);
 
@@ -350,6 +353,11 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
         figures: (q.figures || []).map((f) => (typeof f === "string" ? { file: f, alt: "" } : f))
           .map((f) => ({ src: `/assets/figures/${f.file}`, alt: f.alt || "" })),
         lawNote: q.law_note || null,
+        // 参考問題：法改正で、いまの規定では正答が1つに決まらなくなった問題。解く前から見える補足（問題文 stem、選択肢 choices: {番号: 文}）
+        sankou: q.sankou ? {
+          stemHtml: q.sankou.stem ? renderInline(q.sankou.stem) : "",
+          choices: Object.fromEntries(Object.entries(q.sankou.choices || {}).map(([n, t]) => [n, renderInline(t)])),
+        } : null,
         examNote: q.exam_note || null, // 協会による正答の注記（複数正答など）
         textNote: q.text_note || null, // 原本の印字（誤植など）をそのまま掲載している箇所の注記
         reviewNote: q.review_note || null, // 管理者が確認中の点（確認が済んだら消す）
@@ -512,7 +520,7 @@ const listItem = (q) => ({
   chapters: q.chapters.map((c) => c.id), chapterLabels: q.chapters.map((c) => c.label),
   books: q.books,
   summary: q.summary, stemHtml: q.stemHtml, choices: q.choices, columns: q.columns, choiceCells: q.choiceCells, choiceNotes: q.choiceNotes, answer: q.answer,
-  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, noteHtml: q.noteHtml || "", lawNote: q.lawNote, examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
+  explanationHtml: q.explanationHtml, hasExplanation: q.hasExplanation, noteHtml: q.noteHtml || "", lawNote: q.lawNote, ...(q.sankou ? { sankou: q.sankou } : {}), examNote: q.examNote, textNote: q.textNote, reviewNote: q.reviewNote, minorNote: q.minorNote, freqHtml: q.freq ? q.freq.html : "", sourcePdf: q.sourcePdf, source: q.source,
   figures: q.figures,
   // 演習機能用：選択肢ごとの正誤・論点・出題回数・原理（選択肢を1つずつ判定できる問題だけ。穴埋め・組合せ・計算は null）
   drill: drillOf(q),

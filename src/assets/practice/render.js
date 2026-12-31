@@ -9,6 +9,12 @@ export function fixLinks(html, base) {
     .replace(/<a /g, '<a target="_blank" rel="noopener" ');
 }
 
+/** 参考問題（法改正で、いまの規定では正答が1つに決まらない問題）の表示。公表された問題文と区別できるように、【　】の補足を別の見た目で出す */
+const SANKOU_LEAD = "法改正で、いまの規定では正答が1つに決まらない問題です。【　】の補足を手がかりに、出題当時の正答を選んでください。";
+export const sankouLead = (q) => (q.sankou ? `<p class="sankou-lead"><b>参考問題</b>${SANKOU_LEAD}</p>` : "");
+export const sankouStem = (q) => (q.sankou && q.sankou.stemHtml ? `<p class="sankou">【${q.sankou.stemHtml}】</p>` : "");
+export const sankouChoice = (q, n) => (q.sankou && q.sankou.choices[n] ? `<span class="sankou">【${q.sankou.choices[n]}】</span>` : "");
+
 export const isMulti = (q) => (q.answer || []).length > 1;
 
 /** 問題文＋選択肢（答える前の状態）。選択肢は、1つなら選択ボタン、正答が複数ならチェックボックス。 */
@@ -22,10 +28,10 @@ export function renderQuestion(q, { base, index, total }) {
     choices = `<div class="choice-table-wrap"><table class="choices choice-table pchoices-table"><thead><tr><th></th>${q.columns.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${
       q.choiceCells.map((row, i) => `<tr data-n="${i + 1}"><th scope="row" class="n"><label for="c-${i + 1}">${input(i + 1)} (${i + 1})</label></th>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   } else {
-    choices = `<ol class="pchoices">${(q.choices || []).map((c, i) => `<li data-n="${i + 1}"><label for="c-${i + 1}">${input(i + 1)}<span class="n">(${i + 1})</span><span class="ctext">${c}</span></label></li>`).join("")}</ol>`;
+    choices = `<ol class="pchoices">${(q.choices || []).map((c, i) => `<li data-n="${i + 1}"><label for="c-${i + 1}">${input(i + 1)}<span class="n">(${i + 1})</span><span class="ctext">${c}${sankouChoice(q, i + 1)}</span></label></li>`).join("")}</ol>`;
   }
   const body = q.stemHtml
-    ? `<div class="qtext">${q.stemHtml}</div>${figs}<fieldset class="pfield"><legend class="sr-only">選択肢${multi ? "（正答は複数あります。すべて選んでください）" : ""}</legend>${multi ? `<p class="hint">正答は複数あります。すべて選んでください。</p>` : ""}${choices}</fieldset>`
+    ? `${sankouLead(q)}<div class="qtext">${q.stemHtml}</div>${sankouStem(q)}${figs}<fieldset class="pfield"><legend class="sr-only">選択肢${multi ? "（正答は複数あります。すべて選んでください）" : ""}</legend>${multi ? `<p class="hint">正答は複数あります。すべて選んでください。</p>` : ""}${choices}</fieldset>`
     : `<p class="source">問題文と選択肢は<a href="${esc(q.sourcePdf)}" target="_blank" rel="noopener">公式の公表試験問題（PDF）</a>でご確認ください。</p>`;
   return `<article class="q pq" data-id="${esc(q.id)}">
     <div class="qmeta"><span class="pprog">${index} / ${total}</span><span>${esc(q.examLabel)}（${esc(q.held)}）</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank rank-${q.rank}" title="過去の出題頻度から見た、この問題の区分">${esc(q.rankLabel || "")}</span>${q.method ? `<span class="method">${esc(q.method)}</span>` : ""}` : ""}</div>
@@ -41,12 +47,13 @@ const ansText = (q) => (q.answer[0] === "all" ? "全員正解" : q.answer.map((a
 
 /** 答え合わせの後に出す部分（正誤・正答・解説・注記・リンク） */
 export function renderResult(q, { base, ok }) {
+  const label = q.sankou ? "出題当時の正答" : "正答";
   const verdict = ok === null
     ? `<p class="pverdict pv-none">この問題は、正答が公表されていないため、採点しません。</p>`
     : q.answer[0] === "all"
       ? `<p class="pverdict pv-ok">✓ 全員正解の問題です。</p>`
-      : ok ? `<p class="pverdict pv-ok">✓ 正解です。正答 <b>${ansText(q)}</b></p>`
-           : `<p class="pverdict pv-ng">✗ 不正解です。正答 <b>${ansText(q)}</b></p>`;
+      : ok ? `<p class="pverdict pv-ok">✓ 正解です。${label} <b>${ansText(q)}</b></p>`
+           : `<p class="pverdict pv-ng">✗ 不正解です。${label} <b>${ansText(q)}</b></p>`;
   const notes = (q.choiceNotes || []).length
     ? `<ol class="notes">${q.choiceNotes.map((n, i) => `<li${n.isAnswer ? ' class="is-answer"' : ""}><span class="n">(${i + 1})</span><span>${fixLinks(n.html, base)}</span></li>`).join("")}</ol>` : "";
   const tags = (q.chapters || []).length
