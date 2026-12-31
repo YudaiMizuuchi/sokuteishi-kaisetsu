@@ -1,4 +1,4 @@
-# 「そもそも」シリーズ（計算と化学の土台の動画）。ステップ学習のテーマの「学ぶ」に、「ここでつまずいたら」の1行リンクで出す。
+# 「そもそも」シリーズ（試験の前に、ここから。文理を問わない入門基礎の動画）。ステップ学習のテーマの「学ぶ」に、「ここでつまずいたら」の1行リンクで出す。
 #   youtube：動画の ID（11文字）　from：公開の日時。それまでは、リンクを見せない（予約投稿なので、再生できない）
 #   themes ：リンクを出すテーマ（course.yaml の id）。1つのテーマに、多くても3本まで
 - id: somosomo-01-kakeru-10
@@ -41,3 +41,123 @@
   youtube: "l467bwTvKi8"
   from: "2027-01-11T19:00:00+09:00"
   themes: [b-ph, b-kyuko, bunpu]
+- id: somosomo-09-wariai
+  title: ％ と ppm は、何が違う？
+  youtube: "aN-9JY43dns"
+  from: "2027-01-12T17:00:00+09:00"
+  themes: [d-noudo]
+- id: somosomo-10-graph
+  title: まっすぐな線は、何を教えてくれる？
+  youtube: "LhwwIlM-Ua4"
+  from: "2027-01-13T17:00:00+09:00"
+  themes: [b-kyuko, b-lb, b-teiryo]
+- id: somosomo-11-baratsuki
+  title: 平均が同じなら、同じ集まり？
+  youtube: "VAPd1Dwmwrk"
+  from: "2027-01-14T17:00:00+09:00"
+  themes: [d-hyoka, b-sokutei]
+- id: somosomo-12-seiki
+  title: 釣り鐘の形の山。真ん中に、何割いる？
+  youtube: "Bj3JLgrEbRc"
+  from: "2027-01-15T17:00:00+09:00"
+  themes: [d-hyoka, b-sokutei]
+- id: somosomo-13-kika
+  title: 2と8の平均は、5だけ？
+  youtube: "3RlZenbJC-A"
+  from: "2027-01-16T17:00:00+09:00"
+  themes: [d-hyoka, b-sokutei]
+- id: somosomo-14-hyohon
+  title: 数か所測るだけで、部屋全体が分かる？
+  youtube: "LCSVj5Vj4KE"
+  from: "2027-01-17T17:00:00+09:00"
+  themes: [tani, a-sokutei, d-kojin]
+- id: somosomo-15-atsuryoku
+  title: 指なら平気、針なら痛い。同じ力なのに、なぜ？
+  youtube: "996TmTgIrsA"
+  from: "2027-01-18T17:00:00+09:00"
+  themes: [duct, b-kitai, y-jouki]
+- id: somosomo-16-ryuryo
+  title: 川は、狭い所でなぜ速くなる？
+  youtube: "rrGapPJO53M"
+  from: "2027-01-19T17:00:00+09:00"
+  themes: [hood, duct, ryuryo]
+- id: somosomo-17-netsu
+  title: 鉄の手すりは、なぜ木より冷たく感じる？
+  youtube: "uaKySZoNS_s"
+  from: "2027-01-20T17:00:00+09:00"
+  themes: [onnetsu]
+- id: somosomo-18-nami
+  title: 波は、何を運んでいる？
+  youtube: "Zx3NhY3Ugno"
+  from: "2027-01-21T17:00:00+09:00"
+  themes: [souon, denjiha, shindo]
+- id: somosomo-19-hikari
+  title: 赤い光と紫の光は、何が違う？
+  youtube: "KSEnpH14eyA"
+  from: "2027-01-22T17:00:00+09:00"
+  themes: [denjiha, b-kyuko, b-lb]
+- id: somosomo-20-genshi
+  title: 原子の中は、どうなっている？
+  youtube: "RKFY3x34xpQ"
+  from: "2027-01-23T17:00:00+09:00"
+  themes: [b-houshanou, b-yukikagou]
+- id: somosomo-21-houshasen
+  title: 放射線と放射能は、同じもの？
+  youtube: "vjIkHn5ufv0"
+  from: "2027-01-24T17:00:00+09:00"
+  themes: [houshasen, h-denri, b-houshanou]
+- id: somosomo-22-ketsugou
+  title: 原子は、どうやって手をつなぐ？
+  youtube: "a86Qq4HHtgY"
+  from: "2027-01-25T17:00:00+09:00"
+  themes: [b-yukikagou, bussei, t-kouzou]
+- id: somosomo-23-kouzoushiki
+  title: ベンゼンの六角形は、何を描いている？
+  youtube: "6Lu26-QTNKY"
+  from: "2027-01-26T17:00:00+09:00"
+  themes: [yuki, b-yukikagou, t-kouzou]
+- id: somosomo-24-jouki
+  title: 洗濯物は、100℃でもないのに、なぜ乾く？
+  youtube: "CFMTSbqF7tg"
+  from: "2027-01-27T17:00:00+09:00"
+  themes: [seijo, jouki, y-jouki]
+- id: somosomo-25-chuuwa
+  title: 強い酸と、強いアルカリ。混ぜると、何が残る？
+  youtube: "Txye0yuIB1c"
+  from: "2027-01-28T17:00:00+09:00"
+  themes: [b-ph, b-shiyaku]
+- id: somosomo-26-sanka
+  title: さびる。燃える。この2つは、同じ仲間？
+  youtube: "XI-WXnuamH0"
+  from: "2027-01-29T17:00:00+09:00"
+  themes: [k-seishitsu, sanketsu]
+- id: somosomo-27-haihou
+  title: 吸った空気は、どこまで行く？
+  youtube: "Jl-MoiBHjFo"
+  from: "2027-01-30T17:00:00+09:00"
+  themes: [funjin, f-bunryu, yuki]
+- id: somosomo-28-chi
+  title: 血は、酸素をどうやって運ぶ？
+  youtube: "2-TQ7cDrBTI"
+  from: "2027-01-31T17:00:00+09:00"
+  themes: [sanketsu, taisha, kenkou]
+- id: somosomo-29-haisetsu
+  title: 体に入った物質は、どうやって出ていく？
+  youtube: "epZdD7sYZhA"
+  from: "2027-02-01T17:00:00+09:00"
+  themes: [taisha, kinzoku, yuki]
+- id: somosomo-30-shinkei
+  title: 「熱い！」と思う前に手が引っ込むのは、なぜ？
+  youtube: "L4CJGrj8_os"
+  from: "2027-02-02T17:00:00+09:00"
+  themes: [shindo, kinzoku]
+- id: somosomo-31-ryou
+  title: 水も、飲みすぎると毒になる？
+  youtube: "AywqtwD0NH8"
+  from: "2027-02-03T17:00:00+09:00"
+  themes: [noudo-shihyo, ra, houshasen]
+- id: somosomo-32-gan
+  title: がんは、なぜ何十年もたってから見つかる？
+  youtube: "M6op7JKmBQs"
+  from: "2027-02-04T17:00:00+09:00"
+  themes: [gan, houshasen]

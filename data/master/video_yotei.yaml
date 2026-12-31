@@ -1,0 +1,121 @@
+# 公開前の動画の案内ページ（/video/<slug>/）の材料。本の QR コードから開いたときに、「ページが見つかりません」にならないようにする。
+# 題や公開の日時は video_pages.yaml から取る。videos.yaml に入って動画のページができると、同じ URL がそのページに替わる（ここから消さなくてよい）。
+# title から後ろがある行は、video_pages.yaml にない動画（法改正のシリーズ）。
+- { id: normal-100-k-shiyaku, youtube: "0EDPILiO5Gw", seconds: 278 }
+- { id: normal-101-k-teiryo-shiyaku, youtube: "TNP53KuegWg", seconds: 288 }
+- { id: normal-102-k-chushutsu, youtube: "Xpm5T43zAwY", seconds: 297 }
+- { id: normal-103-k-kyuko, youtube: "8yL68lWGMmQ", seconds: 279 }
+- { id: normal-104-k-genshi, youtube: "8EnI0BrR-7c", seconds: 285 }
+- { id: normal-105-k-icp, youtube: "IJ1XusZV-ik", seconds: 287 }
+- { id: normal-106-k-keikou, youtube: "wNyumFmxYTw", seconds: 283 }
+- { id: normal-107-k-be, youtube: "bhygSmeCDXI", seconds: 276 }
+- { id: normal-108-k-cd, youtube: "SihtnNwjKeo", seconds: 285 }
+- { id: normal-109-k-cr, youtube: "VKxDKoYnZbw", seconds: 279 }
+- { id: normal-110-k-vni, youtube: "YgoGNJN_HSo", seconds: 267 }
+- { id: normal-111-k-mn, youtube: "KqVOphIs5qY", seconds: 267 }
+- { id: normal-112-k-as, youtube: "PKle_EE3TUo", seconds: 270 }
+- { id: normal-113-k-hg, youtube: "4gXYbL5Xp8E", seconds: 267 }
+- { id: normal-114-k-pb, youtube: "6c-KrHYS1mg", seconds: 291 }
+- { id: normal-115-k-keisan, youtube: "qN8N3bIn2_o", seconds: 306 }
+- { id: normal-116-t-kyuko, youtube: "m44JbRJqi7U", seconds: 287 }
+- { id: normal-117-t-noudo, youtube: "QDUPK71wmIU", seconds: 291 }
+- { id: normal-118-t-hasshoku, youtube: "NYbrKFEhg0o", seconds: 265 }
+- { id: normal-119-t-kenshutsu, youtube: "I-9QJMWq-fQ", seconds: 267 }
+- { id: normal-120-t-gc, youtube: "NoB140dQBA4", seconds: 265 }
+- { id: normal-121-t-gc-busshitsu, youtube: "UWCXi3XnD2E", seconds: 275 }
+- { id: normal-122-t-kenchi, youtube: "Jr_mB9Ug0LM", seconds: 266 }
+- { id: normal-123-t-kotai, youtube: "sLvjOgZE0Ec", seconds: 262 }
+- { id: normal-124-t-chokusetsu, youtube: "vRMzGuawf5Y", seconds: 280 }
+- { id: normal-125-t-hyojun, youtube: "5pQXOeFAWcM", seconds: 276 }
+- { id: normal-126-t-keisan, youtube: "Nr5Hcg1fFr0", seconds: 286 }
+- { id: normal-127-t-bussei, youtube: "zY6B-9Ce4Xw", seconds: 292 }
+- { id: normal-128-t-kouzou, youtube: "cYIFMoE-mQ8", seconds: 268 }
+- { id: normal-129-jiritsu-kanri, youtube: "DVRw7HGEjmE", seconds: 320 }
+- { id: normal-130-jinpai, youtube: "kSjD4dDS9Lw", seconds: 314 }
+- { id: normal-31-tani, youtube: "Az3loQ7JYbI", seconds: 319 }
+- { id: normal-32-b-genshi, youtube: "uwjyTTmqImQ", seconds: 323 }
+- { id: normal-33-b-keikou, youtube: "cNBTZcyM-Kg", seconds: 312 }
+- { id: normal-34-soutai, youtube: "BqlVbX-t-j8", seconds: 364 }
+- { id: normal-35-ryuryo, youtube: "r5iKuwSYNko", seconds: 322 }
+- { id: normal-36-h-sanketsu, youtube: "GWUvM1mLsAc", seconds: 330 }
+- { id: normal-37-b-xrd, youtube: "VT2kqN_kGto", seconds: 328 }
+- { id: normal-38-d-kojin, youtube: "7i0kdY5A8_Y", seconds: 334 }
+- { id: normal-39-rad-keisan, youtube: "FBmVMGr4Uko", seconds: 376 }
+- { id: normal-40-bunpu, youtube: "__NvvYxFWUs", seconds: 366 }
+- { id: normal-41-h-kijun, youtube: "Uyj7bwJnZMY", seconds: 363 }
+- { id: normal-42-b-hyojun-gas, youtube: "cOqyzTnmhIE", seconds: 370 }
+- { id: normal-43-b-heikou, youtube: "O9x4wr39Y0E", seconds: 349 }
+- { id: normal-44-b-ph, youtube: "WXfJQA-cwX4", seconds: 393 }
+- { id: normal-45-b-si, youtube: "8Nt9YWa3gEo", seconds: 388 }
+- { id: normal-46-b-kitai, youtube: "z6DFgRpuvvg", seconds: 370 }
+- { id: normal-47-b-yukosuji, youtube: "AXn6cXiRKRU", seconds: 374 }
+- { id: normal-48-b-noudo, youtube: "2QlGBxKOOro", seconds: 411 }
+- { id: normal-49-b-houshanou, youtube: "HWyUsyYK4Ok", seconds: 381 }
+- { id: normal-50-b-teiryo, youtube: "pbUP03GoKPo", seconds: 364 }
+- { id: normal-51-b-kigu, youtube: "41T2t5FwyBc", seconds: 403 }
+- { id: normal-52-b-yukikagou, youtube: "rmiiCpWt_3Q", seconds: 373 }
+- { id: normal-53-h-shunin, youtube: "b0QuJjzboJs", seconds: 400 }
+- { id: normal-54-ra, youtube: "YesVw91PK5c", seconds: 373 }
+- { id: normal-55-ghs, youtube: "L6x2zVPxsCA", seconds: 356 }
+- { id: normal-56-kenkou, youtube: "tbctTNOVHSE", seconds: 340 }
+- { id: normal-57-kinzoku, youtube: "tHQ3vpbKKnk", seconds: 345 }
+- { id: normal-58-youtsu-joho, youtube: "rwCPIOFe3dU", seconds: 340 }
+- { id: normal-59-h-jouto, youtube: "SLi0NcPXiIQ", seconds: 310 }
+- { id: normal-60-h-jimusho, youtube: "LvSe1_BTNrQ", seconds: 348 }
+- { id: normal-61-hogogu, youtube: "AzpCbmt-GyE", seconds: 350 }
+- { id: normal-62-d-noudo, youtube: "R3c8NKPdbjo", seconds: 376 }
+- { id: normal-63-h-sekimen-namari, youtube: "Zym1Nu42tns", seconds: 338 }
+- { id: normal-64-d-souon, youtube: "ZUkPnj3S5lA", seconds: 333 }
+- { id: normal-65-bussei, youtube: "GFs4il8Lr2w", seconds: 307 }
+- { id: normal-66-hoshu-sogo, youtube: "w-i_1o7BWhY", seconds: 333 }
+- { id: normal-67-rad-hoshu, youtube: "PF9aqpxvJ5Y", seconds: 302 }
+- { id: normal-68-f-chinko, youtube: "t9StBjWXPeo", seconds: 298 }
+- { id: normal-69-f-kyodo, youtube: "UhbL-sZ0R2I", seconds: 297 }
+- { id: normal-70-f-bunryu, youtube: "pC8TVSPDXyw", seconds: 309 }
+- { id: normal-71-f-filter, youtube: "WQdbSP8tGYI", seconds: 307 }
+- { id: normal-72-f-roka, youtube: "3_PMW4ZtKQw", seconds: 290 }
+- { id: normal-73-f-ryuryo, youtube: "Q01b9aBD2ww", seconds: 307 }
+- { id: normal-74-f-tenbin, youtube: "3_eB3J_BUHY", seconds: 283 }
+- { id: normal-75-f-soutai, youtube: "zTrh26YHNww", seconds: 309 }
+- { id: normal-76-f-kchi, youtube: "8_2I-JydsJA", seconds: 320 }
+- { id: normal-77-f-keisan, youtube: "9Fjo7JCJO9A", seconds: 316 }
+- { id: normal-78-f-shiryo, youtube: "yw6hFjDGQpw", seconds: 303 }
+- { id: normal-79-f-rinsan, youtube: "Ws5HCoZyiAU", seconds: 313 }
+- { id: normal-80-f-xrd, youtube: "g11BxkMev7k", seconds: 327 }
+- { id: normal-81-f-xrd-keisan, youtube: "SmOwkc2IndQ", seconds: 314 }
+- { id: normal-82-f-sekimen, youtube: "LoA7mcOMAcc", seconds: 325 }
+- { id: normal-83-f-isousa, youtube: "ErdzpUQrTqk", seconds: 319 }
+- { id: normal-84-y-jouki, youtube: "5m7zAUNPIl4", seconds: 316 }
+- { id: normal-85-y-seishitsu, youtube: "bQRn45V_uCY", seconds: 303 }
+- { id: normal-86-y-chokusetsu, youtube: "Dt7yiGNGunE", seconds: 311 }
+- { id: normal-87-y-hoshu, youtube: "xIw4sLsZkbo", seconds: 308 }
+- { id: normal-88-y-kotai, youtube: "SSOgGAzXjac", seconds: 305 }
+- { id: normal-89-y-kenchi, youtube: "YFkaJiFFmWE", seconds: 297 }
+- { id: normal-90-y-kotei, youtube: "3ebmB-qaWlg", seconds: 292 }
+- { id: normal-91-y-carrier, youtube: "9g-JWcCLRcE", seconds: 278 }
+- { id: normal-92-y-capillary, youtube: "El47JWcFeqU", seconds: 272 }
+- { id: normal-93-y-hoji, youtube: "MbQYCV57Hb8", seconds: 303 }
+- { id: normal-94-y-kenshutsu, youtube: "f0dA0zgbUIE", seconds: 281 }
+- { id: normal-95-y-kyuko, youtube: "c5eTdB7DeOE", seconds: 291 }
+- { id: normal-96-y-bunko, youtube: "D7myKkYhU10", seconds: 281 }
+- { id: normal-97-y-hyojun, youtube: "jYBYzWSVs0A", seconds: 295 }
+- { id: normal-98-y-noudo, youtube: "KND7BXuVog0", seconds: 310 }
+- { id: normal-99-k-seishitsu, youtube: "H4xM3Lf06R4", seconds: 275 }
+- id: kaisei-01
+  youtube: "MsHN_o8wjig"
+  seconds: 303
+  slug: kaisei-kojin-bakuro
+  title: "個人ばく露測定の法改正｜指定作業場と登録、何が変わった？"
+  subject: hourei
+  uploaded: "2027-01-20T21:00:00+09:00"
+  lead: "作業環境測定士試験の関係法令から、個人ばく露測定の法改正（令和8年10月1日施行）を解説します。"
+  chapters: [bk-hourei-th04]
+- id: kaisei-03
+  youtube: "hxGxujnfM00"
+  seconds: 290
+  slug: kaisei-dare-ga
+  title: "個人ばく露測定の資格と登録｜第1種・第2種、だれが測れる？"
+  subject: hourei
+  uploaded: "2027-01-22T21:00:00+09:00"
+  lead: "作業環境測定士試験の関係法令から、個人ばく露測定をだれが行えるかを解説します。"
+  chapters: [bk-hourei-th04]

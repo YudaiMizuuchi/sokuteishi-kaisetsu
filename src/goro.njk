@@ -1,0 +1,21 @@
+---
+layout: base.njk
+permalink: "/goro/"
+title: 作業環境測定士試験の暗記、理屈と語呂合わせの一覧（63題材）
+description: 作業環境測定士試験でよく出て、数字や組合せが入れ替わりやすい63の題材を、「理屈で覚える」と「語呂で覚える」の2つに並べました。科目ごとに、苦手な題材だけを拾って使えます。
+ogType: article
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "理屈と語呂合わせの一覧"}]) }}
+<article class="book goro">
+  <h1>理屈と語呂合わせの一覧</h1>
+  {% if db.goroPage.toc.length %}
+  <nav class="toc" aria-label="このページの内容">
+    <p class="toc-title">このページの内容</p>
+    <ol>{% for t in db.goroPage.toc %}<li><a href="#{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+  <div class="book-body">{{ db.goroPage.html | safe }}</div>
+</article>
+{% from "practice-cta.njk" import practiceCta %}
+{{ practiceCta("slim") }}

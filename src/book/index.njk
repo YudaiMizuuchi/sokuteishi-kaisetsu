@@ -6,6 +6,7 @@ description: 作業環境測定士試験の参考書を無料で公開してい�
 <h1>参考書</h1>
 <p class="lead">過去問の出題実績にもとづいて、得点に直結する内容を、章ごとにまとめています。公開している章から読めます（現在 {{ db.bookParts | length }}つの部で、計{{ db.bookChapters | length - db.legacyBook | length }}章）。各章の過去問は、<a href="/chapter/">参考書の章から探す</a>から解けます。</p>
   <p>この参考書を本にまとめ、2027年春に発売する予定です。<a href="/hon/">見本の1章を無料で読めます</a>。</p>
+<p>暗記で迷う題材は、<a href="/goro/">理屈と語呂合わせの一覧</a>から、苦手なものだけを拾えます。</p>
 {% for p in db.bookParts %}
 <section class="part">
   <h2>第{{ p.num }}部 {{ p.name }}</h2>
