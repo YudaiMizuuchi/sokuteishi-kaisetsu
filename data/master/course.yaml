@@ -6,6 +6,7 @@
 #   challenge ：挑む問題（5問）。2019年2月〜2024年8月実施の回から選ぶ（直近の4回分は、最後の腕試しに残す）
 #               第1種の選択科目（subjects の elective: true）は、年1回なので、2015年8月〜2024年8月実施の回から選ぶ
 #   few       ：true は、過去問が少ないテーマ。challenge は5問より少なくてよく、rematch は空にする（再挑戦は、challenge と同じ問題から出す）
+#               過去問が足りないテーマは、course_own.yaml のオリジナル問題（そのテーマのもの）を混ぜてよい。画面では「オリジナル問題」と出る
 #   rematch   ：再挑戦の問題（challenge と別の回の、同じ論点の問）。ここから2問を出す
 #   points    ：固めるで見せる要点（3つ。参考書の章に書いてある内容だけ。章がないテーマは、sources の資料に書いてある内容だけ）
 #   short     ：固めるで見せるショート動画（videos.yaml の id。なければ書かない）
@@ -598,6 +599,20 @@ themes:
     rematch: [2023-02-design-08, 2024-02-design-08]
     short: short-66-c-ninzu
     round2: [2025-02-design-07, own-d-kojin-01, 2025-08-design-07, own-d-kojin-02, own-d-kojin-03]
+  - id: gosa
+    area: d-sekkei
+    title: 測定誤差
+    hook: 同じ試料を3人で測ったら、1人だけ、いつも高めの値が出ます。別の日には、同じ人が測っても、値がそろいません。この2つのずれは、同じものでしょうか。
+    learn:
+      chapters: [bk-design-0006]
+    points:
+      - 測定誤差は、系統誤差・偶然誤差・過失誤差の3種類。真値と測定値の差が、測定誤差。くり返し測った平均値は、真値そのものではない。
+      - 系統誤差は、いつも同じ向きにずれるかたより。測定器、測定の環境、個人の習慣から生じる。原因を明らかにすれば、補正できる。
+      - 偶然誤差は、同じ条件でくり返しても出るばらつき。大きさは、標準偏差で表す。過失誤差は、読みちがい・書きちがいなどのまちがい。
+    few: true     # 過去問が、23回のうち4回だけ（2月の回の問19）。挑むは、過去問2問とオリジナル問題3問
+    challenge: [2020-02-design-19, own-gosa-01, own-gosa-02, 2024-02-design-19, own-gosa-03]
+    rematch: []
+    round2: [2025-02-design-19, own-gosa-04, own-gosa-05, own-gosa-06, own-gosa-07]
   - id: bunpu
     area: d-sekkei
     title: 正規分布と対数正規分布
