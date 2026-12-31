@@ -1411,6 +1411,20 @@ themes:
     rematch: [2024-02-hourei-20, 2019-08-hourei-20, 2023-02-hourei-20]
     short: short-63-houki
     round2: [2025-02-hourei-18, own-h-sekimen-namari-01, 2025-08-hourei-20, own-h-sekimen-namari-02, own-h-sekimen-namari-03]
+  - id: h-jiritsu
+    area: h-kisoku
+    title: 化学物質の自律的な管理
+    hook: 従業員12人の工場で、リスクアセスメント対象物の洗浄剤を使い始めます。社長は「うちは50人もいないから、選任する人はいない」と言います。本当でしょうか。
+    learn:
+      chapters: [bk-hourei-th08]
+    points:
+      - 化学物質管理者は、リスクアセスメント対象物を製造し、又は取り扱う事業場ごとに、労働者数にかかわらず、14日以内に選任する。製造している事業場は、厚生労働大臣が定める講習を修了した者などから選ぶ。免許ではない。
+      - 労働者に保護具を使用させるときは、保護具着用管理責任者を選任する。リスクアセスメントの記録は、次に行うまでの期間（3年以内に行ったときは3年間）保存する。濃度の基準が定められた物は、屋内作業場で、基準以下にする。
+      - 改善の指示は労働基準監督署長で、指示を受けたら、遅滞なく、化学物質管理専門家の確認と助言を受ける。適用除外の認定は、所轄都道府県労働局長。
+    few: true     # 2025年8月から出はじめた題材。2024年8月までの過去問がないので、挑むは、オリジナル問題だけ
+    challenge: [own-h-jiritsu-01, own-h-jiritsu-02, own-h-jiritsu-03, own-h-jiritsu-04, own-h-jiritsu-05]
+    rematch: []
+    round2: [2025-08-hourei-02, own-h-jiritsu-06, own-h-jiritsu-07, own-h-jiritsu-08, own-h-jiritsu-09]
   - id: f-chinko
     area: f-ryushi
     title: 沈降速度の計算
