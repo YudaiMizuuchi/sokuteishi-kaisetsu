@@ -170,6 +170,20 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
   .ayamari .book-body td:nth-child(3)::before { content: "測定士："; }
   .ayamari .book-body td:nth-child(4)::before { content: "ほかの試験："; }
 }
+/* 理屈と語呂合わせの一覧の表。スマホでは、1行を縦に並べる */
+.goro .book-body td:nth-child(1) { font-weight: 700; min-width: 8em; }
+.goro .book-body td:nth-child(4) { font-size: .85em; min-width: 9em; }
+@media (max-width: 640px) {
+  .goro .book-body table, .goro .book-body tbody, .goro .book-body tr, .goro .book-body td { display: block; }
+  .goro .book-body thead { display: none; }
+  .goro .book-body tr { border: 1px solid var(--line); margin: 0 0 12px; padding: 6px 10px; }
+  .goro .book-body td { border: 0; padding: 3px 0; }
+  .goro .book-body td:nth-child(1) { font-size: 1.05em; color: var(--deep); }
+  .goro .book-body td::before { font-weight: 700; margin-right: .5em; }
+  .goro .book-body td:nth-child(2)::before { content: "理屈："; }
+  .goro .book-body td:nth-child(3)::before { content: "語呂："; }
+  .goro .book-body td:nth-child(4)::before { content: "章："; }
+}
 .book-body pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); padding: 10px; border-radius: 6px; }
 .book-body blockquote { margin: 12px 0; padding: 8px 16px; background: var(--amber-soft); border-left: 4px solid var(--amber); }
 .book-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 8px; }
