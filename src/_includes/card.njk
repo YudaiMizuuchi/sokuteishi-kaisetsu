@@ -9,9 +9,9 @@
   </div>
   {% if main %}<h1 class="qtitle">{{ q.heading }}</h1>{% else %}<h2 class="qtitle">{% if link %}<a href="{{ q.url }}">問{{ q.num }}</a>{% else %}問{{ q.num }}{% endif %}</h2>{% endif %}
   {% if q.stemHtml %}
-    {% if q.sankou %}<p class="sankou-lead"><b>参考問題</b>法改正で、いまの規定では正答が1つに決まらない問題です。【　】の補足を手がかりに、出題当時の正答を選んでください。</p>{% endif %}
+    {% if q.sankou %}<p class="sankou-lead"><b>参考問題</b>法改正で、いまの規定では正答が1つに決まらない問題です。灰色の補足を手がかりに、出題当時の正答を選んでください。</p>{% endif %}
     <div class="qtext">{{ q.stemHtml | safe }}</div>
-    {% if q.sankou and q.sankou.stemHtml %}<p class="sankou">【{{ q.sankou.stemHtml | safe }}】</p>{% endif %}
+    {% if q.sankou and q.sankou.stemHtml %}<p class="sankou">{{ q.sankou.stemHtml | safe }}</p>{% endif %}
     {% for f in q.figures %}<figure class="fig"><img src="{{ f.src }}" alt="{{ f.alt }}" loading="lazy"></figure>{% endfor %}
     {% if q.columns %}
     <div class="choice-table-wrap"><table class="choices choice-table">
@@ -20,7 +20,7 @@
     </table></div>
     {% else %}
     <ol class="choices">
-      {% for c in q.choices %}<li data-n="{{ loop.index }}"><span class="n">({{ loop.index }})</span><span>{{ c | safe }}{% if q.sankou and q.sankou.choices[loop.index] %}<span class="sankou">【{{ q.sankou.choices[loop.index] | safe }}】</span>{% endif %}</span></li>{% endfor %}
+      {% for c in q.choices %}<li data-n="{{ loop.index }}"><span class="n">({{ loop.index }})</span><span>{{ c | safe }}{% if q.sankou and q.sankou.choices[loop.index] %}<span class="sankou">{{ q.sankou.choices[loop.index] | safe }}</span>{% endif %}</span></li>{% endfor %}
     </ol>
     {% endif %}
   {% else %}

@@ -9,11 +9,11 @@ export function fixLinks(html, base) {
     .replace(/<a /g, '<a target="_blank" rel="noopener" ');
 }
 
-/** 参考問題（法改正で、いまの規定では正答が1つに決まらない問題）の表示。公表された問題文と区別できるように、【　】の補足を別の見た目で出す */
-const SANKOU_LEAD = "法改正で、いまの規定では正答が1つに決まらない問題です。【　】の補足を手がかりに、出題当時の正答を選んでください。";
+/** 参考問題（法改正で、いまの規定では正答が1つに決まらない問題）の表示。公表された問題文と区別できるように、灰色の補足を別の見た目で出す */
+const SANKOU_LEAD = "法改正で、いまの規定では正答が1つに決まらない問題です。灰色の補足を手がかりに、出題当時の正答を選んでください。";
 export const sankouLead = (q) => (q.sankou ? `<p class="sankou-lead"><b>参考問題</b>${SANKOU_LEAD}</p>` : "");
-export const sankouStem = (q) => (q.sankou && q.sankou.stemHtml ? `<p class="sankou">【${q.sankou.stemHtml}】</p>` : "");
-export const sankouChoice = (q, n) => (q.sankou && q.sankou.choices[n] ? `<span class="sankou">【${q.sankou.choices[n]}】</span>` : "");
+export const sankouStem = (q) => (q.sankou && q.sankou.stemHtml ? `<p class="sankou">${q.sankou.stemHtml}</p>` : "");
+export const sankouChoice = (q, n) => (q.sankou && q.sankou.choices[n] ? `<span class="sankou">${q.sankou.choices[n]}</span>` : "");
 
 export const isMulti = (q) => (q.answer || []).length > 1;
 

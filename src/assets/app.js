@@ -50,9 +50,9 @@ function initList(cfg) {
     const choiceList = q.columns
       ? `<div class="choice-table-wrap"><table class="choices choice-table"><thead><tr><th></th>${q.columns.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${
           q.choiceCells.map((row, i) => `<tr data-n="${i + 1}"><th scope="row" class="n">(${i + 1})</th>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
-      : `<ol class="choices">${q.choices.map((c, i) => `<li data-n="${i + 1}"><span class="n">(${i + 1})</span><span>${c}${q.sankou && q.sankou.choices[i + 1] ? `<span class="sankou">【${q.sankou.choices[i + 1]}】</span>` : ""}</span></li>`).join("")}</ol>`;
+      : `<ol class="choices">${q.choices.map((c, i) => `<li data-n="${i + 1}"><span class="n">(${i + 1})</span><span>${c}${q.sankou && q.sankou.choices[i + 1] ? `<span class="sankou">${q.sankou.choices[i + 1]}</span>` : ""}</span></li>`).join("")}</ol>`;
     const body = q.stemHtml
-      ? `${q.sankou ? `<p class="sankou-lead"><b>参考問題</b>法改正で、いまの規定では正答が1つに決まらない問題です。【　】の補足を手がかりに、出題当時の正答を選んでください。</p>` : ""}<div class="qtext">${q.stemHtml}</div>${q.sankou && q.sankou.stemHtml ? `<p class="sankou">【${q.sankou.stemHtml}】</p>` : ""}${figs}${choiceList}`
+      ? `${q.sankou ? `<p class="sankou-lead"><b>参考問題</b>法改正で、いまの規定では正答が1つに決まらない問題です。灰色の補足を手がかりに、出題当時の正答を選んでください。</p>` : ""}<div class="qtext">${q.stemHtml}</div>${q.sankou && q.sankou.stemHtml ? `<p class="sankou">${q.sankou.stemHtml}</p>` : ""}${figs}${choiceList}`
       : `${q.summary ? `<p class="qtext">${esc(q.summary)}</p>` : ""}<p class="source">問題文と選択肢は<a href="${esc(q.sourcePdf)}" rel="noopener">公式の公表試験問題（PDF）</a>でご確認ください。</p>`;
     const notes = (q.choiceNotes || []).length
       ? `<ol class="notes">${q.choiceNotes.map((n, i) => `<li${n.isAnswer ? ' class="is-answer"' : ""}><span class="n">(${i + 1})</span><span>${n.html}</span></li>`).join("")}</ol>` : "";

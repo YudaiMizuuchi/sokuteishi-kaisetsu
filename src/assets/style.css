@@ -84,7 +84,7 @@ header nav a { white-space: nowrap; }
 .seikai { font-weight: 700; font-size: 1.05rem; }
 .seikai b { color: var(--amber); font-size: 1.25rem; }
 .lawnote { font-weight: 700; }
-/* 参考問題（法改正で、いまの規定では正答が1つに決まらない問題）の案内と、【　】の補足 */
+/* 参考問題（法改正で、いまの規定では正答が1つに決まらない問題）の案内と、灰色の補足 */
 .sankou-lead { max-width: 42em; margin: 0 0 10px; padding: 6px 10px; border-left: 4px solid var(--amber); font-size: .86rem; }
 .sankou-lead b { display: inline-block; margin-right: .6em; }
 .sankou { max-width: 42em; font-size: .86rem; color: var(--muted); }
