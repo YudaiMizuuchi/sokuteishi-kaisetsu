@@ -572,7 +572,7 @@ const course = (() => {
   const errs = [...ownErrs];
   const areaIds = new Set(c.areas.map((a) => a.id));
   const seen = new Set();
-  // 「そもそも」シリーズ（計算と化学の土台の動画）。テーマの「学ぶ」に、1行のリンクで出す
+  // 「そもそも」シリーズ（試験の前に、ここから。文理を問わない入門基礎の動画）。テーマの「学ぶ」に、1行のリンクで出す
   const basicsFile = path.join(ROOT, "master/basics.yaml");
   const basics = fs.existsSync(basicsFile) ? load(basicsFile) || [] : [];
   for (const b of basics) {
