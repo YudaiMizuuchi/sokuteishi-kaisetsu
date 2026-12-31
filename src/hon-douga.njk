@@ -1,0 +1,31 @@
+---
+layout: base.njk
+pagination:
+  data: db.honDouga
+  size: 1
+  alias: b
+permalink: "{{ b.url }}"
+eleventyExcludeFromCollections: true
+noindex: true
+eleventyComputed:
+  fulltitle: "{{ b.chapter }}の動画｜{{ b.volume }}"
+  description: "参考書『{{ b.volume }}』の「{{ b.chapter }}」の章の動画をまとめたページです。"
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "本のご案内", url: "/hon/"}, {name: b.chapter + "の動画"}]) }}
+<h1>{{ b.chapter }}の動画</h1>
+<p class="lead">参考書の「{{ b.volume }}」の巻で、この章といっしょに見る動画です。すべて無料です。公開日より前の動画は、開いても再生できません。公開まで、お待ちください。</p>
+{% for g in b.groups %}<section class="hd-{{ "s" if g.id == "ショート" else "w" }}">
+  <h2>{{ g.name }}</h2>
+  <p>{{ g.note }}</p>
+  <ul class="hd-list">{% for x in g.items %}
+    <li>{% set href = x.page or ("https://www.youtube.com/watch?v=" + x.youtube if x.youtube else "") %}{% if x.img %}{% if href %}<a href="{{ href }}" tabindex="-1" aria-hidden="true">{% endif %}<img src="/assets/book-video/{{ x.img }}.webp" alt="" loading="lazy" width="{{ 540 if g.id == "ショート" else 960 }}" height="{{ 550 if g.id == "ショート" else 413 }}">{% if href %}</a>{% endif %}{% endif %}
+      {% if x.hook %}<b>{{ x.hook }}</b>{% endif %}
+      {% if href %}<a href="{{ href }}"{% if not x.page %} target="_blank" rel="noopener"{% endif %}>{{ x.title }}{% if not x.page %}<span class="ext" aria-label="（新しいタブで開きます）">↗</span>{% endif %}</a>{% else %}<span>{{ x.title }}</span>{% endif %}
+      <small>{{ x.len }}　公開日 {{ x.from }}</small></li>{% endfor %}
+  </ul>
+</section>{% endfor %}
+<section>
+  <h2>見たあとに</h2>
+  <ul>{% for c in b.bookLinks %}<li>参考書：<a href="{{ c.url }}">{{ c.label }}</a></li>{% endfor %}<li><a href="{{ b.subjectUrl }}">{{ b.volume }}の過去問と解説</a></li><li><a href="/video/">公開中の解説動画の一覧</a></li></ul>
+</section>

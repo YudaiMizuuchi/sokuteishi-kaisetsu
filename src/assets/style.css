@@ -152,6 +152,11 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .hon-covers li { margin: 0; text-align: center; font-size: .85rem; }
 .hon-covers img { display: block; width: 100%; height: auto; margin-bottom: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
 @media (max-width: 560px) { .hon-covers { grid-template-columns: repeat(2, 1fr); } }
+.hd-list { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.hd-s .hd-list { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.hd-list li { margin: 0; line-height: 1.55; }
+.hd-list img { display: block; width: 100%; height: auto; margin-bottom: 6px; border: 1px solid #cdd6da; border-radius: 6px; }
+.hd-list b, .hd-list small { display: block; }
 
 /* 参考書のページ */
 .book { max-width: 46em; }

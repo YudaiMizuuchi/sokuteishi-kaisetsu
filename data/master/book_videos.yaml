@@ -1,0 +1,25 @@
+# 本（あおい技術サービス事務所の参考書）の章ごとの、動画の一覧。/hon/douga/<slug>/ のページと、本の「動画で学ぶ」の枠の材料。
+# slug は本の QR コードに印刷されるので、本が出たあとは変えない。題・公開の日時・ID は YouTube の予約と同じ。
+# items の順に並ぶ。step: 入門・基本・応用・ショート。img は src/assets/book-video/ のファイル名。
+- slug: ippan-kenkou
+  subject: ippan
+  volume: 労働衛生一般
+  chapter: 物質と健康障害、職業がん
+  books: [bk-ippan-fr06]
+  items:
+    - { step: 入門, title: 発がんのしくみと潜伏期間, hook: がんは、なぜ何十年もたって見つかる？, youtube: M6op7JKmBQs, at: "2027-02-04T17:00:00+09:00", seconds: 281, img: n32 }
+    - { step: 基本, title: 職業がんの覚え方, hook: 毎回出る、がんの組合せ, youtube: y7AiY_69QO4, at: "2026-12-26T22:00:00+09:00", seconds: 342, img: t08, main: true, page: normal-08-gan }
+    - { step: 基本, title: 化学物質による健康障害, hook: フッ化水素酸は、水で流せば終わり？, youtube: tbctTNOVHSE, at: "2027-01-02T10:00:00+09:00", seconds: 340, img: t56, page: normal-56-kenkou }
+    - { step: 基本, title: 金属による健康障害と金属熱, hook: 溶接した夜の発熱は、かぜ？, youtube: tHQ3vpbKKnk, at: "2027-01-02T12:00:00+09:00", seconds: 345, img: t57, page: normal-57-kinzoku }
+    - { step: 応用, title: 職業がんの組合せの見分け方, hook: エチレンオキシドは、肺がん？, youtube: rwNrkvKeu2Y, at: "2027-01-17T12:00:00+09:00", seconds: 183, img: p06 }
+    - { step: 応用, title: 金属の中毒の見分け方, hook: 赤い尿は、どの物質？, youtube: evbADgX3mV4, at: "2027-02-04T12:00:00+09:00", seconds: 195, img: p24 }
+    - { step: ショート, title: 膀胱がん, hook: 弁当、なし！, youtube: tR3_cY7Ymhc, at: "2027-01-09T21:00:00+09:00", seconds: 82, img: g11 }
+    - { step: ショート, title: 白血病, hook: 紙に、ブタ！, youtube: o7Is6H9t3lU, at: "2027-01-12T21:00:00+09:00", seconds: 71, img: g14 }
+    - { step: ショート, title: 塩化ビニル, hook: 指まで、溶けた, youtube: G1WWG236PdY, at: "2027-01-13T21:00:00+09:00", seconds: 72, img: g15 }
+    - { step: ショート, title: がんではない物質, hook: 変なニトロ！, youtube: 5d2adp5ja1U, at: "2027-01-10T21:00:00+09:00", seconds: 88, img: g12 }
+    - { step: ショート, title: 肺がん, hook: 黒いコートの、秘書, youtube: qciVU-mveyw, at: "2027-01-11T21:00:00+09:00", seconds: 85, img: g13 }
+    - { step: ショート, title: 神経と腎臓に効く金属, youtube: rU_R7BqFEqs, at: "2027-01-14T21:00:00+09:00", seconds: 84 }
+    - { step: ショート, title: 肺と皮膚に効く金属, youtube: FyzrAjWO1Xg, at: "2027-01-15T21:00:00+09:00", seconds: 86 }
+    - { step: ショート, title: 胆管・鼻・皮膚・腎臓のがん, youtube: 71dU-Qweu28, at: "2027-01-21T22:00:00+09:00", seconds: 85 }
+    - { step: ショート, title: エチレンオキシドで心配な、がんは？, youtube: qPD4yJrYQhA, at: "2027-01-17T19:00:00+09:00", seconds: 47 }
+    - { step: ショート, title: 金属の中毒の見分け方, youtube: WYyc7pjddkY, at: "2027-02-04T19:00:00+09:00", seconds: 45 }
