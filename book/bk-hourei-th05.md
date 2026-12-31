@@ -113,7 +113,7 @@ C測定・D測定の結果は、**A測定・B測定と同じ方法**で、管理
 
 デザイン・サンプリングは、**個人ばく露測定の登録**を受けた作業環境測定士が行います。個人サンプリング法の登録とは、別のものです（`bk-hourei-th04`）。
 
-<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th05-hikaku.svg" width="440" height="398" loading="lazy" decoding="async" alt="測定の種類ごとの採り方の比較表。A測定：床の定点、5点以上、各10分間以上。B測定：最も高い位置、1か所、最も高い10分間。C測定：労働者の身体、5人以上、全時間（条件を満たせば2時間を下回らない範囲で短縮できる）。D測定：発散源近くの作業者、最も高い15分間。個人ばく露測定（第3管理区分の場所と溶接ヒューム）：労働者の身体、2人以上、全時間。"><figcaption>図　A〜D測定と個人ばく露測定の採り方</figcaption></figure>
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-hourei-th05-hikaku.svg" width="440" height="398" loading="lazy" decoding="async" alt="測定の種類ごとの採り方の比較表。A測定：床の定点、5点以上、各10分間以上。B測定：最も高い位置、1点以上、濃度が最も高くなる時に10分間以上。C測定：労働者の身体、5人以上、全時間（条件を満たせば2時間を下回らない範囲で短縮できる）。D測定：発散源近くの作業者、最も高い15分間。個人ばく露測定（第3管理区分の場所と溶接ヒューム）：労働者の身体、2人以上、全時間。"><figcaption>図　A〜D測定と個人ばく露測定の採り方</figcaption></figure>
 
 **図でくわしく**：C・D測定と個人ばく露測定の採り方（人数・時間）、くらべる物差し、使える場面・使えない場面を図でくらべた note の記事「[個人ばく露測定が「法定の測定」になった　A・B測定、C・D測定との違いを6つの視点で](https://note.com/aoi_s_office/n/n2d090e321bd4)」があります。
 
