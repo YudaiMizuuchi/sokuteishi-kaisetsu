@@ -598,7 +598,8 @@ const course = (() => {
     if (!/^[a-z0-9-]+$/.test(t.id) || seen.has(t.id)) errs.push(`${at}: id は、半角の英小文字・数字・ハイフンで、重ならないようにする`);
     seen.add(t.id);
     if (!areaIds.has(t.area)) errs.push(`${at}: area ${t.area} がない`);
-    for (const id of [...t.challenge, ...t.rematch]) if (!qById.has(id)) errs.push(`${at}: 問題 ${id} がない`);
+    // 過去問が足りないテーマは、そのテーマのオリジナル問題（course_own.yaml）を、挑む・再挑戦に混ぜてよい
+    for (const id of [...t.challenge, ...t.rematch]) if (!qById.has(id) && ownItems.get(id)?.url !== `/step/${t.id}/`) errs.push(`${at}: 問題 ${id} がない`);
     if (new Set([...t.challenge, ...t.rematch]).size !== t.challenge.length + t.rematch.length) errs.push(`${at}: challenge と rematch に、同じ問題がある`);
     // 問題が少ないテーマ（few: true）は、挑むが5問より少なくてもよく、再挑戦は、挑むと同じ問題から出す
     if (t.few) { if (t.rematch.length || t.challenge.length < c.rules.rematch_size) errs.push(`${at}: few のテーマは、rematch を空にし、challenge を ${c.rules.rematch_size} 問以上にする`); }
@@ -626,7 +627,7 @@ const course = (() => {
       subjectShort: ((c.subjects || []).find((sj) => sj.id === (c.areas.find((a) => a.id === t.area) || {}).subject)?.name || "").replace(/（.*$/, ""), points: t.points, chapters: chs, sources, url: `/step/${t.id}/`,
       basics: basics.filter((b) => (b.themes || []).includes(t.id)).map((b) => ({ title: b.title, url: `https://youtu.be/${b.youtube}`, from: b.from })),
       videoHtml: video ? videoBox(video) : "", shortHtml: short ? videoBox(short) : "",
-      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2, round2Own: r2.some((id) => ownItems.has(id)),
+      challenge: t.challenge, rematch: t.few ? t.challenge : t.rematch, few: !!t.few, pass: Math.min(c.rules.pass, t.challenge.length), round2: r2, round2Own: r2.some((id) => ownItems.has(id)), challengeOwn: t.challenge.filter((id) => ownItems.has(id)).length,
       items: [...new Set([...t.challenge, ...t.rematch, ...r2])].map((id) => (ownItems.has(id) ? ownItems.get(id) : qById.get(id) && listItem(qById.get(id)))).filter(Boolean),
     };
   });

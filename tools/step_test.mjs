@@ -208,7 +208,9 @@ if (fs.existsSync(dir)) {
       if (!q) continue;
       ok(q.stemHtml && q.answer.length === 1 && q.answer[0] !== "all", `${t.id}: ${id} は、問題文と1つの正答が要る`);
       ok(q.hasExplanation, `${t.id}: ${id} に解説がない`);
-      ok(q.exam >= (t.elective ? "2015-08" : "2019-02") && q.exam <= "2024-08", `${t.id}: ${id} は、${t.elective ? "2015年8月" : "2019年2月"}〜2024年8月の回から選ぶ`);
+      // 過去問が足りないテーマに混ぜる、オリジナル問題（誤っているものを選ぶ形で、選択肢ごとの説明がそろっている）
+      if (q.own) ok(!q.ext && q.choices.length === 5 && q.choiceNotes.length === 5 && q.choiceNotes.filter((n) => n.isAnswer).length === 1 && /誤っているもの/.test(q.stemHtml) && /^誤り/.test(q.choiceNotes[q.answer[0] - 1].html.replace(/<[^>]+>/g, "")) && q.choiceNotes.filter((n) => /^正しい/.test(n.html.replace(/<[^>]+>/g, ""))).length === 4, `${t.id}: ${id} は、誤っているものを選ぶ形にし、説明を「誤り。」1つと「正しい。」4つで始める`);
+      else ok(q.exam >= (t.elective ? "2015-08" : "2019-02") && q.exam <= "2024-08", `${t.id}: ${id} は、${t.elective ? "2015年8月" : "2019年2月"}〜2024年8月の回から選ぶ`);
       ok(renderQuestion(q, { base: "/sokuteishi/", index: 1, total: 5 }).includes("p-check") && renderResult(q, { base: "/sokuteishi/", ok: true }).includes("pverdict"), `${t.id}: ${id} を描画できない`);
     }
     for (const id of t.round2 || []) {
