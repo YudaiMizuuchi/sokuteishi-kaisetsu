@@ -292,7 +292,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg 
   else if (f.kind === "question" && f.count >= 2 && w !== "q_new") basis = `この形式の問題（${esc(f.form)}）の解き方（通算${f.count}回）`;
   const basisHead = tg ? "ほかの手がかり" : "決め手";   // 共通科目の決め手は、上の理由に話題で示した。原理・消去法などは、別の解き方として添える
   if (tg && !/^(pr_|pat_|elim_|near$)/.test(w)) basis = "";
-  const TAG = { ans_subst: "正答（物質の表）", ans_seen: "正答（既出1回）", ans_near: "正答（似た記述）", ans_trend: "正答（トレンド）", ans_pr: "正答（原理）", ans_pat: "正答（ひっかけパターン）", ans_hi: "正答（頻出）", ans_b: "正答（複数回）", ans_new: "正答（初見）", ans_fresh: "正答（新出）", odo: "頻出のおとり", new: "初見" };
+  const TAG = { ans_subst: "正答（物質の表）", ans_seen: "正答（この記述は既出1回）", ans_near: "正答（似た記述）", ans_trend: "正答（トレンド）", ans_pr: "正答（原理）", ans_pat: "正答（ひっかけパターン）", ans_hi: "正答（この記述が頻出）", ans_b: "正答（この記述が複数回）", ans_new: "正答（この記述は初見）", ans_fresh: "正答（この記述は新出）", odo: "頻出のおとり", new: "この記述は初見" };
   let rows = "";
   if (f.kind === "choice") {
     const eff = (i) => (f.pcounts && f.pcounts[i]) || f.counts[i];
@@ -311,7 +311,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg 
     + (level ? `<p class="rank-row"><span class="level-name">得点の目安</span><span class="level goal-${level.goal}">${esc(level.label)}</span><span class="method">解法：${esc(level.method)}</span></p><p class="level-why">${esc(level.reason)}</p>` : "")
     + (basis ? `<p class="basis">${basisHead}：${basis}</p>` : "")
     + `<div class="tablewrap"><table class="freqtab"><thead><tr><th colspan="2">選択肢・正誤</th><th>通算<span class="den">／${f.denom}回</span></th><th>直近<span class="den">／${recentN || "－"}回</span></th><th>原理</th>${showTraps ? "<th>ひっかけパターン</th>" : ""}<th>印</th></tr></thead><tbody>${rows}</tbody></table></div>`
-    + `<p class="freq-note">通算＝過去${f.denom}回中${recentLabel ? `、直近＝${recentLabel}の${recentN}回中` : ""}。回数は論点（同じ事実のまとまり）で数えています。<a href="/guide/">得点の目安・頻出ランクの見方</a></p>`
+    + `<p class="freq-note">通算＝過去${f.denom}回中${recentLabel ? `、直近＝${recentLabel}の${recentN}回中` : ""}。この表の回数は、選択肢と同じ内容の記述が出た回数です。${tg ? "得点の目安は、もっと広い「話題」の回数で付けるので、初見の記述でも「必ず取る」になることがあります。" : ""}<a href="/guide/">得点の目安・頻出ランクの見方</a></p>`
     + `</section>`;
   return { kind: f.kind, level, html, principle: prId ? { id: prId, name: prName, count: prCount } : null, allPrinciples: [...new Set([...(f.principles || []), f.prid || ""].filter(Boolean))], denom: f.denom,
     prCountMap: Object.fromEntries([...(f.principles || []).map((id, i) => [id, (f.prcounts || [])[i] || 0]), ...(f.prid ? [[f.prid, f.prcount || 0]] : [])].filter(([id]) => id)) };   // 原理ページ（/principle/<id>/）の元になる。正答の選択肢が、その原理に紐づく問題

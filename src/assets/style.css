@@ -337,6 +337,13 @@ table.freqtab .lbl { display: none; }
 
 table.freqtab td:last-child { white-space: nowrap; }
 table.freqtab td.pr { min-width: 8em; }
+/* スマホでは、長い印と「ひっかけ」の名前を折り返す（右端で切れないように） */
+@media (max-width: 600px) {
+  table.freqtab tr:not(.qrow) { grid-template-columns: 2.2em 1.6em minmax(0, auto) minmax(0, 1fr); justify-content: stretch; }
+  table.freqtab td:last-child { white-space: normal; }
+  table.freqtab td.pr { min-width: 0; }
+  table.freqtab tr:not(.qrow) td.num { white-space: nowrap; }
+}
 @media (max-width: 600px) {
   table.freqtab tr.qrow { grid-template-columns: auto auto; }
   table.freqtab tr.qrow td.n { grid-column: 1 / -1; white-space: normal; }
