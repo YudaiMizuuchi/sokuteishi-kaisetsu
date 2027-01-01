@@ -6,6 +6,9 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
 ---
 {% from "crumbs.njk" import crumbs %}
 {% set g = db.examGuide %}
+{# 試験から登録までの道のりの動画（basics.yaml の shiken）。公開の日時が来たものだけを、下のスクリプトで見せる #}
+{% macro video(list, at) %}{% for b in list %}{% if b.shiken == at %}<p class="guide-video" data-from="{{ b.from }}" hidden>動画で見る：<a href="https://youtu.be/{{ b.youtube }}" target="_blank" rel="noopener">{{ b.title }}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>
+  {% endif %}{% endfor %}{% endmacro %}
 {{ crumbs([{name: "ホーム", url: "/"}, {name: "試験ガイド"}]) }}
 <article class="book shiken">
   <h1>作業環境測定士試験ガイド</h1>
@@ -24,6 +27,7 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
     <p>試験日から逆算した学習には、<a href="/practice/">過去問演習</a>と、<a href="/keisan/">計算問題の解き方</a>をどうぞ。</p>
   </section>
 
+  {{ video(g.videos, "top") }}
   <h2 id="shikaku">受験資格</h2>
   <p>受験資格は、作業環境測定法第15条と作業環境測定法施行規則第15条で決まっています。主なものは次のとおりです。</p>
   <ul>
@@ -33,6 +37,7 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
   </ul>
   <p>区分ごとの条件と、申込みのときに出す証明書は、安全衛生技術試験協会の受験案内で確かめてください。</p>
 
+  {{ video(g.videos, "shikaku") }}
   <h2 id="touroku">合格してから作業環境測定士になるまで</h2>
   <ol>
     <li><strong>試験に合格する</strong>（第二種は共通科目4科目、第一種はそれに加えて選択科目）。</li>
@@ -42,6 +47,7 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
   </ol>
   <p>令和8年10月1日からは、個人ばく露測定を行うための登録の区分も加わりました。改正の全体は、<a href="/kaisei/">令和8年10月改正の早見表</a>にまとめています。</p>
 
+  {{ video(g.videos, "touroku") }}
   <h2 id="kamoku">科目と出題数</h2>
   <table>
     <tr><th>区分</th><th>科目</th><th>出題</th></tr>
@@ -53,6 +59,7 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
     <li>これまでの実施では、第1回（8月）が第一種と第二種、第2回（2月）が第二種だけです。</li>
   </ul>
 
+  {{ video(g.videos, "kamoku") }}
   <h2 id="kijun">合格基準</h2>
   <ul>
     <li><strong>第二種</strong>：共通科目の4科目すべてで、<strong>科目ごとに60％以上</strong>（20問中12問以上）。合計点ではなく、1科目でも下回ると不合格です。</li>
@@ -60,6 +67,7 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
     <li>共通科目で合格点に達した科目は、<strong>2年間</strong>、免除を受けられます。選択科目には、科目合格の扱いがありません。</li>
   </ul>
 
+  {{ video(g.videos, "kijun") }}
   <h2 id="menjo">科目免除</h2>
   <p>資格によって、共通科目の一部または全部が免除されます。主なものは次のとおりです（条件や必要な証明書は、区分ごとに違います）。</p>
   <ul>
@@ -96,9 +104,11 @@ description: 作業環境測定士試験（第一種・第二種）の次の試�
     <li><a href="/practice/">過去問演習</a>で、科目ごとに20問ずつ解き、60％を超えるかを確かめる。</li>
     <li>間違えた問題は、解説の「ひっかけパターン」と章で見直す。計算問題は<a href="/keisan/">計算問題の解き方</a>で。</li>
   </ol>
+  {{ video(g.videos, "benkyo") }}
 </article>
 <script>
 (function(){
+  document.querySelectorAll(".guide-video").forEach(function(p){ if(Date.parse(p.dataset.from)<=Date.now()) p.hidden=false; });
   var el=document.querySelector(".cd-main"); if(!el) return;
   var today=new Date(); today.setHours(0,0,0,0);
   var d=function(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);};
