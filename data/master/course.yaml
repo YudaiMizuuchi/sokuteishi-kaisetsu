@@ -599,6 +599,20 @@ themes:
     rematch: [2023-02-design-08, 2024-02-design-08]
     short: short-66-c-ninzu
     round2: [2025-02-design-07, own-d-kojin-01, 2025-08-design-07, own-d-kojin-02, own-d-kojin-03]
+  - id: d-bakuro
+    area: d-sekkei
+    title: 個人ばく露測定
+    hook: 第3管理区分のままの塗装場で、作業者に合うマスクを選ぶために、身体にサンプラーを着けて測ることになりました。作業者は1人だけです。「C測定と同じで、5人いないと測れない」と言う人がいます。どう進めますか。
+    learn:
+      chapters: [bk-design-tp16]
+    points:
+      - 個人ばく露測定は、その人が吸う空気の濃度を調べる測定で、管理区分は決めない。場面は、第3管理区分の場所、溶接ヒューム、リスクアセスメントの3つ。
+      - 第3管理区分の場所と溶接ヒュームでは、ばく露がほぼ均一の作業ごとに、2人以上に着ける。1人しかいなければ、同じ人に、2日以上の作業日に着ける。採取時間は、作業に従事する全時間で、短縮はできない。
+      - リスクアセスメントでは、下限の数字がなく、適切な人数と時間を決める。八時間濃度基準値とくらべるなら最低2人・8時間、短時間濃度基準値とくらべるなら最も高い15分間が目安。
+    few: true     # 令和8年10月1日に試験範囲に入った題材で、過去問がない。挑むも2周目も、オリジナル問題だけ
+    challenge: [own-d-bakuro-01, own-d-bakuro-02, own-d-bakuro-03, own-d-bakuro-04, own-d-bakuro-05]
+    rematch: []
+    round2: [own-d-bakuro-06, own-d-bakuro-07, own-d-bakuro-08, own-d-bakuro-09, own-d-bakuro-10]
   - id: gosa
     area: d-sekkei
     title: 測定誤差
