@@ -47,6 +47,19 @@ const renderInline = (s) => (s ? withMath(bold(s), (t) => md.renderInline(t)) : 
 // 検索や構造化データ用の、LaTeX の記号を除いた文字列
 const plainTex = (s) => String(s).replace(/\$([^$]+)\$/g, (m, t) => t.replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, ""));
 const errors = [];
+// ランクの決まり（data/master/ranks.yaml が正本）：章の話題の「頻出ランク」と、問題の「得点の目安」
+const rankMaster = load(path.join(ROOT, "master/ranks.yaml"));
+const goalByCode = Object.fromEntries(rankMaster.goals.flatMap((g) => g.codes.map((c) => [c, g])));
+for (const [s, v] of Object.entries(rankMaster.thresholds)) for (const k of ["topic", "point", "principle"]) {
+  const t = v[k];
+  if (t === null && k === "principle") continue;
+  if (!Array.isArray(t) || t.length !== 3 || !(t[0] > t[1] && t[1] > t[2] && t[2] >= 1)) errors.push(`ranks.yaml: ${s} の ${k} は、S・A・B の下限を大きい順に3つ書く`);
+}
+const rankOfCount = (n, t) => (n >= t[0] ? "S" : n >= t[1] ? "A" : n >= t[2] ? "B" : n ? "C" : "新");
+const topicRanges = ([s, a, b]) => {
+  const r = (lo, hi) => (lo === hi ? `${lo}回` : `${lo}〜${hi}回`);
+  return { S: `${s}回以上`, A: r(a, s - 1), B: r(b, a - 1), C: b === 2 ? "1回" : `${b - 1}回以下` };
+};
 
 const subjects = load(path.join(ROOT, "master/subjects.yaml"));
 const book = load(path.join(ROOT, "master/book.yaml"));
@@ -106,8 +119,23 @@ function linkExamRefs(t) {
 }
 // 章の本文にも、同じ補正を使う（コードブロックの中は、そのままにする）
 const boldOutsideCode = (s) => String(s).split(/(^```[\s\S]*?^```)/m).map((part, i) => (i % 2 ? part : bold(part))).join("");
-function renderBook(mdText) {
-  mdText = linkExamRefs(mdText);
+// 「頻出ランクは、23回のうち出た回数で付けた。」の文に、科目の境目と言葉を足す。要点の表の S・A・B・C・新 を、印と言葉にする
+const TOPIC_NOTE = /頻出ランクは、\d+回のうち(?:、[^。（]*?に)?出た回数で付けた。/;
+function withTopicRanks(mdText, id) {
+  const t = rankMaster.thresholds[id.split("-")[1]]?.topic;
+  if (!t) return mdText;
+  const L = rankMaster.topic_labels, R = topicRanges(t);
+  if (/\| 頻出ランク \|/.test(mdText) && /\| \d+(?:回)? \| \**[SABC]\** \|$/m.test(mdText) && !TOPIC_NOTE.test(mdText)) errors.push(`book/${id}.md: 要点の表があるのに、「頻出ランクは、…回のうち出た回数で付けた。」の文がない`);
+  return mdText
+    .replace(TOPIC_NOTE, (m) => `${m}${"SABC".split("").map((k) => `**${k}** ${L[k]}（${R[k]}）`).join("、")}。問題カードの「得点の目安」とは、別の印です（[見方](/guide/)）。`)
+    .replace(/^(\|(?:[^|\n]*\|)+ )(\d+)((?:回)? \| )\**([SABC新])\** \|$/gm, (m, a, n, b, r) => {
+      if (rankOfCount(Number(n), t) !== r) errors.push(`book/${id}.md: 回数とランクが合わない（${m.slice(0, 40)}…）。tools/apply_ranks.py を実行してください`);
+      const word = r === "新" ? rankMaster.topic_new : L[r];
+      return `${a}${n}${b}<span class="topic-rank"><span class="rank rank-${r === "新" ? "new" : r}">${r}</span> <span class="rank-word">${word}</span></span> |`;
+    });
+}
+function renderBook(mdText, id) {
+  mdText = linkExamRefs(withTopicRanks(mdText, id));
   let n = 0;
   const toc = [];
   const html = md.render(boldOutsideCode(mdText)).replace(/<h([23])>(.*?)<\/h\1>/g, (m, lv, inner) => {
@@ -151,13 +179,13 @@ const chapters = bookMap.map((c) => ({
     // 参考書のページは、書き終えた章（status: written）で、book/<章ID>.md があるものだけ
     const f = path.join(BOOK_DIR, `${c.id}.md`);
     if (c.status !== "written" || !fs.existsSync(f)) return { bookUrl: null };
-    const { html, toc } = renderBook(fs.readFileSync(f, "utf8"));
+    const { html, toc } = renderBook(fs.readFileSync(f, "utf8"), c.id);
     return { bookUrl: `/book/${c.id}/`, bookHtml: html, bookToc: toc, lastmod: lastmodOf(`book/${c.id}.md`) };
   })(),
 }));
 // 書き直し前の旧原稿（book/<旧章ID>.md）。URLを変えずに残す
 const legacyBook = book.chapters.filter((c) => fs.existsSync(path.join(BOOK_DIR, `${c.id}.md`))).map((c) => {
-  const { html, toc } = renderBook(fs.readFileSync(path.join(BOOK_DIR, `${c.id}.md`), "utf8"));
+  const { html, toc } = renderBook(fs.readFileSync(path.join(BOOK_DIR, `${c.id}.md`), "utf8"), c.id);
   return { id: c.id, label: legacyLabel(c), legacy: true, part: c.part, bookUrl: `/book/${c.id}/`, bookHtml: html, bookToc: toc, questions: [], bookPrev: null, bookNext: null };
 });
 const chapterOut = Object.fromEntries(chapters.map((c) => [c.id, c]));
@@ -185,13 +213,6 @@ const trapOut = Object.fromEntries(traps.map((t) => [t.id, t]));
 const RANK_ORDER = { S: 0, A: 1, B: 2, C: 3 };
 
 // 出題頻度（tools/compute_freq.py の結果）を、表示用の文に直す
-const LEVELS = {
-  S: { code: "S", label: "得点必須S", head: "この問題は、試験本番では得点しなければならない問題です（学習の優先度：最高）。" },
-  A: { code: "A", label: "得点必須A", head: "この問題は、試験本番では得点しなければならない問題です（学習の優先度：高）。" },
-  B: { code: "B", label: "何とか得点B", head: "この問題は、何とか得点したい問題です（学習の優先度：中）。" },
-  C: { code: "C", label: "余裕があれば得点C", head: "この問題は、余裕があれば得点したい問題です（学習の優先度：低。過去に1回だけ出題、または、最近の回に初めて出題）。" },
-  D: { code: "D", label: "失点やむなしD", head: "この問題は、失点しても仕方がない問題です（初見で、その後も再出題されていません）。" },
-};
 const WHY = {
   ans_hi: "ひっかけパターンである選択肢（正答）から、容易に正答を割り出すことができるからです。",
   ans_b: "正答の選択肢が、過去に複数回出題されており、押さえておけば、正答を割り出せるからです。",
@@ -210,7 +231,7 @@ const TAGS = { ans_subst: "正答（物質の表で解ける）", ans_seen: "正
 const flipped = (answers, now, n) => !!now && answers.includes(n) !== now.includes(n);
 function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   if (!f || !f.denom) return null;
-  const lv = LEVELS[f.level] || null;
+  const lv = goalByCode[f.level] || null;
   let reason = "";
   const pt = f.pat ? trapById[f.pat] : null;
   const ai = Number.isInteger(answers[0]) ? answers[0] - 1 : -1;
@@ -235,7 +256,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   else if (w === "q_fresh") reason = `この形式の問題（${f.form}）は、最近の回に初めて出題された内容（新出）です。新しく出た内容は、数年のうちにもう一度出題されることがあるので、余裕があれば、解き方を押さえておくとよいからです。`;
   else reason = w === "q_seen" ? `この形式の問題（${f.form}）は過去に1回出ています。余裕があれば、解き方を押さえておくと得点できるからです。` : `この形式の問題（${f.form}）は初見で、その後の回にも再出題されていないからです。`;
   const METHOD = (x) => /^pr_/.test(x) ? "原理で解く" : /^elim_/.test(x) ? "消去法で解く" : /^trend_/.test(x) ? "トレンド" : (x === "subst") ? "物質の表で解く" : (x === "near") ? "似た記述で解く" : (x === "fresh" || x === "q_fresh") ? "新出" : (x === "none" || x === "q_new") ? "初見" : "暗記で解く";
-  const level = lv ? { code: lv.code, label: lv.label, head: lv.head, reason, method: METHOD(w) } : null;
+  const level = lv ? { code: f.level, goal: lv.key, label: lv.label, reason, method: METHOD(w) } : null;
   // ---- 表示（HTML）。サーバ側のカードと、絞り込み一覧（app.js）で同じものを使う
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const recentN = f.recent_exams ? f.recent_exams.length : 0;
@@ -265,10 +286,10 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
     rows = `<tr class="ans qrow"><td class="n" colspan="2">この形式の問題（${esc(f.form)}）</td><td class="num"><span class="lbl">通算 </span>${f.count}回</td><td class="num"></td><td class="pr">${f.prid ? `<span class="lbl">原理 </span><a href="/principle/${f.prid}/">${esc(f.prname)}</a>（${f.prcount}回）` : ""}</td>${showTraps ? `<td class="pr">${trapCell ? `<span class="lbl">ひっかけ </span>${trapCell}` : ""}</td>` : ""}<td></td></tr>`;
   }
   const html = `<section class="freq">`
-    + (level ? `<p class="rank-row"><span class="level lv-${level.code}">${esc(level.label)}</span><span class="method">解法：${esc(level.method)}</span></p><p class="level-why">${esc(level.reason)}</p>` : "")
+    + (level ? `<p class="rank-row"><span class="level-name">得点の目安</span><span class="level goal-${level.goal}">${esc(level.label)}</span><span class="method">解法：${esc(level.method)}</span></p><p class="level-why">${esc(level.reason)}</p>` : "")
     + (basis ? `<p class="basis">決め手：${basis}</p>` : "")
     + `<div class="tablewrap"><table class="freqtab"><thead><tr><th colspan="2">選択肢・正誤</th><th>通算<span class="den">／${f.denom}回</span></th><th>直近<span class="den">／${recentN || "－"}回</span></th><th>原理</th>${showTraps ? "<th>ひっかけパターン</th>" : ""}<th>印</th></tr></thead><tbody>${rows}</tbody></table></div>`
-    + `<p class="freq-note">通算＝過去${f.denom}回中${recentLabel ? `、直近＝${recentLabel}の${recentN}回中` : ""}。回数は論点（同じ事実のまとまり）で数えています。<a href="/guide/">区分・解法・出題頻度の見方</a></p>`
+    + `<p class="freq-note">通算＝過去${f.denom}回中${recentLabel ? `、直近＝${recentLabel}の${recentN}回中` : ""}。回数は論点（同じ事実のまとまり）で数えています。<a href="/guide/">得点の目安・頻出ランクの見方</a></p>`
     + `</section>`;
   return { kind: f.kind, level, html, principle: prId ? { id: prId, name: prName, count: prCount } : null, allPrinciples: [...new Set([...(f.principles || []), f.prid || ""].filter(Boolean))], denom: f.denom,
     prCountMap: Object.fromEntries([...(f.principles || []).map((id, i) => [id, (f.prcounts || [])[i] || 0]), ...(f.prid ? [[f.prid, f.prcount || 0]] : [])].filter(([id]) => id)) };   // 原理ページ（/principle/<id>/）の元になる。正答の選択肢が、その原理に紐づく問題
@@ -312,7 +333,7 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
 
       const qTraps = (q.traps || []).map((id) => trapOut[id] || trapById[id]).filter(Boolean);
       const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通", q.sankou?.now);
-      const rank = freqInfo?.level?.code || null;   // 問題のランク＝出題頻度から決めた区分（S：得点必須／B：何とか得点／C：失点やむなし）
+      const rank = freqInfo?.level?.code || null;   // 計算の中の5段階。利用者には「得点の目安」（ranks.yaml の goals）で見せる
       const id = `${exam}-${doc.subject}-${String(q.num).padStart(2, "0")}`;
       questions.push({
         id,
@@ -324,6 +345,7 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
         num: q.num,
         published,
         rank,
+        goal: freqInfo?.level?.goal || null,
         rankLabel: freqInfo?.level?.label || null,
         freqRaw: q.freq || null,   // 演習機能（一問一答）用に、選択肢ごとの正誤・論点・回数を残す
         method: freqInfo?.level?.method || null,
@@ -521,7 +543,7 @@ const withVideos = (id, html) => {
 // 一覧ページ用の軽いデータ（科目ごとに /data/<科目>.json として書き出す）
 const listItem = (q) => ({
   id: q.id, url: q.url, exam: q.exam.key, examLabel: q.exam.label, held: q.exam.held,
-  subject: q.subject, subjectName: q.subjectName, num: q.num, rank: q.rank, rankLabel: q.rankLabel, method: q.method,
+  subject: q.subject, subjectName: q.subjectName, num: q.num, rank: q.rank, goal: q.goal, rankLabel: q.rankLabel, method: q.method,
   chapters: q.chapters.map((c) => c.id), chapterLabels: q.chapters.map((c) => c.label),
   books: q.books,
   summary: q.summary, stemHtml: q.stemHtml, choices: q.choices, columns: q.columns, choiceCells: q.choiceCells, choiceNotes: q.choiceNotes, answer: q.answer,
@@ -867,6 +889,14 @@ const practiceMeta = {
   exams: [...new Set(questions.map((q) => q.exam.key))].sort().map((k) => { const e = examInfo(k); return { key: k, label: e.label, held: e.held }; }),
   chapters: [...new Map(questions.flatMap((q) => q.chapters.map((c, i) => [c.id, { id: c.id, label: c.label, subject: q.subject, bookUrl: (q.books || []).find((b) => b.url.includes(c.id))?.url || null }]))).values()],
   ranks: ["S", "A", "B", "C", "D"],
+  goals: rankMaster.goals.map(({ key, codes, label }) => ({ key, codes, label })),
+};
+
+// 見方のページ（/guide/）の、言葉と境目の表
+const rankGuide = {
+  goals: rankMaster.goals,
+  topics: Object.entries(rankMaster.topic_labels).map(([code, label]) => ({ code, label })),
+  rows: subjects.filter((sj) => rankMaster.thresholds[sj.id]).map((sj) => ({ id: sj.id, name: sj.name, exams: questions.find((q) => q.subject === sj.id && q.freqRaw?.denom)?.freqRaw.denom, ...rankMaster.thresholds[sj.id] })),
 };
 
 // ---- 検索エンジン向けの題名と説明文（ページごとに固有にする。テンプレートでは | safe で受け、base.njk で1回だけエスケープする）
@@ -984,6 +1014,8 @@ export default {
   kaiseiPage,
   changelog,
   practiceMeta,
+  goals: practiceMeta.goals,
+  rankGuide,
   stats,
   examPages,
   subjectPages,

@@ -10,8 +10,8 @@ export const SESSION_SIZE = 10;                       // 1回の復習の問題�
 export const MIN_NEW_IN_SESSION = 2;                  // 間違えた問題・日がたった問題が多いときも、まだ解いていない問題を最低これだけ混ぜる
 export const NEW_SHARE_MIN = 0.3;                     // 〃（1回の問題数に対する割合。5問→2、10問→3、20問→6。上の数と、大きいほうを使う）
 export const WRONG_COOLDOWN_MIN = 10;                 // 間違えた直後（この分数以内）の問題は、ほかに出せる問題があれば、後に回す（答えを覚えているうちに、出し直さない）
-export const INCLUDE_RANK_C = true;                   // 未解答の問題に、区分 C を含めるか（既定）
-export const INCLUDE_RANK_D = false;                  // 未解答の問題に、区分 D を含めるか（既定）
+export const INCLUDE_RANK_C = true;                   // 未解答の問題に、「余裕があれば」（区分 C）を含めるか（既定）
+export const INCLUDE_RANK_D = false;                  // 未解答の問題に、「落としてよい」（区分 D）を含めるか（既定）
 export const KEEP_PER_KEY = 10;                       // 同じ問題（一問一答は、同じ選択肢）の記録を、最新の何件まで残すか
 export const MIN_SOLVED_FOR_WEAK = 5;                 // 「弱い章」に数える、解いた問題数の下限
 export const MIN_SOLVED_FOR_WEAK_DRILL = 10;          // 〃（一問一答。選択肢の数で数える。1問が5肢なので、2問分）
@@ -65,6 +65,18 @@ function fold(list, keyOf) {
 /** 通常の問題の記録（choice_n が null）から、問題ごとの成績を求める。 */
 export function statsByQuestion(attempts) {
   return fold(attempts.filter((a) => a.choice_n == null && a.mode !== "drill"), (a) => a.question_id);
+}
+
+/** 「得点の目安」の絞り込み。目安1つが、計算の中の区分（S〜D）をいくつか含む（必ず取る＝S と A）。
+ * URL や前回の条件に、前の書き方（rank=S だけ）が残っていても、その区分を含む目安をまるごと選ぶ。 */
+export function expandRanks(codes, goals) {
+  const on = new Set(codes);
+  return new Set(goals.filter((g) => g.codes.some((c) => on.has(c))).flatMap((g) => g.codes));
+}
+/** 区分別の集計（aggregate の byRank）を、「得点の目安」ごとにまとめる */
+export function byGoal(byRank, goals) {
+  const sum = (key, label, gs) => withRates(gs.reduce((t, g) => ({ ...t, total: t.total + g.total, solved: t.solved + g.solved, n: t.n + g.n, correct: t.correct + g.correct, lastCorrect: t.lastCorrect + g.lastCorrect }), { key, label, total: 0, solved: 0, n: 0, correct: 0, lastCorrect: 0 }));
+  return [...goals, { key: "-", codes: ["-"], label: "目安なし" }].map((g) => [g, byRank.filter((r) => g.codes.includes(r.key))]).filter(([, gs]) => gs.length).map(([g, gs]) => sum(g.key, g.label, gs));
 }
 
 /** 絞り込み。state: { exam, chapter, ranks:Set, scope:"all"|"unsolved"|"wrong" } */

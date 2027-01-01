@@ -61,7 +61,7 @@ function initList(cfg) {
     const books = (q.books || []).length
       ? `<div class="review">${q.books.map((b) => `<a class="book-link" href="${u(b.url)}" target="_blank" rel="noopener">参考書「${esc(b.label)}」で復習する<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a>`).join("")}</div>` : "";
     return `<article class="q" id="${q.id}">
-      <div class="qmeta"><span>${esc(q.examLabel)}（${esc(q.held)}）</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank rank-${q.rank}" title="過去の出題頻度から見た、この問題の区分">${esc(q.rankLabel || "")}</span>${q.method ? `<span class="method">${esc(q.method)}</span>` : ""}` : ""}</div>
+      <div class="qmeta"><span>${esc(q.examLabel)}（${esc(q.held)}）</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank goal-${q.goal}" title="過去の出題のようすから見た、この問題の得点の目安">${esc(q.rankLabel || "")}</span>${q.method ? `<span class="method">${esc(q.method)}</span>` : ""}` : ""}</div>
       <h2 class="qtitle"><a href="${u(q.url)}">問${q.num}</a></h2>
       ${body}
       <button type="button" class="reveal" aria-expanded="false" aria-controls="ans-${q.id}" data-answer="${q.answer.join(",")}"${q.hasExplanation ? "" : " data-noexp=\"1\""}>${q.hasExplanation ? "解説を見る" : "正答を見る"}</button>
@@ -105,7 +105,7 @@ function initList(cfg) {
     toggleAll.hidden = !current.length;
     count.innerHTML = `<strong>${current.length}</strong> 問`;
     if (!current.length) {
-      list.innerHTML = `<div class="empty">条件に合う問題がありません。章やランクの条件を外してください。</div>`;
+      list.innerHTML = `<div class="empty">条件に合う問題がありません。章や得点の目安の条件を外してください。</div>`;
       more.hidden = true;
       return;
     }
@@ -125,11 +125,11 @@ function initList(cfg) {
     const p = new URLSearchParams(location.hash.slice(1));
     const split = (k) => (p.get(k) || "").split(",").filter(Boolean);
     state.subjects = new Set(split("subject").filter((s) => cfg.subjects.includes(s)));
-    state.ranks = new Set(split("rank"));
+    state.ranks = new Set(cfg.goals.filter((g) => g.codes.some((c) => split("rank").includes(c))).flatMap((g) => g.codes));   // 前の書き方（rank=S だけ）のリンクも、目安まるごとに広げる
     state.exam = p.get("exam") || "";
     state.chapter = p.get("chapter") || "";
     document.querySelectorAll('input[name="subject"]').forEach((i) => (i.checked = state.subjects.has(i.value)));
-    document.querySelectorAll('input[name="rank"]').forEach((i) => (i.checked = state.ranks.has(i.value)));
+    document.querySelectorAll('input[name="rank"]').forEach((i) => (i.checked = i.value.split(",").some((c) => state.ranks.has(c))));
     $("#f-exam").value = [...$("#f-exam").options].some((o) => o.value === state.exam) ? state.exam : "";
     $("#f-chapter").value = [...$("#f-chapter").options].some((o) => o.value === state.chapter) ? state.chapter : "";
     state.exam = $("#f-exam").value;
@@ -140,7 +140,7 @@ function initList(cfg) {
   document.querySelectorAll('input[name="subject"], input[name="rank"]').forEach((i) =>
     i.addEventListener("change", () => {
       const set = i.name === "subject" ? state.subjects : state.ranks;
-      i.checked ? set.add(i.value) : set.delete(i.value);
+      for (const v of i.value.split(",")) i.checked ? set.add(v) : set.delete(v);
       update();
     }));
   $("#f-exam").addEventListener("change", (e) => { state.exam = e.target.value; update(); });

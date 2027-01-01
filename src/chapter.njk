@@ -21,7 +21,7 @@ eleventyComputed:
 </section>{% endif %}
 {% for t in c.traps %}
 <section class="trapblock">
-  <h2><span class="rank rank-{{ t.rank }}">ランク{{ t.rank }}</span> {% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
+  <h2>{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
   <p class="trapmeta">{{ t.subjectName }}・{{ t.count }}回出題</p>
   <ul class="qlinks">{% for q in t.qs %}<li><a href="{{ q.url }}">{{ q.exam.label }} 問{{ q.num }}</a></li>{% endfor %}</ul>
 </section>

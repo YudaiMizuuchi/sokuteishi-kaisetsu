@@ -2,12 +2,12 @@
 layout: base.njk
 katex: true
 title: 過去問演習
-description: 作業環境測定士試験の過去問を、科目・年度・参考書の章・区分で絞り込んで解けます。間違えた問題の復習、選択肢ごとの一問一答、科目別・章別の成績もあります。ログインなしで使えます。
+description: 作業環境測定士試験の過去問を、科目・年度・参考書の章・得点の目安で絞り込んで解けます。間違えた問題の復習、選択肢ごとの一問一答、科目別・章別の成績もあります。ログインなしで使えます。
 ---
 <link rel="stylesheet" href="/assets/practice/practice.css">
 <div class="intro">
   <h1>過去問演習</h1>
-  <p>作業環境測定士試験の過去問を、1問ずつ解けます。科目・年度・参考書の章・区分で絞り込めます。ログインは要りません。解いた記録は、この端末のブラウザに残ります。途中で閉じても、次に開いたときに、続きから解けます。ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</p>
+  <p>作業環境測定士試験の過去問を、1問ずつ解けます。科目・年度・参考書の章・得点の目安で絞り込めます。ログインは要りません。解いた記録は、この端末のブラウザに残ります。途中で閉じても、次に開いたときに、続きから解けます。ブラウザの履歴やサイトのデータを削除すると、記録も消えます。</p>
 </div>
 <div class="pauth" id="p-auth">
   <div id="p-auth-box"></div>
@@ -37,9 +37,9 @@ description: 作業環境測定士試験の過去問を、科目・年度・参�
       <select id="f-chapter" aria-label="参考書の章"></select>
     </fieldset>
     <fieldset>
-      <legend>問題の区分</legend>
+      <legend>得点の目安</legend>
       <div class="chips" id="p-ranks"></div>
-      <p class="hint">過去の出題頻度から決めた、学習の優先度です（<a href="/guide/">見方</a>）。</p>
+      <p class="hint">過去の出題のようすから見た、本番での取りやすさの目安です（<a href="/guide/">見方</a>）。</p>
     </fieldset>
     <fieldset data-for="review drill" hidden>
       <legend>出題の設定</legend>
@@ -49,11 +49,11 @@ description: 作業環境測定士試験の過去問を、科目・年度・参�
         <option value="20">1回 20問</option>
       </select>
       <div class="chips">
-        <label class="chip"><input type="checkbox" id="f-incC" checked><span>未解答の区分Cも出す</span></label>
-        <label class="chip"><input type="checkbox" id="f-incD"><span>未解答の区分Dも出す</span></label>
+        <label class="chip"><input type="checkbox" id="f-incC" checked><span>未解答の「余裕があれば」も出す</span></label>
+        <label class="chip"><input type="checkbox" id="f-incD"><span>未解答の「落としてよい」も出す</span></label>
       </div>
       <p class="hint" data-for="drill" hidden>問題の選択肢を1つずつ出します。「正しい記述」か「誤った記述」かを答えてください（答えたあとに、論点の名前と出題回数を表示します）。間違えた選択肢・日がたった選択肢・まだ解いていない選択肢の順に出します。まだ解いていないものは、よく出る論点と、まだ見ていない論点を優先し、毎回3割ほど混ぜます。誤った記述も、4割ほど混ざるようにしています。同じ論点は、1回に1問までです。間違えた直後の選択肢は、10分ほどおいてから出します。選択肢が語句や式だけの問題では、問題文を出して、「その選択肢が正答かどうか」を答えます。表の「組合せ」の問題（誤っている組合せを選ぶもの）は、表の1行を出して、「正しい組合せかどうか」を答えます。</p>
-      <p class="hint" data-for="review" hidden>次の順に出します：①直近で間違えた問題、②正解したが、日がたった問題（正解が続くほど、間隔を延ばします：1日→3日→7日→14日→30日）、③まだ解いていない問題（区分の高い順）。①②が多いときも、③を毎回3割ほど混ぜます。間違えた直後の問題は、10分ほどおいてから出します。上の絞り込み（科目・年度・章・区分）の範囲で選びます。</p>
+      <p class="hint" data-for="review" hidden>次の順に出します：①直近で間違えた問題、②正解したが、日がたった問題（正解が続くほど、間隔を延ばします：1日→3日→7日→14日→30日）、③まだ解いていない問題（目安の高い順）。①②が多いときも、③を毎回3割ほど混ぜます。間違えた直後の問題は、10分ほどおいてから出します。上の絞り込み（科目・年度・章・得点の目安）の範囲で選びます。</p>
     </fieldset>
     <fieldset data-for="exam">
       <legend>出す問題</legend>

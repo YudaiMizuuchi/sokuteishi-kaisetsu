@@ -1,6 +1,6 @@
 // 演習機能のテスト（node tools/practice_test.mjs）。ビルド後（_site/data があるとき）は、全問題の描画も走査する。
 import fs from "node:fs";
-import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, overflowIds, minNew, drillPointStats, WRONG_COOLDOWN_MIN, DRILL_FALSE_SHARE, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED, tableDrill, withTableDrill, isTableDrill, DRILL_TABLE_BONUS } from "../src/assets/practice/logic.js";
+import { gradeAnswer, makeAttempt, statsByQuestion, matches, orderQuestions, summarize, classify, selectReview, aggregate, aggregateDrill, weakChapters, subjectOfId, INTERVAL_DAYS, SESSION_SIZE, drillKey, drillStats, makeDrillAttempt, classifyDrill, selectDrill, drillSummary, pruneIds, overflowIds, minNew, drillPointStats, WRONG_COOLDOWN_MIN, DRILL_FALSE_SHARE, KEEP_PER_KEY, drillExpected, isPhraseDrill, isInvalidated, splitInvalidated, INVALIDATED, tableDrill, withTableDrill, isTableDrill, DRILL_TABLE_BONUS, expandRanks, byGoal } from "../src/assets/practice/logic.js";
 import { renderQuestion, renderResult, fixLinks, renderDrill, renderDrillResult, esc } from "../src/assets/practice/render.js";
 import { createLocalStore, createStore } from "../src/assets/practice/store.js";
 import { fetchAll, insertMany, deleteAll, deleteByIds, PAGE } from "../src/assets/practice/cloud.js";
@@ -156,9 +156,19 @@ eq(at, { id: "uuid-1", question_id: "q1", choice_n: null, mode: "exam", selected
   eq([sm.solved, sm.n, sm.correct], [2, 3, 2], "一問一答の集計（通常の記録は数えない）");
 }
 
+// --- 「得点の目安」：前の書き方の条件（rank=S だけ）と、目安ごとの集計
+{
+  const goals = [{ key: "must", codes: ["S", "A"], label: "必ず取る" }, { key: "want", codes: ["B"], label: "取りたい" }, { key: "spare", codes: ["C"], label: "余裕があれば" }, { key: "skip", codes: ["D"], label: "落としてよい" }];
+  eq([...expandRanks(["S"], goals)], ["S", "A"], "前の条件 rank=S は「必ず取る」（S と A）に広がる");
+  eq([...expandRanks(["A", "C"], goals)], ["S", "A", "C"], "前の条件 rank=A,C");
+  eq([...expandRanks(["X"], goals)], [], "知らない値は無視する");
+  const gs = byGoal([{ key: "S", total: 8, solved: 2, n: 4, correct: 3, lastCorrect: 1 }, { key: "A", total: 2, solved: 2, n: 4, correct: 1, lastCorrect: 1 }, { key: "D", total: 1, solved: 0, n: 0, correct: 0, lastCorrect: 0 }], goals);
+  eq(gs.map((g) => [g.label, g.total, g.solved, g.acc, g.latestAcc]), [["必ず取る", 10, 4, 0.5, 0.5], ["落としてよい", 1, 0, null, null]], "目安別の集計は S と A を合わせる");
+}
+
 // --- 一問一答：選択肢が語句・式だけの問（drill.phrase）。問題文を出し、「この問の正答か」を isAnswer で判定する
 {
-  const base = { subject: "hourei", subjectName: "労働衛生関係法令", exam: "2024-08", examLabel: "2024年度 第1回", num: 3, rank: "A", rankLabel: "得点必須A", url: "/q/x/", books: [], figures: [], choiceNotes: [] };
+  const base = { subject: "hourei", subjectName: "労働衛生関係法令", exam: "2024-08", examLabel: "2024年度 第1回", num: 3, rank: "A", goal: "must", rankLabel: "必ず取る", url: "/q/x/", books: [], figures: [], choiceNotes: [] };
   // 「選任が規定されていないものはどれか」：正答は (2)。語句そのものは、どれも「正しい記述／誤った記述」とは言えない
   const pq = { ...base, id: "2024-08-hourei-03", answer: ["2"], stemHtml: "<p>次の作業のうち、法令上、作業主任者の選任が規定されていないものはどれか。</p>",
     choices: ["酸素欠乏危険場所における作業", "ＶＤＴ作業", "特定化学物質を取り扱う作業"],
