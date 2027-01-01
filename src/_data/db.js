@@ -134,7 +134,7 @@ function withTopicRanks(mdText, id) {
       return `${a}${n}${b}<span class="topic-rank"><span class="rank rank-${r === "新" ? "new" : r}">${r}</span> <span class="rank-word">${word}</span></span> |`;
     });
 }
-// 問題の「得点の目安」（共通科目）：正答の決め手になる話題（data/master/mondai_goals.csv）の頻出ランクから決める。
+// 問題の「得点の目安」：正答の決め手になる話題（data/master/mondai_goals.csv）の頻出ランクから決める。
 // 核＝話題そのものが決め手。周辺＝話題の範囲だが、決め手は別の事実（1段下げる）。行なし＝参考書の表に当たる話題がない
 const topicGoals = new Map(fs.readFileSync(path.join(ROOT, "master/mondai_goals.csv"), "utf8").trim().split("\n").slice(1).map((l) => {
   const [exam, subject, num, kind, count] = l.split(",");
@@ -276,7 +276,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg 
   else reason = w === "q_seen" ? `この形式の問題（${f.form}）は過去に1回出ています。余裕があれば、解き方を押さえておくと得点できるからです。` : `この形式の問題（${f.form}）は初見で、その後の回にも再出題されていないからです。`;
   if (tg) reason = tg.reason;
   const METHOD = (x) => /^pr_/.test(x) ? "原理で解く" : /^elim_/.test(x) ? "消去法で解く" : /^trend_/.test(x) ? "トレンド" : (x === "subst") ? "物質の表で解く" : (x === "near") ? "似た記述で解く" : (x === "fresh" || x === "q_fresh") ? "新出" : (x === "none" || x === "q_new") ? "初見" : "暗記で解く";
-  const level = lv ? { code, goal: lv.key, label: lv.label, reason, method: tg && !/^(pr_|elim_|near$)/.test(w) ? (f.form === "計算問題" ? "計算で解く" : "暗記で解く") : METHOD(w) } : null;
+  const level = lv ? { code, goal: lv.key, label: lv.label, reason, method: tg && !/^(pr_|elim_|near$|subst$)/.test(w) ? (f.form === "計算問題" ? "計算で解く" : "暗記で解く") : METHOD(w) } : null;
   // ---- 表示（HTML）。サーバ側のカードと、絞り込み一覧（app.js）で同じものを使う
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const recentN = f.recent_exams ? f.recent_exams.length : 0;
@@ -290,8 +290,8 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg 
   else if (w === "near") basis = "似た記述（別の回に正しい記述として出題）";
   else if (f.kind === "choice" && ptCount >= 2 && w !== "none") basis = `正答の論点（通算${ptCount}回${f.trend && recentN ? `・直近${f.trend[ai]}回` : ""}）`;
   else if (f.kind === "question" && f.count >= 2 && w !== "q_new") basis = `この形式の問題（${esc(f.form)}）の解き方（通算${f.count}回）`;
-  const basisHead = tg ? "ほかの手がかり" : "決め手";   // 共通科目の決め手は、上の理由に話題で示した。原理・消去法などは、別の解き方として添える
-  if (tg && !/^(pr_|pat_|elim_|near$)/.test(w)) basis = "";
+  const basisHead = tg ? "ほかの手がかり" : "決め手";   // 決め手は、上の理由に話題で示した。原理・消去法などは、別の解き方として添える
+  if (tg && !/^(pr_|pat_|elim_|near$|subst$)/.test(w)) basis = "";
   const TAG = { ans_subst: "正答（物質の表）", ans_seen: "正答（この記述は既出1回）", ans_near: "正答（似た記述）", ans_trend: "正答（トレンド）", ans_pr: "正答（原理）", ans_pat: "正答（ひっかけパターン）", ans_hi: "正答（この記述が頻出）", ans_b: "正答（この記述が複数回）", ans_new: "正答（この記述は初見）", ans_fresh: "正答（この記述は新出）", odo: "頻出のおとり", new: "この記述は初見" };
   let rows = "";
   if (f.kind === "choice") {
@@ -355,7 +355,7 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
 
       const qTraps = (q.traps || []).map((id) => trapOut[id] || trapById[id]).filter(Boolean);
       const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通", q.sankou?.now, topicGoal(`${exam}|${doc.subject}|${q.num}`));
-      if (published && subjectById[doc.subject].kind === "共通" && !topicGoals.has(`${exam}|${doc.subject}|${q.num}`)) errors.push(`${where} 問${q.num}: data/master/mondai_goals.csv に、決め手の話題の行がない`);
+      if (published && !topicGoals.has(`${exam}|${doc.subject}|${q.num}`)) errors.push(`${where} 問${q.num}: data/master/mondai_goals.csv に、決め手の話題の行がない`);
       const rank = freqInfo?.level?.code || null;   // 計算の中の5段階。利用者には「得点の目安」（ranks.yaml の goals）で見せる
       const id = `${exam}-${doc.subject}-${String(q.num).padStart(2, "0")}`;
       questions.push({
