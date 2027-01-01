@@ -1,6 +1,7 @@
 # 「そもそも」シリーズ（試験の前に、ここから。文理を問わない入門基礎の動画）。ステップ学習のテーマの「学ぶ」に、「ここでつまずいたら」の1行リンクで出す。
 #   youtube：動画の ID（11文字）　from：公開の日時。それまでは、リンクを見せない（予約投稿なので、再生できない）
 #   themes ：リンクを出すテーマ（course.yaml の id）。1つのテーマに、多くても3本まで
+#   shiken ：試験ガイド（/shiken/）に出すときの場所。見出しの id（shikaku・touroku・kamoku・kijun・benkyo）か、top（受験資格の前）。試験から登録までの道のりの動画に使う
 - id: somosomo-01-kakeru-10
   title: 10の−6乗って、どれくらい？
   youtube: "zaL45yv4zmw"
@@ -161,3 +162,43 @@
   youtube: "M6op7JKmBQs"
   from: "2027-02-04T17:00:00+09:00"
   themes: [gan, houshasen]
+- id: somosomo-33-shigoto
+  title: 作業環境測定士は、何をする人？
+  youtube: "nyWA7OYiNG4"
+  from: "2027-02-05T17:00:00+09:00"
+  shiken: top
+- id: somosomo-34-shubetsu
+  title: 第1種と第2種、どちらから受ける？
+  youtube: "jPQPirM8pZg"
+  from: "2027-02-06T17:00:00+09:00"
+  shiken: kamoku
+- id: somosomo-35-shikaku
+  title: 文系でも、試験を受けられる？
+  youtube: "j5HtEkIIVSI"
+  from: "2027-02-07T17:00:00+09:00"
+  shiken: shikaku
+- id: somosomo-36-kijun
+  title: 3科目が満点で、1科目が55％なら、合格？
+  youtube: "r6sO9FwqCAo"
+  from: "2027-02-08T17:00:00+09:00"
+  shiken: kijun
+- id: somosomo-37-benkyo
+  title: 参考書は、1ページ目から読む？
+  youtube: "PDejxgxbE4E"
+  from: "2027-02-09T17:00:00+09:00"
+  shiken: benkyo
+- id: somosomo-38-koushu-touroku
+  title: 合格したら、すぐに測定士と名のっていい？
+  youtube: "qRU7h7eEPi4"
+  from: "2027-02-10T17:00:00+09:00"
+  shiken: touroku
+- id: somosomo-39-jitsumu-keiken
+  title: 登録に要る実務経験は、1年？ 5年？
+  youtube: "una2nzrievw"
+  from: "2027-02-11T17:00:00+09:00"
+  shiken: touroku
+- id: somosomo-40-sonosaki
+  title: 第1種、その先の専門家への道は？
+  youtube: "Xa7-a0FMS_U"
+  from: "2027-02-12T17:00:00+09:00"
+  shiken: touroku
