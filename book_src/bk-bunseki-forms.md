@@ -179,7 +179,7 @@
 - 塩酸 0.10 mmol、水酸化ナトリウム 0.30 mmol。塩基が 0.20 mmol 多い。
 - [OH⁻] ＝ 0.20 ÷ 20 ＝ 1.0 × 10⁻² mol/L。[H⁺] ＝ **1.0 × 10⁻¹² mol/L**。
 
-<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-chuwa.svg" width="440" height="302" loading="lazy" decoding="async" alt="塩酸の H⁺ 0.10 mmol と水酸化ナトリウムの OH⁻ 0.30 mmol が打ち消し合い、OH⁻ が0.20 mmol 残る。混ぜたあとの体積20 mL で割って [OH⁻]＝1.0×10⁻² mol/L、[H⁺]＝1.0×10⁻¹² mol/L。片方の体積10 mL で割るのは誤り。"><figcaption>図　混ぜた溶液は、打ち消し合った残りを、混ぜたあとの体積で割る</figcaption></figure>
+<figure class="fig book-fig"><img src="/assets/figures/book/bk-bunseki-forms-chuwa.svg" width="440" height="302" loading="lazy" decoding="async" alt="塩酸の H⁺ 0.10 mmol と水酸化ナトリウムの OH⁻ 0.30 mmol が打ち消し合い、OH⁻ が0.20 mmol 残る。混ぜたあとの体積20 mL で割って [OH⁻]＝1.0×10⁻² mol/L、[H⁺]＝1.0×10⁻¹² mol/L。もとの10 mL で割るのは誤り。"><figcaption>図　混ぜた溶液は、打ち消し合った残りを、混ぜたあとの体積で割る</figcaption></figure>
 
 **水和物の溶液の金属の質量**：濃度が mol/L で与えられているので、物質量（濃度 × 体積）に、**金属の原子量**を掛けるだけです。水和水は、関係しません。1.00 × 10⁻⁴ mol/L の 1.00 mL なら 1.00 × 10⁻⁷ mol で、マンガン（54.9）は 5.49 µg、銅（63.5）は 6.35 µg です。
 

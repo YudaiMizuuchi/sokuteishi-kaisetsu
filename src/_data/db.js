@@ -591,6 +591,7 @@ const course = (() => {
   for (const b of basics) {
     const at = `basics.yaml「${b.id}」`;
     if (!b.title || !/^[\w-]{11}$/.test(b.youtube || "") || isNaN(Date.parse(b.from))) errs.push(`${at}: title と youtube（11文字の ID）、from（公開の日時）を書く`);
+    if (b.shiken && !["top", "shikaku", "touroku", "kamoku", "kijun", "benkyo"].includes(b.shiken)) errs.push(`${at}: shiken ${b.shiken} の場所がない`);
     for (const id of b.themes || []) if (!c.themes.some((t) => t.id === id)) errs.push(`${at}: テーマ ${id} がない`);
   }
   const themes = c.themes.map((t, i) => {
@@ -999,6 +1000,8 @@ const examGuide = (() => {
   d.checkedJa = d.checkedIso.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/, "$1年$2月$3日");
   d.next.dateIso = iso(d.next.date);
   d.next.applyEndIso = iso(d.next.apply_end);
+  // 試験から登録までの道のりの動画（basics.yaml で shiken に場所を書いたもの。形の確かめは、ステップ学習の側で行う）
+  d.videos = (yaml.load(fs.readFileSync(path.join(ROOT, "master/basics.yaml"), "utf8")) || []).filter((b) => b.shiken);
   return d;
 })();
 

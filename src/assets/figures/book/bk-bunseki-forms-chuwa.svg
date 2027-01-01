@@ -5,13 +5,13 @@
 <text x="20" y="82" font-size="13" fill="#1C2B30" text-anchor="start">0.10 mmol</text>
 <text x="20" y="124" font-size="13" fill="#1C2B30" font-weight="bold" text-anchor="start">NaOH 10 mL</text>
 <text x="20" y="142" font-size="13" fill="#1C2B30" text-anchor="start">0.30 mmol</text>
-<rect x="120" y="54" width="70" height="34" fill="#D9480F"/><text x="155" y="76" font-size="13" fill="#fff" font-weight="bold">H⁺</text>
-<rect x="120" y="114" width="68" height="34" fill="#2F6FD6"/><text x="155" y="136" font-size="13" fill="#fff" font-weight="bold">OH⁻</text>
-<rect x="190" y="114" width="68" height="34" fill="#2F6FD6"/><text x="225" y="136" font-size="13" fill="#fff" font-weight="bold">OH⁻</text>
+<rect x="120" y="54" width="66" height="34" fill="#D9480F"/><text x="153" y="76" font-size="13" fill="#fff" font-weight="bold">H⁺</text>
+<rect x="120" y="114" width="66" height="34" fill="#2F6FD6"/><text x="153" y="136" font-size="13" fill="#fff" font-weight="bold">OH⁻</text>
+<rect x="192" y="114" width="66" height="34" fill="#2F6FD6"/><text x="225" y="136" font-size="13" fill="#fff" font-weight="bold">OH⁻</text>
 <rect x="260" y="114" width="68" height="34" fill="#2F6FD6"/><text x="295" y="136" font-size="13" fill="#fff" font-weight="bold">OH⁻</text>
-<rect x="118" y="50" width="74" height="102" fill="none" stroke="#1C2B30" stroke-dasharray="4 3"/><text x="155" y="170" font-size="13" fill="#1C2B30">打ち消し合う</text>
+<rect x="117" y="50" width="72" height="102" fill="none" stroke="#1C2B30" stroke-dasharray="4 3"/><text x="155" y="170" font-size="13" fill="#1C2B30">打ち消し合う</text>
 <text x="296" y="170" font-size="13" fill="#174EA6" font-weight="bold">残る OH⁻ 0.20 mmol</text>
-<rect x="16" y="190" width="408" height="98" rx="6" fill="#F6F8FA" stroke="#8A9A9F"/><text x="220" y="214" font-size="13" fill="#1C2B30" font-weight="bold">[OH⁻] ＝ 0.20 mmol ÷ 20 mL（混ぜたあと）＝ 1.0 × 10⁻² mol/L</text>
+<rect x="16" y="190" width="408" height="98" rx="6" fill="#F6F8FA" stroke="#8A9A9F"/><text x="220" y="214" font-size="13" fill="#1C2B30" font-weight="bold">[OH⁻] ＝ 0.20 mmol ÷ 20 mL ＝ 1.0 × 10⁻² mol/L</text>
 <text x="220" y="240" font-size="13" fill="#1C2B30" font-weight="bold">[H⁺] ＝ 1.0 × 10⁻¹⁴ ÷ 1.0 × 10⁻² ＝ 1.0 × 10⁻¹² mol/L</text>
-<text x="220" y="268" font-size="13" fill="#D9480F" font-weight="bold">× 10 mL で割る（もとの片方の体積）</text>
+<text x="220" y="268" font-size="13" fill="#D9480F" font-weight="bold">20 mL は混ぜたあとの体積。10 mL で割るのは誤り</text>
 </svg>

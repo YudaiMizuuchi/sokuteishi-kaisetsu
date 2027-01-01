@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 372" font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif" text-anchor="middle">
 <rect width="440" height="372" fill="#fff"/>
 <text x="220" y="24" font-size="15" fill="#1C2B30" font-weight="bold">沈む粒子にはたらく力</text>
-<rect x="40" y="50" width="220" height="210" fill="#E7F5FF"/><text x="150" y="250" font-size="13" fill="#8A9A9F">媒質（水・空気）</text>
+<rect x="40" y="50" width="220" height="210" fill="#E7F5FF"/><text x="46" y="253" font-size="13" fill="#8A9A9F" text-anchor="start">媒質：水・空気</text>
 <circle cx="150" cy="150" r="28" fill="#CED4DA" stroke="#1C2B30" stroke-width="2"/><text x="150" y="155" font-size="13" fill="#1C2B30" font-weight="bold">粒子</text>
 <path d="M150.0 180.0L150.0 228.0" stroke="#C92A2A" stroke-width="4" fill="none"/>
 <path d="M150.0 240.0L143.4 228.0L156.6 228.0Z" fill="#C92A2A"/>
@@ -12,7 +12,7 @@
 <path d="M162.0 120.0L162.0 70.0" stroke="#2B8A3E" stroke-width="3" fill="none"/>
 <path d="M162.0 60.0L167.5 70.0L156.5 70.0Z" fill="#2B8A3E"/>
 <text x="170" y="78" font-size="13" fill="#2B8A3E" font-weight="bold" text-anchor="start">抵抗</text>
-<text x="170" y="96" font-size="13" fill="#2B8A3E" text-anchor="start">（速いほど強い）</text>
+<text x="170" y="96" font-size="13" fill="#2B8A3E" text-anchor="start">速いほど強い</text>
 <text x="350" y="110" font-size="14" fill="#1C2B30" font-weight="bold">つり合うと</text>
 <text x="350" y="130" font-size="14" fill="#1C2B30" font-weight="bold">一定の速さ</text>
 <text x="350" y="150" font-size="13" fill="#1C2B30">（終末沈降速度）</text>
