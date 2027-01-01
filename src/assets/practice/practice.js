@@ -1,6 +1,6 @@
 import { createLocalStore, createStore } from "./store.js";
 import { SUPABASE } from "./config.js";
-import { gradeAnswer, makeAttempt, pruneIds, overflowIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, withTableDrill, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, RANK_ORDER } from "./logic.js";
+import { gradeAnswer, makeAttempt, pruneIds, overflowIds, splitInvalidated, INVALIDATED, statsByQuestion, matches, orderQuestions, summarize, selectReview, selectDrill, drillStats, makeDrillAttempt, drillExpected, withTableDrill, aggregate, aggregateDrill, weakChapters, subjectOfId, SESSION_SIZE, MIN_SOLVED_FOR_WEAK, MIN_SOLVED_FOR_WEAK_DRILL, expandRanks, byGoal } from "./logic.js";
 import { esc, withBase, renderQuestion, renderResult, renderDrill, renderDrillResult, isMulti } from "./render.js";
 
 const cfg = window.PRACTICE_CONFIG;
@@ -40,8 +40,8 @@ function buildFilters() {
   $("#p-subjects").innerHTML = ["共通", "選択"].map((kind) => `<div class="sub-kind">${kind === "共通" ? "共通科目" : "選択科目"}</div><div class="chips">${
     meta.subjects.filter((s) => s.kind === kind).map((s) => `<label class="chip"><input type="checkbox" name="subject" value="${s.id}"><span>${esc(s.name)}</span></label>`).join("")}</div>`).join("");
   $("#f-exam").innerHTML = `<option value="">すべての年度・回</option>` + meta.exams.map((e) => `<option value="${e.key}">${esc(e.label)}（${esc(e.held)}）</option>`).join("");
-  $("#p-ranks").innerHTML = [["S", "得点必須S"], ["A", "得点必須A"], ["B", "何とか得点B"], ["C", "余裕があれば得点C"], ["D", "失点やむなしD"]]
-    .map(([r, l]) => `<label class="chip"><input type="checkbox" name="rank" value="${r}"><span>${l}</span></label>`).join("");
+  $("#p-ranks").innerHTML = meta.goals
+    .map((g) => `<label class="chip"><input type="checkbox" name="rank" value="${g.codes.join(",")}"><span>${esc(g.label)}</span></label>`).join("");
   fillChapters();
 }
 function fillChapters() {
@@ -88,13 +88,13 @@ function readHash() {
   state.tab = ["review", "drill", "stats"].includes(p.get("tab")) ? p.get("tab") : "exam";
   state.view = p.get("view") === "drill" ? "drill" : "exam";
   state.subjects = new Set(split("subject").filter((s) => ids.includes(s)));
-  state.ranks = new Set(split("rank").filter((r) => meta.ranks.includes(r)));
+  state.ranks = expandRanks(split("rank"), meta.goals);
   state.exam = meta.exams.some((e) => e.key === p.get("exam")) ? p.get("exam") : "";
   state.chapter = p.get("chapter") || "";
   state.scope = ["unsolved", "wrong"].includes(p.get("scope")) ? p.get("scope") : "all";
   state.order = ["old", "random"].includes(p.get("order")) ? p.get("order") : "new";
   document.querySelectorAll('input[name="subject"]').forEach((i) => (i.checked = state.subjects.has(i.value)));
-  document.querySelectorAll('input[name="rank"]').forEach((i) => (i.checked = state.ranks.has(i.value)));
+  document.querySelectorAll('input[name="rank"]').forEach((i) => (i.checked = i.value.split(",").some((c) => state.ranks.has(c))));
   $("#f-exam").value = state.exam;
   fillChapters();
   $("#f-scope").value = state.scope;
@@ -311,8 +311,8 @@ async function renderStats() {
   const ids = [...new Set(mine.map((a) => subjectOfId(a.question_id)))].filter((id) => meta.subjects.some((s) => s.id === id));
   if (!ids.length) {
     stage.innerHTML = `<div class="pstats">${toggle}<div class="empty">${drill
-      ? "まだ、一問一答の記録がありません。「一問一答」のタブで解くと、ここに科目別・区分別・章別の成績が出ます。"
-      : "まだ、五肢択一の記録がありません。「五肢択一」「復習」のタブで問題を解くと、ここに科目別・区分別・章別の成績が出ます。"}${hasOther ? `<br>（${drill ? "五肢択一" : "一問一答"}の記録はあります。上のボタンで切り替えられます。）` : ""}</div></div>`;
+      ? "まだ、一問一答の記録がありません。「一問一答」のタブで解くと、ここに科目別・目安別・章別の成績が出ます。"
+      : "まだ、五肢択一の記録がありません。「五肢択一」「復習」のタブで問題を解くと、ここに科目別・目安別・章別の成績が出ます。"}${hasOther ? `<br>（${drill ? "五肢択一" : "一問一答"}の記録はあります。上のボタンで切り替えられます。）` : ""}</div></div>`;
     wire(); return;
   }
   stage.innerHTML = `<div class="pstats">${toggle}<div class="empty">成績を集計しています…</div></div>`;
@@ -324,7 +324,6 @@ async function renderStats() {
   const subjName = (id) => meta.subjects.find((s) => s.id === id)?.name || id;
   const chapterOf = (id) => meta.chapters.find((c) => c.id === id);
   const tot = ag.bySubject.reduce((t, g) => ({ solved: t.solved + g.solved, total: t.total + g.total, n: t.n + g.n, correct: t.correct + g.correct }), { solved: 0, total: 0, n: 0, correct: 0 });
-  const rankName = (r) => ({ S: "得点必須S", A: "得点必須A", B: "何とか得点B", C: "余裕があれば得点C", D: "失点やむなしD", "-": "区分なし" }[r] || r);
   const row = (name, g) => `<tr><th scope="row">${name}</th><td class="num">${g.solved} / ${g.total}</td><td class="num">${bar(g.acc)}</td><td class="num">${pct(g.latestAcc)}</td></tr>`;
   const head = (first) => `<thead><tr><th scope="col">${first}</th><th scope="col" class="num">解いた${what} / 全${what}</th><th scope="col" class="num">通算の正答率</th><th scope="col" class="num">直近の正解率</th></tr></thead>`;
   const minWeak = drill ? MIN_SOLVED_FOR_WEAK_DRILL : MIN_SOLVED_FOR_WEAK;
@@ -336,7 +335,7 @@ async function renderStats() {
     const go = `<a href="#tab=${drill ? "drill" : "exam"}&subject=${encodeURIComponent(c.subject)}&chapter=${encodeURIComponent(g.key)}">${drill ? "この章を一問一答で解く" : "この章を五肢択一で解く"}</a>`;
     return `<li><strong>${esc(c.label)}</strong>　通算の正答率 ${bar(g.acc)}（${g.solved} ${unit}・延べ ${g.n} 回）<div class="links">${book}${go}</div></li>`;
   }).join("")}</ol>` : `<p class="hint">まだ、判定できる章がありません（1つの章で、${minWeak} ${unit}以上解くと、出ます）。</p>`;
-  const ranks = RANK_ORDER.concat(["-"]).map((r) => ag.byRank.find((g) => g.key === r)).filter(Boolean);
+  const goals = byGoal(ag.byRank, meta.goals);
   stage.innerHTML = `<div class="pstats">
     ${toggle}
     <p class="hint">${store.signedIn ? "ログイン中の記録（クラウド）" : "この端末の記録"}から集計しています。${drill
@@ -346,8 +345,8 @@ async function renderStats() {
     <p>解いた${what} <strong>${tot.solved}</strong> / ${tot.total} ${unit}　通算の正答率 <strong>${pct(tot.n ? tot.correct / tot.n : null)}</strong>（延べ ${tot.n} 回）</p>
     <h2>科目別</h2>
     <table><caption>科目ごとの解いた数と正答率</caption>${head("科目")}<tbody>${ag.bySubject.map((g) => row(esc(subjName(g.key)), g)).join("")}</tbody></table>
-    <h2>区分別</h2>
-    <table><caption>区分ごとの解いた数と正答率（区分は、過去の出題頻度から決めた学習の優先度）</caption>${head("区分")}<tbody>${ranks.map((g) => row(rankName(g.key), g)).join("")}</tbody></table>
+    <h2>得点の目安別</h2>
+    <table><caption>得点の目安ごとの解いた数と正答率（目安は、過去の出題のようすから決めています）</caption>${head("得点の目安")}<tbody>${goals.map((g) => row(esc(g.label), g)).join("")}</tbody></table>
     <h2>弱い章（正答率の低い順）</h2>
     ${weakHtml}
     <p class="hint">通算の正答率＝これまでの全解答のうち、正解の割合。直近の正解率＝${what}ごとの最新の解答だけで見た、正解の割合。同じ${what}の記録は、最新の10件までを残します。</p>
@@ -509,7 +508,7 @@ function finish() {
     <p>${s.answered} 問を解きました。${s.graded ? `正解は <strong>${s.correct}</strong> 問（${Math.round((s.correct / s.graded) * 100)}%）でした。` : ""}${left > 0 ? `（残りの ${left} 問は、解いていません。）` : ""}</p>
     ${missHtml}
     <p><button type="button" class="${missed.length ? "more pagain" : "reveal-like"}" id="p-again">${runMode === "review" ? "続けて復習する（次の問題を選び直します）" : runMode === "drill" ? "続けて一問一答（次の選択肢を選び直します）" : "同じ条件でもう一度"}</button></p>
-    <p class="hint">${runMode === "review" ? "解いた結果をもとに、次に復習する問題を選び直します。「成績」のタブで、科目別・区分別・章別の正答率を見られます。" : runMode === "drill" ? "間違えた選択肢は、あとでもう一度出ます。正解した選択肢は、日をおいて出ます。「成績」のタブで、一問一答の正答率も見られます。" : "条件を変えて、「この条件で始める」を押すと、別の問題を解けます。「まだ解いていない問題」「間違えた問題」だけに絞ることもできます。"}</p></div>`;
+    <p class="hint">${runMode === "review" ? "解いた結果をもとに、次に復習する問題を選び直します。「成績」のタブで、科目別・目安別・章別の正答率を見られます。" : runMode === "drill" ? "間違えた選択肢は、あとでもう一度出ます。正解した選択肢は、日をおいて出ます。「成績」のタブで、一問一答の正答率も見られます。" : "条件を変えて、「この条件で始める」を押すと、別の問題を解けます。「まだ解いていない問題」「間違えた問題」だけに絞ることもできます。"}</p></div>`;
   $("#p-again").addEventListener("click", begin);
   $("#p-retry")?.addEventListener("click", () => startWith(missed));
   say("");
@@ -671,7 +670,7 @@ document.addEventListener("keydown", (e) => {
   if (state.tab === "stats") renderStats();
   document.querySelectorAll('input[name="subject"], input[name="rank"]').forEach((i) => i.addEventListener("change", () => {
     const set = i.name === "subject" ? state.subjects : state.ranks;
-    i.checked ? set.add(i.value) : set.delete(i.value);
+    for (const v of i.value.split(",")) i.checked ? set.add(v) : set.delete(v);
     if (i.name === "subject") fillChapters();
     writeHash();
   }));

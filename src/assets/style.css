@@ -255,8 +255,16 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 
 /* 出題頻度（その科目の過去の全回のうち、同じ内容が出題された回数） */
 .freq { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
-/* 問題の区分（得点必須S・A／何とか得点B／失点やむなしC）と、理由 */
-.lv-S { background: var(--fill-s); } .lv-A { background: var(--fill-a); } .lv-B { background: var(--fill-b); } .lv-C { background: var(--fill-c); } .lv-D { background: var(--fill-d); }
+/* 問題の「得点の目安」（必ず取る／取りたい／余裕があれば／落としてよい）と、理由 */
+.goal-must { background: var(--fill-s); } .goal-want { background: var(--fill-b); } .goal-spare { background: var(--fill-c); } .goal-skip { background: var(--fill-d); }
+.freq .level-name { font-weight: 700; }
+/* 話題の「頻出ランク」（参考書の章の要点の表） */
+.rank-new { background: var(--deep); color: var(--paper); }
+.topic-rank { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.topic-rank .rank { min-width: 2.2em; text-align: center; }
+.topic-rank .rank-word { font-size: .88em; white-space: nowrap; }
+@media (max-width: 600px) { .topic-rank { flex-direction: column; align-items: flex-start; } .topic-rank .rank-word { white-space: normal; font-size: .8em; line-height: 1.4; } }
+.thr.thr-goal { min-width: 0; } .thr.thr-goal th, .thr.thr-goal td { white-space: normal; }
 .freq .level-why { margin: 0 0 4px; font-size: .88rem; color: var(--ink); }
 .freq .freq-note { margin: 0 0 8px; font-size: .78rem; color: var(--muted); }
 /* 選択肢の印（正答・頻出のおとり・初見）：塗りつぶし・白文字 */
@@ -270,7 +278,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .t-ans_trend { background: var(--fill-b); }
 
 .method { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; color: var(--ink); }
-.t-ans_seen { background: var(--fill-c); } .t-ans_near { background: var(--fill-c); }
+.t-ans_seen, .t-ans_fresh { background: var(--fill-c); } .t-ans_near { background: var(--fill-c); }
 
 .tablewrap { overflow-x: auto; }
 table.subst { border-collapse: collapse; width: 100%; font-size: .88rem; }
@@ -329,6 +337,13 @@ table.freqtab .lbl { display: none; }
 
 table.freqtab td:last-child { white-space: nowrap; }
 table.freqtab td.pr { min-width: 8em; }
+/* スマホでは、長い印と「ひっかけ」の名前を折り返す（右端で切れないように） */
+@media (max-width: 600px) {
+  table.freqtab tr:not(.qrow) { grid-template-columns: 2.2em 1.6em minmax(0, auto) minmax(0, 1fr); justify-content: stretch; }
+  table.freqtab td:last-child { white-space: normal; }
+  table.freqtab td.pr { min-width: 0; }
+  table.freqtab tr:not(.qrow) td.num { white-space: nowrap; }
+}
 @media (max-width: 600px) {
   table.freqtab tr.qrow { grid-template-columns: auto auto; }
   table.freqtab tr.qrow td.n { grid-column: 1 / -1; white-space: normal; }
