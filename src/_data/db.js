@@ -860,7 +860,7 @@ const videoSoon = (() => {
     const [, yy, mm, dd, hh] = v.uploaded.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d)/);
     return {
       url, title: v.title, youtube: v.youtube, len: v.seconds ? `${Math.floor(v.seconds / 60)}分${String(v.seconds % 60).padStart(2, "0")}秒` : "", lead: v.lead || "", subjectName: subjectById[v.subject].name, subjectUrl: `/subject/${v.subject}/`,
-      from: `${+yy}年${+mm}月${+dd}日 ${+hh}時`, step: th ? { title: th.title, url: th.url } : null,
+      from: `${+yy}年${+mm}月${+dd}日 ${+hh}時`, at: v.uploaded, step: th ? { title: th.title, url: th.url } : null,
       books: (v.chapters || []).map((id) => chapterOut[id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })),
     };
   });
@@ -879,7 +879,7 @@ const honDouga = (() => {
       if (!steps.some((s) => s[0] === x.step) || !x.title || !m || (x.youtube && !/^[\w-]{11}$/.test(x.youtube)) || (x.img && !fs.existsSync(path.join(ROOT, `../src/assets/book-video/${x.img}.webp`)))) { errs.push(`book_videos.yaml「${b.slug}」の「${x.title}」: step・title・at・youtube・img を確かめる`); return null; }
       return { ...x, from: `${+m[1]}年${+m[2]}月${+m[3]}日`, len: `${Math.floor(x.seconds / 60) ? Math.floor(x.seconds / 60) + "分" : ""}${x.seconds % 60}秒`, page: pages.get(x.youtube) || "" };
     }).filter(Boolean);
-    return { ...b, url: `/hon/douga/${b.slug}/`, groups: steps.map(([id, name, note]) => ({ id, name, note, items: items.filter((x) => x.step === id) })).filter((g) => g.items.length), bookLinks: (b.books || []).map((id) => chapterOut[id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })), subjectUrl: `/subject/${b.subject}/` };
+    return { ...b, url: `/hon/douga/${b.slug}/`, lastAt: items.map((x) => x.at).sort().pop(), groups: steps.map(([id, name, note]) => ({ id, name, note, items: items.filter((x) => x.step === id) })).filter((g) => g.items.length), bookLinks: (b.books || []).map((id) => chapterOut[id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })), subjectUrl: `/subject/${b.subject}/` };
   });
   if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
   return out;
