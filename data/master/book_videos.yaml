@@ -997,3 +997,680 @@
     - { step: ショート, title: 半減期10日の放射能。5日後の残りは 75％？, hook: "5日後は？", topic: 半減期, youtube: L4yep7sPl4o, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s36 }
     - { step: ショート, title: 半減期の公式, hook: "12年ごとに、半分", topic: 半減期の公式, youtube: ZhkF22mhyMU, at: "2027-02-11T18:00:00+09:00", seconds: 54, img: q14 }
     - { step: ショート, title: 放射線と放射能は、同じもの？, hook: 光と、光る力, topic: 放射線と放射能, youtube: "2ECfqnL8crc", at: "2027-01-24T07:00:00+09:00", seconds: 41, img: k21 }
+- slug: yuki-jouki
+  subject: yuki
+  volume: 有機溶剤
+  ch: 1
+  chapter: 蒸気圧と沸点
+  books: [bk-yuki-0023]
+  items:
+    - { step: 入門, title: 蒸気圧と沸点・蒸発, hook: "100℃でなくても乾く", youtube: "CFMTSbqF7tg", at: "2027-01-27T17:00:00+09:00", seconds: 285, img: m24 }
+    - { step: 基本, title: 蒸気圧と沸点, hook: 沸点が低いほど、上がる, youtube: "5m7zAUNPIl4", at: "2027-01-05T18:00:00+09:00", seconds: 316, img: n84, main: true, page: normal-84-y-jouki }
+    - { step: ショート, title: トルエンの沸点は111 ℃。25 ℃ の部屋で、なぜ空気に出ていく？, hook: 飛び出す、粒, topic: 蒸発, youtube: "ewYrW5Llpfo", at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s58 }
+    - { step: ショート, title: 蒸気圧の高い順, hook: 黒い屁、メッ！, topic: 蒸気圧の順, youtube: "qNChboy3ngI", at: "2027-01-31T22:00:00+09:00", seconds: 79, img: g42 }
+- slug: yuki-seishitsu
+  subject: yuki
+  volume: 有機溶剤
+  ch: 2
+  chapter: 水への溶けやすさ・極性・密度
+  books: [bk-yuki-0025]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: 有機溶剤の溶けやすさ・極性・密度, hook: 浮くか、沈むか, youtube: "bQRn45V_uCY", at: "2027-01-05T20:00:00+09:00", seconds: 303, img: n85, main: true, page: normal-85-y-seishitsu }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+    - { step: ショート, title: 塩素が4つもついた四塩化炭素。なのに、極性がない？, hook: 極性が、ない？, topic: 極性, youtube: "hFq5lyPXmW0", at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s52 }
+- slug: yuki-chokusetsu
+  subject: yuki
+  volume: 有機溶剤
+  ch: 3
+  chapter: 直接捕集法
+  books: [bk-yuki-0021, bk-yuki-tp03]
+  items:
+    - { step: 基本, title: 直接捕集法, hook: 最後まで、同じ勢い？, youtube: "Dt7yiGNGunE", at: "2027-01-05T22:00:00+09:00", seconds: 311, img: n86, main: true, page: normal-86-y-chokusetsu }
+    - { step: ショート, title: コックにグリースを塗ったら、測定値が下がった, hook: グリースに、消える, topic: 真空捕集びん, youtube: "awaYdk2lP-k", at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s56 }
+    - { step: ショート, title: "10 L の袋を 100 ppm にするトルエンは、何 µL？", hook: "1滴より、少ない", topic: 標準ガス, youtube: "pSMVmh-31TY", at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s72 }
+- slug: yuki-ekitai
+  subject: yuki
+  volume: 有機溶剤
+  ch: 4
+  chapter: 液体捕集法とポンプの流量
+  books: [bk-yuki-0019, bk-yuki-0020, bk-yuki-tp03]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: "rrGapPJO53M", at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: 液体捕集法とポンプ, hook: "2本つないで、80％", youtube: "xIw4sLsZkbo", at: "2027-01-06T08:00:00+09:00", seconds: 308, img: n87, main: true, page: normal-87-y-hoshu }
+    - { step: 応用, title: 捕集効率の公式, hook: 捕まったのは、75％, youtube: "w2uBQlhFqWI", at: "2027-02-12T15:00:00+09:00", seconds: 351, img: f17 }
+    - { step: ショート, title: 捕集効率の公式, hook: 逃げた、1個, topic: 捕集効率の公式, youtube: "9Rwcs_D944A", at: "2027-02-12T18:00:00+09:00", seconds: 53, img: q17 }
+    - { step: ショート, title: 流量計の目盛りは 20 L/min。本当に、それだけ吸っている？, hook: 本当に、20？, topic: 流量計の校正, youtube: "yobESQSvP34", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s31 }
+- slug: yuki-kotai
+  subject: yuki
+  volume: 有機溶剤
+  ch: 5
+  chapter: 固体捕集法と捕集剤
+  books: [bk-yuki-0018, bk-yuki-tp03]
+  items:
+    - { step: 基本, title: 固体捕集法と捕集剤, hook: 後ろの層は、見張り役, youtube: "SSOgGAzXjac", at: "2027-01-06T10:00:00+09:00", seconds: 305, img: n88, main: true, page: normal-88-y-kotai }
+    - { step: ショート, title: メタノールに向くのは、活性炭管？シリカゲル管？, hook: OHに、くっつく, topic: 活性炭とシリカゲル, youtube: "OmtC7eze8FI", at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s30 }
+    - { step: ショート, title: ガスを捕る器具, hook: 汗だく、アクセル, topic: ガスの捕集器具, youtube: "JcBjXJtH-Nc", at: "2027-01-23T22:00:00+09:00", seconds: 81, img: g25 }
+- slug: yuki-kenchikan
+  subject: yuki
+  volume: 有機溶剤
+  ch: 6
+  chapter: 検知管
+  books: [bk-yuki-0022]
+  items:
+    - { step: 基本, title: 有機溶剤の検知管の使い方, hook: 同じ体積に、分子が多い, youtube: "YFkaJiFFmWE", at: "2027-01-06T12:00:00+09:00", seconds: 297, img: n89, main: true, page: normal-89-y-kenchi }
+    - { step: 応用, title: 換算値 C の公式, hook: "2つ混ざると、どう足す？", youtube: "Y4tl9PUurUA", at: "2027-02-04T15:00:00+09:00", seconds: 352, img: f12 }
+    - { step: ショート, title: 検知管の色が、斜めに変わった。目盛りは、どこを読む？, hook: どこを、読む？, topic: 検知管の読み方, youtube: "ZdXcukrB7Bk", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s32 }
+    - { step: ショート, title: 換算値 C の公式, hook: 割ってから、足す, topic: 換算値 C の公式, youtube: "jJnoO-RWO-M", at: "2027-02-04T18:00:00+09:00", seconds: 58, img: q12 }
+- slug: yuki-kojin
+  subject: yuki
+  volume: 有機溶剤
+  ch: 7
+  chapter: パッシブサンプラーと個人サンプリング法
+  items:
+    - { step: 基本, title: 個人サンプリング法（C測定・D測定）, hook: 発散源のそばの、作業者, youtube: "7i0kdY5A8_Y", at: "2026-12-30T22:00:00+09:00", seconds: 335, img: n38, main: true, page: normal-38-d-kojin }
+    - { step: 応用, title: 個人サンプリング法, hook: "5人以上に、着ける", youtube: "PlF9UDHAIxU", at: "2027-02-06T12:00:00+09:00", seconds: 206, img: t26 }
+    - { step: ショート, title: 個人サンプリング法, hook: 着けるのは、何分？, topic: 個人サンプリング法, youtube: "Lqg7Ih_p8Po", at: "2027-02-06T19:00:00+09:00", seconds: 49, img: p26 }
+    - { step: ショート, title: "5人以上に着けるC測定。作業者が1人しかいないときは？", hook: "1人だけ、なら？", topic: C測定の人数, youtube: "yKGiQ0qmEhc", at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s66 }
+- slug: yuki-koteisou
+  subject: yuki
+  volume: 有機溶剤
+  ch: 8
+  chapter: 固定相の極性と溶出の順
+  books: [bk-yuki-0009, bk-yuki-tp01]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: ガスクロマトグラフのカラムと保持時間, hook: 引き止められる、-OH, youtube: "3ebmB-qaWlg", at: "2027-01-06T14:00:00+09:00", seconds: 292, img: n90, main: true, page: normal-90-y-kotei }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: yuki-carrier
+  subject: yuki
+  volume: 有機溶剤
+  ch: 9
+  chapter: キャリアガスと線速度
+  books: [bk-yuki-0008, bk-yuki-tp01]
+  items:
+    - { step: 基本, title: ガスクロマトグラフのキャリアガス, hook: 遅すぎも、速すぎも, youtube: "9g-JWcCLRcE", at: "2027-01-06T16:00:00+09:00", seconds: 278, img: n91, main: true, page: normal-91-y-carrier }
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: "j_irTqe1UdQ", at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, page: normal-20-b-gc-kenshutsu }
+- slug: yuki-capillary
+  subject: yuki
+  volume: 有機溶剤
+  ch: 10
+  chapter: 充塡カラムとキャピラリーカラム
+  books: [bk-yuki-0013, bk-yuki-0007, bk-yuki-tp01]
+  items:
+    - { step: 基本, title: キャピラリーカラム, hook: 道は、1本, youtube: "El47JWcFeqU", at: "2027-01-06T18:00:00+09:00", seconds: 272, img: n92, main: true, page: normal-92-y-capillary }
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: "j_irTqe1UdQ", at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, page: normal-20-b-gc-kenshutsu }
+- slug: yuki-dansu
+  subject: yuki
+  volume: 有機溶剤
+  ch: 11
+  chapter: 理論段数と分離度の計算
+  books: [bk-yuki-0007, bk-yuki-tp01]
+  items:
+    - { step: 基本, title: 理論段数と分離度の計算, hook: 離れて、細いほど, youtube: "MbQYCV57Hb8", at: "2027-01-06T20:00:00+09:00", seconds: 303, img: n93, main: true, page: normal-93-y-hoji }
+    - { step: ショート, title: GC のカラムを2倍にすると、ピークの幅も2倍？, hook: "2倍の、カラム", topic: カラムの長さ, youtube: "mu0B-2gCDPY", at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s05 }
+- slug: yuki-kenshutsuki
+  subject: yuki
+  volume: 有機溶剤
+  ch: 12
+  chapter: ガスクロマトグラフの検出器
+  books: [bk-yuki-0011, bk-yuki-0012, bk-yuki-0014, bk-yuki-tp01]
+  items:
+    - { step: 基本, title: ガスクロマトグラフの検出器と質量分析計, hook: 炎で、イオンをつくる, youtube: "f0dA0zgbUIE", at: "2027-01-06T22:00:00+09:00", seconds: 281, img: n94, main: true, page: normal-94-y-kenshutsu }
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: "j_irTqe1UdQ", at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, page: normal-20-b-gc-kenshutsu }
+    - { step: ショート, title: ガスクロの検出器, hook: ハロー、いい石, topic: GCの検出器, youtube: "OWdAZREfrSA", at: "2027-01-20T22:00:00+09:00", seconds: 87, img: g22 }
+    - { step: ショート, title: ヘキサンを入れたのに、ピークが出ない。GC の故障？, hook: 故障、ですか？, topic: GCの検出器, youtube: "KbB9VnNFTeU", at: "2026-12-25T00:00:00+09:00", seconds: 47, img: s40 }
+- slug: yuki-gcms
+  subject: yuki
+  volume: 有機溶剤
+  ch: 13
+  chapter: ガスクロマトグラフ質量分析計
+  books: [bk-yuki-0011, bk-yuki-0012, bk-yuki-0014, bk-yuki-tp01]
+  items:
+    - { step: 入門, title: 原子の構造と同位体, hook: 原子の中を、のぞく, youtube: "RKFY3x34xpQ", at: "2027-01-23T17:00:00+09:00", seconds: 295, img: m20 }
+    - { step: 基本, title: ガスクロマトグラフの検出器と質量分析計, hook: 重なっても、分けられる, youtube: "f0dA0zgbUIE", at: "2027-01-06T22:00:00+09:00", seconds: 281, img: n94b, main: true, page: normal-94-y-kenshutsu }
+    - { step: ショート, title: 原子の中は、どうなっている？, hook: 核の、中身, topic: 原子のつくり, youtube: "YdjVUCjNcfw", at: "2027-01-23T07:00:00+09:00", seconds: 40, img: k20 }
+- slug: yuki-kyukodo
+  subject: yuki
+  volume: 有機溶剤
+  ch: 14
+  chapter: 吸光度の式と計算
+  books: [bk-yuki-0001]
+  items:
+    - { step: 入門, title: log の考え方, hook: "10の何乗かを、読む", youtube: "l467bwTvKi8", at: "2027-01-11T19:00:00+09:00", seconds: 333, img: m8 }
+    - { step: 基本, title: 吸光度とモル吸光係数の計算, hook: 半分通って、0.30, youtube: "c5eTdB7DeOE", at: "2027-01-07T08:00:00+09:00", seconds: 291, img: n95, main: true, page: normal-95-y-kyuko }
+    - { step: 応用, title: 吸光度の公式, hook: 光は、どこまで減る？, youtube: "LMQMFVM7gME", at: "2027-01-26T15:00:00+09:00", seconds: 436, img: f01 }
+    - { step: 応用, title: 透過率と吸光度の公式, hook: "60％通る。吸光度は？", youtube: "20SwKdp9bI0", at: "2027-01-31T15:00:00+09:00", seconds: 366, img: f08 }
+    - { step: ショート, title: 吸光度の公式, hook: 長さ2倍で？, topic: 吸光度の公式, youtube: "7cSFezvroTo", at: "2027-01-26T18:00:00+09:00", seconds: 69, img: q01 }
+    - { step: ショート, title: 透過率と吸光度の公式, hook: 半分、また半分, topic: 透過率と吸光度の公式, youtube: "_qL-EhD7jTY", at: "2027-01-31T18:00:00+09:00", seconds: 60, img: q08 }
+    - { step: ショート, title: 光を半分だけ通す液。2つ重ねたら、光はゼロ？, hook: 半分の、半分, topic: 吸光度, youtube: "7uMr0W5JhIo", at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s50 }
+- slug: yuki-bunko
+  subject: yuki
+  volume: 有機溶剤
+  ch: 15
+  chapter: 分光光度計と測定の条件
+  books: [bk-yuki-0004, bk-yuki-tp02]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: "KSEnpH14eyA", at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 分光光度計と測定の条件, hook: 青い液が吸うのは？, youtube: "D7myKkYhU10", at: "2027-01-07T10:00:00+09:00", seconds: 281, img: n96, main: true, page: normal-96-y-bunko }
+    - { step: 応用, title: 吸光度の問題, hook: どの文が、正しい？, youtube: "h0Buanp4SMo", at: "2027-01-31T21:00:00+09:00", seconds: 258, img: r12 }
+    - { step: ショート, title: 中身はただの水。なのに、紫外線が出てこない。なぜ？, hook: ガラスで、止まる, topic: 石英のセル, youtube: "GE5Zlmc2KjY", at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s68 }
+    - { step: ショート, title: 赤い光と紫の光は、何が違う？, hook: 虹の色は、何の差？, topic: 光の波長, youtube: "Qm6s8RjtDFI", at: "2027-01-22T07:00:00+09:00", seconds: 44, img: k19 }
+- slug: yuki-hyojun
+  subject: yuki
+  volume: 有機溶剤
+  ch: 16
+  chapter: 標準液・検量線・定量下限
+  books: [bk-yuki-0015, bk-yuki-0016, bk-yuki-0017, bk-yuki-tp02]
+  items:
+    - { step: 入門, title: 検量線の傾きとグラフの読み方, hook: 線から、濃さを読む, youtube: "LhwwIlM-Ua4", at: "2027-01-13T17:00:00+09:00", seconds: 317, img: m10 }
+    - { step: 基本, title: 標準液・検量線・定量下限, hook: 線は、点のある所だけ, youtube: "jYBYzWSVs0A", at: "2027-01-07T12:00:00+09:00", seconds: 295, img: n97, main: true, page: normal-97-y-hyojun }
+    - { step: 基本, title: 検量線法・標準添加法・内標準法の違い, hook: 中身を似せた、標準液, youtube: "pbUP03GoKPo", at: "2027-01-01T14:00:00+09:00", seconds: 364, img: n50, page: normal-50-b-teiryo }
+    - { step: ショート, title: 検量線をはみ出した。線を延ばして読んでいい？, hook: 延ばすと、ずれる, topic: 検量線, youtube: "kb6Pca7snSk", at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s39 }
+    - { step: ショート, title: まっすぐな線は、何を教えてくれる？, hook: 線から、読む, topic: 検量線の読み方, youtube: "OR3X_T-IcxA", at: "2027-01-13T07:00:00+09:00", seconds: 39, img: k10 }
+- slug: yuki-noudo
+  subject: yuki
+  volume: 有機溶剤
+  ch: 17
+  chapter: 濃度の計算
+  books: [bk-yuki-0024, bk-yuki-0017]
+  items:
+    - { step: 入門, title: "％ と ppm の換算", hook: 部屋の100 ppmは、何 L？, youtube: "aN-9JY43dns", at: "2027-01-12T17:00:00+09:00", seconds: 325, img: m9 }
+    - { step: 基本, title: 有機溶剤の濃度の計算, hook: 液から、空気の濃さへ, youtube: "KND7BXuVog0", at: "2027-01-07T14:00:00+09:00", seconds: 310, img: n98, main: true, page: normal-98-y-noudo }
+    - { step: 応用, title: ppm と mg/m³ の公式, hook: 同じppmで、重さが3倍？, youtube: "fuJi0-AS4fQ", at: "2027-02-06T15:00:00+09:00", seconds: 401, img: f07 }
+    - { step: 応用, title: 標準ガスの ppm の計算, hook: "3.0 mgが、100 Lに", youtube: "bbEkTcIpZZc", at: "2027-02-01T12:00:00+09:00", seconds: 209, img: t21 }
+    - { step: ショート, title: mg/m³ を ppm に直すと？使うのは 24.47、それとも 22.4？, hook: "25℃で、ふくらむ", topic: ppm の換算, youtube: "UrTjAIUwBMI", at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s25 }
+    - { step: ショート, title: ppm と mg/m³ の公式, hook: "1 m³に、1 mL", topic: ppm と mg/m³ の公式, youtube: "nNNbIqFEyvw", at: "2027-02-06T18:00:00+09:00", seconds: 71, img: q07 }
+    - { step: ショート, title: 標準ガスの ppm の計算, hook: 何 ppmに、なる？, topic: 標準ガスの ppm の計算, youtube: "Sjp-RMLbIgo", at: "2027-02-01T19:00:00+09:00", seconds: 50, img: p21 }
+- slug: tokka-kyuko
+  subject: tokka
+  volume: 特定化学物質
+  ch: 1
+  chapter: 吸光光度分析法のきまり
+  books: [bk-tokka-0001]
+  items:
+    - { step: 入門, title: log の考え方, hook: "10の何乗かを、読む", youtube: "l467bwTvKi8", at: "2027-01-11T19:00:00+09:00", seconds: 333, img: m8 }
+    - { step: 基本, title: 特定化学物質の吸光光度分析, hook: "0.3 は、3割ではない", youtube: "m44JbRJqi7U", at: "2027-01-09T18:00:00+09:00", seconds: 287, img: n116, main: true, page: normal-116-t-kyuko }
+    - { step: 応用, title: 吸光度の公式, hook: 光は、どこまで減る？, youtube: "LMQMFVM7gME", at: "2027-01-26T15:00:00+09:00", seconds: 436, img: f01 }
+    - { step: 応用, title: 透過率と吸光度の公式, hook: "60％通る。吸光度は？", youtube: "20SwKdp9bI0", at: "2027-01-31T15:00:00+09:00", seconds: 366, img: f08 }
+    - { step: ショート, title: 吸光度の公式, hook: 長さ2倍で？, topic: 吸光度の公式, youtube: "7cSFezvroTo", at: "2027-01-26T18:00:00+09:00", seconds: 69, img: q01 }
+    - { step: ショート, title: 透過率と吸光度の公式, hook: 半分、また半分, topic: 透過率と吸光度の公式, youtube: "_qL-EhD7jTY", at: "2027-01-31T18:00:00+09:00", seconds: 60, img: q08 }
+- slug: tokka-noudo
+  subject: tokka
+  volume: 特定化学物質
+  ch: 2
+  chapter: 空気中の濃度の計算
+  books: [bk-tokka-forms, bk-tokka-0001]
+  items:
+    - { step: 入門, title: "％ と ppm の換算", hook: 部屋の100 ppmは、何 L？, youtube: "aN-9JY43dns", at: "2027-01-12T17:00:00+09:00", seconds: 325, img: m9 }
+    - { step: 基本, title: 特定化学物質の濃度の計算, hook: びん2本で、空気も2倍？, youtube: "QDUPK71wmIU", at: "2027-01-09T20:00:00+09:00", seconds: 291, img: n117, main: true, page: normal-117-t-noudo }
+    - { step: 応用, title: ppm と mg/m³ の公式, hook: 同じppmで、重さが3倍？, youtube: "fuJi0-AS4fQ", at: "2027-02-06T15:00:00+09:00", seconds: 401, img: f07 }
+    - { step: ショート, title: ppm と mg/m³ の公式, hook: "1 m³に、1 mL", topic: ppm と mg/m³ の公式, youtube: "nNNbIqFEyvw", at: "2027-02-06T18:00:00+09:00", seconds: 71, img: q07 }
+    - { step: ショート, title: mg/m³ を ppm に直すと？使うのは 24.47、それとも 22.4？, hook: "25℃で、ふくらむ", topic: ppm の換算, youtube: "UrTjAIUwBMI", at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s25 }
+- slug: tokka-hasshoku
+  subject: tokka
+  volume: 特定化学物質
+  ch: 3
+  chapter: 発色の手順
+  books: [bk-tokka-tp01, bk-tokka-tp03, bk-tokka-0007]
+  items:
+    - { step: 入門, title: 中和と価数, hook: ちょうどは、pH 7？, youtube: "Txye0yuIB1c", at: "2027-01-28T17:00:00+09:00", seconds: 297, img: m25 }
+    - { step: 基本, title: シアン化水素・硫化水素の発色の手順, hook: 塩酸で、測れなくなる, youtube: "NYbrKFEhg0o", at: "2027-01-09T22:00:00+09:00", seconds: 265, img: n118, main: true, page: normal-118-t-hasshoku }
+    - { step: ショート, title: 強い酸と、強いアルカリ。混ぜると、何が残る？, hook: 混ぜて、残るのは？, topic: 中和, youtube: "lCtG-Ls8u4o", at: "2027-01-28T07:00:00+09:00", seconds: 42, img: k25 }
+- slug: tokka-kenshutsuki
+  subject: tokka
+  volume: 特定化学物質
+  ch: 4
+  chapter: ガスクロマトグラフの検出器
+  books: [bk-tokka-0004]
+  items:
+    - { step: 基本, title: FID・ECD・FPDの選び方, hook: "1つだけ、山が出ない", youtube: "I-9QJMWq-fQ", at: "2027-01-10T08:00:00+09:00", seconds: 267, img: n119, main: true, page: normal-119-t-kenshutsu }
+    - { step: ショート, title: ガスクロの検出器, hook: ハロー、いい石, topic: GCの検出器, youtube: "OWdAZREfrSA", at: "2027-01-20T22:00:00+09:00", seconds: 87, img: g22 }
+    - { step: ショート, title: ヘキサンを入れたのに、ピークが出ない。GC の故障？, hook: 故障、ですか？, topic: GCの検出器, youtube: "KbB9VnNFTeU", at: "2026-12-25T00:00:00+09:00", seconds: 47, img: s40 }
+- slug: tokka-column
+  subject: tokka
+  volume: 特定化学物質
+  ch: 5
+  chapter: カラムとピークの幅
+  books: [bk-tokka-tp03]
+  items:
+    - { step: 基本, title: ガスクロマトグラフのピークの幅の計算, hook: 段数4倍で、幅は？, youtube: "NoB140dQBA4", at: "2027-01-10T10:00:00+09:00", seconds: 265, img: n120, main: true, page: normal-120-t-gc }
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: "j_irTqe1UdQ", at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, page: normal-20-b-gc-kenshutsu }
+    - { step: ショート, title: GC のカラムを2倍にすると、ピークの幅も2倍？, hook: "2倍の、カラム", topic: カラムの長さ, youtube: "mu0B-2gCDPY", at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s05 }
+- slug: tokka-gcbusshitsu
+  subject: tokka
+  volume: 特定化学物質
+  ch: 6
+  chapter: 物質ごとのガスクロマトグラフ分析
+  books: [bk-tokka-tp01, bk-tokka-0004, bk-tokka-tp02]
+  items:
+    - { step: 基本, title: エチレンオキシドと酸化プロピレンのGC分析, hook: 変えてから、つかまえる, youtube: "UWCXi3XnD2E", at: "2027-01-10T12:00:00+09:00", seconds: 275, img: n121, main: true, page: normal-121-t-gc-busshitsu }
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: "j_irTqe1UdQ", at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, page: normal-20-b-gc-kenshutsu }
+    - { step: ショート, title: "0.8 µm の穴で、0.1 µm の粒が捕れる理由", hook: ざる、ではない, topic: ろ過のしくみ, youtube: "yuQc9NtrmRw", at: "2026-12-25T00:00:00+09:00", seconds: 67, img: s02 }
+- slug: tokka-hplc
+  subject: tokka
+  volume: 特定化学物質
+  ch: 7
+  chapter: 高速液体クロマトグラフ
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: 蛍光光度分析, hook: 蛍光は、波長が長い, youtube: "cNBTZcyM-Kg", at: "2026-12-30T12:00:00+09:00", seconds: 313, img: n33, main: true, page: normal-33-b-keikou }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: tokka-kenchikan
+  subject: tokka
+  volume: 特定化学物質
+  ch: 8
+  chapter: 検知管の反応と妨害
+  books: [bk-tokka-tp02]
+  items:
+    - { step: 基本, title: 検知管の反応と妨害物質, hook: アンモニアが、打ち消す, youtube: "Jr_mB9Ug0LM", at: "2027-01-10T14:00:00+09:00", seconds: 266, img: n122, main: true, page: normal-122-t-kenchi }
+    - { step: 基本, title: 検知管の使い方, hook: 斜めの色、どこを読む？, youtube: "SoFEsXbHjzA", at: "2026-12-29T22:00:00+09:00", seconds: 291, img: n30, page: normal-30-kenchi }
+    - { step: ショート, title: 検知管の色が、斜めに変わった。目盛りは、どこを読む？, hook: どこを、読む？, topic: 検知管の読み方, youtube: "ZdXcukrB7Bk", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s32 }
+- slug: tokka-kotai
+  subject: tokka
+  volume: 特定化学物質
+  ch: 9
+  chapter: ろ紙と捕集剤
+  books: [bk-tokka-0006, bk-tokka-tp02]
+  items:
+    - { step: 基本, title: ろ過捕集・固体捕集・相補型捕集, hook: 粒はろ紙、蒸気は後ろ, youtube: "sLvjOgZE0Ec", at: "2027-01-10T16:00:00+09:00", seconds: 262, img: n123, main: true, page: normal-123-t-kotai }
+    - { step: 基本, title: 捕集器具の選び方, hook: クロム酸は、何で捕る？, youtube: "npBbBB1gTDc", at: "2026-12-28T10:00:00+09:00", seconds: 290, img: n18, page: normal-18-hoshuki }
+    - { step: ショート, title: メタノールに向くのは、活性炭管？シリカゲル管？, hook: OHに、くっつく, topic: 活性炭とシリカゲル, youtube: "OmtC7eze8FI", at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s30 }
+    - { step: ショート, title: ガスを捕る器具, hook: 汗だく、アクセル, topic: ガスの捕集器具, youtube: "JcBjXJtH-Nc", at: "2027-01-23T22:00:00+09:00", seconds: 81, img: g25 }
+- slug: tokka-hoshu
+  subject: tokka
+  volume: 特定化学物質
+  ch: 10
+  chapter: 捕集法の選び方と空気の量
+  books: [bk-tokka-tp02, bk-tokka-0006]
+  items:
+    - { step: 基本, title: 捕集法の選び方と必要最小吸引空気量, hook: "2本目で、腕前が分かる", youtube: "vRMzGuawf5Y", at: "2027-01-10T18:00:00+09:00", seconds: 280, img: n124, main: true, page: normal-124-t-chokusetsu }
+    - { step: 応用, title: 捕集効率の公式, hook: 捕まったのは、75％, youtube: "w2uBQlhFqWI", at: "2027-02-12T15:00:00+09:00", seconds: 351, img: f17 }
+    - { step: ショート, title: 捕集効率の公式, hook: 逃げた、1個, topic: 捕集効率の公式, youtube: "9Rwcs_D944A", at: "2027-02-12T18:00:00+09:00", seconds: 53, img: q17 }
+    - { step: ショート, title: コックにグリースを塗ったら、測定値が下がった, hook: グリースに、消える, topic: 真空捕集びん, youtube: "awaYdk2lP-k", at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s56 }
+- slug: tokka-hyojun
+  subject: tokka
+  volume: 特定化学物質
+  ch: 11
+  chapter: 標準溶液と標定
+  books: [bk-tokka-0008, bk-tokka-tp03]
+  items:
+    - { step: 基本, title: 標準溶液と標定, hook: 置くだけで、うすくなる, youtube: "5pQXOeFAWcM", at: "2027-01-10T20:00:00+09:00", seconds: 276, img: n125, main: true, page: normal-125-t-hyojun }
+    - { step: 基本, title: メスフラスコの共洗いと標定, hook: 残った0.1 mLで、濃くなる, youtube: "41T2t5FwyBc", at: "2027-01-01T16:00:00+09:00", seconds: 403, img: n51, page: normal-51-b-kigu }
+    - { step: ショート, title: 置いておくだけで重さが増える？水酸化ナトリウムを標定する理由, hook: 置くだけで、重く, topic: 標定, youtube: "NNlUiyIQEzA", at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s35 }
+- slug: tokka-kagen
+  subject: tokka
+  volume: 特定化学物質
+  ch: 12
+  chapter: 標準ガスと定量下限
+  books: [bk-tokka-0005, bk-tokka-tp02, bk-tokka-forms]
+  items:
+    - { step: 基本, title: 標準ガスの拡散セルと定量下限, hook: 管を2倍太くすると？, youtube: "Nr5Hcg1fFr0", at: "2027-01-10T22:00:00+09:00", seconds: 286, img: n126, main: true, page: normal-126-t-keisan }
+    - { step: 基本, title: 標準ガスの調製と拡散セルの計算, hook: びんの口から、しみ出す, youtube: "cOqyzTnmhIE", at: "2026-12-31T14:00:00+09:00", seconds: 371, img: n42, page: normal-42-b-hyojun-gas }
+    - { step: 応用, title: 拡散セル, hook: 温度か、流量か, youtube: "dWJZw5hTZUA", at: "2027-01-29T12:00:00+09:00", seconds: 206, img: t18 }
+    - { step: ショート, title: 拡散セル, hook: 温めて、待つ…, topic: 拡散セル, youtube: "wJaKz-3TUYg", at: "2027-01-29T19:00:00+09:00", seconds: 47, img: p18 }
+- slug: tokka-futten
+  subject: tokka
+  volume: 特定化学物質
+  ch: 13
+  chapter: 沸点・蒸気圧と、残る液の量
+  books: [bk-tokka-0011, bk-tokka-forms]
+  items:
+    - { step: 入門, title: 蒸気圧と沸点・蒸発, hook: "100℃でなくても乾く", youtube: "CFMTSbqF7tg", at: "2027-01-27T17:00:00+09:00", seconds: 285, img: m24 }
+    - { step: 基本, title: 沸点と蒸気圧の計算, hook: 全部、気体になる？, youtube: "zY6B-9Ce4Xw", at: "2027-01-11T08:00:00+09:00", seconds: 292, img: n127, main: true, page: normal-127-t-bussei }
+    - { step: 応用, title: 気体の状態方程式, hook: 半分に押すと、気圧は？, youtube: "PYb7IqesKQw", at: "2027-02-09T15:00:00+09:00", seconds: 418, img: f02 }
+    - { step: ショート, title: トルエンの沸点は111 ℃。25 ℃ の部屋で、なぜ空気に出ていく？, hook: 飛び出す、粒, topic: 蒸発, youtube: "ewYrW5Llpfo", at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s58 }
+    - { step: 応用, title: 分圧の公式, hook: 重さの比で、分けていい？, youtube: "HZutAkb9AcQ", at: "2027-02-10T15:00:00+09:00", seconds: 338, img: f15 }
+- slug: tokka-kouzou
+  subject: tokka
+  volume: 特定化学物質
+  ch: 14
+  chapter: 構造式と官能基
+  books: [bk-tokka-forms]
+  items:
+    - { step: 入門, title: 構造式とベンゼン環の読み方, hook: 六角形は、何の絵？, youtube: "6Lu26-QTNKY", at: "2027-01-26T17:00:00+09:00", seconds: 293, img: m23 }
+    - { step: 基本, title: 構造式と官能基の見分け方, hook: これは、正しい図？, youtube: "cYIFMoE-mQ8", at: "2027-01-11T10:00:00+09:00", seconds: 268, img: n128, main: true, page: normal-128-t-kouzou }
+    - { step: ショート, title: ベンゼンの六角形は、何を描いている？, hook: 角に、炭素, topic: ベンゼン環, youtube: "jRiA_BQMQYo", at: "2027-01-26T07:00:00+09:00", seconds: 43, img: k23 }
+- slug: kinzoku-seishitsu
+  subject: kinzoku
+  volume: 金属類
+  ch: 1
+  chapter: 金属と酸化物の、酸への溶け方
+  books: [bk-kinzoku-0014]
+  items:
+    - { step: 入門, title: イオンと電荷, hook: 電子を1つ、手放すと, youtube: "ghbuxznvsto", at: "2027-01-10T19:00:00+09:00", seconds: 334, img: m7 }
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: 金属と酸化物の溶け方, hook: 濃いほうが、溶けない？, youtube: "H4xM3Lf06R4", at: "2027-01-07T16:00:00+09:00", seconds: 275, img: n99, main: true, page: normal-99-k-seishitsu }
+- slug: kinzoku-shiyaku
+  subject: kinzoku
+  volume: 金属類
+  ch: 2
+  chapter: 酸と試薬のはたらき・ろ紙
+  books: [bk-kinzoku-tp02, bk-kinzoku-forms, bk-kinzoku-tp01]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: フッ化水素酸と酸・試薬の化学式, hook: 酸にふれると、別の姿に, youtube: "0EDPILiO5Gw", at: "2027-01-07T18:00:00+09:00", seconds: 278, img: n100, main: true, page: normal-100-k-shiyaku }
+    - { step: ショート, title: pH 2 の塩酸を2倍に薄めたら、pH は 4 になる？, hook: "2倍で、pH 4？", topic: pH と薄め方, youtube: "XDBCypOfrq0", at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s49 }
+- slug: kinzoku-kanzai
+  subject: kinzoku
+  volume: 金属類
+  ch: 3
+  chapter: キレート剤・マスキング剤・還元剤
+  books: [bk-kinzoku-0018, bk-kinzoku-0013, bk-kinzoku-tp04]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: マスキング剤とキレート剤の違い, hook: 鉛だけ、隠れられない, youtube: "TNP53KuegWg", at: "2027-01-07T20:00:00+09:00", seconds: 288, img: n101, main: true, page: normal-101-k-teiryo-shiyaku }
+- slug: kinzoku-chushutsu
+  subject: kinzoku
+  volume: 金属類
+  ch: 4
+  chapter: 溶媒抽出（MIBK へ移す）
+  books: [bk-kinzoku-0013, bk-kinzoku-tp05, bk-kinzoku-forms]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: 溶媒抽出とキレート剤（MIBK）, hook: 振ると、上へ引っ越す, youtube: "Xpm5T43zAwY", at: "2027-01-07T22:00:00+09:00", seconds: 297, img: n102, main: true, page: normal-102-k-chushutsu }
+    - { step: 応用, title: 抽出と分配係数, hook: 量の比と、濃さの比, youtube: "ihm36GotZ5g", at: "2027-01-13T12:00:00+09:00", seconds: 274, img: t02 }
+    - { step: 応用, title: 抽出の公式, hook: 振ると、どこへ移る？, youtube: "bZkIRz8dNto", at: "2027-01-28T15:00:00+09:00", seconds: 379, img: f05 }
+    - { step: ショート, title: 抽出と分配係数, hook: 濃い所と、量, topic: 抽出と分配係数, youtube: "gHwVETl8oKs", at: "2027-01-13T19:00:00+09:00", seconds: 48, img: p02 }
+    - { step: ショート, title: 抽出の公式, hook: "1 mLどうし", topic: 抽出の公式, youtube: "tuoCy0jKFiU", at: "2027-01-28T18:00:00+09:00", seconds: 60, img: q05 }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: kinzoku-kyuko
+  subject: kinzoku
+  volume: 金属類
+  ch: 5
+  chapter: 吸光光度分析法
+  books: [bk-kinzoku-0001, bk-kinzoku-tp04]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: "KSEnpH14eyA", at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 金属の吸光光度分析, hook: 赤紫の液に、緑の光, youtube: "8yL68lWGMmQ", at: "2027-01-08T08:00:00+09:00", seconds: 279, img: n103, main: true, page: normal-103-k-kyuko }
+    - { step: 応用, title: 吸光度と透過率, hook: "100％が、80％になった", youtube: "aBmFtyhH050", at: "2027-01-20T12:00:00+09:00", seconds: 219, img: t09 }
+    - { step: ショート, title: 吸光度と透過率, hook: "10本が、8本に", topic: 吸光度と透過率, youtube: "KkT1YSeHkUk", at: "2027-01-20T19:00:00+09:00", seconds: 45, img: p09 }
+    - { step: ショート, title: 光を半分だけ通す液。2つ重ねたら、光はゼロ？, hook: 半分の、半分, topic: 吸光度, youtube: "7uMr0W5JhIo", at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s50 }
+    - { step: ショート, title: 中身はただの水。なのに、紫外線が出てこない。なぜ？, hook: ガラスで、止まる, topic: 石英のセル, youtube: "GE5Zlmc2KjY", at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s68 }
+- slug: kinzoku-genshi
+  subject: kinzoku
+  volume: 金属類
+  ch: 6
+  chapter: 原子吸光分析法
+  books: [bk-kinzoku-0005]
+  items:
+    - { step: 入門, title: 原子の構造と同位体, hook: 原子の中を、のぞく, youtube: "RKFY3x34xpQ", at: "2027-01-23T17:00:00+09:00", seconds: 295, img: m20 }
+    - { step: 基本, title: 原子吸光分析と中空陰極ランプ, hook: ランプの光は、もっと細い, youtube: "8EnI0BrR-7c", at: "2027-01-08T10:00:00+09:00", seconds: 285, img: n104, main: true, page: normal-104-k-genshi }
+    - { step: 応用, title: 原子吸光のしくみ, hook: 光を吸うのは、だれ？, youtube: "DZM4CLnsonY", at: "2027-01-25T12:00:00+09:00", seconds: 193, img: t14 }
+    - { step: ショート, title: 原子吸光のしくみ, hook: 光を吸うのは？, topic: 原子吸光のしくみ, youtube: "dbsLhkoCRM4", at: "2027-01-25T19:00:00+09:00", seconds: 46, img: p14 }
+    - { step: ショート, title: "2,000 ℃ を超える炎の中。金属の原子は、みんな興奮状態？", hook: "2,000℃の、中", topic: 原子吸光, youtube: "irzvO4qfkCE", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s37 }
+    - { step: ショート, title: 原子の中は、どうなっている？, hook: 核の、中身, topic: 原子のつくり, youtube: "YdjVUCjNcfw", at: "2027-01-23T07:00:00+09:00", seconds: 40, img: k20 }
+- slug: kinzoku-icp
+  subject: kinzoku
+  volume: 金属類
+  ch: 7
+  chapter: ICP 発光分析と ICP-MS
+  books: [bk-kinzoku-0010, bk-kinzoku-tp06]
+  items:
+    - { step: 基本, title: ICP発光分析とICP-MSの違い, hook: 穴の中は、少し低い, youtube: "IJ1XusZV-ik", at: "2027-01-08T12:00:00+09:00", seconds: 287, img: n105, main: true, page: normal-105-k-icp }
+    - { step: 基本, title: 原子吸光とICPの違い, hook: 炎とプラズマ、どう違う？, youtube: "uwjyTTmqImQ", at: "2026-12-30T10:00:00+09:00", seconds: 323, img: n32, page: normal-32-b-genshi }
+- slug: kinzoku-keikou
+  subject: kinzoku
+  volume: 金属類
+  ch: 8
+  chapter: 蛍光光度分析法
+  books: [bk-kinzoku-0003, bk-kinzoku-0004, bk-kinzoku-tp04]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: "KSEnpH14eyA", at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 蛍光光度分析のしくみ, hook: 正面は、まぶしすぎる, youtube: "wNyumFmxYTw", at: "2027-01-08T14:00:00+09:00", seconds: 283, img: n106, main: true, page: normal-106-k-keikou }
+    - { step: 基本, title: 蛍光光度分析, hook: 蛍光は、真横から測る, youtube: "cNBTZcyM-Kg", at: "2026-12-30T12:00:00+09:00", seconds: 313, img: n33, page: normal-33-b-keikou }
+    - { step: ショート, title: 見えない紫外線を当てたら、青く光った。その光は、どこから？, hook: 青い、光, topic: 蛍光, youtube: "-2IKFoa0eE8", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s38 }
+- slug: kinzoku-be
+  subject: kinzoku
+  volume: 金属類
+  ch: 9
+  chapter: ベリリウム
+  books: [bk-kinzoku-tp06, bk-kinzoku-tp04, bk-kinzoku-tp03]
+  items:
+    - { step: 基本, title: ベリリウムの分析, hook: 焼きすぎると、消える, youtube: "bhygSmeCDXI", at: "2027-01-08T16:00:00+09:00", seconds: 276, img: n107, main: true, page: normal-107-k-be }
+    - { step: 基本, title: 蛍光光度分析, hook: 蛍光は、真横から測る, youtube: "cNBTZcyM-Kg", at: "2026-12-30T12:00:00+09:00", seconds: 313, img: n33, page: normal-33-b-keikou }
+    - { step: ショート, title: 見えない紫外線を当てたら、青く光った。その光は、どこから？, hook: 青い、光, topic: 蛍光, youtube: "-2IKFoa0eE8", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s38 }
+- slug: kinzoku-cd
+  subject: kinzoku
+  volume: 金属類
+  ch: 10
+  chapter: カドミウム
+  books: [bk-kinzoku-0013, bk-kinzoku-tp05, bk-kinzoku-tp03]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: カドミウムの分析, hook: アルカリ性だと、残る, youtube: "SihtnNwjKeo", at: "2027-01-08T18:00:00+09:00", seconds: 285, img: n108, main: true, page: normal-108-k-cd }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: kinzoku-cr
+  subject: kinzoku
+  volume: 金属類
+  ch: 11
+  chapter: クロム
+  books: [bk-kinzoku-tp04, bk-kinzoku-tp01, bk-kinzoku-tp02]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: 六価クロム（クロム酸）の分析, hook: 色が出るのは、六価, youtube: "VKxDKoYnZbw", at: "2027-01-08T20:00:00+09:00", seconds: 279, img: n109, main: true, page: normal-109-k-cr }
+    - { step: 基本, title: 吸光光度分析の計算, hook: 紫の液を、通る光, youtube: "d8GfwX_LVZk", at: "2026-12-28T14:00:00+09:00", seconds: 304, img: n19, page: normal-19-b-kyuko }
+- slug: kinzoku-vni
+  subject: kinzoku
+  volume: 金属類
+  ch: 12
+  chapter: バナジウムとニッケル
+  books: [bk-kinzoku-0008, bk-kinzoku-tp02, bk-kinzoku-tp04]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: "rrGapPJO53M", at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: バナジウムとニッケルの分析, hook: 空の炉から、信号？, youtube: "YgoGNJN_HSo", at: "2027-01-08T22:00:00+09:00", seconds: 267, img: n110, main: true, page: normal-110-k-vni }
+    - { step: ショート, title: 川は、狭い所でなぜ速くなる？, hook: 狭いと、速い, topic: 流量と流速, youtube: "xnPehkDGBdA", at: "2027-01-19T07:00:00+09:00", seconds: 43, img: k16 }
+- slug: kinzoku-mn
+  subject: kinzoku
+  volume: 金属類
+  ch: 13
+  chapter: マンガン
+  books: [bk-kinzoku-tp06, bk-kinzoku-0013, bk-kinzoku-tp02, bk-kinzoku-tp03]
+  items:
+    - { step: 基本, title: マンガンの原子吸光分析, hook: 狭い窓で、1本だけ, youtube: "KqVOphIs5qY", at: "2027-01-09T08:00:00+09:00", seconds: 267, img: n111, main: true, page: normal-111-k-mn }
+    - { step: 応用, title: 原子吸光のしくみ, hook: 光を吸うのは、だれ？, youtube: "DZM4CLnsonY", at: "2027-01-25T12:00:00+09:00", seconds: 193, img: t14 }
+    - { step: ショート, title: 原子吸光のしくみ, hook: 光を吸うのは？, topic: 原子吸光のしくみ, youtube: "dbsLhkoCRM4", at: "2027-01-25T19:00:00+09:00", seconds: 46, img: p14 }
+- slug: kinzoku-as
+  subject: kinzoku
+  volume: 金属類
+  ch: 14
+  chapter: ヒ素
+  books: [bk-kinzoku-0011, bk-kinzoku-tp03]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: ヒ素の分析と水素化物発生法, hook: じゃまを残して、気体で, youtube: "PKle_EE3TUo", at: "2027-01-09T10:00:00+09:00", seconds: 270, img: n112, main: true, page: normal-112-k-as }
+- slug: kinzoku-hg
+  subject: kinzoku
+  volume: 金属類
+  ch: 15
+  chapter: 水銀
+  books: [bk-kinzoku-0012, bk-kinzoku-tp03]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: "XI-WXnuamH0", at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: 水銀の捕集と分析, hook: 酸化して、水に溶かす, youtube: "4gXYbL5Xp8E", at: "2027-01-09T12:00:00+09:00", seconds: 267, img: n113, main: true, page: normal-113-k-hg }
+    - { step: ショート, title: 水銀は金属。なのに、ろ紙ではつかまらない。なぜ？, hook: ろ紙を、抜ける, topic: 水銀の捕集, youtube: "xeJ0bFAmfN8", at: "2026-12-25T00:00:00+09:00", seconds: 45, img: s73 }
+- slug: kinzoku-pb
+  subject: kinzoku
+  volume: 金属類
+  ch: 16
+  chapter: 鉛
+  books: [bk-kinzoku-tp06, bk-kinzoku-0009]
+  items:
+    - { step: 基本, title: 鉛の分析, hook: 強い線は、波も荒い, youtube: "6c-KrHYS1mg", at: "2027-01-09T14:00:00+09:00", seconds: 291, img: n114, main: true, page: normal-114-k-pb }
+    - { step: 基本, title: 原子吸光とICPの違い, hook: 炎とプラズマ、どう違う？, youtube: "uwjyTTmqImQ", at: "2026-12-30T10:00:00+09:00", seconds: 323, img: n32, page: normal-32-b-genshi }
+    - { step: ショート, title: 原子吸光のしくみ, hook: 光を吸うのは？, topic: 原子吸光のしくみ, youtube: "dbsLhkoCRM4", at: "2027-01-25T19:00:00+09:00", seconds: 46, img: p14 }
+- slug: kinzoku-keisan
+  subject: kinzoku
+  volume: 金属類
+  ch: 17
+  chapter: 濃度と標準液の計算
+  books: [bk-kinzoku-0020, bk-kinzoku-forms]
+  items:
+    - { step: 入門, title: mol の考え方, hook: 粒も、ダースで数える, youtube: "EFWbW6lqXnc", at: "2027-01-08T19:00:00+09:00", seconds: 330, img: m5 }
+    - { step: 基本, title: 金属の濃度と標準液の計算, hook: "µg ÷ L で、そのまま", youtube: "qN8N3bIn2_o", at: "2027-01-09T16:00:00+09:00", seconds: 306, img: n115, main: true, page: normal-115-k-keisan }
+    - { step: 応用, title: 抽出の公式, hook: 振ると、どこへ移る？, youtube: "bZkIRz8dNto", at: "2027-01-28T15:00:00+09:00", seconds: 379, img: f05 }
+    - { step: 応用, title: 含まれる質量の公式, hook: 銅だけの重さは？, youtube: "z11JyZuh_0o", at: "2027-02-05T15:00:00+09:00", seconds: 356, img: f10 }
+    - { step: ショート, title: 濃度 × 体積で、何が分かる？, hook: 薄めても、8個, topic: 濃度 × 体積, youtube: "OzXSYrmYQ3U", at: "2027-01-09T17:00:00+09:00", seconds: 46, img: k6 }
+    - { step: ショート, title: 抽出の公式, hook: "1 mLどうし", topic: 抽出の公式, youtube: "tuoCy0jKFiU", at: "2027-01-28T18:00:00+09:00", seconds: 60, img: q05 }
+- slug: funjin-chinko
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 1
+  chapter: 沈降速度の計算
+  books: [bk-funjin-0021, bk-funjin-tp05]
+  items:
+    - { step: 入門, title: 粉じんの沈降速度と空気力学相当径, hook: 大きい粒は、何倍速い？, at: "2027-02-17T17:00:00+09:00", seconds: 289, img: m41 }
+    - { step: 基本, title: 沈降速度の計算（ストークスの式）, hook: "2倍なら、4倍速い", youtube: "t9StBjWXPeo", at: "2027-01-03T18:00:00+09:00", seconds: 298, img: n68, main: true, page: normal-68-f-chinko }
+    - { step: ショート, title: 粉じんの粒が半分の大きさに。落ちる速さも半分？, hook: 半分で、4分の1, topic: 沈降の速さ, youtube: "BKab3ylM6Qs", at: "2026-12-25T00:00:00+09:00", seconds: 45, img: s24 }
+- slug: funjin-ryushi
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 2
+  chapter: 粒子の運動（拡散・電界・遠心力）
+  books: [bk-funjin-0001, bk-funjin-tp05]
+  items:
+    - { step: 基本, title: 粒子の運動（拡散・電界・遠心力）, hook: 濃いほど、速く減る, youtube: "UhbL-sZ0R2I", at: "2027-01-03T20:00:00+09:00", seconds: 297, img: n69, main: true, page: normal-69-f-kyodo }
+    - { step: 基本, title: 蒸気と粒子の動き方, hook: 冷えた水と、ぬるい水, youtube: "u2H0FuSUvaU", at: "2026-12-28T08:00:00+09:00", seconds: 315, img: n17, page: normal-17-seijo }
+- slug: funjin-bunryu
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 3
+  chapter: 分粒装置
+  books: [bk-funjin-0006, bk-funjin-tp05]
+  items:
+    - { step: 基本, title: 分粒装置と吸入性粉じん, hook: "100個のうち、50個", youtube: "pC8TVSPDXyw", at: "2027-01-03T22:00:00+09:00", seconds: 309, img: n70, main: true, page: normal-70-f-bunryu }
+    - { step: ショート, title: 粉じんの測定で、流量が多すぎた。測定値は、高い？ 低い？, hook: 大きい粒も、抜ける, topic: 分粒装置の流量, youtube: "tnmKJmHve74", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s55 }
+    - { step: ショート, title: サイクロンを、金属の煙がすり抜けた。なぜ？, hook: すり抜ける、煙, topic: 除じん装置, youtube: "UgASnVLXN4s", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s71 }
+- slug: funjin-filter
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 4
+  chapter: フィルターが粒子を捕るしくみ
+  books: [bk-funjin-0004, bk-funjin-0017]
+  items:
+    - { step: 基本, title: ろ過材のしくみとポアサイズ, hook: 穴より小さいのに、捕まる, youtube: "WQdbSP8tGYI", at: "2027-01-04T08:00:00+09:00", seconds: 307, img: n71, main: true, page: normal-71-f-filter }
+    - { step: 応用, title: ろ過捕集とポアサイズ, hook: いちばん、捕れない大きさ, youtube: "_j2UHJsuW4w", at: "2027-01-27T12:00:00+09:00", seconds: 202, img: t16 }
+    - { step: ショート, title: ろ過捕集とポアサイズ, hook: 捕れにくいのは？, topic: ろ過捕集とポアサイズ, youtube: "jCXDxLAL7YI", at: "2027-01-27T19:00:00+09:00", seconds: 54, img: p16 }
+    - { step: ショート, title: "0.8 µm の穴で、0.1 µm の粒が捕れる理由", hook: ざる、ではない, topic: ろ過のしくみ, youtube: "yuQc9NtrmRw", at: "2026-12-25T00:00:00+09:00", seconds: 67, img: s02 }
+- slug: funjin-roka
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 5
+  chapter: ろ過捕集とろ過材
+  books: [bk-funjin-0017, bk-funjin-0005, bk-funjin-tp06]
+  items:
+    - { step: 基本, title: ろ過材の選び方, hook: 集めたのに、軽くなった？, youtube: "3_PMW4ZtKQw", at: "2027-01-04T10:00:00+09:00", seconds: 290, img: n72, main: true, page: normal-72-f-roka }
+    - { step: 応用, title: 捕集効率の公式, hook: 捕まったのは、75％, youtube: "w2uBQlhFqWI", at: "2027-02-12T15:00:00+09:00", seconds: 351, img: f17 }
+    - { step: ショート, title: 捕集効率の公式, hook: 逃げた、1個, topic: 捕集効率の公式, youtube: "9Rwcs_D944A", at: "2027-02-12T18:00:00+09:00", seconds: 53, img: q17 }
+- slug: funjin-ryuryo
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 6
+  chapter: 流量計の原理と校正
+  books: [bk-funjin-0009, bk-funjin-tp06]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: "rrGapPJO53M", at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: 流量計と校正, hook: 傾いた「20」を、信じる？, youtube: "Q01b9aBD2ww", at: "2027-01-04T12:00:00+09:00", seconds: 307, img: n73, main: true, page: normal-73-f-ryuryo }
+    - { step: 基本, title: 流量計のしくみと校正, hook: 圧力が低いと、ふくらむ, youtube: "r5iKuwSYNko", at: "2026-12-30T16:00:00+09:00", seconds: 323, img: n35, page: normal-35-ryuryo }
+    - { step: ショート, title: 流量計の目盛りは 20 L/min。本当に、それだけ吸っている？, hook: 本当に、20？, topic: 流量計の校正, youtube: "yobESQSvP34", at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s31 }
+- slug: funjin-tenbin
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 7
+  chapter: 天秤と秤量
+  books: [bk-funjin-tp06, bk-funjin-0010, bk-funjin-0017]
+  items:
+    - { step: 入門, title: 標準偏差とばらつき, hook: 平均が同じでも、別もの？, youtube: "VAPd1Dwmwrk", at: "2027-01-14T17:00:00+09:00", seconds: 331, img: m11 }
+    - { step: 基本, title: 天びんと秤量, hook: 熱いろ紙は、軽く出る, youtube: "3_eB3J_BUHY", at: "2027-01-04T14:00:00+09:00", seconds: 283, img: n74, main: true, page: normal-74-f-tenbin }
+- slug: funjin-soutai
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 8
+  chapter: 光散乱方式の相対濃度計
+  books: [bk-funjin-0007, bk-funjin-tp01]
+  items:
+    - { step: 基本, title: 光散乱式粉じん計と圧電天秤, hook: 同じ重さでも、明るさが違う, youtube: "zTrh26YHNww", at: "2027-01-04T16:00:00+09:00", seconds: 309, img: n75, main: true, page: normal-75-f-soutai }
+    - { step: 基本, title: 相対濃度計と質量濃度変換係数（K値）, hook: 大きい粒、小さい粒の光, youtube: "BqlVbX-t-j8", at: "2026-12-30T14:00:00+09:00", seconds: 365, img: n34, page: normal-34-soutai }
+    - { step: 応用, title: 相対濃度計, hook: 流量が違っても、同じ濃さ, youtube: "CZ3in4aANuA", at: "2027-02-05T12:00:00+09:00", seconds: 202, img: t25 }
+    - { step: ショート, title: 相対濃度計, hook: 何口でも、同じ, topic: 相対濃度計, youtube: "ujhOpKWeivw", at: "2027-02-05T19:00:00+09:00", seconds: 48, img: p25 }
+- slug: funjin-kchi
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 9
+  chapter: 併行測定と質量濃度変換係数
+  books: [bk-funjin-0008, bk-funjin-tp01]
+  items:
+    - { step: 基本, title: 併行測定と質量濃度変換係数（K値）, hook: 近くと遠くで、倍率が違う, youtube: "8_2I-JydsJA", at: "2027-01-04T18:00:00+09:00", seconds: 320, img: n76, main: true, page: normal-76-f-kchi }
+    - { step: 基本, title: 相対濃度計と質量濃度変換係数（K値）, hook: 大きい粒、小さい粒の光, youtube: "BqlVbX-t-j8", at: "2026-12-30T14:00:00+09:00", seconds: 365, img: n34, page: normal-34-soutai }
+    - { step: 応用, title: 相対濃度計, hook: 流量が違っても、同じ濃さ, youtube: "CZ3in4aANuA", at: "2027-02-05T12:00:00+09:00", seconds: 202, img: t25 }
+    - { step: ショート, title: 粉じん計の目盛りは163。でも、まだ濃度ではない？, hook: "163は、濃度？", topic: 粉じん計, youtube: "Li1ZKB3bfA0", at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s65 }
+    - { step: ショート, title: 粉じん計の問題, hook: 赤い粒は、いくつ？, topic: 粉じん計, youtube: "X6318zofqeI", at: "2027-01-29T08:00:00+09:00", seconds: 47, img: rs10 }
+- slug: funjin-atsuden
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 10
+  chapter: 圧電天秤方式の粉じん計
+  books: [bk-funjin-0007, bk-funjin-0008, bk-funjin-tp01]
+  items:
+    - { step: 基本, title: 光散乱式粉じん計と圧電天秤, hook: 重くなった板は、どう揺れる？, youtube: "zTrh26YHNww", at: "2027-01-04T16:00:00+09:00", seconds: 309, img: n75b, main: true, page: normal-75-f-soutai }
+- slug: funjin-kobutsu
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 11
+  chapter: 遊離けい酸にあたる鉱物
+  books: [bk-funjin-0014, bk-funjin-tp02, bk-funjin-0015]
+  items:
+    - { step: 基本, title: 粉じんとじん肺, hook: やめたのに、病気は進む, youtube: "E9MEBXTx67c", at: "2026-12-27T16:00:00+09:00", seconds: 332, img: n13, page: normal-13-funjin }
+    - { step: 基本, title: 遊離けい酸の見分け方, hook: 測らなくてよいのは、どれ？, youtube: "9Fjo7JCJO9A", at: "2027-01-04T20:00:00+09:00", seconds: 316, img: n77, main: true, page: normal-77-f-keisan }
+- slug: funjin-shiryo
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 12
+  chapter: 分析試料の採り方と調製
+  books: [bk-funjin-tp03, bk-funjin-0021, bk-funjin-tp05]
+  items:
+    - { step: 入門, title: 粉じんの沈降速度と空気力学相当径, hook: 大きい粒は、何倍速い？, at: "2027-02-17T17:00:00+09:00", seconds: 289, img: m41 }
+    - { step: 基本, title: 再発じん法と液相沈降法, hook: 床ではなく、高い所から, youtube: "yw6hFjDGQpw", at: "2027-01-04T22:00:00+09:00", seconds: 303, img: n78, main: true, page: normal-78-f-shiryo }
+- slug: funjin-rinsan
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 13
+  chapter: りん酸法
+  books: [bk-funjin-0015, bk-funjin-tp03]
+  items:
+    - { step: 基本, title: りん酸法による遊離けい酸の分析, hook: 長石が消え、石英が残る時間, youtube: "Ws5HCoZyiAU", at: "2027-01-05T08:00:00+09:00", seconds: 313, img: n79, main: true, page: normal-79-f-rinsan }
+- slug: funjin-xrd
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 14
+  chapter: X線回折分析法
+  books: [bk-funjin-0011, bk-funjin-tp02]
+  items:
+    - { step: 基本, title: X線回折のしくみ, hook: "26.66° に、山が出た", youtube: "g11BxkMev7k", at: "2027-01-05T10:00:00+09:00", seconds: 327, img: n80, main: true, page: normal-80-f-xrd }
+    - { step: 基本, title: X線回折による石英の分析, hook: X線の角度で、見分ける, youtube: "VT2kqN_kGto", at: "2026-12-30T20:00:00+09:00", seconds: 329, img: n37, page: normal-37-b-xrd }
+    - { step: ショート, title: 見た目が同じ白い粉。石英かどうかを、どうやって見分ける？, hook: 跳ね返る、X線, topic: X線回折, youtube: "qNvxfOI2Sog", at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s67 }
+- slug: funjin-xrdkeisan
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 15
+  chapter: 基底標準吸収補正法
+  books: [bk-funjin-0011, bk-funjin-tp02]
+  items:
+    - { step: 基本, title: 基底標準吸収補正法, hook: 同じ量なのに、山が低い, youtube: "SmOwkc2IndQ", at: "2027-01-05T12:00:00+09:00", seconds: 314, img: n81, main: true, page: normal-81-f-xrd-keisan }
+    - { step: 基本, title: X線回折による石英の分析, hook: X線の角度で、見分ける, youtube: "VT2kqN_kGto", at: "2026-12-30T20:00:00+09:00", seconds: 329, img: n37, page: normal-37-b-xrd }
+- slug: funjin-sekimen
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 16
+  chapter: 石綿の捕集と計数
+  books: [bk-funjin-tp04, bk-funjin-tp06, bk-funjin-0016]
+  items:
+    - { step: 基本, title: 石綿の計数, hook: 片端だけなら、何本？, youtube: "LoA7mcOMAcc", at: "2027-01-05T14:00:00+09:00", seconds: 325, img: n82, main: true, page: normal-82-f-sekimen }
+- slug: funjin-isousa
+  subject: funjin
+  volume: 鉱物性粉じん
+  ch: 17
+  chapter: 位相差顕微鏡と RCF
+  books: [bk-funjin-tp04, bk-funjin-0016]
+  items:
+    - { step: 基本, title: 位相差顕微鏡とリフラクトリーセラミックファイバー（RCF）, hook: 透明な繊維を、見えるように, youtube: "ErdzpUQrTqk", at: "2027-01-05T16:00:00+09:00", seconds: 319, img: n83, main: true, page: normal-83-f-isousa }
