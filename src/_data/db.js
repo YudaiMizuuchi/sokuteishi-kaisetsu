@@ -895,6 +895,41 @@ const videoPages = videos.filter((v) => v.pageUrl).map((v) => {
     },
   };
 });
+// 公開前の動画の案内ページ（data/master/video_yotei.yaml）。本の QR コードの行き先が「ページが見つかりません」にならないようにする。動画のページができたものは出さない
+const videoSoon = (() => {
+  const f = path.join(ROOT, "master/video_yotei.yaml"), errs = [], used = new Set(videoPages.map((v) => v.url)), done = new Set(videoPages.map((v) => v.id));
+  const out = (fs.existsSync(f) ? load(f) || [] : []).filter((y) => !done.has(y.id)).map((y) => {
+    const v = { ...(videoPageById.get(y.id) || {}), ...y }, url = `/video/${v.slug}/`;
+    if (!v.slug || !v.title || !subjectById[v.subject] || !/^[\w-]{11}$/.test(v.youtube || "") || isNaN(Date.parse(v.uploaded)) || used.has(url)) { errs.push(`video_yotei.yaml「${y.id}」: youtube（11文字の ID）と、重ならない slug・title・subject・uploaded を書く`); return null; }
+    used.add(url);
+    const th = course && !course.trial ? course.themes.find((t) => t.id === v.slug) : null;
+    const [, yy, mm, dd, hh] = v.uploaded.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d)/);
+    return {
+      url, title: v.title, youtube: v.youtube, len: v.seconds ? `${Math.floor(v.seconds / 60)}分${String(v.seconds % 60).padStart(2, "0")}秒` : "", lead: v.lead || "", subjectName: subjectById[v.subject].name, subjectUrl: `/subject/${v.subject}/`,
+      from: `${+yy}年${+mm}月${+dd}日 ${+hh}時`, at: v.uploaded, step: th ? { title: th.title, url: th.url } : null,
+      books: (v.chapters || []).map((id) => chapterOut[id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })),
+    };
+  });
+  if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
+  return out;
+})();
+// 本の章ごとの動画の一覧ページ（data/master/book_videos.yaml）。本の QR コードの行き先なので、slug は変えない
+const honDouga = (() => {
+  const f = path.join(ROOT, "master/book_videos.yaml"), errs = [], used = new Set(), pages = new Map([...videoPages, ...videoSoon].map((v) => [v.youtube, v.url]));
+  const steps = [["入門", "入門：基礎から", "はじめての人は、ここから。文系・理系を問わず見られます。"], ["基本", "基本：この章のしくみ", "本の章と、同じ内容を扱います。迷ったら、これだけ見てください。"], ["応用", "応用：得点アップ", "最後の2つの選択肢で迷ったときの、見分け方です。"], ["ショート", "ショート：時間がないとき・復習に", "1本が1分半までです。"]];
+  const out = (fs.existsSync(f) ? load(f) || [] : []).map((b) => {
+    if (!/^[a-z0-9-]+$/.test(b.slug || "") || used.has(b.slug) || !subjectById[b.subject] || !b.chapter) errs.push(`book_videos.yaml「${b.slug}」: 重ならない slug と、subject・chapter を書く`);
+    used.add(b.slug);
+    const items = (b.items || []).map((x) => {
+      const m = String(x.at || "").match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d)/);
+      if (!steps.some((s) => s[0] === x.step) || !x.title || !m || (x.youtube && !/^[\w-]{11}$/.test(x.youtube)) || (x.img && !fs.existsSync(path.join(ROOT, `../src/assets/book-video/${x.img}.webp`)))) { errs.push(`book_videos.yaml「${b.slug}」の「${x.title}」: step・title・at・youtube・img を確かめる`); return null; }
+      return { ...x, from: `${+m[1]}年${+m[2]}月${+m[3]}日`, len: `${Math.floor(x.seconds / 60) ? Math.floor(x.seconds / 60) + "分" : ""}${x.seconds % 60}秒`, page: pages.get(x.youtube) || "" };
+    }).filter(Boolean);
+    return { ...b, url: `/hon/douga/${b.slug}/`, lastAt: items.map((x) => x.at).sort().pop(), groups: steps.map(([id, name, note]) => ({ id, name, note, items: items.filter((x) => x.step === id) })).filter((g) => g.items.length), bookLinks: (b.books || []).map((id) => chapterOut[id]).filter((c) => c && c.bookUrl).map((c) => ({ label: c.label, url: c.bookUrl })), subjectUrl: `/subject/${b.subject}/` };
+  });
+  if (errs.length) throw new Error("データの不整合があります:\n  " + errs.join("\n  "));
+  return out;
+})();
 // YouTube の再生リスト（科目ごとの解説動画）
 const videoLists = { ippan: "PLPwbYIKfuiPc", design: "PLMnpQlsoj9wI", bunseki: "PLBref-A7V7zM", hourei: "PLESRd2e840sQ", funjin: "PLBk6mz2QC49w", yuki: "PLWl23PnjmTTo", kinzoku: "PLXOJ6GF056-A", tokka: "PLQP-dVdkmATw" };
 const videoSubjects = subjects.map((sj) => ({ id: sj.id, name: sj.name, list: videoLists[sj.id] ? `https://www.youtube.com/playlist?list=${videoLists[sj.id]}` : "", videos: videoPages.filter((v) => v.subjectId === sj.id) })).filter((x) => x.videos.length);
@@ -1026,6 +1061,7 @@ const examGuide = (() => {
 export default {
   course,
   videoPages,
+  videoSoon, honDouga,
   videoSubjects,
   videosBySubject,
   examGuide,

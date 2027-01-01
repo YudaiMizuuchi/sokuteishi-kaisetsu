@@ -1,0 +1,2 @@
+{# 公開の目安：data-at の日時を過ぎたら、公開前の案内（.koukai）を隠し、公開後の文（.koukai-ato）を出す #}
+<script>(function(){var n=Date.now();document.querySelectorAll(".koukai,.koukai-ato").forEach(function(e){var a=n>=Date.parse(e.dataset.at);e.hidden=e.classList.contains("koukai")?a:!a;});})();</script>

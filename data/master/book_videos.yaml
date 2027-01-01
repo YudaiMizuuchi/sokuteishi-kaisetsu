@@ -1,0 +1,999 @@
+# 本（あおい技術サービス事務所の参考書）の章ごとの、動画の一覧。/hon/douga/<slug>/ のページと、本の「動画で学ぶ」の枠の材料。
+# slug は本の QR コードに印刷されるので、本が出たあとは変えない。題・公開の日時・ID は YouTube の予約と同じ。
+# items の順に並ぶ。step: 入門・基本・応用・ショート。img は src/assets/book-video/ のファイル名。
+# topic は、本の枠でショートの画像の下に出す短い題。ch は本の章の番号（章の順が変わっても、slug は変えない）。
+- slug: ippan-risk
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 1
+  chapter: リスクアセスメント
+  books: [bk-ippan-fr01]
+  items:
+    - { step: 入門, title: 量-影響関係と量-反応関係の違い, hook: だれに、症状が出る？, youtube: AywqtwD0NH8, at: "2027-02-03T17:00:00+09:00", seconds: 295, img: m31 }
+    - { step: 基本, title: リスクアセスメント, hook: 棚の中と、素手でそそぐ, youtube: YesVw91PK5c, at: "2027-01-01T22:00:00+09:00", seconds: 374, img: n54, main: true, page: normal-54-ra }
+    - { step: ショート, title: 有害な洗浄剤を使う。最初の対策は、マスク？, hook: まず、マスク？, topic: 対策の順番, youtube: "7LCrBQCAb60", at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s20 }
+    - { step: ショート, title: GHS の区分1と区分3、危ないのはどっち？, hook: 重いのは、どっち, topic: GHS の区分, youtube: pOafK8TDzTY, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s21 }
+- slug: ippan-ghs
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 2
+  chapter: GHS の分類と表示
+  books: [bk-ippan-fr02]
+  items:
+    - { step: 入門, title: アレルギーと感作, hook: "1人だけ、ぜんそく？", at: "2027-02-26T17:00:00+09:00", seconds: 269, img: m50 }
+    - { step: 基本, title: GHSの絵表示と区分, hook: 絵の意味を、読めますか？, youtube: L6x2zVPxsCA, at: "2027-01-02T08:00:00+09:00", seconds: 356, img: n55, main: true, page: normal-55-ghs }
+    - { step: 応用, title: GHS の区分と絵表示, hook: 絵は、3つの仲間に, youtube: unIQ7MXmW_c, at: "2027-02-03T21:00:00+09:00", seconds: 313, img: r15 }
+    - { step: ショート, title: GHS の区分1と区分3、危ないのはどっち？, hook: 重いのは、どっち, topic: GHS の区分, youtube: pOafK8TDzTY, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s21 }
+    - { step: ショート, title: GHS の区分と絵表示, hook: 省ける絵は？, topic: 絵表示の省略, youtube: iOuQa2CI2Mc, at: "2027-02-03T08:00:00+09:00", seconds: 45, img: rs15 }
+- slug: ippan-shihyo
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 3
+  chapter: 許容濃度・管理濃度と有害性の指標
+  books: [bk-ippan-fr03]
+  items:
+    - { step: 基本, title: 許容濃度と管理濃度の違い, hook: 毒が強いのは、どっち？, youtube: R9mYjeLfvTY, at: "2026-12-27T22:00:00+09:00", seconds: 324, img: n16, main: true, page: normal-16-noudo-shihyo }
+    - { step: 応用, title: 管理濃度と許容濃度, hook: 管理濃度は、場所の数字, youtube: "0KUkzjTXjhU", at: "2027-02-03T12:00:00+09:00", seconds: 201, img: t23 }
+    - { step: 応用, title: LD50 と NOAEL, hook: "10匹のうち、5匹", youtube: RramLiJnQKc, at: "2027-02-02T21:00:00+09:00", seconds: 335, img: r14 }
+    - { step: ショート, title: 許容濃度より低いから、第1管理区分？許容濃度と管理濃度の違い, hook: 人を、見る数字, topic: 許容濃度と管理濃度, youtube: "1LwPmhgmCWA", at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s17 }
+    - { step: ショート, title: 管理濃度と許容濃度, hook: AとB、どっち？, topic: 管理濃度と許容濃度, youtube: RggvAcvYIiI, at: "2027-02-03T19:00:00+09:00", seconds: 51, img: p23 }
+    - { step: ショート, title: LD50 と NOAEL, hook: "1回か、毎日か", topic: 毒性の指標, youtube: BDf7Xav9bbs, at: "2027-02-02T08:00:00+09:00", seconds: 44, img: rs14 }
+    - { step: ショート, title: 測定値と比べる相手, hook: 比べるのは、どれ？, topic: 比べる相手, youtube: "1lmjfYNYl5k", at: "2027-02-04T08:00:00+09:00", seconds: 45, img: rs16 }
+- slug: ippan-youtsu
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 4
+  chapter: 腰痛の予防と情報機器作業
+  books: [bk-ippan-fr17]
+  items:
+    - { step: 基本, title: 腰痛予防と情報機器作業, hook: 腰に来るのは、どの持ち方？, youtube: rwCPIOFe3dU, at: "2027-01-02T14:00:00+09:00", seconds: 341, img: n58, main: true, page: normal-58-youtsu-joho }
+    - { step: ショート, title: 体重60 kg の男性、荷物は何 kg までが目安？, hook: 腰に、24 kg, topic: 荷物の重さ, youtube: paH9UHZlekg, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s22 }
+- slug: ippan-taisha
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 5
+  chapter: 吸収・代謝と生物学的モニタリング
+  books: [bk-ippan-fr04]
+  items:
+    - { step: 入門, title: 代謝・排泄と生物学的半減期, hook: 肝臓で変え、腎臓で出す, youtube: epZdD7sYZhA, at: "2027-02-01T17:00:00+09:00", seconds: 288, img: m29 }
+    - { step: 基本, title: 生物学的モニタリング, hook: 馬尿酸は、飲み物でも？, youtube: hZb6FSTbD1s, at: "2026-12-27T18:00:00+09:00", seconds: 316, img: n14, main: true, page: normal-14-taisha }
+    - { step: ショート, title: 尿に出る代謝物, hook: メカの、馬, topic: 尿の代謝物, youtube: vrQOJIGymOI, at: "2027-01-17T22:00:00+09:00", seconds: 71, img: g19 }
+    - { step: ショート, title: トルエンを吸った量を、なぜ尿で調べられる？, hook: トルエンの、行方, topic: 尿の検査, youtube: H5Vvldt4jXI, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s13 }
+    - { step: ショート, title: 体に入った物質は、どうやって出ていく？, hook: 油から、水へ, topic: 代謝と排泄, youtube: wrFuli5Sh6k, at: "2027-02-01T07:00:00+09:00", seconds: 36, img: k29 }
+- slug: ippan-kenkou
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 6
+  chapter: 物質と健康障害、職業がん
+  books: [bk-ippan-fr06]
+  items:
+    - { step: 入門, title: 発がんのしくみと潜伏期間, hook: がんは、なぜ何十年も後に？, youtube: M6op7JKmBQs, at: "2027-02-04T17:00:00+09:00", seconds: 281, img: m32 }
+    - { step: 基本, title: 職業がんの覚え方, hook: 毎回出る、がんの組合せ, youtube: y7AiY_69QO4, at: "2026-12-26T22:00:00+09:00", seconds: 342, img: n08, main: true, page: normal-08-gan }
+    - { step: 基本, title: 化学物質による健康障害, hook: 水で流せば、もう安心？, youtube: tbctTNOVHSE, at: "2027-01-02T10:00:00+09:00", seconds: 340, img: n56, page: normal-56-kenkou }
+    - { step: 基本, title: 金属による健康障害と金属熱, hook: 溶接した夜の発熱は、かぜ？, youtube: tHQ3vpbKKnk, at: "2027-01-02T12:00:00+09:00", seconds: 345, img: n57, page: normal-57-kinzoku }
+    - { step: 応用, title: 職業がんの組合せの見分け方, hook: エチレンオキシドは、肺がん？, youtube: rwNrkvKeu2Y, at: "2027-01-17T12:00:00+09:00", seconds: 183, img: t06 }
+    - { step: 応用, title: 金属の中毒の見分け方, hook: 赤い尿は、どの物質？, youtube: evbADgX3mV4, at: "2027-02-04T12:00:00+09:00", seconds: 195, img: t24 }
+    - { step: ショート, title: 膀胱がん, hook: 弁当、なし！, youtube: tR3_cY7Ymhc, at: "2027-01-09T21:00:00+09:00", seconds: 82, img: g11, topic: 膀胱がん }
+    - { step: ショート, title: 白血病, hook: 紙に、ブタ！, youtube: o7Is6H9t3lU, at: "2027-01-12T21:00:00+09:00", seconds: 71, img: g14, topic: 白血病 }
+    - { step: ショート, title: 塩化ビニル, hook: 指まで、溶けた, youtube: G1WWG236PdY, at: "2027-01-13T21:00:00+09:00", seconds: 72, img: g15, topic: 塩化ビニル }
+    - { step: ショート, title: がん以外, hook: 変なニトロ！, youtube: "5d2adp5ja1U", at: "2027-01-10T21:00:00+09:00", seconds: 88, img: g12, topic: がん以外 }
+    - { step: ショート, title: 肺がん, hook: 黒いコートの、秘書, youtube: qciVU-mveyw, at: "2027-01-11T21:00:00+09:00", seconds: 85, img: g13, topic: 肺がん }
+    - { step: ショート, title: 神経と腎臓に効く金属, youtube: rU_R7BqFEqs, at: "2027-01-14T21:00:00+09:00", seconds: 84 }
+    - { step: ショート, title: 肺と皮膚に効く金属, youtube: FyzrAjWO1Xg, at: "2027-01-15T21:00:00+09:00", seconds: 86 }
+    - { step: ショート, title: 胆管・鼻・皮膚・腎臓のがん, youtube: "71dU-Qweu28", at: "2027-01-21T22:00:00+09:00", seconds: 85 }
+    - { step: ショート, title: エチレンオキシドで心配な、がんは？, youtube: qPD4yJrYQhA, at: "2027-01-17T19:00:00+09:00", seconds: 47 }
+    - { step: ショート, title: 金属の中毒の見分け方, youtube: WYyc7pjddkY, at: "2027-02-04T19:00:00+09:00", seconds: 45 }
+- slug: ippan-yuki-shogai
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 7
+  chapter: 有機溶剤の健康障害
+  books: [bk-ippan-fr08]
+  items:
+    - { step: 入門, title: 神経のしくみと反射, hook: 熱い！の前に、手が動く, youtube: L4CJGrj8_os, at: "2027-02-02T17:00:00+09:00", seconds: 290, img: m30 }
+    - { step: 基本, title: 有機溶剤の健康障害, hook: 肺から、皮膚から, youtube: uW_27rpV8r8, at: "2026-12-26T21:00:00+09:00", seconds: 368, img: n06, main: true, page: normal-06-yuki }
+    - { step: ショート, title: 有機溶剤と効く場所, hook: 竜が、こぶだらけ, topic: 溶剤と効く場所, youtube: "6gcLQM1U7jg", at: "2027-01-16T21:00:00+09:00", seconds: 87, img: g18 }
+    - { step: ショート, title: メタノールと二硫化炭素、目のどこが傷つく？, hook: 血管の、こぶ, topic: 目の障害, youtube: i-Ogvwk4Y0Q, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s19 }
+    - { step: ショート, title: 「熱い！」と思う前に手が引っ込むのは、なぜ？, hook: 熱い！の前に, topic: 反射と神経, youtube: brJkEiOdHMs, at: "2027-02-02T07:00:00+09:00", seconds: 39, img: k30 }
+- slug: ippan-funjin
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 8
+  chapter: 粉じんとじん肺
+  books: [bk-ippan-fr07]
+  items:
+    - { step: 入門, title: 肺胞と呼吸器のしくみ, hook: 吸った空気の、行き止まり, youtube: Jl-MoiBHjFo, at: "2027-01-30T17:00:00+09:00", seconds: 290, img: m27 }
+    - { step: 基本, title: 粉じんとじん肺, hook: やめたのに、病気は進む, youtube: E9MEBXTx67c, at: "2026-12-27T16:00:00+09:00", seconds: 332, img: n13, main: true, page: normal-13-funjin }
+    - { step: 応用, title: 粉じんとじん肺, hook: 肺に残る、遊離けい酸, youtube: "-HBAVv9QQts", at: "2027-01-28T12:00:00+09:00", seconds: 210, img: t17 }
+    - { step: ショート, title: 粉じんとじん肺, hook: 膜に、刺さる, topic: 粉じんとじん肺, youtube: iXEv3jnz-fc, at: "2027-01-28T19:00:00+09:00", seconds: 45, img: p17 }
+    - { step: ショート, title: 胸膜の中皮腫、原因は石綿？遊離けい酸？, hook: 針が、膜へ, topic: 石綿と胸膜, youtube: JcjV93Rn89k, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s14 }
+    - { step: ショート, title: 吸った空気は、どこまで行く？, hook: 小さな袋が、数億, topic: 肺胞, youtube: gd-m4ALsVFs, at: "2027-01-30T07:00:00+09:00", seconds: 36, img: k27 }
+- slug: ippan-seijo
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 9
+  chapter: 蒸気と粒子の性質
+  books: [bk-ippan-fr05]
+  items:
+    - { step: 入門, title: 蒸気圧と沸点・蒸発, hook: "100℃でなくても乾く", youtube: CFMTSbqF7tg, at: "2027-01-27T17:00:00+09:00", seconds: 285, img: m24 }
+    - { step: 基本, title: 蒸気と粒子の動き方, hook: 冷えた水と、ぬるい水, youtube: u2H0FuSUvaU, at: "2026-12-28T08:00:00+09:00", seconds: 315, img: n17, main: true, page: normal-17-seijo }
+    - { step: ショート, title: 有機溶剤の蒸気は、本当に床にたまる？, hook: 床に、たまる？, topic: 重い蒸気, youtube: w84ynzjcotI, at: "2026-12-25T00:00:00+09:00", seconds: 64, img: s03 }
+    - { step: ショート, title: 粉じんの粒が半分の大きさに。落ちる速さも半分？, hook: 半分で、4分の1, topic: 沈降の速さ, youtube: BKab3ylM6Qs, at: "2026-12-25T00:00:00+09:00", seconds: 45, img: s24 }
+    - { step: ショート, title: 洗濯物は、100℃でもないのに、なぜ乾く？, hook: "20℃で、乾く", topic: 蒸発, youtube: G_-SWsL8IYA, at: "2027-01-27T07:00:00+09:00", seconds: 40, img: k24 }
+- slug: ippan-onnetsu
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 10
+  chapter: 温熱環境と熱中症、寒さの障害
+  books: [bk-ippan-fr09]
+  items:
+    - { step: 入門, title: 熱と温度（伝導・対流・放射）, hook: 鉄は、なぜ冷たい？, youtube: uaKySZoNS_s, at: "2027-01-20T17:00:00+09:00", seconds: 309, img: m17 }
+    - { step: 基本, title: 温熱環境とWBGT, hook: 同じ30℃、片方が危ない, youtube: h012cuRvZrU, at: "2026-12-27T08:00:00+09:00", seconds: 323, img: n09, main: true, page: normal-09-onnetsu }
+    - { step: 応用, title: WBGT の公式, hook: 日なたは、温度計3つ, youtube: P88JpLW0qqs, at: "2027-02-07T15:00:00+09:00", seconds: 340, img: f13 }
+    - { step: ショート, title: 汗をかいた後、水だけ飲むと足りない？熱けいれんの原因, hook: 水だけで、平気？, topic: 熱けいれん, youtube: BQugr2NqFpo, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s09 }
+    - { step: ショート, title: WBGT の公式, hook: 日なたは、3つ, topic: WBGT の公式, youtube: OXD0BFjjlhQ, at: "2027-02-07T18:00:00+09:00", seconds: 59, img: q13 }
+    - { step: ショート, title: 熱中症対策で、義務になったこと, hook: 手順書は、いくつ？, topic: 熱中症対策, youtube: P70b2No6P5c, at: "2027-01-25T08:00:00+09:00", seconds: 42, img: rs06 }
+    - { step: ショート, title: 暑さの指標の問題, hook: WBGTは、別, topic: 暑さの指標, youtube: yCSzabKOP1U, at: "2027-01-30T08:00:00+09:00", seconds: 42, img: rs11 }
+- slug: ippan-shindo
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 11
+  chapter: 振動障害
+  books: [bk-ippan-fr10]
+  items:
+    - { step: 入門, title: 波長と周波数, hook: 波は、何を運ぶ？, youtube: Zx3NhY3Ugno, at: "2027-01-21T17:00:00+09:00", seconds: 300, img: m18 }
+    - { step: 基本, title: 振動障害と日振動ばく露量, hook: 強さ2倍。時間は半分？, youtube: zr2pCtDhs1M, at: "2026-12-27T20:00:00+09:00", seconds: 328, img: n15, main: true, page: normal-15-shindo }
+    - { step: ショート, title: 振動工具で指が白くなる。悪いのは神経？血管？, hook: 白くなる、指, topic: レイノー現象, youtube: gyB0IL1rWQI, at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s15 }
+    - { step: ショート, title: 波は、何を運んでいる？, hook: 水は、進まない, topic: 波, youtube: "0qSSxjuVaVQ", at: "2027-01-21T07:00:00+09:00", seconds: 43, img: k18 }
+- slug: ippan-souon
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 12
+  chapter: 騒音
+  books: [bk-ippan-fr11]
+  items:
+    - { step: 入門, title: 紫外線・赤外線・騒音と目と耳, hook: 耳の中の、小さな毛, at: "2027-02-24T17:00:00+09:00", seconds: 287, img: m48 }
+    - { step: 基本, title: 騒音性難聴と騒音の測定, hook: "85＋85は、何 dB？", youtube: OsiNKOvWr1w, at: "2026-12-27T10:00:00+09:00", seconds: 329, img: n10, main: true, page: normal-10-souon }
+    - { step: ショート, title: 会話が聞こえるから大丈夫？騒音性難聴に気づきにくい理由, hook: 聞こえるよ, topic: 騒音性難聴, youtube: DsU6SnX1ODA, at: "2026-12-25T00:00:00+09:00", seconds: 57, img: s10 }
+    - { step: ショート, title: log って、何をしている？, hook: "2倍？100倍？", topic: log, youtube: DCEomRf_wzM, at: "2027-01-11T17:00:00+09:00", seconds: 47, img: k8 }
+    - { step: ショート, title: 騒音の測定値が5つ。足して5で割ると、まちがい？, hook: "78は、どうする", topic: 騒音の平均, youtube: yvtA2R91pS0, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s54 }
+- slug: ippan-sanketsu
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 13
+  chapter: 酸素欠乏症と硫化水素中毒
+  books: [bk-ippan-fr12]
+  items:
+    - { step: 入門, title: ヘモグロビンと一酸化炭素中毒, hook: 酸素の場所を、横取り, youtube: "2-TQ7cDrBTI", at: "2027-01-31T17:00:00+09:00", seconds: 287, img: m28 }
+    - { step: 基本, title: 酸素欠乏と硫化水素, hook: 着けてから、助けに行く, youtube: iXwdF_U3ZXI, at: "2026-12-26T23:00:00+09:00", seconds: 388, img: n07, main: true, page: normal-07-sanketsu }
+    - { step: ショート, title: 硫化水素が出るのは、硫化鉱の倉庫？海水の暗きょ？, hook: 菌が作る、ガス, topic: 硫化水素, youtube: pRuObN8HutA, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s11 }
+    - { step: ショート, title: 酸素は21％ あるのに、体は酸素不足。なぜ？, hook: "21％、あるのに", topic: 一酸化炭素, youtube: tlEiubXTXY4, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s51 }
+    - { step: ショート, title: 空っぽの鉄のタンクで、人が倒れた。毒ガスはないのに、なぜ？, hook: 毒は、ないのに, topic: さびたタンク, youtube: YNlm591AHp4, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s62 }
+- slug: ippan-denjiha
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 14
+  chapter: 電磁波
+  books: [bk-ippan-fr13]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: KSEnpH14eyA, at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 電磁波と健康障害, hook: レーザーは、目のどこ？, youtube: R1cqi7Ev6nw, at: "2026-12-27T12:00:00+09:00", seconds: 338, img: n11, main: true, page: normal-11-denjiha }
+    - { step: 応用, title: 電磁波の並び, hook: 波長の順に、並べると, youtube: i4HPqXS4TvQ, at: "2027-01-24T12:00:00+09:00", seconds: 209, img: t13 }
+    - { step: ショート, title: 電磁波の波長の順, hook: 岩駅で、待つ, topic: 電磁波の順, youtube: W1KTtVMliM0, at: "2027-01-08T21:00:00+09:00", seconds: 80, img: g05 }
+    - { step: ショート, title: 紫外線・赤外線・レーザー、目のどこが傷つく？, hook: 溶接で、痛む目, topic: 目と光, youtube: JYI04Ezzv04, at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s12 }
+    - { step: ショート, title: 電磁波の並び, hook: レンジと、こたつ, topic: 電磁波の並び, youtube: cccwIK2zcbI, at: "2027-01-24T19:00:00+09:00", seconds: 46, img: p13 }
+    - { step: ショート, title: 電磁波の波長とエネルギー, hook: 遠いか、近いか, topic: 電磁波の波長, youtube: wAwa9EGucqU, at: "2027-02-06T08:00:00+09:00", seconds: 42, img: rs18 }
+- slug: ippan-houshasen
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 15
+  chapter: 電離放射線
+  books: [bk-ippan-fr14]
+  items:
+    - { step: 入門, title: 放射線と放射能の違い, hook: 放射線と、放射能, youtube: vjIkHn5ufv0, at: "2027-01-24T17:00:00+09:00", seconds: 301, img: m21 }
+    - { step: 基本, title: 電離放射線の健康影響, hook: 境目がある害、ない害, youtube: RhpzSG-3G70, at: "2026-12-27T14:00:00+09:00", seconds: 342, img: n12, main: true, page: normal-12-houshasen }
+    - { step: ショート, title: 放射線の確率的影響, hook: くじで、大当たり！, topic: 確率的影響, youtube: yg9i9hSqFGU, at: "2027-01-26T22:00:00+09:00", seconds: 75, img: g28 }
+    - { step: ショート, title: 紙1枚で止まるα線は、弱いから安全？, hook: 短いけれど、強い, topic: α線, youtube: c1geBy5vBp8, at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s16 }
+    - { step: ショート, title: 放射線と放射能は、同じもの？, hook: 光と、光る力, topic: 放射線と放射能, youtube: "2ECfqnL8crc", at: "2027-01-24T07:00:00+09:00", seconds: 41, img: k21 }
+- slug: ippan-kyokuhai
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 16
+  chapter: 局所排気装置と換気
+  books: [bk-ippan-fr15]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: rrGapPJO53M, at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: 局所排気装置のフードと制御風速, hook: 吹くと消える。吸うと？, youtube: bpLhJxMVPvE, at: "2026-12-25T00:00:00+09:00", seconds: 371, img: n01, main: true, page: normal-01-hood }
+    - { step: 基本, title: 局所排気装置のダクトとファン, hook: 遅いと、粉がたまる, youtube: tpE2Ji1C5yY, at: "2026-12-26T13:00:00+09:00", seconds: 390, img: n02, page: normal-02-duct }
+    - { step: ショート, title: フードを 10 cm 離すと、風速はどうなる？, hook: "10 cm、離すと", topic: フードと距離, youtube: jVgtpH2m1z0, at: "2026-12-25T00:00:00+09:00", seconds: 57, img: s01 }
+    - { step: ショート, title: 丸いダクトと四角いダクト、空気が流れやすいのは？, hook: 同じ400 cm², topic: ダクトの形, youtube: "-zXGgONGk7s", at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s06 }
+    - { step: ショート, title: 川は、狭い所でなぜ速くなる？, hook: 狭いと、速い, topic: 流量と流速, youtube: xnPehkDGBdA, at: "2027-01-19T07:00:00+09:00", seconds: 43, img: k16 }
+- slug: ippan-hogogu
+  subject: ippan
+  volume: 労働衛生一般
+  ch: 17
+  chapter: 保護具
+  books: [bk-ippan-fr16]
+  items:
+    - { step: 基本, title: 防じんマスクと給気式呼吸用保護具, hook: 酸素16％。マスクで平気？, youtube: uPUpmBVAO1M, at: "2026-12-26T15:00:00+09:00", seconds: 425, img: n03, main: true, page: normal-03-boujin }
+    - { step: 基本, title: 防毒マスクの吸収缶と破過時間, hook: 吸着は、駐車場と同じ, youtube: ewrqByxrIEI, at: "2026-12-26T17:00:00+09:00", seconds: 405, img: n04, page: normal-04-boudoku }
+    - { step: 基本, title: 耳栓と化学防護手袋の選び方, hook: 耳栓で、何 dB下がる？, youtube: AzpCbmt-GyE, at: "2027-01-02T20:00:00+09:00", seconds: 351, img: n61, page: normal-61-hogogu }
+    - { step: 応用, title: マスクの分類の問題, hook: 図で、マスクを分ける, youtube: QS8wfOa5duQ, at: "2027-01-27T21:00:00+09:00", seconds: 257, img: r08 }
+    - { step: ショート, title: 検定が要る防毒マスク, hook: ハロー！, topic: 防毒マスクの検定, youtube: zdUreYCaVso, at: "2027-01-18T22:00:00+09:00", seconds: 79, img: g20 }
+    - { step: ショート, title: 防じんマスクの「RS2」、読めますか？, hook: RS2、読める？, topic: 防じんマスク, youtube: dupRLFA0-hw, at: "2026-12-25T00:00:00+09:00", seconds: 59, img: s07 }
+    - { step: ショート, title: 防毒マスクの吸収缶、夏も冬と同じ間隔で交換？, hook: 夏は、早く満車, topic: 吸収缶の交換, youtube: ECxEIBIr73o, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s08 }
+    - { step: ショート, title: 穴も傷もない手袋。なのに、溶剤が手に届いた, hook: 手袋を、抜ける, topic: 化学防護手袋, youtube: PM0ZICPS30M, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s82 }
+    - { step: ショート, title: 保護具の記号と数字, hook: "1と6、強いのは？", topic: 手袋のクラス, youtube: "17pDeS957dU", at: "2027-02-05T08:00:00+09:00", seconds: 43, img: rs17 }
+- slug: hourei-taisei
+  subject: hourei
+  volume: 関係法令
+  ch: 1
+  chapter: 安全衛生の管理体制
+  books: [bk-hourei-th15]
+  items:
+    - { step: 基本, title: 衛生管理体制, hook: 専属と専任、どう違う？, youtube: t_00f4eU25g, at: "2026-12-28T20:00:00+09:00", seconds: 308, img: n22, main: true, page: normal-22-h-taisei }
+    - { step: ショート, title: 総括安全衛生管理者の人数, hook: 運勢、百点！, topic: 管理者の人数, youtube: "1USV0rjqg5M", at: "2027-01-22T22:00:00+09:00", seconds: 90, img: g24 }
+    - { step: ショート, title: "120人の製造業の工場。総括安全衛生管理者は、要る？", hook: "120人の、工場", topic: 総括安全衛生管理者, youtube: lDoUjL3n8fc, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s41 }
+- slug: hourei-kenshin
+  subject: hourei
+  volume: 関係法令
+  ch: 2
+  chapter: 健康診断
+  books: [bk-hourei-th07]
+  items:
+    - { step: 基本, title: 健康診断の決まり, hook: 意見を聴くのは、だれの分？, youtube: reBgY9TG5BA, at: "2026-12-29T10:00:00+09:00", seconds: 304, img: n25, main: true, page: normal-25-h-kenshin }
+    - { step: ショート, title: 雇入れのときの健康診断。監督署への報告は、要る？, hook: 報告は、要る？, topic: 健康診断の報告, youtube: p9KL9Zxe3Ok, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s42 }
+    - { step: ショート, title: 特化則の記録と教育, hook: 何か月ごと？, topic: 特化則の記録と教育, youtube: OrISzYFbsAM, at: "2027-01-16T19:00:00+09:00", seconds: 47, img: p05 }
+- slug: hourei-kyoiku
+  subject: hourei
+  volume: 関係法令
+  ch: 3
+  chapter: 安全衛生教育
+  books: [bk-hourei-th09]
+  items:
+    - { step: 基本, title: 特別教育と職長教育の違い, hook: 雇ったとき、変わったとき, youtube: u9Eu5CVZeZk, at: "2026-12-29T18:00:00+09:00", seconds: 295, img: n28, main: true, page: normal-28-h-kyoiku }
+    - { step: 応用, title: 特化則の記録と教育, hook: いちばん短いのは、どれ？, youtube: "-y70de2DICY", at: "2027-01-16T12:00:00+09:00", seconds: 217, img: t05 }
+    - { step: ショート, title: 特別教育がない業務, hook: 特にすごい、勇者, topic: 特別教育なし, youtube: "5elBdlmiVbs", at: "2027-01-29T22:00:00+09:00", seconds: 76, img: g31 }
+    - { step: ショート, title: 有機溶剤を使うのに、特別教育の義務がない。なぜ？, hook: 教育が、ない？, topic: 特別教育, youtube: vmZ_BehHjC0, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s43 }
+    - { step: ショート, title: 特化則の記録と教育, hook: 何か月ごと？, topic: 特化則の記録と教育, youtube: OrISzYFbsAM, at: "2027-01-16T19:00:00+09:00", seconds: 47, img: p05 }
+- slug: hourei-shunin
+  subject: hourei
+  volume: 関係法令
+  ch: 4
+  chapter: 作業主任者
+  books: [bk-hourei-th02]
+  items:
+    - { step: 基本, title: 作業主任者と製造の許可, hook: 指揮するのは、だれ？, youtube: b0QuJjzboJs, at: "2027-01-01T20:00:00+09:00", seconds: 400, img: n53, main: true, page: normal-53-h-shunin }
+    - { step: ショート, title: 製造の許可が要る7物質, hook: ベリー弁当, topic: 製造許可の7物質, youtube: M_eJ8a7pgG4, at: "2027-01-07T21:00:00+09:00", seconds: 88, img: g04 }
+    - { step: ショート, title: 粉じんが舞う職場に、作業主任者がいない。違反？, hook: いないと、違反？, topic: 作業主任者, youtube: bBO9WXfU0gU, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s75 }
+- slug: hourei-jouto
+  subject: hourei
+  volume: 関係法令
+  ch: 5
+  chapter: 譲渡の制限と型式検定
+  books: [bk-hourei-tp07]
+  items:
+    - { step: 基本, title: 譲渡の制限と型式検定, hook: こして吸うか、送ってもらうか, youtube: SLi0NcPXiIQ, at: "2027-01-02T16:00:00+09:00", seconds: 310, img: n59, main: true, page: normal-59-h-jouto }
+    - { step: 応用, title: マスクの分類の問題, hook: 図で、マスクを分ける, youtube: QS8wfOa5duQ, at: "2027-01-27T21:00:00+09:00", seconds: 257, img: r08 }
+    - { step: ショート, title: 検定が要る防毒マスク, hook: ハロー！, topic: 防毒マスクの検定, youtube: zdUreYCaVso, at: "2027-01-18T22:00:00+09:00", seconds: 79, img: g20 }
+    - { step: ショート, title: 硫化水素用の防毒マスクに、合格標章がない。不良品？, hook: 標章が、ない？, topic: 型式検定, youtube: "9Xqu7CPh9nw", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s44 }
+    - { step: ショート, title: 防じんマスクの「RS2」、読めますか？, hook: RS2、読める？, topic: 防じんマスク, youtube: dupRLFA0-hw, at: "2026-12-25T00:00:00+09:00", seconds: 59, img: s07 }
+- slug: hourei-taisho
+  subject: hourei
+  volume: 関係法令
+  ch: 6
+  chapter: 作業環境測定の対象と頻度
+  books: [bk-hourei-th03]
+  items:
+    - { step: 基本, title: 作業環境測定の頻度と記録の保存期間, hook: ふく射熱は、暑い所だけ, youtube: iL-YsIoUsFo, at: "2026-12-28T18:00:00+09:00", seconds: 300, img: n21, main: true, page: normal-21-h-taisho }
+    - { step: 応用, title: 測定の頻度と記録の保存, hook: "3年か、30年か", youtube: DPG2djMjCOg, at: "2027-01-18T12:00:00+09:00", seconds: 203, img: t07 }
+    - { step: ショート, title: 測定の頻度, hook: 坑内の、炭酸, topic: 測定の頻度, youtube: Vs9_HHfI4tM, at: "2027-01-05T21:00:00+09:00", seconds: 81, img: g02 }
+    - { step: ショート, title: 記録の保存年数, hook: "30歳の、祝い", topic: 記録の保存年数, youtube: "7LiVJsGlPeI", at: "2027-01-04T21:00:00+09:00", seconds: 85, img: g01 }
+    - { step: ショート, title: "40年、捨ててはいけない測定の記録。何の記録？", hook: "40年、残す", topic: 石綿の記録, youtube: nEF0IlibyNU, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s45 }
+    - { step: ショート, title: 測定の頻度と記録の保存, hook: 何年、残す？, topic: 測定の頻度と記録の保存, youtube: UryfxaMHHf4, at: "2027-01-18T19:00:00+09:00", seconds: 44, img: p07 }
+    - { step: ショート, title: アンモニアは特定化学物質。なのに、測定の義務がないのはなぜ？, hook: 測定は、なし？, topic: 第3類物質, youtube: MYIjwDGPOkw, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s70 }
+- slug: hourei-sokuteishi
+  subject: hourei
+  volume: 関係法令
+  ch: 7
+  chapter: 作業環境測定士と指定作業場
+  books: [bk-hourei-th04]
+  items:
+    - { step: 入門, title: 作業環境測定士とは, hook: においで、分かる？, youtube: nyWA7OYiNG4, at: "2027-02-05T17:00:00+09:00", seconds: 291, img: m33 }
+    - { step: 基本, title: 作業環境測定士の仕事と指定作業場, hook: 目盛りだけなら、だれでも？, youtube: eg9RJWww4YQ, at: "2026-12-29T20:00:00+09:00", seconds: 297, img: n29, main: true, page: normal-29-h-sokuteishi }
+    - { step: 応用, title: 測定士ができること, hook: 測定士でなくても、できる？, youtube: v60K6nWA6Sg, at: "2027-01-26T12:00:00+09:00", seconds: 209, img: t15 }
+    - { step: 応用, title: 個人ばく露測定は、だれができる？, hook: 登録は、どれが要る？, youtube: hxGxujnfM00, at: "2027-01-22T21:00:00+09:00", seconds: 291, img: r03 }
+    - { step: ショート, title: 測定士ができること, hook: だれが、決める？, topic: 測定士ができること, youtube: m8KTE0sYuZo, at: "2027-01-26T19:00:00+09:00", seconds: 55, img: p15 }
+    - { step: ショート, title: 騒音の測定に、作業環境測定士の資格は要る？, hook: "89 dB、だれでも？", topic: 測定士の資格, youtube: PpcrdDbuZCE, at: "2026-12-25T00:00:00+09:00", seconds: 57, img: s48 }
+    - { step: ショート, title: 第1種と第2種、どっちから受ける？, hook: 第1種と、第2種, topic: 第1種と第2種, youtube: F23gl34Zuw4, at: "2027-02-06T07:00:00+09:00", seconds: 39, img: k34 }
+- slug: hourei-kijun
+  subject: hourei
+  volume: 関係法令
+  ch: 8
+  chapter: 作業環境測定基準
+  books: [bk-hourei-th05]
+  items:
+    - { step: 基本, title: 作業環境測定基準, hook: 測る高さは、50〜150 cm, youtube: Uyj7bwJnZMY, at: "2026-12-31T12:00:00+09:00", seconds: 364, img: n41, main: true, page: normal-41-h-kijun }
+    - { step: 応用, title: 測定点の数の問題, hook: 測定点は、いくつ？, youtube: Q8gs-2YXI4I, at: "2027-01-26T21:00:00+09:00", seconds: 267, img: r07 }
+    - { step: ショート, title: "1点につき10分間以上。例外の測り方は、どれ？", hook: "10分の、例外", topic: 採取時間, youtube: fCsOdQeCUv0, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s77 }
+    - { step: ショート, title: 寒い作業場で測るのは、2つだけ。なぜ？, hook: 測るのは、2つ, topic: 寒い作業場, youtube: LDqhQe-EMqQ, at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s76 }
+    - { step: ショート, title: 濃そうな場所ばかり5か所測ったA測定。なぜ、やり直し？, hook: やり直し！, topic: A測定の点, youtube: NS2jYVsfZ6A, at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s57 }
+- slug: hourei-hyoka
+  subject: hourei
+  volume: 関係法令
+  ch: 9
+  chapter: 作業環境評価基準
+  books: [bk-hourei-th06]
+  items:
+    - { step: 入門, title: 幾何平均と幾何標準偏差, hook: なぜ、幾何平均なの？, youtube: "3RlZenbJC-A", at: "2027-01-16T17:00:00+09:00", seconds: 317, img: m13 }
+    - { step: 基本, title: A測定・B測定と管理区分, hook: 発散源のそばで、測ると？, youtube: vtMZ7Td_fFU, at: "2026-12-26T19:00:00+09:00", seconds: 414, img: n05, main: true, page: normal-05-d-hyoka }
+    - { step: 応用, title: 第1評価値と第2評価値, hook: 似た2つの、評価値, youtube: "3qKvuWeSRUI", at: "2027-01-12T12:00:00+09:00", seconds: 260, img: t01 }
+    - { step: 応用, title: 換算値 C の公式, hook: "2つ混ざると、どう足す？", youtube: Y4tl9PUurUA, at: "2027-02-04T15:00:00+09:00", seconds: 352, img: f12 }
+    - { step: 応用, title: 第3管理区分になったら, hook: "3人とも、マスク？", youtube: u3OjuB424O8, at: "2027-01-23T21:00:00+09:00", seconds: 305, img: r04 }
+    - { step: ショート, title: 第1評価値と第2評価値, hook: 上の、5％, topic: 第1評価値と第2評価値, youtube: krA5xxT7WmI, at: "2027-01-12T19:00:00+09:00", seconds: 48, img: p01 }
+    - { step: ショート, title: 部屋の平均は合格。それでも、第3管理区分になる？, hook: "1か所だけ、濃い", topic: B測定と管理区分, youtube: bk6icr7A_Lo, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s78 }
+    - { step: ショート, title: 換算値 C の公式, hook: 割ってから、足す, topic: 換算値 C の公式, youtube: jJnoO-RWO-M, at: "2027-02-04T18:00:00+09:00", seconds: 58, img: q12 }
+    - { step: ショート, title: 第3管理区分になったら, hook: まず、何をする？, topic: 第3管理区分, youtube: zU-XlEQ64Fg, at: "2027-01-23T08:00:00+09:00", seconds: 37, img: rs04 }
+- slug: hourei-kojin
+  subject: hourei
+  volume: 関係法令
+  ch: 10
+  chapter: 個人ばく露測定
+  books: []
+  items:
+    - { step: 基本, title: 個人サンプリング法（C測定・D測定）, hook: 発散源のそばの、作業者, youtube: "7i0kdY5A8_Y", at: "2026-12-30T22:00:00+09:00", seconds: 335, img: n38, main: true, page: normal-38-d-kojin }
+    - { step: 応用, title: 個人サンプリング法, hook: "5人以上に、着ける", youtube: PlF9UDHAIxU, at: "2027-02-06T12:00:00+09:00", seconds: 206, img: t26 }
+    - { step: 応用, title: 令和8年10月の改正で、何が変わった？, hook: 変わったこと、そのままのこと, youtube: MsHN_o8wjig, at: "2027-01-20T21:00:00+09:00", seconds: 303, img: r01 }
+    - { step: 応用, title: 個人ばく露測定は、何人に何時間？, hook: 何人に、何時間？, youtube: fAzICkgkm8g, at: "2027-01-21T21:00:00+09:00", seconds: 320, img: r02 }
+    - { step: ショート, title: 胸に機器を着けて測る。第2種の測定士でもできる？, hook: 第2種でも？, topic: 個人サンプリング法, youtube: Rhmy0_tI2u8, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s79 }
+    - { step: ショート, title: "5人以上に着けるC測定。作業者が1人しかいないときは？", hook: "1人だけ、なら？", topic: C測定の人数, youtube: yKGiQ0qmEhc, at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s66 }
+    - { step: ショート, title: 個人ばく露測定は、何人に何時間？, hook: 全員に、着ける？, topic: 人数と時間, youtube: F9avnfmkSK0, at: "2027-01-21T08:00:00+09:00", seconds: 42, img: rs02 }
+    - { step: ショート, title: 個人ばく露測定は、だれができる？, hook: 第2種、だけで？, topic: 測れる人, youtube: yFWRw2So28I, at: "2027-01-22T08:00:00+09:00", seconds: 39, img: rs03 }
+- slug: hourei-tokka
+  subject: hourei
+  volume: 関係法令
+  ch: 11
+  chapter: 特定化学物質障害予防規則
+  books: [bk-hourei-th13]
+  items:
+    - { step: 基本, title: 特定化学物質の第1類・第2類・第3類の違い, hook: 硫化水素とアンモニア, youtube: _4vcgQhj2w8, at: "2026-12-28T22:00:00+09:00", seconds: 303, img: n23, main: true, page: normal-23-h-tokka-kubun }
+    - { step: 応用, title: 特化則の記録と教育, hook: いちばん短いのは、どれ？, youtube: "-y70de2DICY", at: "2027-01-16T12:00:00+09:00", seconds: 217, img: t05 }
+    - { step: 応用, title: 特定化学物質の区分の問題, hook: 第何類かを、見分ける, youtube: vDv-_7y1rz0, at: "2027-01-28T21:00:00+09:00", seconds: 272, img: r09 }
+    - { step: ショート, title: 製造の許可が要る7物質, hook: ベリー弁当, topic: 製造許可の7物質, youtube: M_eJ8a7pgG4, at: "2027-01-07T21:00:00+09:00", seconds: 88, img: g04 }
+    - { step: ショート, title: 毎月書いて、30年しまう。どんな物質の記録？, hook: "30年、しまう", topic: 特別管理物質, youtube: AcughEGuejc, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s80 }
+    - { step: ショート, title: 特化則の記録と教育, hook: 何か月ごと？, topic: 特化則の記録と教育, youtube: OrISzYFbsAM, at: "2027-01-16T19:00:00+09:00", seconds: 47, img: p05 }
+    - { step: ショート, title: 特定化学物質の区分の問題, hook: 禁止は、どこ？, topic: 特化物の区分, youtube: "5PVSJhf79sU", at: "2027-01-28T08:00:00+09:00", seconds: 42, img: rs09 }
+    - { step: ショート, title: アンモニアは特定化学物質。なのに、測定の義務がないのはなぜ？, hook: 測定は、なし？, topic: 第3類物質, youtube: MYIjwDGPOkw, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s70 }
+- slug: hourei-yuki
+  subject: hourei
+  volume: 関係法令
+  ch: 12
+  chapter: 有機溶剤中毒予防規則
+  books: [bk-hourei-th12]
+  items:
+    - { step: 基本, title: 有機溶剤の第1種・第2種・第3種の違い, hook: 赤・黄・青の、意味は？, youtube: lPmJxbDAiCw, at: "2026-12-29T08:00:00+09:00", seconds: 310, img: n24, main: true, page: normal-24-h-yuki-kubun }
+    - { step: 応用, title: 有機則の設備とマスク, hook: 部屋に広げて、薄める？, youtube: _TSPAOWmXF4, at: "2027-01-22T12:00:00+09:00", seconds: 206, img: t11 }
+    - { step: ショート, title: 有機溶剤の種別と色, hook: ジロリ、赤い目, topic: 溶剤の種別と色, youtube: eGDeHdiPiVY, at: "2027-01-27T22:00:00+09:00", seconds: 77, img: g29 }
+    - { step: ショート, title: 第1種4％＋第2種6％の混合溶剤。この液は、第何種？, hook: 第何種の、液？, topic: 混合溶剤の種別, youtube: uOdlg2kMO5I, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s46 }
+    - { step: ショート, title: 大きな換気扇を回しても、だめ？ トルエンの職場, hook: 顔の前を、通る, topic: 全体換気, youtube: k2y2RxWyP5U, at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s81 }
+    - { step: ショート, title: 有機則の設備とマスク, hook: タンクの、中で, topic: 有機則の設備とマスク, youtube: rGGSbTQuX-o, at: "2027-01-22T19:00:00+09:00", seconds: 46, img: p11 }
+- slug: hourei-denri
+  subject: hourei
+  volume: 関係法令
+  ch: 13
+  chapter: 電離放射線障害防止規則
+  books: [bk-hourei-th17]
+  items:
+    - { step: 入門, title: 放射線と放射能の違い, hook: 放射線と、放射能, youtube: vjIkHn5ufv0, at: "2027-01-24T17:00:00+09:00", seconds: 301, img: m21 }
+    - { step: 基本, title: 放射線の線量限度と管理区域, hook: "10分の清掃にも、線量計", youtube: aDgbsB_jXTE, at: "2026-12-29T14:00:00+09:00", seconds: 309, img: n26, main: true, page: normal-26-h-denri }
+    - { step: 応用, title: 電離則の数字, hook: 目・皮膚・おなかの限度, youtube: hk3GIKZ1L3I, at: "2027-01-14T12:00:00+09:00", seconds: 212, img: t03 }
+    - { step: ショート, title: 放射線の限度, hook: 手は、ゴワゴワ, topic: 放射線の限度, youtube: "-B-m7QdgU1M", at: "2027-01-19T22:00:00+09:00", seconds: 96, img: g21 }
+    - { step: ショート, title: 放射線の管理区域に10分だけ立ち入る。線量計は、要る？, hook: "10分でも、要る？", topic: 管理区域, youtube: jWtfscEtsJc, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s61 }
+    - { step: ショート, title: 電離則の数字, hook: "3か月の、合計", topic: 電離則の数字, youtube: PZPvBNTKn3Q, at: "2027-01-14T19:00:00+09:00", seconds: 47, img: p03 }
+- slug: hourei-funjin
+  subject: hourei
+  volume: 関係法令
+  ch: 14
+  chapter: 粉じん障害防止規則とじん肺法
+  books: [bk-hourei-th14]
+  items:
+    - { step: 入門, title: 肺胞と呼吸器のしくみ, hook: 吸った空気の、行き止まり, youtube: Jl-MoiBHjFo, at: "2027-01-30T17:00:00+09:00", seconds: 290, img: m27 }
+    - { step: 基本, title: 粉じん則の特定粉じん作業, hook: 換気扇だけで、足りる？, youtube: RIVplNNJxiA, at: "2026-12-29T16:00:00+09:00", seconds: 292, img: n27, main: true, page: normal-27-h-funjin }
+    - { step: 基本, title: じん肺法の健康診断と管理区分, hook: 肺の写真で、4つに分ける, youtube: kSjD4dDS9Lw, at: "2027-01-11T14:00:00+09:00", seconds: 314, img: n130, page: normal-130-jinpai }
+    - { step: ショート, title: 粉じんとじん肺, hook: 膜に、刺さる, topic: 粉じんとじん肺, youtube: iXEv3jnz-fc, at: "2027-01-28T19:00:00+09:00", seconds: 45, img: p17 }
+    - { step: ショート, title: 吸った空気は、どこまで行く？, hook: 小さな袋が、数億, topic: 肺胞, youtube: gd-m4ALsVFs, at: "2027-01-30T07:00:00+09:00", seconds: 36, img: k27 }
+- slug: hourei-jimusho
+  subject: hourei
+  volume: 関係法令
+  ch: 15
+  chapter: 事務所衛生基準規則
+  books: [bk-hourei-th01]
+  items:
+    - { step: 入門, title: 相対湿度と乾球・湿球温度, hook: 汗が、蒸発しない, at: "2027-02-18T17:00:00+09:00", seconds: 293, img: m42 }
+    - { step: 基本, title: 事務所衛生基準規則と作業場の衛生基準, hook: 部屋の二酸化炭素、どこまで？, youtube: LvSe1_BTNrQ, at: "2027-01-02T18:00:00+09:00", seconds: 348, img: n60, main: true, page: normal-60-h-jimusho }
+    - { step: ショート, title: 事務所の空気の基準, hook: 届いた、イチゴ！, topic: 事務所の空気, youtube: s4dSiACTiKs, at: "2027-01-30T22:00:00+09:00", seconds: 85, img: g41 }
+    - { step: ショート, title: "事務所の二酸化炭素が 2,000 ppm。基準を超えている？", hook: "2,000 ppmの、部屋", topic: 事務所の空気, youtube: QIuH8nizTqQ, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s47 }
+- slug: hourei-eisei-kijun
+  subject: hourei
+  volume: 関係法令
+  ch: 16
+  chapter: 作業場の衛生基準
+  books: [bk-hourei-tp03]
+  items:
+    - { step: 入門, title: 熱と温度（伝導・対流・放射）, hook: 鉄は、なぜ冷たい？, youtube: uaKySZoNS_s, at: "2027-01-20T17:00:00+09:00", seconds: 309, img: m17 }
+    - { step: 基本, title: 事務所衛生基準規則と作業場の衛生基準, hook: 部屋の二酸化炭素、どこまで？, youtube: LvSe1_BTNrQ, at: "2027-01-02T18:00:00+09:00", seconds: 348, img: n60, main: true, page: normal-60-h-jimusho }
+    - { step: 応用, title: 熱中症対策で、義務になったこと, hook: 声を、かけ合う, youtube: OFW-zQt7CCs, at: "2027-01-25T21:00:00+09:00", seconds: 297, img: r06 }
+    - { step: ショート, title: 寒い作業場で測るのは、2つだけ。なぜ？, hook: 測るのは、2つ, topic: 寒い作業場, youtube: LDqhQe-EMqQ, at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s76 }
+    - { step: ショート, title: 熱中症対策で、義務になったこと, hook: 手順書は、いくつ？, topic: 熱中症対策, youtube: P70b2No6P5c, at: "2027-01-25T08:00:00+09:00", seconds: 42, img: rs06 }
+- slug: hourei-sanketsu
+  subject: hourei
+  volume: 関係法令
+  ch: 17
+  chapter: 酸素欠乏症等防止規則
+  books: [bk-hourei-th16]
+  items:
+    - { step: 入門, title: ヘモグロビンと一酸化炭素中毒, hook: 酸素の場所を、横取り, youtube: "2-TQ7cDrBTI", at: "2027-01-31T17:00:00+09:00", seconds: 287, img: m28 }
+    - { step: 基本, title: 酸素欠乏症等防止規則の第1種と第2種の違い, hook: 海水と腐る物は、第2種, youtube: GWUvM1mLsAc, at: "2026-12-30T18:00:00+09:00", seconds: 330, img: n36, main: true, page: normal-36-h-sanketsu }
+    - { step: 応用, title: 酸欠の第1種と第2種, hook: 海水と、汚水, youtube: qnx8zNPq5XM, at: "2027-01-19T12:00:00+09:00", seconds: 202, img: t08 }
+    - { step: ショート, title: 第2種の酸欠作業, hook: 海の、パフェ, topic: 第2種の酸欠, youtube: YpkQB_5dMDI, at: "2027-01-25T22:00:00+09:00", seconds: 75, img: g27 }
+    - { step: ショート, title: 酸欠の第1種と第2種, hook: 酸素が、減っていく, topic: 酸欠の第1種と第2種, youtube: jKBdbBSCc3k, at: "2027-01-19T19:00:00+09:00", seconds: 50, img: p08 }
+    - { step: ショート, title: 空っぽの鉄のタンクで、人が倒れた。毒ガスはないのに、なぜ？, hook: 毒は、ないのに, topic: さびたタンク, youtube: YNlm591AHp4, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s62 }
+    - { step: ショート, title: 硫化水素が出るのは、硫化鉱の倉庫？海水の暗きょ？, hook: 菌が作る、ガス, topic: 硫化水素, youtube: pRuObN8HutA, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s11 }
+- slug: hourei-namari
+  subject: hourei
+  volume: 関係法令
+  ch: 18
+  chapter: 鉛中毒予防規則
+  books: [bk-hourei-tp06]
+  items:
+    - { step: 入門, title: 造血と貧血（骨髄・ヘム・溶血）, hook: 血が薄くなるのは、なぜ？, at: "2027-02-25T17:00:00+09:00", seconds: 279, img: m49 }
+    - { step: 基本, title: 石綿則と鉛則, hook: "40年、残す記録", youtube: Zym1Nu42tns, at: "2027-01-03T08:00:00+09:00", seconds: 339, img: n63, main: true, page: normal-63-h-sekimen-namari }
+    - { step: ショート, title: 鉛の作業場を、ほうきで掃いてはいけない。なぜ？, hook: ほうきは、だめ, topic: 鉛則, youtube: OyW7AtJ0F7M, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s63 }
+    - { step: ショート, title: 保存が3年の金属, hook: 保存水、3年, topic: 保存3年の金属, youtube: beXpT_PzNf8, at: "2027-01-06T21:00:00+09:00", seconds: 79, img: g03 }
+- slug: hourei-sekimen
+  subject: hourei
+  volume: 関係法令
+  ch: 19
+  chapter: 石綿障害予防規則
+  books: [bk-hourei-tp08]
+  items:
+    - { step: 基本, title: 石綿則と鉛則, hook: "40年、残す記録", youtube: Zym1Nu42tns, at: "2027-01-03T08:00:00+09:00", seconds: 339, img: n63, main: true, page: normal-63-h-sekimen-namari }
+    - { step: ショート, title: "40年、捨ててはいけない測定の記録。何の記録？", hook: "40年、残す", topic: 石綿の記録, youtube: nEF0IlibyNU, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s45 }
+    - { step: ショート, title: 胸膜の中皮腫、原因は石綿？遊離けい酸？, hook: 針が、膜へ, topic: 石綿と胸膜, youtube: JcjV93Rn89k, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s14 }
+- slug: hourei-jiritsu
+  subject: hourei
+  volume: 関係法令
+  ch: 20
+  chapter: 化学物質の自律的管理
+  books: [bk-hourei-th08]
+  items:
+    - { step: 基本, title: 化学物質の自律的な管理と化学物質管理者, hook: "5人の工場にも、要る？", youtube: DVRw7HGEjmE, at: "2027-01-11T12:00:00+09:00", seconds: 321, img: n129, main: true, page: normal-129-jiritsu-kanri }
+    - { step: 応用, title: 化学物質管理者の条件, hook: 人数で、決まる？, youtube: yry61MostNw, at: "2027-02-02T12:00:00+09:00", seconds: 206, img: t22 }
+    - { step: 応用, title: 濃度基準値とは, hook: "8時間の平均と、15分の山", youtube: pAreC8tndQM, at: "2027-01-24T21:00:00+09:00", seconds: 303, img: r05 }
+    - { step: ショート, title: 化学物質管理者の条件, hook: "20人でも、要る？", topic: 化学物質管理者の条件, youtube: W4KAOHKUS2o, at: "2027-02-02T19:00:00+09:00", seconds: 50, img: p22 }
+    - { step: ショート, title: 濃度基準値とは, hook: 場所か、人か, topic: 濃度基準値, youtube: "8WlcwnqYvyk", at: "2027-01-24T08:00:00+09:00", seconds: 37, img: rs05 }
+    - { step: ショート, title: 測定値と比べる相手, hook: 比べるのは、どれ？, topic: 比べる相手, youtube: "1lmjfYNYl5k", at: "2027-02-04T08:00:00+09:00", seconds: 45, img: rs16 }
+- slug: design-noudo
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 1
+  chapter: 濃度の表し方と換算
+  books: [bk-design-tp13]
+  items:
+    - { step: 入門, title: ％ と ppm の換算, hook: 部屋の100 ppmは、何 L？, youtube: aN-9JY43dns, at: "2027-01-12T17:00:00+09:00", seconds: 325, img: m9 }
+    - { step: 基本, title: ppm と mg/m³ の換算, hook: メタノールとトルエン, youtube: R3c8NKPdbjo, at: "2027-01-02T22:00:00+09:00", seconds: 376, img: n62, main: true, page: normal-62-d-noudo }
+    - { step: 応用, title: ppm と mg/m³ の公式, hook: 同じppmで、重さが3倍？, youtube: fuJi0-AS4fQ, at: "2027-02-06T15:00:00+09:00", seconds: 401, img: f07 }
+    - { step: ショート, title: mg/m³ を ppm に直すと？使うのは 24.47、それとも 22.4？, hook: "25℃で、ふくらむ", topic: ppm の換算, youtube: UrTjAIUwBMI, at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s25 }
+    - { step: ショート, title: ppm と mg/m³ の公式, hook: "1 m³に、1 mL", topic: ppm と mg/m³ の公式, youtube: nNNbIqFEyvw, at: "2027-02-06T18:00:00+09:00", seconds: 71, img: q07 }
+    - { step: ショート, title: ％ と ppm は、何が違う？, hook: "100万個の、1個", topic: ％ と ppm, youtube: lpEfIh3Op3Y, at: "2027-01-12T07:00:00+09:00", seconds: 45, img: k9 }
+- slug: design-tani
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 2
+  chapter: 単位作業場所と、測る時間
+  books: [bk-design-tp05]
+  items:
+    - { step: 入門, title: 標本と母集団, hook: ひとさじで、味は分かる？, youtube: LCSVj5Vj4KE, at: "2027-01-17T17:00:00+09:00", seconds: 308, img: m14 }
+    - { step: 基本, title: 単位作業場所と測定点の決め方, hook: 好みで選ぶと、かたよる, youtube: Az3loQ7JYbI, at: "2026-12-30T08:00:00+09:00", seconds: 319, img: n31, main: true, page: normal-31-tani }
+    - { step: 応用, title: 測定点の数の問題, hook: 測定点は、いくつ？, youtube: Q8gs-2YXI4I, at: "2027-01-26T21:00:00+09:00", seconds: 267, img: r07 }
+    - { step: ショート, title: 作業者は1人、部屋は2つ。単位作業場所は、いくつ？, hook: 部屋は、2つ, topic: 単位作業場所, youtube: zDf5HLtV-kE, at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s26 }
+    - { step: ショート, title: 測定点の数の問題, hook: 中央に、1点, topic: 測定点の数, youtube: bcbixGvjJNc, at: "2027-01-26T08:00:00+09:00", seconds: 37, img: rs07 }
+    - { step: ショート, title: 数か所測るだけで、部屋全体が分かる？, hook: 点の間に、隠れる, topic: 標本, youtube: HVvMAX4Pyu4, at: "2027-01-17T07:00:00+09:00", seconds: 41, img: k14 }
+- slug: design-a-sokutei
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 3
+  chapter: A測定
+  books: [bk-design-tp04]
+  items:
+    - { step: 入門, title: 標本と母集団, hook: ひとさじで、味は分かる？, youtube: LCSVj5Vj4KE, at: "2027-01-17T17:00:00+09:00", seconds: 308, img: m14 }
+    - { step: 基本, title: 単位作業場所と測定点の決め方, hook: 好みで選ぶと、かたよる, youtube: Az3loQ7JYbI, at: "2026-12-30T08:00:00+09:00", seconds: 319, img: n31, main: true, page: normal-31-tani }
+    - { step: ショート, title: 濃そうな場所ばかり5か所測ったA測定。なぜ、やり直し？, hook: やり直し！, topic: A測定の点, youtube: NS2jYVsfZ6A, at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s57 }
+    - { step: ショート, title: 測定点の数の問題, hook: 中央に、1点, topic: 測定点の数, youtube: bcbixGvjJNc, at: "2027-01-26T08:00:00+09:00", seconds: 37, img: rs07 }
+- slug: design-b-sokutei
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 4
+  chapter: B測定
+  books: [bk-design-tp03]
+  items:
+    - { step: 基本, title: A測定・B測定と管理区分, hook: 発散源のそばで、測ると？, youtube: vtMZ7Td_fFU, at: "2026-12-26T19:00:00+09:00", seconds: 414, img: n05, main: true, page: normal-05-d-hyoka }
+    - { step: ショート, title: 部屋の平均が低ければ、安心？A測定と B測定の違い, hook: 平均で、隠れる, topic: A測定とB測定, youtube: "0ImCY1qHe4c", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s27 }
+    - { step: ショート, title: 部屋の平均は合格。それでも、第3管理区分になる？, hook: "1か所だけ、濃い", topic: B測定と管理区分, youtube: bk6icr7A_Lo, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s78 }
+- slug: design-kojin
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 5
+  chapter: C測定・D測定と個人ばく露測定
+  books: [bk-design-tp15, bk-design-tp16]
+  items:
+    - { step: 基本, title: 個人サンプリング法（C測定・D測定）, hook: 発散源のそばの、作業者, youtube: "7i0kdY5A8_Y", at: "2026-12-30T22:00:00+09:00", seconds: 335, img: n38, main: true, page: normal-38-d-kojin }
+    - { step: 応用, title: 個人サンプリング法, hook: "5人以上に、着ける", youtube: PlF9UDHAIxU, at: "2027-02-06T12:00:00+09:00", seconds: 206, img: t26 }
+    - { step: 応用, title: 個人ばく露測定は、何人に何時間？, hook: 何人に、何時間？, youtube: fAzICkgkm8g, at: "2027-01-21T21:00:00+09:00", seconds: 320, img: r02 }
+    - { step: ショート, title: 個人サンプリング法, hook: 着けるのは、何分？, topic: 個人サンプリング法, youtube: Lqg7Ih_p8Po, at: "2027-02-06T19:00:00+09:00", seconds: 49, img: p26 }
+    - { step: ショート, title: "5人以上に着けるC測定。作業者が1人しかいないときは？", hook: "1人だけ、なら？", topic: C測定の人数, youtube: yKGiQ0qmEhc, at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s66 }
+    - { step: ショート, title: 個人ばく露測定は、何人に何時間？, hook: 全員に、着ける？, topic: 人数と時間, youtube: F9avnfmkSK0, at: "2027-01-21T08:00:00+09:00", seconds: 42, img: rs02 }
+    - { step: ショート, title: 令和8年10月の改正で、何が変わった？, hook: いまは、指定作業場, topic: "10月の改正", youtube: BezlIFd_T7w, at: "2027-01-20T08:00:00+09:00", seconds: 40, img: rs01 }
+- slug: design-gosa
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 6
+  chapter: 測定誤差
+  books: [bk-design-0006]
+  items:
+    - { step: 入門, title: 標準偏差とばらつき, hook: 平均が同じでも、別もの？, youtube: VAPd1Dwmwrk, at: "2027-01-14T17:00:00+09:00", seconds: 331, img: m11 }
+    - { step: 基本, title: 有効数字とばらつき, hook: 当たる矢と、そろう矢, youtube: AXn6cXiRKRU, at: "2027-01-01T08:00:00+09:00", seconds: 375, img: n47, main: true, page: normal-47-b-yukosuji }
+    - { step: ショート, title: 電卓は 234.0793。書くのは、なぜ 234.1？有効数字のそろえ方, hook: なぜ、234.1？, topic: 有効数字, youtube: Omy29OXZLWo, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s33 }
+    - { step: ショート, title: 平均が同じなら、同じ集まり？, hook: 平均は同じ、50, topic: 標準偏差, youtube: Ju66yLGAa7c, at: "2027-01-14T07:00:00+09:00", seconds: 41, img: k11 }
+- slug: design-bunpu
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 7
+  chapter: 正規分布と対数正規分布
+  books: [bk-design-tp02]
+  items:
+    - { step: 入門, title: 幾何平均と幾何標準偏差, hook: なぜ、幾何平均なの？, youtube: "3RlZenbJC-A", at: "2027-01-16T17:00:00+09:00", seconds: 317, img: m13 }
+    - { step: 基本, title: 幾何標準偏差と対数正規分布, hook: "68％と95％の、山", youtube: __NvvYxFWUs, at: "2026-12-31T10:00:00+09:00", seconds: 367, img: n40, main: true, page: normal-40-bunpu }
+    - { step: ショート, title: 平均の 6.2 では、だめ？幾何平均を使う理由, hook: まん中は、4, topic: 幾何平均, youtube: xxoI3Vm4lMU, at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s29 }
+    - { step: ショート, title: 釣り鐘の形の山。真ん中に、何割いる？, hook: "2つぶんで、95％", topic: 正規分布, youtube: Sexp5NriSfg, at: "2027-01-15T07:00:00+09:00", seconds: 49, img: k12 }
+    - { step: ショート, title: "2と8の平均は、5だけ？", hook: "2と8の、まん中", topic: 幾何平均, youtube: SVSyxqOF8WA, at: "2027-01-16T07:00:00+09:00", seconds: 45, img: k13 }
+- slug: design-hyoka
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 8
+  chapter: 管理区分の決め方
+  books: [bk-design-tp01]
+  items:
+    - { step: 入門, title: 幾何平均と幾何標準偏差, hook: なぜ、幾何平均なの？, youtube: "3RlZenbJC-A", at: "2027-01-16T17:00:00+09:00", seconds: 317, img: m13 }
+    - { step: 基本, title: A測定・B測定と管理区分, hook: 発散源のそばで、測ると？, youtube: vtMZ7Td_fFU, at: "2026-12-26T19:00:00+09:00", seconds: 414, img: n05, main: true, page: normal-05-d-hyoka }
+    - { step: 応用, title: 第1評価値と第2評価値, hook: 似た2つの、評価値, youtube: "3qKvuWeSRUI", at: "2027-01-12T12:00:00+09:00", seconds: 260, img: t01 }
+    - { step: 応用, title: 評価値の公式, hook: 上から5％の、濃い所, youtube: PGRGPUyqpbU, at: "2027-01-30T15:00:00+09:00", seconds: 366, img: f11 }
+    - { step: ショート, title: 第1評価値と第2評価値, hook: 上の、5％, topic: 第1評価値と第2評価値, youtube: krA5xxT7WmI, at: "2027-01-12T19:00:00+09:00", seconds: 48, img: p01 }
+    - { step: ショート, title: 評価値の公式, hook: "1.645の、意味", topic: 評価値の公式, youtube: ur1VPpIk2Oc, at: "2027-01-30T18:00:00+09:00", seconds: 65, img: q11 }
+    - { step: ショート, title: B測定が管理濃度の1.6倍。管理区分は、第いくつ？, hook: 悪いほうで、決まる, topic: 管理区分, youtube: TOFHty9oxRM, at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s28 }
+    - { step: ショート, title: "2と8の平均は、5だけ？", hook: "2と8の、まん中", topic: 幾何平均, youtube: SVSyxqOF8WA, at: "2027-01-16T07:00:00+09:00", seconds: 45, img: k13 }
+- slug: design-souon
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 9
+  chapter: 騒音・暑熱・事務所などの測定
+  books: [bk-design-forms]
+  items:
+    - { step: 入門, title: log の考え方, hook: "10の何乗かを、読む", youtube: l467bwTvKi8, at: "2027-01-11T19:00:00+09:00", seconds: 333, img: m8 }
+    - { step: 基本, title: 騒音の測定と管理区分, hook: うるさい所の、測り方, youtube: ZUkPnj3S5lA, at: "2027-01-03T10:00:00+09:00", seconds: 334, img: n64, main: true, page: normal-64-d-souon }
+    - { step: 応用, title: 騒音のA測定, hook: "80 dB未満は、外す", youtube: RJlFqJ-zDF0, at: "2027-01-30T12:00:00+09:00", seconds: 217, img: t19 }
+    - { step: ショート, title: 騒音のA測定, hook: 平均は、どっち？, topic: 騒音のA測定, youtube: w1mBfQRLMLo, at: "2027-01-30T19:00:00+09:00", seconds: 50, img: p19 }
+    - { step: ショート, title: 騒音の測定値が5つ。足して5で割ると、まちがい？, hook: "78は、どうする", topic: 騒音の平均, youtube: yvtA2R91pS0, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s54 }
+    - { step: ショート, title: WBGT の公式, hook: 日なたは、3つ, topic: WBGT の公式, youtube: OXD0BFjjlhQ, at: "2027-02-07T18:00:00+09:00", seconds: 59, img: q13 }
+- slug: design-jouki
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 10
+  chapter: 蒸気圧・沸点とガス・蒸気
+  books: [bk-design-0014]
+  items:
+    - { step: 入門, title: 蒸気圧と沸点・蒸発, hook: "100℃でなくても乾く", youtube: CFMTSbqF7tg, at: "2027-01-27T17:00:00+09:00", seconds: 285, img: m24 }
+    - { step: 基本, title: 蒸気と粒子の動き方, hook: 冷えた水と、ぬるい水, youtube: u2H0FuSUvaU, at: "2026-12-28T08:00:00+09:00", seconds: 315, img: n17, main: true, page: normal-17-seijo }
+    - { step: ショート, title: 蒸気圧の高い順, hook: 黒い屁、メッ！, topic: 蒸気圧の順, youtube: qNChboy3ngI, at: "2027-01-31T22:00:00+09:00", seconds: 79, img: g42 }
+    - { step: ショート, title: トルエンの沸点は111 ℃。25 ℃ の部屋で、なぜ空気に出ていく？, hook: 飛び出す、粒, topic: 蒸発, youtube: ewYrW5Llpfo, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s58 }
+    - { step: ショート, title: 有機溶剤の蒸気は、本当に床にたまる？, hook: 床に、たまる？, topic: 重い蒸気, youtube: w84ynzjcotI, at: "2026-12-25T00:00:00+09:00", seconds: 64, img: s03 }
+- slug: design-bussei
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 11
+  chapter: 物質の性質と極性
+  books: [bk-design-tp13]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44 }
+    - { step: 基本, title: 有害物質の物性と極性, hook: "4つの力が、つり合う", youtube: GFs4il8Lr2w, at: "2027-01-03T12:00:00+09:00", seconds: 307, img: n65, main: true, page: normal-65-bussei }
+    - { step: ショート, title: 塩素が4つもついた四塩化炭素。なのに、極性がない？, hook: 極性が、ない？, topic: 極性, youtube: hFq5lyPXmW0, at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s52 }
+    - { step: ショート, title: メタノールに向くのは、活性炭管？シリカゲル管？, hook: OHに、くっつく, topic: 活性炭とシリカゲル, youtube: OmtC7eze8FI, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s30 }
+- slug: design-hoshuki
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 12
+  chapter: 物質と捕集器具・ろ過材
+  books: [bk-design-tp10]
+  items:
+    - { step: 基本, title: 捕集の総合問題, hook: 曲がりきれない粒を、捕る, youtube: w-i_1o7BWhY, at: "2027-01-03T14:00:00+09:00", seconds: 334, img: n66, main: true, page: normal-66-hoshu-sogo }
+    - { step: 基本, title: 捕集器具の選び方, hook: クロム酸は、何で捕る？, youtube: npBbBB1gTDc, at: "2026-12-28T10:00:00+09:00", seconds: 290, img: n18, page: normal-18-hoshuki }
+    - { step: ショート, title: ガスを捕る器具, hook: 汗だく、アクセル, topic: ガスの捕集器具, youtube: JcBjXJtH-Nc, at: "2027-01-23T22:00:00+09:00", seconds: 81, img: g25 }
+    - { step: ショート, title: 粒子を捕るろ過材, hook: モンブラン、映え！, topic: 粒子のろ過材, youtube: JVbezsS56uA, at: "2027-01-24T22:00:00+09:00", seconds: 75, img: g26 }
+    - { step: ショート, title: 水銀は金属。なのに、ろ紙ではつかまらない。なぜ？, hook: ろ紙を、抜ける, topic: 水銀の捕集, youtube: xeJ0bFAmfN8, at: "2026-12-25T00:00:00+09:00", seconds: 45, img: s73 }
+- slug: design-ryuryo
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 13
+  chapter: 流量計と校正
+  books: [bk-design-tp07]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: rrGapPJO53M, at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: 流量計のしくみと校正, hook: 圧力が低いと、ふくらむ, youtube: r5iKuwSYNko, at: "2026-12-30T16:00:00+09:00", seconds: 323, img: n35, main: true, page: normal-35-ryuryo }
+    - { step: ショート, title: 流量計の目盛りは 20 L/min。本当に、それだけ吸っている？, hook: 本当に、20？, topic: 流量計の校正, youtube: yobESQSvP34, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s31 }
+    - { step: ショート, title: 粉じんの測定で、流量が多すぎた。測定値は、高い？ 低い？, hook: 大きい粒も、抜ける, topic: 分粒装置の流量, youtube: tnmKJmHve74, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s55 }
+- slug: design-kotai
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 14
+  chapter: 固体捕集
+  books: [bk-design-0003]
+  items:
+    - { step: 基本, title: 捕集器具の選び方, hook: クロム酸は、何で捕る？, youtube: npBbBB1gTDc, at: "2026-12-28T10:00:00+09:00", seconds: 290, img: n18, main: true, page: normal-18-hoshuki }
+    - { step: ショート, title: ガスを捕る器具, hook: 汗だく、アクセル, topic: ガスの捕集器具, youtube: JcBjXJtH-Nc, at: "2027-01-23T22:00:00+09:00", seconds: 81, img: g25 }
+    - { step: ショート, title: メタノールに向くのは、活性炭管？シリカゲル管？, hook: OHに、くっつく, topic: 活性炭とシリカゲル, youtube: OmtC7eze8FI, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s30 }
+    - { step: ショート, title: 防毒マスクの吸収缶、夏も冬と同じ間隔で交換？, hook: 夏は、早く満車, topic: 吸収缶の交換, youtube: ECxEIBIr73o, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s08 }
+- slug: design-roka
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 15
+  chapter: ろ過捕集
+  books: [bk-design-0012]
+  items:
+    - { step: 入門, title: 粉じんの沈降速度と空気力学相当径, hook: 大きい粒は、何倍速い？, at: "2027-02-17T17:00:00+09:00", seconds: 289, img: m41 }
+    - { step: 基本, title: 捕集器具の選び方, hook: クロム酸は、何で捕る？, youtube: npBbBB1gTDc, at: "2026-12-28T10:00:00+09:00", seconds: 290, img: n18, main: true, page: normal-18-hoshuki }
+    - { step: 応用, title: ろ過捕集とポアサイズ, hook: いちばん、捕れない大きさ, youtube: _j2UHJsuW4w, at: "2027-01-27T12:00:00+09:00", seconds: 202, img: t16 }
+    - { step: 応用, title: 捕集効率の公式, hook: 捕まったのは、75％, youtube: w2uBQlhFqWI, at: "2027-02-12T15:00:00+09:00", seconds: 351, img: f17 }
+    - { step: ショート, title: ろ過捕集とポアサイズ, hook: 捕れにくいのは？, topic: ろ過捕集とポアサイズ, youtube: jCXDxLAL7YI, at: "2027-01-27T19:00:00+09:00", seconds: 54, img: p16 }
+    - { step: ショート, title: "0.8 µm の穴で、0.1 µm の粒が捕れる理由", hook: ざる、ではない, topic: ろ過のしくみ, youtube: yuQc9NtrmRw, at: "2026-12-25T00:00:00+09:00", seconds: 67, img: s02 }
+    - { step: ショート, title: 粒子を捕るろ過材, hook: モンブラン、映え！, topic: 粒子のろ過材, youtube: JVbezsS56uA, at: "2027-01-24T22:00:00+09:00", seconds: 75, img: g26 }
+    - { step: ショート, title: 捕集効率の公式, hook: 逃げた、1個, topic: 捕集効率の公式, youtube: "9Rwcs_D944A", at: "2027-02-12T18:00:00+09:00", seconds: 53, img: q17 }
+- slug: design-ekitai
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 16
+  chapter: 液体捕集と直接捕集
+  books: [bk-design-tp09]
+  items:
+    - { step: 基本, title: 捕集器具の選び方, hook: クロム酸は、何で捕る？, youtube: npBbBB1gTDc, at: "2026-12-28T10:00:00+09:00", seconds: 290, img: n18, main: true, page: normal-18-hoshuki }
+    - { step: 基本, title: 捕集の総合問題, hook: 曲がりきれない粒を、捕る, youtube: w-i_1o7BWhY, at: "2027-01-03T14:00:00+09:00", seconds: 334, img: n66, page: normal-66-hoshu-sogo }
+    - { step: ショート, title: ガスを捕る器具, hook: 汗だく、アクセル, topic: ガスの捕集器具, youtube: JcBjXJtH-Nc, at: "2027-01-23T22:00:00+09:00", seconds: 81, img: g25 }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: design-soutai
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 17
+  chapter: 相対濃度計と分粒装置
+  books: [bk-design-tp06]
+  items:
+    - { step: 入門, title: 粉じんの沈降速度と空気力学相当径, hook: 大きい粒は、何倍速い？, at: "2027-02-17T17:00:00+09:00", seconds: 289, img: m41 }
+    - { step: 基本, title: 相対濃度計と質量濃度変換係数（K値）, hook: 大きい粒、小さい粒の光, youtube: BqlVbX-t-j8, at: "2026-12-30T14:00:00+09:00", seconds: 365, img: n34, main: true, page: normal-34-soutai }
+    - { step: 応用, title: 相対濃度計, hook: 流量が違っても、同じ濃さ, youtube: CZ3in4aANuA, at: "2027-02-05T12:00:00+09:00", seconds: 202, img: t25 }
+    - { step: 応用, title: 粉じん計の問題, hook: 赤い粒だけは、数えられない, youtube: wET12_aOwTo, at: "2027-01-29T21:00:00+09:00", seconds: 288, img: r10 }
+    - { step: ショート, title: 相対濃度計, hook: 何口でも、同じ, topic: 相対濃度計, youtube: ujhOpKWeivw, at: "2027-02-05T19:00:00+09:00", seconds: 48, img: p25 }
+    - { step: ショート, title: 粉じん計の目盛りは163。でも、まだ濃度ではない？, hook: "163は、濃度？", topic: 粉じん計, youtube: Li1ZKB3bfA0, at: "2026-12-25T00:00:00+09:00", seconds: 58, img: s65 }
+    - { step: ショート, title: サイクロンを、金属の煙がすり抜けた。なぜ？, hook: すり抜ける、煙, topic: 除じん装置, youtube: UgASnVLXN4s, at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s71 }
+    - { step: ショート, title: 粉じん計の問題, hook: 赤い粒は、いくつ？, topic: 粉じん計, youtube: X6318zofqeI, at: "2027-01-29T08:00:00+09:00", seconds: 47, img: rs10 }
+- slug: design-kenchi
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 18
+  chapter: 検知管
+  books: [bk-design-tp08]
+  items:
+    - { step: 基本, title: 検知管の使い方, hook: 斜めの色、どこを読む？, youtube: SoFEsXbHjzA, at: "2026-12-29T22:00:00+09:00", seconds: 291, img: n30, main: true, page: normal-30-kenchi }
+    - { step: ショート, title: 検知管の色が、斜めに変わった。目盛りは、どこを読む？, hook: どこを、読む？, topic: 検知管の読み方, youtube: ZdXcukrB7Bk, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s32 }
+    - { step: ショート, title: コックにグリースを塗ったら、測定値が下がった, hook: グリースに、消える, topic: 真空捕集びん, youtube: awaYdk2lP-k, at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s56 }
+- slug: design-rad
+  subject: design
+  volume: デザイン・サンプリング
+  ch: 19
+  chapter: 放射性物質の捕集と計算
+  books: [bk-design-tp14]
+  items:
+    - { step: 入門, title: 放射線と放射能の違い, hook: 放射線と、放射能, youtube: vjIkHn5ufv0, at: "2027-01-24T17:00:00+09:00", seconds: 301, img: m21 }
+    - { step: 基本, title: 放射性物質の試料捕集, hook: ろ紙で、粒と気体を分ける, youtube: PF9aqpxvJ5Y, at: "2027-01-03T16:00:00+09:00", seconds: 302, img: n67, main: true, page: normal-67-rad-hoshu }
+    - { step: 基本, title: 放射能濃度の計算, hook: 分か、時間か, youtube: FBmVMGr4Uko, at: "2026-12-31T08:00:00+09:00", seconds: 377, img: n39, page: normal-39-rad-keisan }
+    - { step: 応用, title: 放射性物質の捕集法, hook: セシウムは、ろ紙で捕る, youtube: Bsdeq7loUrs, at: "2027-01-21T12:00:00+09:00", seconds: 190, img: t10 }
+    - { step: 応用, title: 放射能濃度と採取時間, hook: 何時間、吸えばいい？, youtube: uRJcpjU9h6U, at: "2027-01-15T12:00:00+09:00", seconds: 250, img: t04 }
+    - { step: 応用, title: 放射能濃度の公式, hook: 数えた3400、本当は？, youtube: dDj8cE3aXeA, at: "2027-01-27T15:00:00+09:00", seconds: 413, img: f03 }
+    - { step: ショート, title: 放射性物質の捕集, hook: 皮ごと、栗！？, topic: 放射性物質の捕集, youtube: SLEVN0KkMvI, at: "2027-01-28T22:00:00+09:00", seconds: 78, img: g30 }
+    - { step: ショート, title: 放射性物質の捕集法, hook: ろ紙を、抜ける, topic: 放射性物質の捕集法, youtube: p8VK-1advu0, at: "2027-01-21T19:00:00+09:00", seconds: 43, img: p10 }
+    - { step: ショート, title: 放射性のヨウ素とセシウム。同じろ紙で集められる？, hook: 同じろ紙で？, topic: ろ過と固体捕集, youtube: "9iKZlKe_dRQ", at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s53 }
+    - { step: ショート, title: 放射能濃度の公式, hook: "100が、24に", topic: 放射能濃度の公式, youtube: PPd_ajpHJDY, at: "2027-01-27T18:00:00+09:00", seconds: 67, img: q03 }
+    - { step: ショート, title: "1秒に40個数えた。でも、放射能は 200 Bq？", hook: 横へ、逃げる, topic: 計数効率, youtube: qy6dVlK4zdQ, at: "2026-12-25T00:00:00+09:00", seconds: 57, img: s74 }
+- slug: bunseki-tani
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 1
+  chapter: 単位と物理量
+  books: [bk-bunseki-tp11]
+  items:
+    - { step: 入門, title: 単位のそろえ方, hook: cm³とL、何倍？, youtube: xVYO4psonn4, at: "2027-01-05T19:00:00+09:00", seconds: 353, img: m2 }
+    - { step: 基本, title: 単位と物理量, hook: 同じ重さ、せまい所は？, youtube: "8Nt9YWa3gEo", at: "2026-12-31T20:00:00+09:00", seconds: 388, img: n45, main: true, page: normal-45-b-si }
+    - { step: ショート, title: 画びょうを押す。指は平気なのに、壁に刺さるのはなぜ？, hook: 壁だけ、刺さる, topic: 圧力, youtube: BbwiCqCfvuE, at: "2026-12-25T00:00:00+09:00", seconds: 48, img: s60 }
+    - { step: ショート, title: 単位は、どうやってそろえる？, hook: "1辺100倍で？", topic: 単位, youtube: "-FXl23aUdlU", at: "2027-01-05T17:00:00+09:00", seconds: 47, img: k2 }
+- slug: bunseki-yukosuji
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 2
+  chapter: 有効数字とばらつき
+  books: [bk-bunseki-0024]
+  items:
+    - { step: 入門, title: 標準偏差とばらつき, hook: 平均が同じでも、別もの？, youtube: VAPd1Dwmwrk, at: "2027-01-14T17:00:00+09:00", seconds: 331, img: m11 }
+    - { step: 基本, title: 有効数字とばらつき, hook: 当たる矢と、そろう矢, youtube: AXn6cXiRKRU, at: "2027-01-01T08:00:00+09:00", seconds: 375, img: n47, main: true, page: normal-47-b-yukosuji }
+    - { step: ショート, title: 電卓は 234.0793。書くのは、なぜ 234.1？有効数字のそろえ方, hook: なぜ、234.1？, topic: 有効数字, youtube: Omy29OXZLWo, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s33 }
+    - { step: ショート, title: 平均が同じなら、同じ集まり？, hook: 平均は同じ、50, topic: 標準偏差, youtube: Ju66yLGAa7c, at: "2027-01-14T07:00:00+09:00", seconds: 41, img: k11 }
+- slug: bunseki-kitai
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 3
+  chapter: 気体の法則と分圧
+  books: [bk-bunseki-0014, bk-bunseki-tp07]
+  items:
+    - { step: 入門, title: 圧力とパスカル（Pa）, hook: 針だと痛いのは、なぜ？, youtube: "996TmTgIrsA", at: "2027-01-18T17:00:00+09:00", seconds: 308, img: m15 }
+    - { step: 基本, title: 気体の法則と分圧の計算, hook: 押すと、2倍？, youtube: z6DFgRpuvvg, at: "2026-12-31T22:00:00+09:00", seconds: 371, img: n46, main: true, page: normal-46-b-kitai }
+    - { step: 応用, title: 気体の圧力と体積, hook: 重い粒6個と、軽い粒6個, youtube: m3P07UPKZ2w, at: "2027-02-08T12:00:00+09:00", seconds: 206, img: t28 }
+    - { step: 応用, title: 気体の状態方程式, hook: 半分に押すと、気圧は？, youtube: PYb7IqesKQw, at: "2027-02-09T15:00:00+09:00", seconds: 418, img: f02 }
+    - { step: 応用, title: 分圧の公式, hook: 重さの比で、分けていい？, youtube: HZutAkb9AcQ, at: "2027-02-10T15:00:00+09:00", seconds: 338, img: f15 }
+    - { step: ショート, title: "20 ℃ の空気を 40 ℃ に。体積も2倍になる？", hook: 体積も、2倍？, topic: 絶対温度, youtube: lZxxofV8ka8, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s34 }
+    - { step: ショート, title: 気体の圧力と体積, hook: 重い粒、軽い粒, topic: 気体の圧力と体積, youtube: Nv2iNqXRyZo, at: "2027-02-08T19:00:00+09:00", seconds: 51, img: p28 }
+    - { step: ショート, title: 気体の状態方程式, hook: 粒が2倍なら？, topic: 気体の状態方程式, youtube: "6zCTI1Ov3Yc", at: "2027-02-09T18:00:00+09:00", seconds: 73, img: q02 }
+    - { step: ショート, title: 分圧の公式, hook: 遅い粒、速い粒, topic: 分圧の公式, youtube: aGudHlR9bIE, at: "2027-02-10T18:00:00+09:00", seconds: 54, img: q15 }
+- slug: bunseki-yuki
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 4
+  chapter: 有機化合物と溶けやすさ
+  books: [bk-bunseki-0036]
+  items:
+    - { step: 入門, title: 構造式とベンゼン環の読み方, hook: 六角形は、何の絵？, youtube: "6Lu26-QTNKY", at: "2027-01-26T17:00:00+09:00", seconds: 293, img: m23 }
+    - { step: 基本, title: 有機化合物の溶け方と官能基, hook: 水になじむ形、なじまない形, youtube: rmiiCpWt_3Q, at: "2027-01-01T18:00:00+09:00", seconds: 374, img: n52, main: true, page: normal-52-b-yukikagou }
+    - { step: ショート, title: 塩素が4つもついた四塩化炭素。なのに、極性がない？, hook: 極性が、ない？, topic: 極性, youtube: hFq5lyPXmW0, at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s52 }
+    - { step: ショート, title: ベンゼンの六角形は、何を描いている？, hook: 角に、炭素, topic: ベンゼン環, youtube: jRiA_BQMQYo, at: "2027-01-26T07:00:00+09:00", seconds: 43, img: k23 }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: bunseki-ph
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 5
+  chapter: pH と中和滴定
+  books: [bk-bunseki-0036, bk-bunseki-forms]
+  items:
+    - { step: 入門, title: 中和と価数, hook: ちょうどは、pH 7？, youtube: Txye0yuIB1c, at: "2027-01-28T17:00:00+09:00", seconds: 297, img: m25 }
+    - { step: 基本, title: pHと酸・塩基の計算, hook: 塩酸と酢酸、同じ濃さで, youtube: WXfJQA-cwX4, at: "2026-12-31T18:00:00+09:00", seconds: 393, img: n44, main: true, page: normal-44-b-ph }
+    - { step: 応用, title: 中和滴定, hook: 水を足しても、量は同じ, youtube: "27cxHP58kQU", at: "2027-01-23T12:00:00+09:00", seconds: 204, img: t12 }
+    - { step: 応用, title: 中和の公式, hook: "1個ずつで、水になる", youtube: ONPOb2vqoJQ, at: "2027-01-29T15:00:00+09:00", seconds: 381, img: f04 }
+    - { step: ショート, title: pH 2 の塩酸を2倍に薄めたら、pH は 4 になる？, hook: "2倍で、pH 4？", topic: pH と薄め方, youtube: XDBCypOfrq0, at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s49 }
+    - { step: ショート, title: 中和滴定, hook: もとか、あとか, topic: 中和滴定, youtube: "5zd5QGdCCSI", at: "2027-01-23T19:00:00+09:00", seconds: 48, img: p12 }
+    - { step: ショート, title: 中和の公式, hook: 酸と塩基を、同数, topic: 中和の公式, youtube: dtwWbdKsw9s, at: "2027-01-29T18:00:00+09:00", seconds: 69, img: q04 }
+    - { step: ショート, title: 酢酸と水酸化ナトリウムをちょうど中和。なのに、中性にならない？, hook: 中和で、中性？, topic: 中和と pH, youtube: xs8eK0pi0HY, at: "2026-12-25T00:00:00+09:00", seconds: 54, img: s69 }
+- slug: bunseki-mol
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 6
+  chapter: 物質量と濃度の換算
+  books: [bk-bunseki-0019, bk-bunseki-forms]
+  items:
+    - { step: 入門, title: mol の考え方, hook: 粒も、ダースで数える, youtube: EFWbW6lqXnc, at: "2027-01-08T19:00:00+09:00", seconds: 330, img: m5 }
+    - { step: 基本, title: 物質量と濃度の換算, hook: "16 mol/Lを、薄める", youtube: "2QlGBxKOOro", at: "2027-01-01T10:00:00+09:00", seconds: 412, img: n48, main: true, page: normal-48-b-noudo }
+    - { step: 応用, title: 質量％と mol/L の換算, hook: "65％のびんから、何 mL？", youtube: "96Abo4J7ZQ8", at: "2027-01-31T12:00:00+09:00", seconds: 217, img: t20 }
+    - { step: 応用, title: 薄める計算の公式, hook: "5 mLを、100 mLに", youtube: WqVV7nVYxic, at: "2027-02-01T15:00:00+09:00", seconds: 389, img: f06 }
+    - { step: 応用, title: 質量％と mol/L の公式, hook: "1 Lの重さは、1 kg？", youtube: "6zUmavD9-Qs", at: "2027-02-03T15:00:00+09:00", seconds: 353, img: f09 }
+    - { step: 応用, title: 含まれる質量の公式, hook: 銅だけの重さは？, youtube: z11JyZuh_0o, at: "2027-02-05T15:00:00+09:00", seconds: 356, img: f10 }
+    - { step: ショート, title: 水1 L に食塩1 mol。これは、1 mol/L ではない？, hook: "1 mol/L、ではない", topic: モル濃度, youtube: QIBTdzA-7ig, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s64 }
+    - { step: ショート, title: 質量％と mol/L の換算, hook: "1 Lは、1 kg？", topic: 質量％と mol/L の換算, youtube: oin1JVs5Be8, at: "2027-01-31T19:00:00+09:00", seconds: 48, img: p20 }
+    - { step: ショート, title: 薄める計算の公式, hook: 粒の数は、同じ, topic: 薄める計算の公式, youtube: VQUmdt3S0Nk, at: "2027-02-01T18:00:00+09:00", seconds: 66, img: q06 }
+    - { step: ショート, title: 質量％と mol/L の公式, hook: "1 Lの、重さ", topic: 質量％と mol/L の公式, youtube: iOUdZRWHFmw, at: "2027-02-03T18:00:00+09:00", seconds: 64, img: q09 }
+- slug: bunseki-heikou
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 7
+  chapter: 化学平衡と溶解度積
+  books: [bk-bunseki-0018, bk-bunseki-forms]
+  items:
+    - { step: 入門, title: イオンと電荷, hook: 電子を1つ、手放すと, youtube: ghbuxznvsto, at: "2027-01-10T19:00:00+09:00", seconds: 334, img: m7 }
+    - { step: 基本, title: 化学平衡と溶解度積, hook: 食塩を足すと、沈む, youtube: O9x4wr39Y0E, at: "2026-12-31T16:00:00+09:00", seconds: 350, img: n43, main: true, page: normal-43-b-heikou }
+    - { step: 応用, title: 平衡定数, hook: はじめと変化を、表に, youtube: DTiXNHAYHT4, at: "2027-02-07T12:00:00+09:00", seconds: 204, img: t27 }
+    - { step: ショート, title: すんだ水に食塩を入れたら、白くにごった。なぜ？, hook: 上限を、超えた, topic: 溶解度積, youtube: znewq24vGdY, at: "2026-12-25T00:00:00+09:00", seconds: 47, img: s59 }
+    - { step: ショート, title: 平衡定数, hook: "2乗は、どこに", topic: 平衡定数, youtube: Ek4rhrAx9OY, at: "2027-02-07T19:00:00+09:00", seconds: 48, img: p27 }
+    - { step: ショート, title: 平衡定数の公式, hook: できた、1.2 mol, topic: 平衡定数の公式, youtube: ENL1fIoZemk, at: "2027-02-08T18:00:00+09:00", seconds: 55, img: q18 }
+- slug: bunseki-chushutsu
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 8
+  chapter: 溶媒抽出
+  books: [bk-bunseki-forms]
+  items:
+    - { step: 入門, title: 溶媒抽出と分配・極性, hook: 油と水、どっちに入る？, at: "2027-02-20T17:00:00+09:00", seconds: 280, img: m44, main: true }
+    - { step: 応用, title: 抽出と分配係数, hook: 量の比と、濃さの比, youtube: ihm36GotZ5g, at: "2027-01-13T12:00:00+09:00", seconds: 274, img: t02 }
+    - { step: 応用, title: 抽出の公式, hook: 振ると、どこへ移る？, youtube: bZkIRz8dNto, at: "2027-01-28T15:00:00+09:00", seconds: 379, img: f05 }
+    - { step: ショート, title: 抽出と分配係数, hook: 濃い所と、量, topic: 抽出と分配係数, youtube: gHwVETl8oKs, at: "2027-01-13T19:00:00+09:00", seconds: 48, img: p02 }
+    - { step: ショート, title: 抽出の公式, hook: "1 mLどうし", topic: 抽出の公式, youtube: tuoCy0jKFiU, at: "2027-01-28T18:00:00+09:00", seconds: 60, img: q05 }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: bunseki-kigu
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 9
+  chapter: ガラス製の体積計
+  books: [bk-bunseki-tp06]
+  items:
+    - { step: 基本, title: メスフラスコの共洗いと標定, hook: 残った0.1 mLで、濃くなる, youtube: "41T2t5FwyBc", at: "2027-01-01T16:00:00+09:00", seconds: 403, img: n51, main: true, page: normal-51-b-kigu }
+    - { step: ショート, title: メスフラスコを共洗いすると、濃度は何％ずれる？, hook: 残った、0.1 mL, topic: 共洗い, youtube: I-8SkDwVMMI, at: "2026-12-25T00:00:00+09:00", seconds: 60, img: s04 }
+    - { step: ショート, title: 濃度 × 体積で、何が分かる？, hook: 薄めても、8個, topic: 濃度 × 体積, youtube: OzXSYrmYQ3U, at: "2027-01-09T17:00:00+09:00", seconds: 46, img: k6 }
+- slug: bunseki-shiyaku
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 10
+  chapter: 標定と精製水
+  books: [bk-bunseki-0023, bk-bunseki-tp06, bk-bunseki-tp07]
+  items:
+    - { step: 入門, title: 酸化と還元, hook: さびるのも、酸化？, youtube: XI-WXnuamH0, at: "2027-01-29T17:00:00+09:00", seconds: 299, img: m26 }
+    - { step: 基本, title: メスフラスコの共洗いと標定, hook: 残った0.1 mLで、濃くなる, youtube: "41T2t5FwyBc", at: "2027-01-01T16:00:00+09:00", seconds: 403, img: n51, main: true, page: normal-51-b-kigu }
+    - { step: ショート, title: 置いておくだけで重さが増える？水酸化ナトリウムを標定する理由, hook: 置くだけで、重く, topic: 標定, youtube: NNlUiyIQEzA, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s35 }
+    - { step: ショート, title: 強い酸と、強いアルカリ。混ぜると、何が残る？, hook: 混ぜて、残るのは？, topic: 中和, youtube: lCtG-Ls8u4o, at: "2027-01-28T07:00:00+09:00", seconds: 42, img: k25 }
+- slug: bunseki-hyojungas
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 11
+  chapter: 標準ガス
+  books: [bk-bunseki-0033, bk-bunseki-forms]
+  items:
+    - { step: 入門, title: ％ と ppm の換算, hook: 部屋の100 ppmは、何 L？, youtube: aN-9JY43dns, at: "2027-01-12T17:00:00+09:00", seconds: 325, img: m9 }
+    - { step: 基本, title: 標準ガスの調製と拡散セルの計算, hook: びんの口から、しみ出す, youtube: cOqyzTnmhIE, at: "2026-12-31T14:00:00+09:00", seconds: 371, img: n42, main: true, page: normal-42-b-hyojun-gas }
+    - { step: 応用, title: 拡散セル, hook: 温度か、流量か, youtube: dWJZw5hTZUA, at: "2027-01-29T12:00:00+09:00", seconds: 206, img: t18 }
+    - { step: 応用, title: 標準ガスの ppm の計算, hook: "3.0 mgが、100 Lに", youtube: bbEkTcIpZZc, at: "2027-02-01T12:00:00+09:00", seconds: 209, img: t21 }
+    - { step: 応用, title: 標準ガスの公式, hook: 袋の壁に、消えるガス, youtube: LNGPSA43axI, at: "2027-02-02T15:00:00+09:00", seconds: 344, img: f16 }
+    - { step: ショート, title: "10 L の袋を 100 ppm にするトルエンは、何 µL？", hook: "1滴より、少ない", topic: 標準ガス, youtube: pSMVmh-31TY, at: "2026-12-25T00:00:00+09:00", seconds: 53, img: s72 }
+    - { step: ショート, title: 標準ガスの ppm の計算, hook: 何 ppmに、なる？, topic: 標準ガスの ppm の計算, youtube: Sjp-RMLbIgo, at: "2027-02-01T19:00:00+09:00", seconds: 50, img: p21 }
+    - { step: ショート, title: 拡散セル, hook: 温めて、待つ…, topic: 拡散セル, youtube: wJaKz-3TUYg, at: "2027-01-29T19:00:00+09:00", seconds: 47, img: p18 }
+    - { step: ショート, title: 標準ガスの公式, hook: 重さか、体積か, topic: 標準ガスの公式, youtube: M_7XFraewxY, at: "2027-02-02T18:00:00+09:00", seconds: 55, img: q16 }
+- slug: bunseki-ryuryokei
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 12
+  chapter: 流量計
+  books: [bk-bunseki-0034]
+  items:
+    - { step: 入門, title: 流量と流速（風量と風速）, hook: 狭い所で、速くなる, youtube: rrGapPJO53M, at: "2027-01-19T17:00:00+09:00", seconds: 313, img: m16 }
+    - { step: 基本, title: 流量計のしくみと校正, hook: 圧力が低いと、ふくらむ, youtube: r5iKuwSYNko, at: "2026-12-30T16:00:00+09:00", seconds: 323, img: n35, main: true, page: normal-35-ryuryo }
+    - { step: ショート, title: 流量計の目盛りは 20 L/min。本当に、それだけ吸っている？, hook: 本当に、20？, topic: 流量計の校正, youtube: yobESQSvP34, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s31 }
+    - { step: ショート, title: 川は、狭い所でなぜ速くなる？, hook: 狭いと、速い, topic: 流量と流速, youtube: xnPehkDGBdA, at: "2027-01-19T07:00:00+09:00", seconds: 43, img: k16 }
+- slug: bunseki-kenchi
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 13
+  chapter: 検知管
+  books: [bk-bunseki-tp09]
+  items:
+    - { step: 基本, title: 検知管の使い方, hook: 斜めの色、どこを読む？, youtube: SoFEsXbHjzA, at: "2026-12-29T22:00:00+09:00", seconds: 291, img: n30, main: true, page: normal-30-kenchi }
+    - { step: ショート, title: 検知管の色が、斜めに変わった。目盛りは、どこを読む？, hook: どこを、読む？, topic: 検知管の読み方, youtube: ZdXcukrB7Bk, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s32 }
+    - { step: ショート, title: コックにグリースを塗ったら、測定値が下がった, hook: グリースに、消える, topic: 真空捕集びん, youtube: awaYdk2lP-k, at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s56 }
+- slug: bunseki-teiryo
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 14
+  chapter: 検量線法・標準添加法・内標準法
+  books: [bk-bunseki-0032]
+  items:
+    - { step: 入門, title: 検量線の傾きとグラフの読み方, hook: 線から、濃さを読む, youtube: LhwwIlM-Ua4, at: "2027-01-13T17:00:00+09:00", seconds: 317, img: m10 }
+    - { step: 基本, title: 検量線法・標準添加法・内標準法の違い, hook: 中身を似せた、標準液, youtube: pbUP03GoKPo, at: "2027-01-01T14:00:00+09:00", seconds: 364, img: n50, main: true, page: normal-50-b-teiryo }
+    - { step: ショート, title: 検量線をはみ出した。線を延ばして読んでいい？, hook: 延ばすと、ずれる, topic: 検量線, youtube: kb6Pca7snSk, at: "2026-12-25T00:00:00+09:00", seconds: 46, img: s39 }
+    - { step: ショート, title: まっすぐな線は、何を教えてくれる？, hook: 線から、読む, topic: 検量線の読み方, youtube: OR3X_T-IcxA, at: "2027-01-13T07:00:00+09:00", seconds: 39, img: k10 }
+- slug: bunseki-kyuko
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 15
+  chapter: 吸光光度分析法
+  books: [bk-bunseki-0001, bk-bunseki-0002, bk-bunseki-0003, bk-bunseki-tp04]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: KSEnpH14eyA, at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 吸光光度分析の計算, hook: 紫の液を、通る光, youtube: d8GfwX_LVZk, at: "2026-12-28T14:00:00+09:00", seconds: 304, img: n19, main: true, page: normal-19-b-kyuko }
+    - { step: 応用, title: 吸光度と透過率, hook: "100％が、80％になった", youtube: aBmFtyhH050, at: "2027-01-20T12:00:00+09:00", seconds: 219, img: t09 }
+    - { step: 応用, title: 吸光度の問題, hook: どの文が、正しい？, youtube: h0Buanp4SMo, at: "2027-01-31T21:00:00+09:00", seconds: 258, img: r12 }
+    - { step: ショート, title: 光を半分だけ通す液。2つ重ねたら、光はゼロ？, hook: 半分の、半分, topic: 吸光度, youtube: "7uMr0W5JhIo", at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s50 }
+    - { step: ショート, title: 中身はただの水。なのに、紫外線が出てこない。なぜ？, hook: ガラスで、止まる, topic: 石英のセル, youtube: GE5Zlmc2KjY, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s68 }
+    - { step: ショート, title: 吸光度と透過率, hook: "10本が、8本に", topic: 吸光度と透過率, youtube: KkT1YSeHkUk, at: "2027-01-20T19:00:00+09:00", seconds: 45, img: p09 }
+    - { step: ショート, title: 赤い光と紫の光は、何が違う？, hook: 虹の色は、何の差？, topic: 光の波長, youtube: Qm6s8RjtDFI, at: "2027-01-22T07:00:00+09:00", seconds: 44, img: k19 }
+- slug: bunseki-kyuko-keisan
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 16
+  chapter: 吸光度の計算
+  books: [bk-bunseki-forms, bk-bunseki-0001]
+  items:
+    - { step: 入門, title: log の考え方, hook: "10の何乗かを、読む", youtube: l467bwTvKi8, at: "2027-01-11T19:00:00+09:00", seconds: 333, img: m8 }
+    - { step: 基本, title: 吸光光度分析の計算, hook: 紫の液を、通る光, youtube: d8GfwX_LVZk, at: "2026-12-28T14:00:00+09:00", seconds: 304, img: n19, main: true, page: normal-19-b-kyuko }
+    - { step: 応用, title: 吸光度の公式, hook: 光は、どこまで減る？, youtube: LMQMFVM7gME, at: "2027-01-26T15:00:00+09:00", seconds: 436, img: f01 }
+    - { step: 応用, title: 透過率と吸光度の公式, hook: "60％通る。吸光度は？", youtube: "20SwKdp9bI0", at: "2027-01-31T15:00:00+09:00", seconds: 366, img: f08 }
+    - { step: ショート, title: 吸光度の公式, hook: 長さ2倍で？, topic: 吸光度の公式, youtube: "7cSFezvroTo", at: "2027-01-26T18:00:00+09:00", seconds: 69, img: q01 }
+    - { step: ショート, title: 透過率と吸光度の公式, hook: 半分、また半分, topic: 透過率と吸光度の公式, youtube: _qL-EhD7jTY, at: "2027-01-31T18:00:00+09:00", seconds: 60, img: q08 }
+    - { step: ショート, title: 光を半分だけ通す液。2つ重ねたら、光はゼロ？, hook: 半分の、半分, topic: 吸光度, youtube: "7uMr0W5JhIo", at: "2026-12-25T00:00:00+09:00", seconds: 49, img: s50 }
+    - { step: ショート, title: 吸光度の問題, hook: じゃまを、避ける, topic: 測る波長, youtube: QR9ZvCo3_5k, at: "2027-01-31T08:00:00+09:00", seconds: 38, img: rs12 }
+- slug: bunseki-genshi
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 17
+  chapter: 原子吸光分析法
+  books: [bk-bunseki-0008, bk-bunseki-tp02]
+  items:
+    - { step: 入門, title: 原子の構造と同位体, hook: 原子の中を、のぞく, youtube: RKFY3x34xpQ, at: "2027-01-23T17:00:00+09:00", seconds: 295, img: m20 }
+    - { step: 基本, title: 原子吸光とICPの違い, hook: 炎とプラズマ、どう違う？, youtube: uwjyTTmqImQ, at: "2026-12-30T10:00:00+09:00", seconds: 323, img: n32, main: true, page: normal-32-b-genshi }
+    - { step: 応用, title: 原子吸光のしくみ, hook: 光を吸うのは、だれ？, youtube: DZM4CLnsonY, at: "2027-01-25T12:00:00+09:00", seconds: 193, img: t14 }
+    - { step: ショート, title: 原子吸光のしくみ, hook: 光を吸うのは？, topic: 原子吸光のしくみ, youtube: dbsLhkoCRM4, at: "2027-01-25T19:00:00+09:00", seconds: 46, img: p14 }
+    - { step: ショート, title: "2,000 ℃ を超える炎の中。金属の原子は、みんな興奮状態？", hook: "2,000℃の、中", topic: 原子吸光, youtube: irzvO4qfkCE, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s37 }
+    - { step: ショート, title: 原子の中は、どうなっている？, hook: 核の、中身, topic: 原子のつくり, youtube: YdjVUCjNcfw, at: "2027-01-23T07:00:00+09:00", seconds: 40, img: k20 }
+- slug: bunseki-icp
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 18
+  chapter: ICP発光分析法
+  books: [bk-bunseki-tp02]
+  items:
+    - { step: 入門, title: 原子の構造と同位体, hook: 原子の中を、のぞく, youtube: RKFY3x34xpQ, at: "2027-01-23T17:00:00+09:00", seconds: 295, img: m20 }
+    - { step: 基本, title: 原子吸光とICPの違い, hook: 炎とプラズマ、どう違う？, youtube: uwjyTTmqImQ, at: "2026-12-30T10:00:00+09:00", seconds: 323, img: n32, main: true, page: normal-32-b-genshi }
+    - { step: ショート, title: "2,000 ℃ を超える炎の中。金属の原子は、みんな興奮状態？", hook: "2,000℃の、中", topic: 原子吸光, youtube: irzvO4qfkCE, at: "2026-12-25T00:00:00+09:00", seconds: 50, img: s37 }
+    - { step: ショート, title: 原子の中は、どうなっている？, hook: 核の、中身, topic: 原子のつくり, youtube: YdjVUCjNcfw, at: "2027-01-23T07:00:00+09:00", seconds: 40, img: k20 }
+- slug: bunseki-keikou
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 19
+  chapter: 蛍光光度分析法
+  books: [bk-bunseki-0004]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: KSEnpH14eyA, at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: 蛍光光度分析, hook: 蛍光は、真横から測る, youtube: cNBTZcyM-Kg, at: "2026-12-30T12:00:00+09:00", seconds: 313, img: n33, main: true, page: normal-33-b-keikou }
+    - { step: ショート, title: 見えない紫外線を当てたら、青く光った。その光は、どこから？, hook: 青い、光, topic: 蛍光, youtube: "-2IKFoa0eE8", at: "2026-12-25T00:00:00+09:00", seconds: 52, img: s38 }
+    - { step: ショート, title: 赤い光と紫の光は、何が違う？, hook: 虹の色は、何の差？, topic: 光の波長, youtube: Qm6s8RjtDFI, at: "2027-01-22T07:00:00+09:00", seconds: 44, img: k19 }
+- slug: bunseki-gc-kenshutsu
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 20
+  chapter: ガスクロマトグラフの検出器
+  books: [bk-bunseki-0031, bk-bunseki-tp05]
+  items:
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: j_irTqe1UdQ, at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, main: true, page: normal-20-b-gc-kenshutsu }
+    - { step: ショート, title: ガスクロの検出器, hook: ハロー、いい石, topic: GCの検出器, youtube: OWdAZREfrSA, at: "2027-01-20T22:00:00+09:00", seconds: 87, img: g22 }
+    - { step: ショート, title: ヘキサンを入れたのに、ピークが出ない。GC の故障？, hook: 故障、ですか？, topic: GCの検出器, youtube: KbB9VnNFTeU, at: "2026-12-25T00:00:00+09:00", seconds: 47, img: s40 }
+- slug: bunseki-gc-column
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 21
+  chapter: ガスクロマトグラフのカラム
+  books: [bk-bunseki-tp05, bk-bunseki-0028]
+  items:
+    - { step: 基本, title: ガスクロマトグラフの検出器とカラム, hook: 片方だけ、山が出ない, youtube: j_irTqe1UdQ, at: "2026-12-28T16:00:00+09:00", seconds: 335, img: n20, main: true, page: normal-20-b-gc-kenshutsu }
+    - { step: ショート, title: GC のカラムを2倍にすると、ピークの幅も2倍？, hook: "2倍の、カラム", topic: カラムの長さ, youtube: mu0B-2gCDPY, at: "2026-12-25T00:00:00+09:00", seconds: 56, img: s05 }
+    - { step: ショート, title: 油と水は、なぜ混ざらない？, hook: なぜ、混ざらない, topic: 溶媒と極性, at: "2027-02-20T07:00:00+09:00", seconds: 31, img: k44 }
+- slug: bunseki-xrd
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 22
+  chapter: X線回折分析法
+  books: [bk-bunseki-0011, bk-bunseki-tp03]
+  items:
+    - { step: 入門, title: 光の波長と色, hook: 赤と紫、何がちがう？, youtube: KSEnpH14eyA, at: "2027-01-22T17:00:00+09:00", seconds: 302, img: m19 }
+    - { step: 基本, title: X線回折による石英の分析, hook: X線の角度で、見分ける, youtube: VT2kqN_kGto, at: "2026-12-30T20:00:00+09:00", seconds: 329, img: n37, main: true, page: normal-37-b-xrd }
+    - { step: ショート, title: 見た目が同じ白い粉。石英かどうかを、どうやって見分ける？, hook: 跳ね返る、X線, topic: X線回折, youtube: qNvxfOI2Sog, at: "2026-12-25T00:00:00+09:00", seconds: 55, img: s67 }
+    - { step: ショート, title: 赤い光と紫の光は、何が違う？, hook: 虹の色は、何の差？, topic: 光の波長, youtube: Qm6s8RjtDFI, at: "2027-01-22T07:00:00+09:00", seconds: 44, img: k19 }
+- slug: bunseki-houshanou
+  subject: bunseki
+  volume: 分析に関する概論
+  ch: 23
+  chapter: 放射能と半減期
+  books: [bk-bunseki-0026]
+  items:
+    - { step: 入門, title: 放射線と放射能の違い, hook: 放射線と、放射能, youtube: vjIkHn5ufv0, at: "2027-01-24T17:00:00+09:00", seconds: 301, img: m21 }
+    - { step: 基本, title: 放射能と半減期の計算, hook: 半分、また半分, youtube: HWyUsyYK4Ok, at: "2027-01-01T12:00:00+09:00", seconds: 381, img: n49, main: true, page: normal-49-b-houshanou }
+    - { step: 応用, title: 半減期の公式, hook: "3回で、8分の1", youtube: Txru55fhl5Q, at: "2027-02-11T15:00:00+09:00", seconds: 343, img: f14 }
+    - { step: ショート, title: 半減期10日の放射能。5日後の残りは 75％？, hook: "5日後は？", topic: 半減期, youtube: L4yep7sPl4o, at: "2026-12-25T00:00:00+09:00", seconds: 51, img: s36 }
+    - { step: ショート, title: 半減期の公式, hook: "12年ごとに、半分", topic: 半減期の公式, youtube: ZhkF22mhyMU, at: "2027-02-11T18:00:00+09:00", seconds: 54, img: q14 }
+    - { step: ショート, title: 放射線と放射能は、同じもの？, hook: 光と、光る力, topic: 放射線と放射能, youtube: "2ECfqnL8crc", at: "2027-01-24T07:00:00+09:00", seconds: 41, img: k21 }

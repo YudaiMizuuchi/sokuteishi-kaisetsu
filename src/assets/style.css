@@ -147,6 +147,17 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .no-book { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
 .button.ghost { background: transparent; color: var(--deep); box-shadow: inset 0 0 0 1px var(--deep); }
 
+/* 本のご案内（4冊の表紙） */
+.hon-covers { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.hon-covers li { margin: 0; text-align: center; font-size: .85rem; }
+.hon-covers img { display: block; width: 100%; height: auto; margin-bottom: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
+@media (max-width: 560px) { .hon-covers { grid-template-columns: repeat(2, 1fr); } }
+.hd-list { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.hd-s .hd-list { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.hd-list li { margin: 0; line-height: 1.55; }
+.hd-list img { display: block; width: 100%; height: auto; margin-bottom: 6px; border: 1px solid #cdd6da; border-radius: 6px; }
+.hd-list b, .hd-list small { display: block; }
+
 /* 参考書のページ */
 .book { max-width: 46em; }
 .book h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 6px 0 16px; }

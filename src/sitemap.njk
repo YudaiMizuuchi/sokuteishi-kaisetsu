@@ -26,6 +26,7 @@ eleventyExcludeFromCollections: true
 {% endfor %}{% for s in db.subjectPages %}<url><loc>{{ s.url | absUrl }}</loc></url>
 {% endfor %}
 <url><loc>{{ "/book/" | absUrl }}</loc></url>
+<url><loc>{{ "/hon/" | absUrl }}</loc></url>
 {% for c in db.bookChapters %}<url><loc>{{ c.bookUrl | absUrl }}</loc>{% if c.lastmod %}<lastmod>{{ c.lastmod.iso }}</lastmod>{% endif %}</url>
 {% endfor %}{% for c in db.chapterPages %}<url><loc>{{ c.url | absUrl }}</loc></url>
 {% endfor %}{% for t in db.traps %}{% if t.url and not t.dupOf %}<url><loc>{{ t.url | absUrl }}</loc></url>

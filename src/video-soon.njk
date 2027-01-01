@@ -1,0 +1,25 @@
+---
+layout: base.njk
+pagination:
+  data: db.videoSoon
+  size: 1
+  alias: v
+permalink: "{{ v.url }}"
+eleventyExcludeFromCollections: true
+noindex: true
+eleventyComputed:
+  fulltitle: "{{ v.title }}【動画】｜作業環境測定士試験"
+  description: "作業環境測定士試験の解説動画「{{ v.title }}」の案内です。"
+---
+{% from "crumbs.njk" import crumbs %}
+{{ crumbs([{name: "ホーム", url: "/"}, {name: "解説動画", url: "/video/"}, {name: v.title}]) }}
+<h1>{{ v.title }}</h1>
+<p class="lead koukai" data-at="{{ v.at }}">解説動画は、順次公開しています。この動画の公開の目安は、<b>{{ v.from }}</b>です。それまでは再生できないので、公開まで、お待ちください。</p>
+<p class="lead koukai-ato" data-at="{{ v.at }}" hidden>この動画は、公開されています。下のリンクから、見られます。</p>
+<p><a href="https://www.youtube.com/watch?v={{ v.youtube }}" target="_blank" rel="noopener">YouTube で見る{% if v.len %}（{{ v.len }}）{% endif %}<span class="ext" aria-label="（新しいタブで開きます）">↗</span></a></p>
+{% if v.lead %}<p>{{ v.lead }}</p>{% endif %}
+<section>
+  <h2>いっしょに読む</h2>
+  <ul>{% if v.step %}<li>ステップ学習：<a href="{{ v.step.url }}">{{ v.step.title }}</a></li>{% endif %}{% for b in v.books %}<li>参考書：<a href="{{ b.url }}">{{ b.label }}</a></li>{% endfor %}<li><a href="{{ v.subjectUrl }}">{{ v.subjectName }}の過去問と解説</a></li><li><a href="/video/">公開中の解説動画の一覧</a></li></ul>
+</section>
+{% include "koukai.njk" %}
