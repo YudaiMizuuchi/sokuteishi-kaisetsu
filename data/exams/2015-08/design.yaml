@@ -43,7 +43,7 @@ questions:
     - 6
     - 7
     - 9
-    - 7
+    - 8
     points:
     - pt-design-0149
     - pt-design-0090
@@ -79,7 +79,7 @@ questions:
     - 2
     - 1
     - 2
-    - 1
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -111,7 +111,7 @@ questions:
     - ''
     - ''
     - ans_b
-    - ''
+    - odo
 - num: 2
   status: published
   chapters:
@@ -150,21 +150,21 @@ questions:
     pcounts:
     - 12
     - 12
-    - 5
+    - 6
     - 4
-    - 1
+    - 11
     points:
     - pt-design-0019
     - pt-design-0013
     - pt-design-0107
     - pt-design-0143
-    - pt-design-0412
+    - pt-design-0069
     pnames:
     - 有害物質の濃度分布が予測できない場合には、当該作業場で働く労働者の行動範囲を単位作業場所の範囲としてよい
     - 2日間測定を行う場合、第1日目と第2日目の単位作業場所の範囲は一致していなければならない
     - 単位作業場所は、面積 30 m² 以下の作業場についても設定することができる
     - 同一建物内にいくつかの単位作業場所を設定する場合、それぞれの単位作業場所の範囲が重なってもよい
-    - 同一の区域でも、時間帯によって発散状況が異なる場合は、それぞれ別の単位作業場所とする
+    - 粉じんの発散状況が時間帯によって異なることが明らかな場合は、それぞれの時間帯ごとに別の単位作業場所として設定する
     prcounts:
     - 0
     - 0
@@ -186,9 +186,9 @@ questions:
     trend:
     - 2
     - 1
+    - 1
     - 0
-    - 0
-    - 0
+    - 4
     recent_exams:
     - 2024-02
     - 2024-08
@@ -209,14 +209,14 @@ questions:
     - - 2019-02
     - []
     fresh: false
-    level: C
-    why: seen
+    level: B
+    why: elim_two
     tags:
     - odo
     - odo
-    - ans_seen
+    - ans_new
     - ''
-    - new
+    - odo
 - num: 3
   status: published
   chapters:
@@ -250,10 +250,10 @@ questions:
     - 5
     truths: 誤正正正正
     pcounts:
-    - 11
+    - 12
     - 4
     - 13
-    - 13
+    - 14
     - 8
     points:
     - pt-design-0026
@@ -286,10 +286,10 @@ questions:
     - ''
     - ''
     trend:
-    - 1
+    - 2
     - 0
     - 3
-    - 3
+    - 4
     - 3
     recent_exams:
     - 2024-02
@@ -358,7 +358,7 @@ questions:
     pcounts:
     - 15
     - 2
-    - 2
+    - 3
     - 5
     - 3
     points:
@@ -394,7 +394,7 @@ questions:
     trend:
     - 3
     - 1
-    - 0
+    - 1
     - 0
     - 1
     recent_exams:
@@ -740,7 +740,7 @@ questions:
     - 1
     truths: 正正正正誤
     pcounts:
-    - 6
+    - 7
     - 8
     - 10
     - 1
@@ -776,7 +776,7 @@ questions:
     - ''
     - ''
     trend:
-    - 1
+    - 2
     - 1
     - 4
     - 0
@@ -1056,7 +1056,7 @@ questions:
     pcounts:
     - 12
     - 9
-    - 9
+    - 10
     - 11
     - 8
     points:
@@ -1092,7 +1092,7 @@ questions:
     trend:
     - 0
     - 1
-    - 1
+    - 2
     - 2
     - 1
     recent_exams:
@@ -1122,14 +1122,13 @@ questions:
     - []
     fresh: false
     level: A
-    why: pat_A
+    why: pt_A
     tags:
     - odo
     - odo
-    - ans_pat
+    - ans_hi
     - odo
     - odo
-    pat: ds-liquid-direct-01
 - num: 13
   status: published
   chapters:
@@ -1376,7 +1375,7 @@ questions:
     pcounts:
     - 8
     - 4
-    - 10
+    - 12
     - 7
     - 1
     points:
@@ -1412,7 +1411,7 @@ questions:
     trend:
     - 2
     - 1
-    - 0
+    - 2
     - 1
     - 0
     recent_exams:
