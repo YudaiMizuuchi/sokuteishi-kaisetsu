@@ -127,12 +127,30 @@ function withTopicRanks(mdText, id) {
   const L = rankMaster.topic_labels, R = topicRanges(t);
   if (/\| 頻出ランク \|/.test(mdText) && /\| \d+(?:回)? \| \**[SABC]\** \|$/m.test(mdText) && !TOPIC_NOTE.test(mdText)) errors.push(`book/${id}.md: 要点の表があるのに、「頻出ランクは、…回のうち出た回数で付けた。」の文がない`);
   return mdText
-    .replace(TOPIC_NOTE, (m) => `${m}${"SABC".split("").map((k) => `**${k}** ${L[k]}（${R[k]}）`).join("、")}。問題カードの「得点の目安」とは、別の印です（[見方](/guide/)）。`)
+    .replace(TOPIC_NOTE, (m) => `${m}${"SABC".split("").map((k) => `**${k}** ${L[k]}（${R[k]}）`).join("、")}。過去問の1問ずつには、「得点の目安」を付けています（[見方](/guide/)）。`)
     .replace(/^(\|(?:[^|\n]*\|)+ )(\d+)((?:回)? \| )\**([SABC新])\** \|$/gm, (m, a, n, b, r) => {
       if (rankOfCount(Number(n), t) !== r) errors.push(`book/${id}.md: 回数とランクが合わない（${m.slice(0, 40)}…）。tools/apply_ranks.py を実行してください`);
       const word = r === "新" ? rankMaster.topic_new : L[r];
       return `${a}${n}${b}<span class="topic-rank"><span class="rank rank-${r === "新" ? "new" : r}">${r}</span> <span class="rank-word">${word}</span></span> |`;
     });
+}
+// 問題の「得点の目安」（共通科目）：正答の決め手になる話題（data/master/mondai_goals.csv）の頻出ランクから決める。
+// 核＝話題そのものが決め手。周辺＝話題の範囲だが、決め手は別の事実（1段下げる）。行なし＝参考書の表に当たる話題がない
+const topicGoals = new Map(fs.readFileSync(path.join(ROOT, "master/mondai_goals.csv"), "utf8").trim().split("\n").slice(1).map((l) => {
+  const [exam, subject, num, kind, count] = l.split(",");
+  return [`${exam}|${subject}|${Number(num)}`, { subject, kind, count: Number(count) || 0 }];
+}));
+function topicGoal(key) {
+  const g = topicGoals.get(key);
+  if (!g) return null;
+  const rank = g.count ? rankOfCount(g.count, rankMaster.thresholds[g.subject].topic) : null;
+  const step = { S: 0, A: 0, B: 1, C: 2 }[rank];
+  const code = ["S", "B", "C", "D"][rank === null ? 3 : g.kind === "周辺" ? step + 1 : step];
+  const topic = `頻出ランク${rank}（${rankMaster.topic_labels[rank]}。通算${g.count}回）の話題`;
+  const reason = rank === null ? "正答の決め手が、参考書の話題の表にない内容だからです。"
+    : g.kind === "周辺" ? `正答の決め手が、${topic}に関わるものの、その話題の中では細かい内容だからです。`
+    : `正答の決め手が、${topic}だからです。`;
+  return { code, reason };
 }
 function renderBook(mdText, id) {
   mdText = linkExamRefs(withTopicRanks(mdText, id));
@@ -229,9 +247,10 @@ const WHY = {
 const TAGS = { ans_subst: "正答（物質の表で解ける）", ans_seen: "正答（過去に1回出題）", ans_near: "正答（似た記述が既出）", ans_trend: "正答（直近のトレンド）", ans_pr: "正答（原理から解ける）", ans_pat: "正答（ひっかけパターンに該当）", ans_hi: "正答（出題頻度が高い）", ans_b: "正答（過去に複数回出題）", ans_new: "正答（初見）", ans_fresh: "正答（新出：最近の回に初めて出題）", odo: "頻出のおとり", new: "初見", "": "" };
 // 参考問題（sankou.now＝いまの規定で正答に当たる番号）で、出題当時と正誤が変わった選択肢か
 const flipped = (answers, now, n) => !!now && answers.includes(n) !== now.includes(n);
-function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
+function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg = null) {
   if (!f || !f.denom) return null;
-  const lv = goalByCode[f.level] || null;
+  const code = tg ? tg.code : f.level;
+  const lv = goalByCode[code] || null;
   let reason = "";
   const pt = f.pat ? trapById[f.pat] : null;
   const ai = Number.isInteger(answers[0]) ? answers[0] - 1 : -1;
@@ -255,8 +274,9 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   else if (w === "q_b") reason = `この形式の問題（${f.form}）は複数回出ており、解き方を押さえれば何とか得点できるからです。`;
   else if (w === "q_fresh") reason = `この形式の問題（${f.form}）は、最近の回に初めて出題された内容（新出）です。新しく出た内容は、数年のうちにもう一度出題されることがあるので、余裕があれば、解き方を押さえておくとよいからです。`;
   else reason = w === "q_seen" ? `この形式の問題（${f.form}）は過去に1回出ています。余裕があれば、解き方を押さえておくと得点できるからです。` : `この形式の問題（${f.form}）は初見で、その後の回にも再出題されていないからです。`;
+  if (tg) reason = tg.reason;
   const METHOD = (x) => /^pr_/.test(x) ? "原理で解く" : /^elim_/.test(x) ? "消去法で解く" : /^trend_/.test(x) ? "トレンド" : (x === "subst") ? "物質の表で解く" : (x === "near") ? "似た記述で解く" : (x === "fresh" || x === "q_fresh") ? "新出" : (x === "none" || x === "q_new") ? "初見" : "暗記で解く";
-  const level = lv ? { code: f.level, goal: lv.key, label: lv.label, reason, method: METHOD(w) } : null;
+  const level = lv ? { code, goal: lv.key, label: lv.label, reason, method: tg && !/^(pr_|elim_|near$)/.test(w) ? "暗記で解く" : METHOD(w) } : null;
   // ---- 表示（HTML）。サーバ側のカードと、絞り込み一覧（app.js）で同じものを使う
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const recentN = f.recent_exams ? f.recent_exams.length : 0;
@@ -270,6 +290,8 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   else if (w === "near") basis = "似た記述（別の回に正しい記述として出題）";
   else if (f.kind === "choice" && ptCount >= 2 && w !== "none") basis = `正答の論点（通算${ptCount}回${f.trend && recentN ? `・直近${f.trend[ai]}回` : ""}）`;
   else if (f.kind === "question" && f.count >= 2 && w !== "q_new") basis = `この形式の問題（${esc(f.form)}）の解き方（通算${f.count}回）`;
+  const basisHead = tg ? "ほかの手がかり" : "決め手";   // 共通科目の決め手は、上の理由に話題で示した。原理・消去法などは、別の解き方として添える
+  if (tg && !/^(pr_|pat_|elim_|near$)/.test(w)) basis = "";
   const TAG = { ans_subst: "正答（物質の表）", ans_seen: "正答（既出1回）", ans_near: "正答（似た記述）", ans_trend: "正答（トレンド）", ans_pr: "正答（原理）", ans_pat: "正答（ひっかけパターン）", ans_hi: "正答（頻出）", ans_b: "正答（複数回）", ans_new: "正答（初見）", ans_fresh: "正答（新出）", odo: "頻出のおとり", new: "初見" };
   let rows = "";
   if (f.kind === "choice") {
@@ -287,7 +309,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null) {
   }
   const html = `<section class="freq">`
     + (level ? `<p class="rank-row"><span class="level-name">得点の目安</span><span class="level goal-${level.goal}">${esc(level.label)}</span><span class="method">解法：${esc(level.method)}</span></p><p class="level-why">${esc(level.reason)}</p>` : "")
-    + (basis ? `<p class="basis">決め手：${basis}</p>` : "")
+    + (basis ? `<p class="basis">${basisHead}：${basis}</p>` : "")
     + `<div class="tablewrap"><table class="freqtab"><thead><tr><th colspan="2">選択肢・正誤</th><th>通算<span class="den">／${f.denom}回</span></th><th>直近<span class="den">／${recentN || "－"}回</span></th><th>原理</th>${showTraps ? "<th>ひっかけパターン</th>" : ""}<th>印</th></tr></thead><tbody>${rows}</tbody></table></div>`
     + `<p class="freq-note">通算＝過去${f.denom}回中${recentLabel ? `、直近＝${recentLabel}の${recentN}回中` : ""}。回数は論点（同じ事実のまとまり）で数えています。<a href="/guide/">得点の目安・頻出ランクの見方</a></p>`
     + `</section>`;
@@ -332,7 +354,8 @@ for (const exam of fs.readdirSync(examsDir).sort()) {
       if (!published && !site.showDrafts) continue;
 
       const qTraps = (q.traps || []).map((id) => trapOut[id] || trapById[id]).filter(Boolean);
-      const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通", q.sankou?.now);
+      const freqInfo = freqOut(q.freq, answers, qTraps.filter((t) => !t.misc && !t.hidden), subjectById[doc.subject].kind === "共通", q.sankou?.now, topicGoal(`${exam}|${doc.subject}|${q.num}`));
+      if (published && subjectById[doc.subject].kind === "共通" && !topicGoals.has(`${exam}|${doc.subject}|${q.num}`)) errors.push(`${where} 問${q.num}: data/master/mondai_goals.csv に、決め手の話題の行がない`);
       const rank = freqInfo?.level?.code || null;   // 計算の中の5段階。利用者には「得点の目安」（ranks.yaml の goals）で見せる
       const id = `${exam}-${doc.subject}-${String(q.num).padStart(2, "0")}`;
       questions.push({

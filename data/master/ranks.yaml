@@ -8,12 +8,12 @@
 topic_labels: { S: まず押さえる, A: 次に押さえる, B: ここまで押さえたい, C: 余裕があれば }
 topic_new: まだ出ていない   # 改正で加わった内容など。章の表には「新」と書く
 
-# 問題の「得点の目安」（カード・演習）。codes は、計算の中の5段階（S〜D）。利用者には見せない
+# 問題の「得点の目安」（カード・演習）。共通科目は、決め手の話題（mondai_goals.csv）の頻出ランクから決める。選択科目は、compute_freq.py の区分から決める。codes は、計算の中の5段階（S〜D）。利用者には見せない
 goals:
   - { key: must, codes: [S, A], label: 必ず取る, note: 正答の決め手が、よく出る内容。 }
-  - { key: want, codes: [B], label: 取りたい, note: 正答の決め手が何回か出ている、または、よく出る誤りの選択肢を除いて絞り込める。 }
-  - { key: spare, codes: [C], label: 余裕があれば, note: 正答の決め手は過去に1回だけ、似た記述が別の回に出ている、または、最近の回に初めて出た内容（新出）。 }
-  - { key: skip, codes: [D], label: 落としてよい, note: 初めて出た内容で、その後の回にも出ていない。 }
+  - { key: want, codes: [B], label: 取りたい, note: 正答の決め手が、何回か出ている内容。または、よく出る話題の中の、やや細かい内容。 }
+  - { key: spare, codes: [C], label: 余裕があれば, note: 正答の決め手が、たまに出る内容。 }
+  - { key: skip, codes: [D], label: 落としてよい, note: 正答の決め手が、ほとんど出ない内容。時間をかけなくてかまいません。 }
 
 # topic＝章の話題、point＝論点・ひっかけパターン、principle＝原理（なければ null）
 thresholds:
