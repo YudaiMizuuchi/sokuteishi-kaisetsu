@@ -43,7 +43,7 @@ questions:
     - 8
     - 5
     - 7
-    - 8
+    - 9
     - 3
     points:
     - pt-ippan-0132
@@ -79,7 +79,7 @@ questions:
     - 1
     - 0
     - 0
-    - 1
+    - 2
     - 0
     recent_exams:
     - 2024-02
@@ -368,7 +368,7 @@ questions:
     truths: 正正正正誤
     pcounts:
     - 9
-    - 6
+    - 9
     - 9
     - 1
     - 3
@@ -404,7 +404,7 @@ questions:
     - ''
     trend:
     - 3
-    - 0
+    - 3
     - 0
     - 0
     - 1
@@ -515,7 +515,7 @@ questions:
     truths: 正正正誤正
     pcounts:
     - 4
-    - 13
+    - 14
     - 10
     - 7
     - 2
@@ -533,7 +533,7 @@ questions:
     - じん肺の呼吸器症状は、喫煙によって悪化する。
     prcounts:
     - 0
-    - 17
+    - 18
     - 0
     - 0
     - 0
@@ -551,7 +551,7 @@ questions:
     - ''
     trend:
     - 1
-    - 1
+    - 2
     - 2
     - 0
     - 0
@@ -731,22 +731,22 @@ questions:
     - 1
     truths: 正正正正誤
     pcounts:
-    - 8
+    - 9
     - 15
     - 10
-    - 3
+    - 8
     - 2
     points:
     - pt-ippan-0041
     - pt-ippan-0002
     - pt-ippan-0056
-    - pt-ippan-0264
+    - pt-ippan-0112
     - pt-ippan-0357
     pnames:
     - 二硫化炭素の高濃度ばく露では、精神障害を生じる。
     - 塩素化炭化水素は、一般に、肝臓に対する毒性が強い。
     - N、N-ジメチルホルムアミドのばく露では、頭痛、めまい、肝機能障害などがみられる
-    - n-ヘキサンは、多発性神経炎を起こす。
+    - n-ヘキサンによる健康障害として、多発性神経炎がある。
     - 酢酸メチルは、骨髄の造血機能を障害する。（誤りの記述）
     prcounts:
     - 0
@@ -767,10 +767,10 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 1
     - 4
     - 2
-    - 0
+    - 2
     - 0
     recent_exams:
     - 2024-02
@@ -798,7 +798,7 @@ questions:
     - odo
     - odo
     - odo
-    - ''
+    - odo
     - ans_pat
     pat: gn-organic-solvents-01
 - num: 9
@@ -954,7 +954,7 @@ questions:
     - 3
     - 11
     - 7
-    - 6
+    - 7
     points:
     - pt-ippan-0266
     - pt-ippan-0237
@@ -970,7 +970,7 @@ questions:
     prcounts:
     - 0
     - 0
-    - 16
+    - 17
     - 0
     - 0
     principles:
@@ -990,7 +990,7 @@ questions:
     - 0
     - 0
     - 0
-    - 1
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -1064,7 +1064,7 @@ questions:
     truths: 正正正誤正
     pcounts:
     - 4
-    - 6
+    - 7
     - 5
     - 4
     - 12
@@ -1100,7 +1100,7 @@ questions:
     - ''
     trend:
     - 0
-    - 0
+    - 1
     - 0
     - 0
     - 1
@@ -1172,21 +1172,21 @@ questions:
     pcounts:
     - 6
     - 6
-    - 6
+    - 7
     - 12
-    - 4
+    - 15
     points:
     - pt-ippan-0050
     - pt-ippan-0064
     - pt-ippan-0055
     - pt-ippan-0006
-    - pt-ippan-0142
+    - pt-ippan-0065
     pnames:
     - 硫化鉱や魚油を入れてある貯蔵施設の内部での作業では、酸素欠乏症の危険がある
     - 爆発、酸化等を防止するため、酸素欠乏危険作業を行う場所の換気を行うことができない場合には、空気呼吸器、酸素呼吸器又は送気マスクを備え、労働者に使用させる
     - 第一鉄塩類を含有している地層に接するたて坑の内部の作業では、酸素欠乏症の危険がある
     - 海水が滞留している暗きょの内部での作業では、硫化水素中毒の危険がある
-    - 空気中の酸素濃度が 16 ％ 程度以下になると、頭痛、吐き気などの自覚症状が現れ、10 ％ 程度以下になると、意識喪失やけいれんが現れる
+    - 空気中の酸素濃度が15～16%程度の酸素欠乏では、一般に頭痛、吐き気などの症状がみられる
     prcounts:
     - 0
     - 0
@@ -1208,9 +1208,9 @@ questions:
     trend:
     - 0
     - 0
+    - 1
     - 0
-    - 0
-    - 0
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -1249,7 +1249,7 @@ questions:
     - odo
     - odo
     - odo
-    - ''
+    - odo
     pat: gn-oxygen-deficiency-01
 - num: 13
   status: published
@@ -1291,9 +1291,9 @@ questions:
     - 5
     truths: 誤正正正正
     pcounts:
-    - 4
+    - 6
     - 5
-    - 5
+    - 11
     - 5
     - 6
     points:
@@ -1327,9 +1327,9 @@ questions:
     - ''
     - ''
     trend:
+    - 2
     - 0
-    - 0
-    - 1
+    - 3
     - 1
     - 0
     recent_exams:
@@ -1361,7 +1361,7 @@ questions:
     tags:
     - ans_pat
     - ''
-    - ''
+    - odo
     - ''
     - odo
     pat: gn-em-waves-01
@@ -1534,7 +1534,7 @@ questions:
     - 0
     - 8
     - 12
-    - 17
+    - 18
     principles:
     - ''
     - ''
@@ -1622,7 +1622,7 @@ questions:
     truths: 正正正誤正
     pcounts:
     - 2
-    - 7
+    - 8
     - 17
     - 7
     - 11
@@ -1736,7 +1736,7 @@ questions:
     pcounts:
     - 6
     - 11
-    - 3
+    - 4
     - 6
     - 10
     points:
@@ -1843,7 +1843,7 @@ questions:
     - 3
     truths: 正正正正誤
     pcounts:
-    - 10
+    - 11
     - 8
     - 3
     - 10
@@ -1879,7 +1879,7 @@ questions:
     - ''
     - 活性炭などの吸着は低温ほど進む
     trend:
-    - 0
+    - 1
     - 1
     - 0
     - 0
@@ -1961,7 +1961,7 @@ questions:
     - 5
     - 10
     - 4
-    - 4
+    - 5
     points:
     - pt-ippan-0348
     - pt-ippan-0093
@@ -1997,7 +1997,7 @@ questions:
     - 0
     - 0
     - 0
-    - 0
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -2065,8 +2065,8 @@ questions:
     - 2
     truths: 正正誤正正
     pcounts:
-    - 10
     - 11
+    - 12
     - 3
     - 10
     - 11
@@ -2101,7 +2101,7 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 1
     - 1
     - 0
     - 1

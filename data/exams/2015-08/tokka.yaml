@@ -537,84 +537,15 @@ questions:
   figures: []
   law_note: null
   freq:
-    kind: choice
+    kind: question
     denom: 12
-    counts:
-    - 1
-    - 1
-    - 1
-    - 1
-    - 1
-    truths: 誤正正正正
-    pcounts:
-    - 6
-    - 1
-    - 1
-    - 2
-    - 2
-    points:
-    - pt-tokka-0067
-    - pt-tokka-0193
-    - pt-tokka-0039
-    - pt-tokka-0072
-    - pt-tokka-0071
-    pnames:
-    - 炎光光度検出器（FPD）は、リンや硫黄を含む化合物に選択性がある（ベンゼン・ホルムアルデヒド・アクリルアミドの検出器にはならない）
-    - アクリロニトリルアルカリ熱イオン化検出器(FTD)
-    - 塩素化ビフェニル（PCB）の検出器は、電子捕獲検出器（ECD）
-    - o-フタロジニトリル質量分析器(MS)
-    - 臭化メチル水素炎イオン化検出器(FID)
-    prcounts:
-    - 9
-    - 0
-    - 9
-    - 0
-    - 9
-    principles:
-    - pr-tokka-0004
-    - ''
-    - pr-tokka-0004
-    - ''
-    - pr-tokka-0004
-    prnames:
-    - 検出器の原理（FID・FPD・ECD・電気化学・紫外可視）
-    - ''
-    - 検出器の原理（FID・FPD・ECD・電気化学・紫外可視）
-    - ''
-    - 検出器の原理（FID・FPD・ECD・電気化学・紫外可視）
-    trend:
-    - 2
-    - 0
-    - 0
-    - 0
-    - 0
-    recent_exams:
-    - 2024-08
-    - 2025-08
-    - 2026-08
-    near:
-    - false
-    - false
-    - false
-    - false
-    - false
-    near_exams:
-    - []
-    - []
-    - []
-    - []
-    - []
+    count: 6
+    form: 穴埋め・組合せの問題
     fresh: false
     subst_id: sb-tokka-3001
     subst_name: アクリルアミド
     level: S
-    why: pt_S
-    tags:
-    - ans_hi
-    - new
-    - odo
-    - ''
-    - odo
+    why: q_hi
 - num: 9
   status: published
   chapters:

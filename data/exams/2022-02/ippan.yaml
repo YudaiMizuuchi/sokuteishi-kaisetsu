@@ -48,19 +48,19 @@ questions:
     pcounts:
     - 4
     - 3
-    - 1
+    - 2
     - 4
     - 4
     points:
     - pt-ippan-0090
     - pt-ippan-0222
-    - pt-ippan-0272
+    - pt-ippan-0395
     - pt-ippan-0098
     - pt-ippan-0168
     pnames:
     - 「危険性又は有害性」とは、労働者に負傷又は疾病を生じさせる潜在的な根源であり、ハザードともいわれる
     - リスク低減措置の検討において、より優先順位の高い措置を実施すれば十分にリスクが低減される場合には、その措置よりも優先順位の低い措置の検討は必要ない
-    - リスクの見積りの方法として、化学物質等への労働者のばく露濃度を測定し、測定結果を当該化学物質についての日本産業衛生学会の許容濃度と比較する方法がある
+    - 管理濃度又は濃度基準値が定められていない物質については、気中濃度等を日本産業衛生学会の許容濃度やACGIH（米国産業衛生専門家会議）のTLV-TWAなど当該物質のばく露限界と比較し…
     - 傷害や疾病等の種類にかかわらず、負傷又は疾病の重篤度の見積りは、基本的に負傷又は疾病による休業日数等を尺度として使用する
     - 負傷又は疾病の重篤度の見積りに際しては、過去に実際に発生した負傷又は疾病の重篤度ではなく、最悪の状況を想定した最も重篤な負傷又は疾病の重篤度を見積もる
     prcounts:
@@ -84,7 +84,7 @@ questions:
     trend:
     - 1
     - 1
-    - 0
+    - 1
     - 0
     - 0
     recent_exams:
@@ -114,7 +114,7 @@ questions:
     tags:
     - ans_pat
     - odo
-    - new
+    - ''
     - ''
     - ''
     pat: gn-risk-assessment-01
@@ -391,7 +391,7 @@ questions:
     - 5
     - 9
     - 10
-    - 8
+    - 9
     points:
     - pt-ippan-0022
     - pt-ippan-0080
@@ -427,7 +427,7 @@ questions:
     - 1
     - 0
     - 2
-    - 1
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -544,7 +544,7 @@ questions:
     - 5
     - 7
     - 6
-    - 11
+    - 12
     - 3
     points:
     - pt-ippan-0058
@@ -653,8 +653,8 @@ questions:
     - 9
     - 3
     - 2
-    - 9
-    - 6
+    - 10
+    - 7
     points:
     - pt-ippan-0030
     - pt-ippan-0239
@@ -689,8 +689,8 @@ questions:
     - 1
     - 0
     - 0
-    - 2
-    - 0
+    - 3
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -759,11 +759,11 @@ questions:
     - 3
     truths: 正正誤正正
     pcounts:
-    - 4
-    - 2
-    - 12
-    - 4
     - 8
+    - 2
+    - 13
+    - 4
+    - 9
     points:
     - pt-ippan-0112
     - pt-ippan-0256
@@ -795,11 +795,11 @@ questions:
     - ''
     - ''
     trend:
-    - 1
-    - 1
-    - 0
     - 2
-    - 0
+    - 1
+    - 1
+    - 2
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -823,7 +823,7 @@ questions:
     level: S
     why: pt_S
     tags:
-    - ''
+    - odo
     - ''
     - ans_hi
     - ''
@@ -1001,7 +1001,7 @@ questions:
     - 0
     - 0
     - 0
-    - 16
+    - 17
     - 0
     principles:
     - ''
@@ -1094,7 +1094,7 @@ questions:
     truths: 誤正正正正
     pcounts:
     - 3
-    - 6
+    - 7
     - 1
     - 1
     - 14
@@ -1130,7 +1130,7 @@ questions:
     - ''
     trend:
     - 0
-    - 0
+    - 1
     - 0
     - 0
     - 2
@@ -1204,7 +1204,7 @@ questions:
     - 7
     truths: 正正誤正正
     pcounts:
-    - 6
+    - 15
     - 12
     - 6
     - 6
@@ -1240,7 +1240,7 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 2
     - 0
     - 0
     - 0
@@ -1327,7 +1327,7 @@ questions:
     - 5
     - 3
     - 4
-    - 5
+    - 11
     - 5
     points:
     - pt-ippan-0114
@@ -1363,7 +1363,7 @@ questions:
     - 0
     - 1
     - 0
-    - 1
+    - 3
     - 1
     recent_exams:
     - 2024-02
@@ -1392,7 +1392,7 @@ questions:
     - ''
     - ''
     - ans_pat
-    - ''
+    - odo
     - ''
     pat: gn-em-waves-01
 - num: 14
@@ -1437,7 +1437,7 @@ questions:
     pcounts:
     - 7
     - 10
-    - 6
+    - 7
     - 1
     - 2
     points:
@@ -1473,7 +1473,7 @@ questions:
     trend:
     - 0
     - 0
-    - 0
+    - 1
     - 0
     - 0
     recent_exams:
@@ -1889,8 +1889,8 @@ questions:
     truths: 正誤正正正
     pcounts:
     - 6
-    - 10
-    - 4
+    - 11
+    - 5
     - 8
     - 1
     points:
@@ -1925,8 +1925,8 @@ questions:
     - ''
     trend:
     - 0
-    - 0
-    - 0
+    - 1
+    - 1
     - 1
     - 0
     recent_exams:
@@ -1956,14 +1956,13 @@ questions:
     - []
     fresh: false
     level: S
-    why: pat_S
+    why: pt_S
     tags:
     - odo
-    - ans_pat
+    - ans_hi
     - ''
     - odo
     - new
-    pat: gn-ppe-01
 - num: 19
   status: published
   chapters:
