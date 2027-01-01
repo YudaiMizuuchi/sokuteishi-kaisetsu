@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""得点の目安と、正答の選択肢の回数の食い違いを一覧にする（共通4科目）。
+"""得点の目安と、正答の選択肢の回数の食い違いを一覧にする（全科目）。
 
   python3 tools/check_goals.py          一覧を出す（止めない。1問ずつ読んで、直すか決める）
 
@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 R = yaml.safe_load((ROOT / 'data/master/ranks.yaml').read_text(encoding='utf-8'))
 LABEL = {c: g['label'] for g in R['goals'] for c in g['codes']}
-NAME = {'ippan': '労働衛生一般', 'hourei': '関係法令', 'design': 'デザイン', 'bunseki': '分析概論'}
+NAME = {'ippan': '労働衛生一般', 'hourei': '関係法令', 'design': 'デザイン', 'bunseki': '分析概論',
+        'yuki': '有機溶剤', 'tokka': '特定化学物質', 'kinzoku': '金属類', 'funjin': '鉱物性粉じん'}
 
 def goal(subject, cls, n):
     if cls == '行なし': return 'D'

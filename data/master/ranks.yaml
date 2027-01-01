@@ -8,7 +8,7 @@
 topic_labels: { S: まず押さえる, A: 次に押さえる, B: ここまで押さえたい, C: 余裕があれば }
 topic_new: まだ出ていない   # 改正で加わった内容など。章の表には「新」と書く
 
-# 問題の「得点の目安」（カード・演習）。共通科目は、決め手の話題（mondai_goals.csv）の頻出ランクから決める。選択科目は、compute_freq.py の区分から決める。codes は、計算の中の5段階（S〜D）。利用者には見せない
+# 問題の「得点の目安」（カード・演習）。正答の決め手の話題（mondai_goals.csv）の頻出ランクから決める。codes は、計算の中の5段階（S〜D）。利用者には見せない
 goals:
   - { key: must, codes: [S, A], label: 必ず取る, note: 正答の決め手が、よく出る内容。 }
   - { key: want, codes: [B], label: 取りたい, note: 正答の決め手が、何回か出ている内容。または、よく出る話題の中の、やや細かい内容。 }
@@ -21,7 +21,7 @@ thresholds:
   hourei:  { topic: [21, 15, 10], point: [17, 13, 9], principle: null }
   design:  { topic: [14, 11, 8], point: [22, 10, 8], principle: [12, 8, 5] }
   bunseki: { topic: [12, 8, 6], point: [11, 10, 8], principle: [12, 8, 5] }
-  yuki:    { topic: [6, 4, 3],   point: [6, 4, 3],   principle: [10, 7, 3] }
-  tokka:   { topic: [5, 4, 3],   point: [5, 4, 3],   principle: [8, 4, 3] }
-  kinzoku: { topic: [6, 4, 3],   point: [6, 4, 3],   principle: [10, 4, 3] }
-  funjin:  { topic: [8, 5, 3],   point: [8, 5, 3],   principle: [12, 4, 3] }
+  yuki:    { topic: [6, 5, 4],   point: [6, 4, 3],   principle: [10, 7, 3] }
+  tokka:   { topic: [8, 5, 4],   point: [5, 4, 3],   principle: [8, 4, 3] }
+  kinzoku: { topic: [7, 5, 4],   point: [6, 4, 3],   principle: [10, 4, 3] }
+  funjin:  { topic: [8, 6, 5],   point: [8, 5, 3],   principle: [12, 4, 3] }
