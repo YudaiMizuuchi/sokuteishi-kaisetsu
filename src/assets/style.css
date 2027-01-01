@@ -263,6 +263,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 .topic-rank { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .topic-rank .rank { min-width: 2.2em; text-align: center; }
 .topic-rank .rank-word { font-size: .88em; white-space: nowrap; }
+@media (max-width: 600px) { .topic-rank { flex-direction: column; align-items: flex-start; } .topic-rank .rank-word { white-space: normal; font-size: .8em; line-height: 1.4; } }
+.thr.thr-goal { min-width: 0; } .thr.thr-goal th, .thr.thr-goal td { white-space: normal; }
 .freq .level-why { margin: 0 0 4px; font-size: .88rem; color: var(--ink); }
 .freq .freq-note { margin: 0 0 8px; font-size: .78rem; color: var(--muted); }
 /* 選択肢の印（正答・頻出のおとり・初見）：塗りつぶし・白文字 */

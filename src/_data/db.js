@@ -127,7 +127,7 @@ function withTopicRanks(mdText, id) {
   const L = rankMaster.topic_labels, R = topicRanges(t);
   if (/\| 頻出ランク \|/.test(mdText) && /\| \d+(?:回)? \| \**[SABC]\** \|$/m.test(mdText) && !TOPIC_NOTE.test(mdText)) errors.push(`book/${id}.md: 要点の表があるのに、「頻出ランクは、…回のうち出た回数で付けた。」の文がない`);
   return mdText
-    .replace(TOPIC_NOTE, (m) => `${m}${"SABC".split("").map((k) => `**${k}** ${L[k]}（${R[k]}）`).join("、")}。過去問の1問ずつには、「得点の目安」を付けています（[見方](/guide/)）。`)
+    .replace(TOPIC_NOTE, (m) => `${m.replace("付けた。", "付けています。")}${"SABC".split("").map((k) => `**${k}** ${L[k]}（${R[k]}）`).join("、")}。過去問の1問ずつには、「得点の目安」を付けています（[見方](/guide/)）。`)
     .replace(/^(\|(?:[^|\n]*\|)+ )(\d+)((?:回)? \| )\**([SABC新])\** \|$/gm, (m, a, n, b, r) => {
       if (rankOfCount(Number(n), t) !== r) errors.push(`book/${id}.md: 回数とランクが合わない（${m.slice(0, 40)}…）。tools/apply_ranks.py を実行してください`);
       const word = r === "新" ? rankMaster.topic_new : L[r];
@@ -276,7 +276,7 @@ function freqOut(f, answers = [], qTraps = [], showTraps = true, now = null, tg 
   else reason = w === "q_seen" ? `この形式の問題（${f.form}）は過去に1回出ています。余裕があれば、解き方を押さえておくと得点できるからです。` : `この形式の問題（${f.form}）は初見で、その後の回にも再出題されていないからです。`;
   if (tg) reason = tg.reason;
   const METHOD = (x) => /^pr_/.test(x) ? "原理で解く" : /^elim_/.test(x) ? "消去法で解く" : /^trend_/.test(x) ? "トレンド" : (x === "subst") ? "物質の表で解く" : (x === "near") ? "似た記述で解く" : (x === "fresh" || x === "q_fresh") ? "新出" : (x === "none" || x === "q_new") ? "初見" : "暗記で解く";
-  const level = lv ? { code, goal: lv.key, label: lv.label, reason, method: tg && !/^(pr_|elim_|near$)/.test(w) ? "暗記で解く" : METHOD(w) } : null;
+  const level = lv ? { code, goal: lv.key, label: lv.label, reason, method: tg && !/^(pr_|elim_|near$)/.test(w) ? (f.form === "計算問題" ? "計算で解く" : "暗記で解く") : METHOD(w) } : null;
   // ---- 表示（HTML）。サーバ側のカードと、絞り込み一覧（app.js）で同じものを使う
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const recentN = f.recent_exams ? f.recent_exams.length : 0;
