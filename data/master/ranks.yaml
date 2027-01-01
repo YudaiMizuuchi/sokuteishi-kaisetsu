@@ -21,7 +21,7 @@ thresholds:
   hourei:  { topic: [21, 15, 10], point: [17, 13, 9], principle: null }
   design:  { topic: [14, 11, 8], point: [22, 10, 8], principle: [12, 8, 5] }
   bunseki: { topic: [12, 8, 6], point: [11, 10, 8], principle: [12, 8, 5] }
-  yuki:    { topic: [6, 5, 4],   point: [6, 4, 3],   principle: [10, 7, 3] }
+  yuki:    { topic: [7, 5, 4],   point: [6, 4, 3],   principle: [10, 7, 3] }
   tokka:   { topic: [8, 5, 4],   point: [5, 4, 3],   principle: [8, 4, 3] }
-  kinzoku: { topic: [7, 5, 4],   point: [6, 4, 3],   principle: [10, 4, 3] }
-  funjin:  { topic: [8, 6, 5],   point: [8, 5, 3],   principle: [12, 4, 3] }
+  kinzoku: { topic: [8, 6, 4],   point: [6, 4, 3],   principle: [10, 4, 3] }
+  funjin:  { topic: [9, 7, 5],   point: [8, 5, 3],   principle: [12, 4, 3] }
