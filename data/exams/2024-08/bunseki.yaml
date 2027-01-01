@@ -540,19 +540,19 @@ questions:
     - 2
     - 2
     - 1
-    - 1
+    - 2
     points:
     - pt-bunseki-0182
     - pt-bunseki-0153
     - pt-bunseki-0210
     - pt-bunseki-0388
-    - pt-bunseki-0346
+    - pt-bunseki-0458
     pnames:
     - 試薬特級の純度は、日本産業規格で規格化されている。
     - 特定の分析を目的として不純物の種類・濃度の許容レベルを定めた特殊規格の試薬が存在する
     - 一次標準物質は、滴定により純度を規定する必要がある。（誤りの記述）
     - 空気中の二酸化炭素で純度が低下する試薬がある。
-    - 酸類と塩基類は、災害時の危険を避けるために別々の場所に保管する。
+    - 酸と塩基は、別々の棚に収容する。
     prcounts:
     - 0
     - 0
@@ -604,7 +604,7 @@ questions:
     - ''
     - ans_trend
     - new
-    - new
+    - ''
 - num: 10
   status: published
   chapters:

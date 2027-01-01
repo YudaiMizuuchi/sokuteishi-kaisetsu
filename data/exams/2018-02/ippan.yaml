@@ -42,7 +42,7 @@ questions:
     - 1
     - 7
     - 1
-    - 8
+    - 9
     - 8
     points:
     - pt-ippan-0661
@@ -78,7 +78,7 @@ questions:
     - 0
     - 0
     - 0
-    - 1
+    - 2
     - 1
     recent_exams:
     - 2024-02
@@ -359,11 +359,11 @@ questions:
     - 2
     truths: 正誤正正正
     pcounts:
-    - 5
+    - 6
     - 12
-    - 2
+    - 3
     - 9
-    - 5
+    - 6
     points:
     - pt-ippan-0166
     - pt-ippan-0092
@@ -395,11 +395,11 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 1
     - 2
-    - 0
+    - 1
     - 3
-    - 0
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -423,11 +423,11 @@ questions:
     level: S
     why: pt_S
     tags:
-    - ''
+    - odo
     - ans_hi
     - ''
     - odo
-    - ''
+    - odo
 - num: 5
   status: published
   chapters:
@@ -531,7 +531,7 @@ questions:
     truths: 誤正正正正
     pcounts:
     - 5
-    - 11
+    - 12
     - 5
     - 6
     - 3
@@ -635,10 +635,10 @@ questions:
     - 1
     truths: 正正正正誤
     pcounts:
-    - 6
     - 9
+    - 9
+    - 7
     - 6
-    - 5
     - 2
     points:
     - pt-ippan-0076
@@ -671,10 +671,10 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 3
     - 1
-    - 0
-    - 0
+    - 1
+    - 1
     - 0
     recent_exams:
     - 2024-02
@@ -705,7 +705,7 @@ questions:
     - odo
     - odo
     - odo
-    - ''
+    - odo
     - ans_pat
     pat: gn-metals-01
 - num: 8
@@ -741,7 +741,7 @@ questions:
     - 1
     truths: 正正正誤正
     pcounts:
-    - 12
+    - 13
     - 7
     - 15
     - 7
@@ -777,7 +777,7 @@ questions:
     - ''
     - ''
     trend:
-    - 0
+    - 1
     - 0
     - 4
     - 1
@@ -957,7 +957,7 @@ questions:
     pcounts:
     - 10
     - 3
-    - 9
+    - 10
     - 11
     - 5
     points:
@@ -976,8 +976,8 @@ questions:
     - 0
     - 0
     - 0
-    - 16
-    - 16
+    - 17
+    - 17
     principles:
     - ''
     - ''
@@ -993,7 +993,7 @@ questions:
     trend:
     - 1
     - 0
-    - 0
+    - 1
     - 0
     - 0
     recent_exams:
@@ -1170,7 +1170,7 @@ questions:
     - 12
     - 4
     - 3
-    - 6
+    - 7
     - 3
     points:
     - pt-ippan-0006
@@ -1206,7 +1206,7 @@ questions:
     - 0
     - 0
     - 0
-    - 0
+    - 1
     - 0
     recent_exams:
     - 2024-02
@@ -1324,7 +1324,7 @@ questions:
     truths: 正正正正誤
     pcounts:
     - 3
-    - 4
+    - 8
     - 14
     - 9
     - 7
@@ -1360,7 +1360,7 @@ questions:
     - ''
     trend:
     - 0
-    - 0
+    - 2
     - 2
     - 0
     - 0
@@ -1389,7 +1389,7 @@ questions:
     why: pt_B
     tags:
     - ''
-    - ''
+    - odo
     - odo
     - odo
     - ans_b
@@ -1428,7 +1428,7 @@ questions:
     pcounts:
     - 8
     - 8
-    - 13
+    - 14
     - 11
     - 6
     points:
@@ -1446,7 +1446,7 @@ questions:
     prcounts:
     - 0
     - 14
-    - 17
+    - 18
     - 12
     - 0
     principles:
@@ -1464,7 +1464,7 @@ questions:
     trend:
     - 2
     - 0
-    - 1
+    - 2
     - 1
     - 0
     recent_exams:
@@ -1534,7 +1534,7 @@ questions:
     - 1
     - 5
     - 3
-    - 7
+    - 8
     - 7
     points:
     - pt-ippan-0754
@@ -1737,12 +1737,13 @@ questions:
   - 正しい。有機ガス用は黒色、一酸化炭素用は赤色。
   - 誤り。直結式は隔離式より吸収缶が小さく、使える濃度の範囲は狭い。
   - いまの通達では誤り。臭いで交換時期を決めるのは適切でないとされ、使用限度時間をあらかじめ決めて交換する。出題当時は正しい記述だった。
-  explanation: |-
-    直結式防毒マスクは、隔離式防毒マスクより吸収缶が小さく、使用できる対象ガスの濃度の範囲は**狭く**なります。「直結式の方が広い」とする選択肢4は誤りです。
+  explanation: '直結式防毒マスクは、隔離式防毒マスクより吸収缶が小さく、使用できる対象ガスの濃度の範囲は**狭く**なります。「直結式の方が広い」とする選択肢4は誤りです。
+
 
     令和3年度第2回にも、同じ論点があります。
 
-    選択肢5の、臭いで吸収缶の交換時期を決める方法は、いまの通達（令和5年）では適切でないとされているため、いまの基準ではこの記述も誤りです。出題当時の通達では、臭いを感じる濃度がばく露限界濃度より著しく低い物質に限って認められていて、正しい記述とされていました。
+
+    選択肢5の、臭いで吸収缶の交換時期を決める方法は、いまの通達（令和5年）では適切でないとされているため、いまの基準ではこの記述も誤りです。出題当時の通達では、臭いを感じる濃度がばく露限界濃度より著しく低い物質に限って認められていて、正しい記述とされていました。'
   figures: []
   sankou:
     now:
@@ -1767,7 +1768,7 @@ questions:
     - 10
     - 1
     - 10
-    - 10
+    - 11
     - 8
     points:
     - pt-ippan-0024
@@ -1803,7 +1804,7 @@ questions:
     - 2
     - 0
     - 0
-    - 0
+    - 1
     - 0
     recent_exams:
     - 2024-02
@@ -1836,14 +1837,13 @@ questions:
     - []
     fresh: false
     level: S
-    why: pat_S
+    why: pt_S
     tags:
     - odo
     - new
     - odo
-    - ans_pat
+    - ans_hi
     - odo
-    pat: gn-ppe-01
 - num: 19
   status: published
   chapters:
@@ -1983,7 +1983,7 @@ questions:
     truths: 正正正誤正
     pcounts:
     - 8
-    - 10
+    - 11
     - 10
     - 2
     - 3
@@ -2019,7 +2019,7 @@ questions:
     - ''
     trend:
     - 1
-    - 0
+    - 1
     - 1
     - 0
     - 0

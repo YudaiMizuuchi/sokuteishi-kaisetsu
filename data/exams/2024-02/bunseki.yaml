@@ -781,20 +781,20 @@ questions:
     pcounts:
     - 1
     - 1
-    - 1
-    - 1
+    - 2
+    - 3
     - 1
     points:
     - pt-bunseki-0259
     - pt-bunseki-0385
     - pt-bunseki-0307
-    - pt-bunseki-0266
+    - pt-bunseki-0232
     - pt-bunseki-0386
     pnames:
     - 代表的な装置の構成は高周波励起源部、発光部、試料導入部、分光測光部、データ処理部からなる
     - 発光部のプラズマの温度は6000～10000K程度である。
     - 試料導入部のネブライザーは、先端部が細いため、試料溶液中に不溶物がある場合はあらかじめろ過する
-    - 分光測光部はシーケンシャル型検出器とマルチ型検出器に大別されるが、いずれの形式でも多元素分析が可能である
+    - 多元素を同時に測定することができる。
     - プラズマの観測方向には軸方向と横方向があり、高濃度の測定には軸方向観測が、低濃度の測定には横方向観測が適している（誤りの記述）
     prcounts:
     - 0
@@ -817,7 +817,7 @@ questions:
     trend:
     - 1
     - 1
-    - 1
+    - 2
     - 1
     - 1
     recent_exams:
@@ -845,8 +845,8 @@ questions:
     tags:
     - new
     - new
-    - new
-    - new
+    - ''
+    - ''
     - ans_pat
     pat: an-quantification-02
 - num: 11
@@ -987,19 +987,19 @@ questions:
     - 9
     - 4
     - 2
-    - 1
+    - 2
     - 2
     points:
     - pt-bunseki-0041
     - pt-bunseki-0138
     - pt-bunseki-0422
-    - pt-bunseki-0494
+    - pt-bunseki-0396
     - pt-bunseki-0423
     pnames:
     - 吸光光度分析の光源は、可視部がタングステンランプ、紫外部が重水素放電管（重水素ランプ）
     - 石英製の試料セルが用いられる。
     - 回折格子により測定波長の光を取り出す。
-    - 測定波長の光は、青色である。（誤りの記述）
+    - 吸光度の測定波長の光の色は、その試料溶液の色とは異なる。
     - 光電子増倍管を用いて透過光の強度を測定する。
     prcounts:
     - 0
@@ -1023,7 +1023,7 @@ questions:
     - 3
     - 3
     - 2
-    - 1
+    - 2
     - 2
     recent_exams:
     - 2024-02
@@ -1047,12 +1047,12 @@ questions:
     - []
     fresh: true
     level: C
-    why: fresh
+    why: seen
     tags:
     - odo
     - ''
     - ''
-    - ans_fresh
+    - ans_seen
     - ''
 - num: 14
   status: published
@@ -1140,19 +1140,19 @@ questions:
     - 1
     truths: 正正正誤正
     pcounts:
-    - 1
+    - 7
     - 4
     - 4
     - 3
     - 5
     points:
-    - pt-bunseki-0421
+    - pt-bunseki-0128
     - pt-bunseki-0071
     - pt-bunseki-0072
     - pt-bunseki-0130
     - pt-bunseki-0057
     pnames:
-    - フレームには、アセチレン-空気などの化学炎が用いられる。
+    - フレームは、一般にアセチレンの燃焼でつくられる。
     - フレーム中における目的原子の原子蒸気は、ほとんどが基底状態にある
     - 光源光がフレームを通過する位置により吸光度が異なる。
     - 原子吸光の吸光度は、光源光の強度に依存しない（「光源光の強度に比例する」は誤り）
@@ -1176,7 +1176,7 @@ questions:
     - ''
     - 原子吸光の光源は線光源
     trend:
-    - 1
+    - 3
     - 3
     - 3
     - 2
@@ -1204,7 +1204,7 @@ questions:
     level: C
     why: seen
     tags:
-    - new
+    - ''
     - odo
     - ''
     - ans_seen

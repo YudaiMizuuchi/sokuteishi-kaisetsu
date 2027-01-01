@@ -78,8 +78,8 @@ eleventyComputed:
   </div>
 </section>
 <section class="guide" id="rank-guide">
-  <h2>区分と出題頻度の見方</h2>
-  <p>各問題の解説欄には、区分（学習の優先度）、解法、正答の決め手、選択肢ごとの出題頻度（通算・直近・原理・ひっかけパターン）を、同じ形で載せています。意味と数え方は、<a href="/guide/">区分・解法・出題頻度の見方</a>をご覧ください。</p>
+  <h2>得点の目安と出題頻度の見方</h2>
+  <p>各問題の解説欄には、得点の目安、解法、正答の決め手、選択肢ごとの出題頻度（通算・直近・原理・ひっかけパターン）を、同じ形で載せています。意味と数え方は、<a href="/guide/">得点の目安・頻出ランクの見方</a>をご覧ください。</p>
 </section>
 <h2 class="filter-title">条件を組み合わせて絞り込む</h2>
 <div class="layout">
@@ -107,11 +107,11 @@ eleventyComputed:
       </select>
     </fieldset>
     <fieldset>
-      <legend>問題の区分</legend>
+      <legend>得点の目安</legend>
       <div class="chips">
-        {% for r in [["S","得点必須S"],["A","得点必須A"],["B","何とか得点B"],["C","余裕があれば得点C"],["D","失点やむなしD"]] %}<label class="chip"><input type="checkbox" name="rank" value="{{ r[0] }}"><span>{{ r[1] }}</span></label>{% endfor %}
+        {% for g in db.goals %}<label class="chip"><input type="checkbox" name="rank" value="{{ g.codes | join(",") }}"><span>{{ g.label }}</span></label>{% endfor %}
       </div>
-      <p class="hint">過去の出題頻度から決めた、学習の優先度です（<a href="/guide/">見方</a>）。</p>
+      <p class="hint">過去の出題のようすから見た、本番での取りやすさの目安です（<a href="/guide/">見方</a>）。</p>
     </fieldset>
     <button type="button" class="reset" id="reset">条件をすべて解除</button>
   </aside>
@@ -129,6 +129,7 @@ eleventyComputed:
 window.LIST_CONFIG = {
   base: "{{ site.pathPrefix }}",
   pageSize: {{ site.pageSize }},
-  subjects: {{ db.subjectsWithData | pluck("id") | json | safe }}
+  subjects: {{ db.subjectsWithData | pluck("id") | json | safe }},
+  goals: {{ db.goals | json | safe }}
 };
 </script>

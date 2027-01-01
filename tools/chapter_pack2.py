@@ -11,8 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from srch import chids, kai, era, exams, full, root
 from point_inspect import pts, members
 
-TH = {'ippan': (11, 8, 6), 'hourei': (17, 13, 9), 'design': (22, 10, 8), 'bunseki': (11, 10, 8),
-      'yuki': (6, 4, 3), 'tokka': (5, 4, 3), 'kinzoku': (6, 4, 3), 'funjin': (8, 5, 3)}
+TH = {s: tuple(v['topic']) for s, v in yaml.safe_load(open('data/master/ranks.yaml', encoding='utf-8'))['thresholds'].items()}   # 境目の正本
 JP = {'ippan': '労働衛生一般', 'hourei': '関係法令', 'design': 'デザイン・サンプリング', 'bunseki': '分析に関する概論',
       'yuki': '有機溶剤', 'tokka': '特定化学物質', 'kinzoku': '金属類', 'funjin': '鉱物性粉じん'}
 N = {'ippan': 23, 'hourei': 23, 'design': 23, 'bunseki': 23, 'yuki': 12, 'tokka': 12, 'kinzoku': 12, 'funjin': 12}

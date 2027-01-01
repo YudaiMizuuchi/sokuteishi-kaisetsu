@@ -34,7 +34,7 @@ export function renderQuestion(q, { base, index, total }) {
     ? `${sankouLead(q)}<div class="qtext">${q.stemHtml}</div>${sankouStem(q)}${figs}<fieldset class="pfield"><legend class="sr-only">選択肢${multi ? "（正答は複数あります。すべて選んでください）" : ""}</legend>${multi ? `<p class="hint">正答は複数あります。すべて選んでください。</p>` : ""}${choices}</fieldset>`
     : `<p class="source">問題文と選択肢は<a href="${esc(q.sourcePdf)}" target="_blank" rel="noopener">公式の公表試験問題（PDF）</a>でご確認ください。</p>`;
   return `<article class="q pq" data-id="${esc(q.id)}">
-    <div class="qmeta"><span class="pprog">${index} / ${total}</span><span>${esc(q.examLabel)}（${esc(q.held)}）</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank rank-${q.rank}" title="過去の出題頻度から見た、この問題の区分">${esc(q.rankLabel || "")}</span>${q.method ? `<span class="method">${esc(q.method)}</span>` : ""}` : ""}</div>
+    <div class="qmeta"><span class="pprog">${index} / ${total}</span><span>${esc(q.examLabel)}（${esc(q.held)}）</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank goal-${q.goal}" title="過去の出題のようすから見た、この問題の得点の目安">${esc(q.rankLabel || "")}</span>${q.method ? `<span class="method">${esc(q.method)}</span>` : ""}` : ""}</div>
     <h2 class="qtitle">問${q.num}</h2>
     ${body}
     <div class="pactions"><button type="button" class="reveal-like" id="p-check" disabled>答え合わせ</button><span class="hint" id="p-hint">選択肢を選んでください（数字キーでも選べます）</span></div>
@@ -82,7 +82,7 @@ const pairHtml = (q, n) => `<dl class="ppair">${q.columns.map((h, i) => `<div><d
 export function renderDrill(q, item, { base, index, total }) {
   const figs = (q.figures || []).map((f) => `<figure class="fig"><img src="${withBase(base, f.src)}" alt="${esc(f.alt)}" loading="lazy"></figure>`).join("");
   const phrase = isPhrase(q);
-  const meta = `<div class="qmeta"><span class="pprog">${index} / ${total}</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank rank-${q.rank}" title="過去の出題頻度から見た、この問題の区分">${esc(q.rankLabel || "")}</span>` : ""}</div>`;
+  const meta = `<div class="qmeta"><span class="pprog">${index} / ${total}</span><span class="subj">${esc(q.subjectName)}</span>${q.rank ? `<span class="rank goal-${q.goal}" title="過去の出題のようすから見た、この問題の得点の目安">${esc(q.rankLabel || "")}</span>` : ""}</div>`;
   const body = isTable(q)
     // 表の「組合せ」の問：問題文（何と何の組合せか）を上に出し、1行だけを出す
     ? `<h2 class="qtitle">次の組合せは、正しいでしょうか？</h2>

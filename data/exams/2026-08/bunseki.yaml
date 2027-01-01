@@ -566,19 +566,19 @@ questions:
     - 1
     - 1
     - 1
-    - 1
+    - 3
     - 1
     points:
     - pt-bunseki-0292
     - pt-bunseki-0434
     - pt-bunseki-0394
-    - pt-bunseki-0395
+    - pt-bunseki-0164
     - pt-bunseki-0470
     pnames:
     - 検知管は、通常20℃で校正されており、使用温度と検知管の種類によっては温度補正が必要なことがある
     - 検知剤の変色層の長さは、担体粒子径の影響を受ける。
     - 検知剤は、対象ガス以外の物質とは反応しない。（誤りの記述）
-    - 変色層が斜めに現れたときは、変色した部分の最先端と斜めに変色が生じ始めた点との中央値を読み取る
+    - 変色層の先端が斜めになった場合、最長部分と最短部分の中間値を測定値とする
     - 検知管は冷凍保存してはならない。
     prcounts:
     - 0
@@ -630,7 +630,7 @@ questions:
     - new
     - new
     - ans_fresh
-    - new
+    - ''
     - new
 - num: 11
   status: published
@@ -847,7 +847,7 @@ questions:
     - 9
     - 4
     - 4
-    - 1
+    - 2
     - 7
     points:
     - pt-bunseki-0041
@@ -883,7 +883,7 @@ questions:
     - 3
     - 3
     - 2
-    - 1
+    - 2
     - 1
     recent_exams:
     - 2024-02
@@ -913,7 +913,7 @@ questions:
     - odo
     - ''
     - ''
-    - new
+    - ''
     - ans_pr
 - num: 14
   status: published
@@ -1338,43 +1338,43 @@ questions:
     - 1
     truths: 正正誤正正
     pcounts:
-    - 1
+    - 7
     - 9
     - 7
     - 2
     - 4
     points:
-    - pt-bunseki-0471
+    - pt-bunseki-0088
     - pt-bunseki-0052
     - pt-bunseki-0229
     - pt-bunseki-0435
     - pt-bunseki-0095
     pnames:
-    - キャリヤーガスの流速には、最適値がある。
+    - カラムの理論段数は、移動相の流速（線速度）により変わり、最適値がある（流速が大きいほど大きくなる、は誤り）
     - カラムの理論段数は、カラム内径が小さいほど大きくなる
     - 理論段相当高さは、カラムの長さを変えても変化しない
     - 極性液相を用いると、極性官能基を有する化合物の保持時間は大きくなる
     - 極性液相は極性官能基を有する化合物の溶出を遅くする。
     prcounts:
-    - 0
+    - 14
     - 0
     - 14
     - 6
     - 6
     principles:
-    - ''
+    - pr-bunseki-0028
     - ''
     - pr-bunseki-0028
     - pr-bunseki-0029
     - pr-bunseki-0029
     prnames:
-    - ''
+    - 理論段数と理論段相当高さ
     - ''
     - 理論段数と理論段相当高さ
     - 保持時間と溶出順
     - 保持時間と溶出順
     trend:
-    - 1
+    - 2
     - 3
     - 3
     - 1
@@ -1402,7 +1402,7 @@ questions:
     level: S
     why: pat_S
     tags:
-    - new
+    - odo
     - odo
     - ans_pr
     - odo

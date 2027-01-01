@@ -17,12 +17,13 @@
   "subjects": [{ "id": "ippan", "name": "労働衛生一般", "kind": "共通", "count": 460 }],
   "exams":    [{ "key": "2015-08", "label": "平成27年度 第1回", "held": "2015年8月実施" }],
   "chapters": [{ "id": "bk-ippan-fr01", "label": "リスクアセスメント指針｜労働衛生一般", "subject": "ippan", "bookUrl": "/book/bk-ippan-fr01/" }],
-  "ranks": ["S", "A", "B", "C", "D"]
+  "ranks": ["S", "A", "B", "C", "D"],
+  "goals": [{ "key": "must", "codes": ["S", "A"], "label": "必ず取る" }]
 }
 ```
 - `exams[].key` は `年-月`（`-08`＝その年度の第1回、`-02`＝前年度の第2回）。第2回は、共通科目だけ。
 - `chapters[].bookUrl` は、参考書の章ページ（**まだ書いていない章は `null`**。リンクを出さない）。章の一覧ページは `/chapter/<id>/`（どの章にもある）。
-- ランク：S・A＝得点必須、B＝何とか得点、C＝余裕があれば得点（既出だが1回だけ）、D＝失点やむなし（初見）。
+- 得点の目安（`goals`）：S・A＝必ず取る、B＝取りたい、C＝余裕があれば、D＝落としてよい。画面には目安だけを出す。URL の `rank=` と、端末に残る前回の条件は S〜D のままで、`expandRanks` が目安まるごとに広げる。解答の記録にはランクを入れていない。
 
 ## 3. `/data/<科目>.json`（問題の配列）
 | 項目 | 型 | 内容 |
@@ -31,7 +32,7 @@
 | `url` | 文字列 | 解説ページ。`/q/2024-02-hourei-01/` |
 | `exam`・`examLabel`・`held` | 文字列 | 実施回のキー・表示名・実施月 |
 | `subject`・`subjectName`・`num` | | 科目ID・科目名・問番号 |
-| `rank`・`rankLabel`・`method` | | 区分（S〜D。`null` もある）・表示名・解法の印（暗記で解く／原理で解く／消去法で解く／トレンド／初見） |
+| `rank`・`goal`・`rankLabel`・`method` | | 計算の中の区分（S〜D。`null` もある）・得点の目安のキー（must／want／spare／skip）・目安の表示名・解法の印（暗記で解く／原理で解く／消去法で解く／トレンド／初見） |
 | `chapters`・`chapterLabels` | 配列 | 参考書の章のID・表示名（決め手の章が先） |
 | `books` | 配列 | `{label, url}`。**書いてある参考書の章**へのリンク（`/book/<章ID>/`）。空のこともある |
 | `stemHtml` | HTML | 問題文（数式は KaTeX で描画済みの HTML。`/assets/katex/katex.min.css` が要る） |

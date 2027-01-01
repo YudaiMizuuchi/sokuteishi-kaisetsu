@@ -49,7 +49,7 @@ questions:
     truths: 正正正正誤
     pcounts:
     - 7
-    - 8
+    - 9
     - 8
     - 3
     - 4
@@ -85,7 +85,7 @@ questions:
     - ''
     trend:
     - 0
-    - 1
+    - 2
     - 1
     - 1
     - 0
@@ -393,7 +393,7 @@ questions:
     - 3
     - 8
     - 2
-    - 5
+    - 6
     - 12
     points:
     - pt-ippan-0320
@@ -429,7 +429,7 @@ questions:
     - 1
     - 1
     - 0
-    - 0
+    - 1
     - 2
     recent_exams:
     - 2024-02
@@ -457,7 +457,7 @@ questions:
     - ''
     - odo
     - ''
-    - ''
+    - odo
     - ans_hi
 - num: 5
   status: published
@@ -602,7 +602,7 @@ questions:
     - 9
     - 4
     - 8
-    - 6
+    - 8
     points:
     - pt-ippan-0239
     - pt-ippan-0030
@@ -638,7 +638,7 @@ questions:
     - 1
     - 1
     - 1
-    - 1
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -710,10 +710,10 @@ questions:
     - 11
     truths: 誤正正正正
     pcounts:
-    - 12
+    - 13
     - 7
     - 1
-    - 8
+    - 9
     - 15
     points:
     - pt-ippan-0054
@@ -746,10 +746,10 @@ questions:
     - ''
     - ''
     trend:
+    - 1
     - 0
     - 0
-    - 0
-    - 0
+    - 1
     - 4
     recent_exams:
     - 2024-02
@@ -937,7 +937,7 @@ questions:
     truths: 誤正正正正
     pcounts:
     - 4
-    - 9
+    - 10
     - 2
     - 7
     - 3
@@ -973,7 +973,7 @@ questions:
     - ''
     trend:
     - 0
-    - 0
+    - 1
     - 0
     - 0
     - 0
@@ -1099,11 +1099,11 @@ questions:
     - 7
     truths: 正正誤正正
     pcounts:
-    - 6
+    - 15
     - 12
     - 4
     - 6
-    - 6
+    - 7
     points:
     - pt-ippan-0065
     - pt-ippan-0006
@@ -1135,11 +1135,11 @@ questions:
     - ''
     - ''
     trend:
+    - 2
     - 0
     - 0
     - 0
-    - 0
-    - 0
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -1212,19 +1212,19 @@ questions:
     truths: 正正正誤正
     pcounts:
     - 6
+    - 11
     - 5
-    - 5
-    - 2
-    - 4
+    - 3
+    - 6
     points:
     - pt-ippan-0103
-    - pt-ippan-0165
+    - pt-ippan-0069
     - pt-ippan-0114
     - pt-ippan-0494
     - pt-ippan-0252
     pnames:
     - 紫外線は、可視光線より波長が短い電磁波で、電光性眼炎を起こすことがある
-    - 高温の物体から放射される赤外線は、白内障を起こすことがある。
+    - 赤外線は、可視光線より波長が長い電磁波で、白内障を起こすことがある
     - 短波や長波などの電波は、電磁波である。
     - レーザー光線は、単一波長で位相のそろった可視光線のことで、指向性や集束性が強く、エネルギー密度が高いという特徴を持つ（誤りの記述）
     - マイクロ波は、赤外線より波長が長い電磁波で、組織壊死を起こすことがある
@@ -1248,10 +1248,10 @@ questions:
     - ''
     trend:
     - 0
+    - 3
+    - 0
     - 1
-    - 0
-    - 0
-    - 0
+    - 2
     recent_exams:
     - 2024-02
     - 2024-08
@@ -1272,14 +1272,14 @@ questions:
     - []
     - - 2019-08
     fresh: false
-    level: C
-    why: seen
+    level: B
+    why: elim_two
     tags:
     - odo
+    - odo
     - ''
-    - ''
-    - ans_seen
-    - ''
+    - ans_new
+    - odo
 - num: 14
   status: published
   chapters:
@@ -1324,7 +1324,7 @@ questions:
     pcounts:
     - 10
     - 8
-    - 4
+    - 8
     - 14
     - 9
     points:
@@ -1360,7 +1360,7 @@ questions:
     trend:
     - 0
     - 0
-    - 0
+    - 2
     - 2
     - 0
     recent_exams:
@@ -1389,7 +1389,7 @@ questions:
     tags:
     - ans_hi
     - odo
-    - ''
+    - odo
     - odo
     - odo
 - num: 15
@@ -1455,7 +1455,7 @@ questions:
     - 12
     - 0
     - 14
-    - 17
+    - 18
     - 0
     principles:
     - pr-ippan-0004
@@ -1663,7 +1663,7 @@ questions:
     - 6
     - 11
     - 10
-    - 5
+    - 6
     points:
     - pt-ippan-0219
     - pt-ippan-0067
@@ -1699,7 +1699,7 @@ questions:
     - 1
     - 1
     - 0
-    - 0
+    - 1
     recent_exams:
     - 2024-02
     - 2024-08
@@ -1725,13 +1725,13 @@ questions:
       - 2021-02
     fresh: false
     level: B
-    why: elim_two
+    why: pt_B
     tags:
     - ''
     - odo
     - odo
     - odo
-    - ans_new
+    - ans_b
 - num: 18
   status: published
   chapters:
@@ -1780,7 +1780,7 @@ questions:
     - 6
     - 3
     - 3
-    - 4
+    - 5
     - 10
     points:
     - pt-ippan-0072
@@ -1816,7 +1816,7 @@ questions:
     - 0
     - 1
     - 0
-    - 0
+    - 1
     - 2
     recent_exams:
     - 2024-02

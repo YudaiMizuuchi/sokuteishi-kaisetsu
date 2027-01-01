@@ -14,7 +14,7 @@ eleventyComputed:
 {% from "crumbs.njk" import crumbs %}
 {% if t.chapterLabel %}{{ crumbs([{name: "ホーム", url: "/"}, {name: "章から探す", url: "/chapter/"}, {name: t.chapterLabel, url: t.chapterUrl}, {name: t.name}]) }}{% else %}{{ crumbs([{name: "ホーム", url: "/"}, {name: "章から探す", url: "/chapter/"}, {name: t.name}]) }}{% endif %}
 <h1>{{ t.name }}</h1>
-<p class="trapmeta"><span class="rank rank-{{ t.rank }}">ランク{{ t.rank }}</span> {{ t.subjectName }}・{{ t.count }}回出題</p>
+<p class="trapmeta">{{ t.subjectName }}・{{ t.count }}回出題</p>
 {% if t.dupOf %}<p class="hint">同じ内容のひっかけパターンのまとめが、もう1つあります：<a href="{{ t.dupOf.url }}">{{ t.dupOf.name }}（出題された問題が多いほう）</a></p>{% endif %}
 <section class="trapbody">
   <h2>正しい理解</h2>
