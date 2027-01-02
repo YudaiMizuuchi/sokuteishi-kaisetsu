@@ -189,6 +189,7 @@ themes:
     title: リスクアセスメント
     hook: 新しい洗浄剤を使い始める前に、リスクを見積もることになりました。過去にけが人は出ていません。「いままで何もなかったから、リスクは小さい」と書いてよいですか。
     learn:
+      video: normal-54-ra
       chapters: [bk-ippan-fr01]
     points:
       - ハザードは、危険性・有害性そのもの。リスクは、発生の可能性と重篤度の組合せ。この2つを入れ替えた記述は誤り。
@@ -203,6 +204,7 @@ themes:
     title: GHS の分類と絵表示
     hook: 届いた薬品のラベルに、「警告」と書いた物と「危険」と書いた物があります。区分1と区分3の物もあります。どれから先に、扱い方を見直しますか。
     learn:
+      video: normal-55-ghs
       chapters: [bk-ippan-fr02]
     points:
       - 危険有害性は、物理化学的危険性、健康に対する有害性、環境に対する有害性の3つ。それぞれにクラスがあり、クラスの中を区分に分ける。
@@ -233,6 +235,7 @@ themes:
     title: 腰痛予防と情報機器作業
     hook: 倉庫では、腰部保護ベルトを全員に配る話が出ています。事務所では、ノートパソコンをのぞき込む姿勢の人が増えました。指針に沿うと、何を直しますか。
     learn:
+      video: normal-58-youtsu-joho
       chapters: [bk-ippan-fr17]
     points:
       - 人力だけで扱う物の重さは、満18歳以上の男性で体重のおおむね40％以下。女性は、男性が扱える重さの60％位まで。腰部保護ベルトは、一律には使わせない。
@@ -276,6 +279,7 @@ themes:
     title: 化学物質による健康障害
     hook: 換気の悪い倉庫でエンジン式の機械を使っていた人が、頭痛を訴えました。一酸化炭素は、体の中で何をじゃましていますか。
     learn:
+      video: normal-56-kenkou
       chapters: [bk-ippan-fr06, bk-ippan-0008]
     points:
       - 一酸化炭素は、ヘモグロビンと強く結合して、酸素の運搬を妨げる。ヘモグロビンの合成を阻害するのではない。
@@ -305,6 +309,7 @@ themes:
     title: 金属による健康障害
     hook: 亜鉛めっきの鋼材を溶接した日の夜に、悪寒と熱が出た人がいます。翌日には治まりました。何が起きたと考えますか。
     learn:
+      video: normal-57-kinzoku
       chapters: [bk-ippan-fr06]
     points:
       - 金属熱は、亜鉛や銅などのヒュームの吸入で起こる。高温の作業で体温調節がくずれて起こるものではない。
@@ -514,6 +519,7 @@ themes:
     title: 耳栓と化学防護手袋
     hook: 騒音の大きい職場で、「いちばん遮音できる耳栓を配ればよい」という声が出ました。溶剤を扱う職場では、使った手袋を洗って翌日も使っています。どちらも、そのままでよいですか。
     learn:
+      video: normal-61-hogogu
       sources:
         - label: 騒音障害防止のためのガイドライン（令和5年4月20日 基発0420第2号）
           url: https://www.mhlw.go.jp/content/001089239.pdf
@@ -533,6 +539,7 @@ themes:
     title: 濃度の表し方と換算
     hook: 分析の結果は mg/m³ で出ましたが、有機溶剤の管理濃度は ppm です。換算に 22.4 L を使った計算書が回ってきました。どこを直しますか。
     learn:
+      video: normal-62-d-noudo
       chapters: [bk-design-0001, bk-design-tp13]
     points:
       - 濃度は、25 ℃・1気圧の値で表す。換算には、1モル 24.47 L を使う。mg/m³ から ppm は ×24.47÷分子量、ppm から mg/m³ は ×分子量÷24.47。0 ℃の 22.4 L を使うのは、ひっかけ。
@@ -547,6 +554,7 @@ themes:
     title: 単位作業場所
     hook: 同じ部屋で、午前はトルエン、午後はキシレンを別々に使っています。「部屋が1つだから、単位作業場所も1つ」と言われました。そのまま進めてよいですか。
     learn:
+      video: normal-31-tani
       chapters: [bk-design-tp05]
     points:
       - 単位作業場所は、労働者の作業中の行動範囲と、有害物質の分布の状況で決める。労働者の人数や作業時間の長さでは決めない。
@@ -561,6 +569,7 @@ themes:
     title: A測定
     hook: 横に長い作業場の図面に、測定点を落としていきます。縦は4 m、横は6 m の間隔にしたら、「縦と横は同じ間隔に」と言われました。直す必要がありますか。
     learn:
+      video: normal-31-tani
       chapters: [bk-design-tp04]
     points:
       - 測定点は、床面上に6 m 以下の等間隔で引いた縦と横の線の交点に置く。縦と横の間隔は、違ってもよい。
@@ -590,6 +599,7 @@ themes:
     title: 個人サンプリング法（C・D測定）の進め方
     hook: 塗装の作業者は3人です。個人サンプラーを着けて測ることになりましたが、「5人いないと測れない」と言う人がいます。どう進めますか。
     learn:
+      video: normal-38-d-kojin
       chapters: [bk-design-tp15]
     points:
       - C測定は、均等ばく露作業ごとに、5人以上の労働者に個人サンプラーを着ける。5人に満たなくても、測定はできる。
@@ -632,6 +642,7 @@ themes:
     title: 正規分布と対数正規分布
     hook: 測定値を並べると、低い値が多く、高い値がまばらに出ています。平均と標準偏差をそのまま計算して評価しようとした人がいます。何が合っていませんか。
     learn:
+      video: normal-40-bunpu
       chapters: [bk-design-tp02, bk-design-0005]
     points:
       - 有害物質の濃度の分布は、対数正規分布で近似される。正規分布ではない。
@@ -719,6 +730,7 @@ themes:
     title: 流量計
     hook: ろ紙に粉じんが積もってくると、ポンプの流量計の読みは変わらないのに、実際に吸っている空気は減っていました。なぜ、読みと実際がずれるのですか。
     learn:
+      video: normal-35-ryuryo
       chapters: [bk-design-tp07]
     points:
       - 面積式流量計は、捕集装置の圧力損失が大きいほど、指示値が真の流量より大きくなる。
@@ -778,6 +790,7 @@ themes:
     title: 相対濃度計
     hook: 粉じんの測定で、相対濃度計の読みから質量濃度を出します。係数 K を掛けるのか、割るのか、迷っている人がいます。どちらですか。
     learn:
+      video: normal-34-soutai
       chapters: [bk-design-tp06, bk-design-0007]
     points:
       - 質量濃度 C は、相対濃度 R に質量濃度変換係数 K を掛けて求める（C＝R×K）。K は、併行測定で求める。
@@ -835,6 +848,7 @@ themes:
     title: 放射能濃度の計算
     hook: 濃度限度の10分の1まで測るには、何分吸引すればよいかを計算します。流量は L/min、計数効率は％で与えられています。どこから手を付けますか。
     learn:
+      video: normal-39-rad-keisan
       chapters: [bk-design-0013]
     points:
       - 試料の放射能は、濃度×吸引流量×時間×捕集率。正味計数率は、試料の放射能×計数効率。
@@ -849,6 +863,7 @@ themes:
     title: SI 単位と物理量
     hook: 測定の記録に、圧力の単位を「N」と書いた人がいます。力の単位と圧力の単位は、どこがちがいますか。
     learn:
+      video: normal-45-b-si
       chapters: [bk-bunseki-tp11]
     points:
       - 組立単位は、基本単位から式で組み立てる。圧力は力÷面積、エネルギーは力×長さ。丸暗記しなくても、導ける。
@@ -863,6 +878,7 @@ themes:
     title: 有効数字と誤差
     hook: 原子量を足してモル質量を出したら、電卓に小数点以下5桁まで出ました。報告には、どこまで書きますか。
     learn:
+      video: normal-47-b-yukosuji
       chapters: [bk-bunseki-0024]
     points:
       - 足し算と引き算は、小数点以下の桁数がいちばん少ない数に合わせる。
@@ -877,6 +893,7 @@ themes:
     title: 気体の法則と分圧
     hook: 標準ガスを入れた袋を、暖かい部屋に移しました。圧力が同じなら、袋の体積はどうなりますか。
     learn:
+      video: normal-46-b-kitai
       chapters: [bk-bunseki-tp07, bk-bunseki-forms]
     points:
       - 気体は、圧力×体積÷絶対温度が一定。この1つから、ボイルの法則もシャルルの法則も出る。
@@ -891,6 +908,7 @@ themes:
     title: 有機化合物と溶けやすさ
     hook: ベンゼンをこぼした器具を、水で洗っても落ちません。何で洗えば落ちますか。その理由は何ですか。
     learn:
+      video: normal-52-b-yukikagou
       chapters: [bk-bunseki-0036]
     points:
       - 極性の物質（水、塩化ナトリウム、グルコース）は、水によく溶ける。無極性の物質（ベンゼン、トルエン）は、水に溶けにくく、クロロホルムによく溶ける。
@@ -905,6 +923,7 @@ themes:
     title: pH と中和滴定
     hook: pH 2 の塩酸を、水で2倍に薄めました。pH は 4 になりますか、それとも 1 になりますか。
     learn:
+      video: normal-44-b-ph
       chapters: [bk-bunseki-0036, bk-bunseki-0023, bk-bunseki-forms]
     points:
       - pH ＝ −log[H⁺]。強酸を水で n 倍に薄めると、pH は log n だけ上がる。2倍で ＋0.3、5倍で ＋0.7。
@@ -919,6 +938,7 @@ themes:
     title: 物質量と濃度の換算
     hook: 20％の塩酸 100 mL に、水 100 mL を足しました。10％ちょうどになると思ったら、計算が合いません。どこを見落としていますか。
     learn:
+      video: normal-48-b-noudo
       chapters: [bk-bunseki-0019, bk-bunseki-forms]
     points:
       - 物質量＝質量÷モル質量。化学反応式の係数の比は、物質量の比。燃焼の問は、反応式を書いて係数をくらべる。
@@ -933,6 +953,7 @@ themes:
     title: 化学平衡と溶媒抽出
     hook: 水に溶けた成分を、ヘキサンで抜き出します。ヘキサンの量を2倍にすると、水に残る量は半分になりますか。
     learn:
+      video: normal-43-b-heikou
       chapters: [bk-bunseki-0018, bk-bunseki-forms]
     points:
       - 平衡定数は、温度だけで決まる。濃度、圧力、触媒では変わらない。溶解度積も平衡定数の1つで、温度で変わる。
@@ -947,6 +968,7 @@ themes:
     title: ガラス製の体積計
     hook: 標準液を薄める前に、メスフラスコを「薄める前の液で共洗いしておいた」と言う人がいます。そのまま使ってよいですか。
     learn:
+      video: normal-51-b-kigu
       chapters: [bk-bunseki-tp06]
     points:
       - メスフラスコは、標線の上端とメニスカスの下端を合わせて定容する。共洗いはしない。
@@ -962,6 +984,7 @@ themes:
     title: 標定と精製水
     hook: 水酸化ナトリウムを正確に量り取って、そのまま標準溶液にしようとしています。濃度は、量り取った値のとおりと考えてよいですか。
     learn:
+      video: normal-51-b-kigu
       chapters: [bk-bunseki-0023, bk-bunseki-tp06, bk-bunseki-tp07]
     points:
       - 一次標準物質は、純度が高く、化学的に安定な固体の試薬。純度を滴定で決める必要はない。水酸化ナトリウムは、空気中の二酸化炭素を吸収するので、一次標準にできない。
@@ -976,6 +999,7 @@ themes:
     title: 標準ガスと流量計
     hook: 拡散セルで作る標準ガスの濃度を、少しだけ下げたいとき、恒温槽の温度と希釈空気の流量の、どちらを変えますか。
     learn:
+      video: normal-42-b-hyojun-gas
       chapters: [bk-bunseki-0033, bk-bunseki-0034, bk-bunseki-forms]
     points:
       - 拡散セルの標準ガスの濃度＝拡散速度÷希釈空気の流量。拡散速度は、温度が高いほど大きく、拡散チューブが長いほど小さい。微調整は、希釈空気の流量で行う。
@@ -1006,6 +1030,7 @@ themes:
     title: 検量線法・標準添加法・内標準法
     hook: 試料の測定値が、検量線のいちばん濃い点を超えました。線を延ばして読んでよいですか。
     learn:
+      video: normal-50-b-teiryo
       chapters: [bk-bunseki-0032]
     points:
       - 検量線法は、標準溶液の成分組成を試料に近づける。測定値が検量線の範囲を超えたら、試料溶液を希釈して測り直す。
@@ -1051,6 +1076,7 @@ themes:
     title: 原子吸光と ICP 発光分析
     hook: 鉛を測る原子吸光の装置で、カドミウムも続けて測りたいとき、ランプはそのままでよいですか。ICP 発光分析なら、どうですか。
     learn:
+      video: normal-32-b-genshi
       chapters: [bk-bunseki-0008, bk-bunseki-tp02]
     points:
       - 原子吸光で光を吸収するのは、基底状態の原子。光源は中空陰極ランプで、陰極は測定対象の金属でできている。重水素ランプは、バックグラウンド吸収の補正に使う。
@@ -1065,6 +1091,7 @@ themes:
     title: 蛍光光度分析法
     hook: 蛍光光度計は、吸光光度計とちがって、検出器が光源の光の向きの真横にあります。なぜ、正面に置かないのですか。
     learn:
+      video: normal-33-b-keikou
       chapters: [bk-bunseki-0004]
     points:
       - 蛍光は、励起光より長波長。「短い」「短波長側に生じる」は誤り。
@@ -1109,6 +1136,7 @@ themes:
     title: X線回折分析法
     hook: フィルターに採った粉じんの石英を、X線回折で測ります。「先に酸で溶かしておきましょうか」と聞かれました。どう答えますか。
     learn:
+      video: normal-37-b-xrd
       chapters: [bk-bunseki-0011, bk-bunseki-tp03]
     points:
       - X線回折分析法には、特性X線を使う。「連続X線を使う」は誤り。回折線は、ブラッグの条件に従って生じる。
@@ -1123,6 +1151,7 @@ themes:
     title: 放射能と壊変
     hook: 半減期8日の核種を扱っています。24日たてば、放射能はゼロになると考えてよいですか。
     learn:
+      video: normal-49-b-houshanou
       chapters: [bk-bunseki-0026]
     points:
       - 半減期がたつごとに、放射能は半分になる。A＝A₀×（1/2）^（t÷T）。半減期の半分の時間では、約0.7倍。
@@ -1182,6 +1211,7 @@ themes:
     title: 作業主任者と製造の許可
     hook: 粉じんの出る研磨の職場で、「作業主任者はだれですか」と聞かれました。特定粉じん作業に、作業主任者の定めはありますか。
     learn:
+      video: normal-53-h-shunin
       chapters: [bk-hourei-th02, bk-hourei-th13]
     points:
       - 作業主任者が要る作業は、政令に並んでいる作業だけ。粉じん（特定粉じん作業）、潜水、騒音や暑熱の作業には、定めがない。
@@ -1196,6 +1226,7 @@ themes:
     title: 譲渡の制限と型式検定
     hook: 硫化水素用の防毒マスクを買おうとしたら、型式検定の合格標章がありません。規格に合わない品だと考えてよいですか。
     learn:
+      video: normal-59-h-jouto
       chapters: [bk-hourei-tp07]
     points:
       - 対象の防毒マスクは5種類。ハロゲンガス用、有機ガス用、一酸化炭素用、アンモニア用、亜硫酸ガス用。
@@ -1255,6 +1286,7 @@ themes:
     title: 作業環境測定基準
     hook: とても狭い作業場で、「狭いから測定点は3つでよい」と言う人がいます。狭いというだけで、5より少なくできますか。
     learn:
+      video: normal-41-h-kijun
       chapters: [bk-hourei-th05]
     points:
       - 測定点は、6 m以下の等間隔で引いた縦と横の線の交点の、床上50 cm以上150 cm以下。単位作業場所について5以上。5未満にできるのは、著しく狭く、かつ、濃度がほぼ均一であることが明らかなとき。
@@ -1284,6 +1316,7 @@ themes:
     title: 個人サンプリング法（法令）
     hook: 個人サンプリング法の測定を、第2種の作業環境測定士に頼んでよいかと聞かれました。第1種でないと、できませんか。
     learn:
+      video: normal-38-d-kojin
       chapters: [bk-hourei-th05, bk-hourei-th04, bk-hourei-th06]
     points:
       - 個人サンプリング法は、労働者の身体に試料採取機器を着けて行う、デザインとサンプリング。そのための登録を受けた作業環境測定士（第2種でもよい）が行う。
@@ -1388,6 +1421,7 @@ themes:
     title: 事務所と作業場の衛生基準
     hook: 事務所の二酸化炭素を測ったら、2,000 ppm でした。「1,000 ppm を超えたら違反だ」と言う人がいます。室の基準は、いくつですか。
     learn:
+      video: normal-60-h-jimusho
       chapters: [bk-hourei-th01, bk-hourei-th03]
     points:
       - 室の空気は、一酸化炭素50 ppm以下、二酸化炭素5,000 ppm以下。空気調和設備が供給する空気は、一酸化炭素10 ppm以下、二酸化炭素1,000 ppm以下。
@@ -1402,6 +1436,7 @@ themes:
     title: 酸素欠乏症等防止規則
     hook: 海水がたまったピットに入る作業を、「酸素だけ測れば入れる」と計画しています。足りないものは何ですか。
     learn:
+      video: normal-36-h-sanketsu
       chapters: [bk-hourei-th16]
     points:
       - 酸素欠乏は、酸素の濃度が18％未満。第2種は、硫化水素も出るおそれのある場所で、海水が滞留する暗きょやピット、し尿、汚水、腐泥、パルプ液を入れたタンクなど。
@@ -1522,6 +1557,7 @@ themes:
       - ハイボリウムエアサンプラーの校正は、ルーツメーター。ローボリウムエアサンプラーの校正は、石けん膜流量計と湿式ガスメーター。
     challenge: [2015-08-funjin-07, 2016-08-funjin-07, 2019-08-funjin-07, 2022-08-funjin-07, 2023-08-funjin-06]
     rematch: [2017-08-funjin-07, 2018-08-funjin-07, 2020-08-funjin-06]
+    short: short-87-f-ryuryo
     round2: [2025-08-funjin-07, own-f-ryuryo-01, own-f-ryuryo-02, own-f-ryuryo-03, own-f-ryuryo-04]
   - id: f-tenbin
     area: f-hoshu
@@ -1535,6 +1571,7 @@ themes:
       - 零位（電磁力平衡）方式の電子天秤は、可動部の微小変位を、差動トランスや光電素子で検出する。ストレインゲージで検出するのは、別の方式。
     challenge: [2015-08-funjin-10, 2016-08-funjin-10, 2019-08-funjin-10, 2023-08-funjin-09, 2024-08-funjin-11]
     rematch: [2017-08-funjin-10, 2018-08-funjin-10, 2022-08-funjin-11]
+    short: short-88-f-tenbin
     round2: [2021-08-funjin-10, own-f-tenbin-01, 2025-08-funjin-10, own-f-tenbin-02, own-f-tenbin-03]
   - id: f-soutai
     area: f-soutai-a
@@ -1548,6 +1585,7 @@ themes:
       - 粒径が一定でも、粉じんの種類がちがえば、相対濃度の値が同じになるとは限らない。
     challenge: [2018-08-funjin-08, 2019-08-funjin-08, 2020-08-funjin-07, 2023-08-funjin-07, 2024-08-funjin-08]
     rematch: [2016-08-funjin-08, 2017-08-funjin-08, 2021-08-funjin-08, 2022-08-funjin-08]
+    short: short-89-f-soutai
     round2: [2015-08-funjin-08, own-f-soutai-01, 2018-08-funjin-09, own-f-soutai-02, 2025-08-funjin-08]
   - id: f-kchi
     area: f-soutai-a
@@ -1561,6 +1599,7 @@ themes:
       - 計算問題は、K の最大誤差。秤量の誤差（捕集の前後で2回分）、吸引空気量の誤差、計数値の誤差を、相対誤差にして足す。
     challenge: [2018-08-funjin-11, 2019-08-funjin-11, 2021-08-funjin-09, 2023-08-funjin-08, 2024-08-funjin-09]
     rematch: [2015-08-funjin-11, 2016-08-funjin-11, 2017-08-funjin-11, 2020-08-funjin-08, 2022-08-funjin-10]
+    short: short-90-f-kchi
     round2: [2015-08-funjin-09, own-f-kchi-01, 2016-08-funjin-09, own-f-kchi-02, 2025-08-funjin-09]
   - id: f-atsuden
     area: f-soutai-a
@@ -1575,6 +1614,7 @@ themes:
     few: true
     challenge: [2017-08-funjin-09, 2022-08-funjin-09, 2024-08-funjin-10]
     rematch: []
+    short: short-91-f-atsuden
   - id: f-keisan
     area: f-keisan-a
     title: 遊離けい酸にあたる鉱物
@@ -1587,6 +1627,7 @@ themes:
       - トリジマイトとクリストバライトは、熱りん酸に溶ける。定性分析で認められたら、りん酸法は選ばない。
     challenge: [2017-08-funjin-13, 2019-08-funjin-13, 2020-08-funjin-10, 2021-08-funjin-12, 2023-08-funjin-10]
     rematch: [2016-08-funjin-12, 2018-08-funjin-12, 2024-08-funjin-12]
+    short: short-92-f-keisan
     round2: [own-f-keisan-01, own-f-keisan-02, own-f-keisan-03, own-f-keisan-04, own-f-keisan-05]
   - id: f-shiryo
     area: f-keisan-a
@@ -1600,6 +1641,7 @@ themes:
       - 液相沈降法は、約500 mLの媒体に約5 gの試料、沈降距離10〜20 cm。沈む速さは、ストークスの式のとおり、粒径の2乗に比例する。試料の多くは、りん酸法に使う。
     challenge: [2019-08-funjin-12, 2020-08-funjin-11, 2021-08-funjin-13, 2022-08-funjin-12, 2023-08-funjin-12]
     rematch: [2015-08-funjin-12, 2016-08-funjin-13, 2016-08-funjin-14]
+    short: short-93-f-shiryo
     round2: [2020-08-funjin-12, own-f-shiryo-01, 2021-08-funjin-14, 2023-08-funjin-11, 2025-08-funjin-11]
   - id: f-rinsan
     area: f-keisan-a
@@ -1613,6 +1655,7 @@ themes:
       - 石英含有率 ＝（りん酸残渣 − ふっ化水素酸残渣）÷ 試料の質量 ÷ 標準石英のりん酸残渣率 × 100。
     challenge: [2017-08-funjin-14, 2021-08-funjin-16, 2022-08-funjin-14, 2023-08-funjin-14, 2024-08-funjin-15]
     rematch: [2016-08-funjin-16, 2018-08-funjin-15, 2020-08-funjin-14]
+    short: short-94-f-rinsan
     round2: [2025-08-funjin-13, own-f-rinsan-01, 2023-08-funjin-15, own-f-rinsan-02, 2025-08-funjin-15]
   - id: f-xrd
     area: f-keisan-a
@@ -1626,6 +1669,7 @@ themes:
       - ゴニオメータの走査速度は、ピーク位置と回折線強度に影響する。炭酸カルシウムは、亜鉛板の回折線と重なるので、基底標準板にアルミニウム板を使う。
     challenge: [2019-08-funjin-15, 2020-08-funjin-15, 2021-08-funjin-18, 2022-08-funjin-15, 2023-08-funjin-16]
     rematch: [2015-08-funjin-15, 2016-08-funjin-17, 2016-08-funjin-18, 2024-08-funjin-14]
+    short: short-95-f-xrd
     round2: [2021-08-funjin-17, own-f-xrd-01, 2025-08-funjin-17, own-f-xrd-02, 2025-08-funjin-16]
   - id: f-xrd-keisan
     area: f-keisan-a
@@ -1639,6 +1683,7 @@ themes:
       - 含有率 ＝ 補正係数 × 測った強度 ÷ 単位強度 × 採じん面積 ÷ 粉じん量 × 100。
     challenge: [2017-08-funjin-17, 2019-08-funjin-17, 2020-08-funjin-17, 2021-08-funjin-19, 2024-08-funjin-19]
     rematch: [2015-08-funjin-17, 2018-08-funjin-18, 2022-08-funjin-17, 2023-08-funjin-19]
+    short: short-96-f-xrd-keisan
     round2: [2025-08-funjin-18, 2019-08-funjin-18, 2022-08-funjin-18, 2017-08-funjin-18, 2024-08-funjin-18]
   - id: f-sekimen
     area: f-sen-i
@@ -1652,6 +1697,7 @@ themes:
       - 繊維数濃度 ＝（採じん面の面積 ÷ 1視野の面積）× 1視野あたりの平均繊維数 ÷ 吸引空気量。面積の比は、直径の比の2乗。
     challenge: [2016-08-funjin-20, 2017-08-funjin-19, 2020-08-funjin-19, 2021-08-funjin-20, 2022-08-funjin-19]
     rematch: [2015-08-funjin-19, 2018-08-funjin-19, 2019-08-funjin-19, 2023-08-funjin-20]
+    short: short-97-f-sekimen
     round2: [2025-08-funjin-20, own-f-sekimen-01, own-f-sekimen-02, own-f-sekimen-03, own-f-sekimen-04]
   - id: f-isousa
     area: f-sen-i
@@ -1665,6 +1711,7 @@ themes:
       - 管理濃度は、石綿0.15本/cm³、RCF 0.3本/cm³（長さ5 µm以上の繊維として）。位相差顕微鏡では、RCF だけを区別して数えることはできない。
     challenge: [2015-08-funjin-20, 2017-08-funjin-20, 2019-08-funjin-20, 2020-08-funjin-20, 2022-08-funjin-20]
     rematch: [2018-08-funjin-20, 2024-08-funjin-20]
+    short: short-98-f-isousa
     round2: [own-f-isousa-01, own-f-isousa-02, own-f-isousa-03, own-f-isousa-04, own-f-isousa-05]
   - id: y-jouki
     area: y-seishitsu-a
@@ -1678,6 +1725,7 @@ themes:
       - 同じ分子式の仲間では、枝分かれがあるほど、沸点が低い。
     challenge: [2019-08-yuki-01, 2020-08-yuki-03, 2021-08-yuki-01, 2023-08-yuki-01, 2024-08-yuki-02]
     rematch: [2015-08-yuki-01, 2016-08-yuki-02, 2017-08-yuki-01, 2017-08-yuki-02]
+    short: short-99-y-jouki
     round2: [2020-08-yuki-02, own-y-jouki-01, own-y-jouki-02, own-y-jouki-03, own-y-jouki-04]
   - id: y-seishitsu
     area: y-seishitsu-a
@@ -1691,6 +1739,7 @@ themes:
       - 炭化水素（ヘキサン、トルエン、キシレン）や、ハロゲン化物（クロロベンゼン）は、極性が低く、水に溶けにくい。
     challenge: [2015-08-yuki-02, 2019-08-yuki-03, 2021-08-yuki-02, 2022-08-yuki-03, 2024-08-yuki-01]
     rematch: [2016-08-yuki-03, 2023-08-yuki-02]
+    short: short-100-y-seishitsu
     round2: [2022-08-yuki-02, own-y-seishitsu-01, own-y-seishitsu-02, own-y-seishitsu-03, own-y-seishitsu-04]
   - id: y-chokusetsu
     area: y-hoshu-a
@@ -1704,6 +1753,7 @@ themes:
       - 真空捕集びんのコックや、管・装置の接続に、グリースは使わない。試料空気は、温度変化の少ない場所に保存し、できるだけその日のうちに分析する。
     challenge: [2017-08-yuki-05, 2020-08-yuki-05, 2021-08-yuki-04, 2024-08-yuki-04, 2024-08-yuki-06]
     rematch: [2015-08-yuki-05, 2018-08-yuki-05, 2018-08-yuki-06]
+    short: short-101-y-chokusetsu
     round2: [own-y-chokusetsu-01, own-y-chokusetsu-02, own-y-chokusetsu-03, own-y-chokusetsu-04, own-y-chokusetsu-05]
   - id: y-hoshu
     area: y-hoshu-a
@@ -1717,6 +1767,7 @@ themes:
       - 電動ポンプの流量は、捕集管を接続した状態で調整する。圧力損失が著しく大きいときは、差圧計の値で流量を補正する。
     challenge: [2019-08-yuki-04, 2019-08-yuki-05, 2020-08-yuki-04, 2021-08-yuki-05, 2023-08-yuki-04]
     rematch: [2016-08-yuki-05, 2016-08-yuki-07, 2018-08-yuki-04, 2022-08-yuki-04]
+    short: short-102-y-hoshu
     round2: [2016-08-yuki-19, own-y-hoshu-01, 2025-08-yuki-04, own-y-hoshu-02, 2020-08-yuki-19]
   - id: y-kotai
     area: y-hoshu-a
@@ -1730,6 +1781,7 @@ themes:
       - ポーラスポリマービーズは、反応性が低く、試料の重合や酸化が起こりにくい。活性炭は、シリカゲルより、単位質量当たりの表面積が大きい。
     challenge: [2017-08-yuki-04, 2019-08-yuki-06, 2020-08-yuki-06, 2022-08-yuki-05, 2024-08-yuki-05]
     rematch: [2015-08-yuki-06, 2016-08-yuki-06, 2021-08-yuki-06, 2023-08-yuki-05]
+    short: short-103-y-kotai
     round2: [2017-08-yuki-06, own-y-kotai-01, 2025-08-yuki-05, own-y-kotai-02, own-y-kotai-03]
   - id: y-kenchi
     area: y-hoshu-a
@@ -1743,6 +1795,7 @@ themes:
       - 換算値変換係数 ＝ Σ（各成分の濃度 ÷ その管理濃度）÷ 検知管の測定値。
     challenge: [2015-08-yuki-07, 2018-08-yuki-07, 2019-08-yuki-07, 2020-08-yuki-07, 2021-08-yuki-07]
     rematch: [2016-08-yuki-08, 2017-08-yuki-07]
+    short: short-104-y-kenchi
     round2: [2025-08-yuki-07, own-y-kenchi-01, own-y-kenchi-02, own-y-kenchi-03, own-y-kenchi-04]
   - id: y-kotei
     area: y-gc
@@ -1756,6 +1809,7 @@ themes:
       - 無極性カラムでテーリングを起こしやすいのは、-OH をもつ、極性の大きい物質。カラム温度が高いほど、保持時間は短くなり、分離は悪くなる。
     challenge: [2018-08-yuki-13, 2020-08-yuki-13, 2021-08-yuki-08, 2022-08-yuki-13, 2024-08-yuki-08]
     rematch: [2015-08-yuki-09, 2017-08-yuki-09, 2019-08-yuki-12, 2023-08-yuki-08, 2023-08-yuki-10]
+    short: short-105-y-kotei
     round2: [2018-08-yuki-08, 2018-08-yuki-12, 2020-08-yuki-08, 2025-08-yuki-11, 2015-08-yuki-11]
   - id: y-carrier
     area: y-gc
@@ -1769,6 +1823,7 @@ themes:
       - キャリアガスには、ヘリウム・窒素・水素などが使える。内径3 mm程度の充塡カラムの流量は、20〜30 mL/min。
     challenge: [2018-08-yuki-11, 2019-08-yuki-10, 2022-08-yuki-10, 2023-08-yuki-09, 2024-08-yuki-09]
     rematch: [2015-08-yuki-08, 2016-08-yuki-10, 2017-08-yuki-08, 2020-08-yuki-11, 2021-08-yuki-09]
+    short: short-106-y-carrier
     round2: [2017-08-yuki-14, own-y-carrier-01, own-y-carrier-02, own-y-carrier-03, own-y-carrier-04]
   - id: y-capillary
     area: y-gc
@@ -1782,6 +1837,7 @@ themes:
       - スプリット注入法は、スプリットレス注入法より、溶媒ピークの影響を受けにくい。
     challenge: [2018-08-yuki-10, 2019-08-yuki-11, 2019-08-yuki-13, 2022-08-yuki-08, 2024-08-yuki-11]
     rematch: [2015-08-yuki-12, 2016-08-yuki-13, 2020-08-yuki-10, 2021-08-yuki-11, 2023-08-yuki-11]
+    short: short-107-y-capillary
     round2: [2022-08-yuki-09, own-y-capillary-01, 2017-08-yuki-10, own-y-capillary-02, 2015-08-yuki-13]
   - id: y-hoji
     area: y-gc
@@ -1795,6 +1851,7 @@ themes:
       - カラムの長さが2倍になると、保持時間も理論段数も約2倍。分離度は、約√2倍。
     challenge: [2019-08-yuki-14, 2020-08-yuki-14, 2021-08-yuki-12, 2022-08-yuki-18, 2024-08-yuki-14]
     rematch: [2015-08-yuki-18, 2017-08-yuki-11, 2018-08-yuki-18, 2023-08-yuki-12, 2023-08-yuki-14]
+    short: short-108-y-hoji
     round2: [2021-08-yuki-14, own-y-hoji-01, own-y-hoji-02, own-y-hoji-03, own-y-hoji-04]
   - id: y-kenshutsu
     area: y-gc
@@ -1808,6 +1865,7 @@ themes:
       - GC-MS の電子イオン化法は、熱電子を使い、高真空の中でイオン化する。質量電荷比（m/z）のちがいで分離する。
     challenge: [2019-08-yuki-09, 2020-08-yuki-09, 2022-08-yuki-11, 2022-08-yuki-12, 2024-08-yuki-10]
     rematch: [2015-08-yuki-14, 2016-08-yuki-11, 2017-08-yuki-13, 2018-08-yuki-09]
+    short: short-109-y-kenshutsu
     round2: [2025-08-yuki-10, own-y-kenshutsu-01, 2021-08-yuki-10, own-y-kenshutsu-02, own-y-kenshutsu-03]
   - id: y-kyuko
     area: y-teiryo
@@ -1821,6 +1879,7 @@ themes:
       - 透過率が大きいほど、濃度は低い。ただし、透過率は、濃度に反比例しない。
     challenge: [2020-08-yuki-16, 2020-08-yuki-18, 2021-08-yuki-16, 2023-08-yuki-16, 2024-08-yuki-18]
     rematch: [2015-08-yuki-16, 2016-08-yuki-16, 2017-08-yuki-17, 2018-08-yuki-17, 2019-08-yuki-16]
+    short: short-110-y-kyuko
     round2: [2025-08-yuki-16, own-y-kyuko-01, 2023-08-yuki-17, own-y-kyuko-02, own-y-kyuko-03]
   - id: y-bunko
     area: y-teiryo
@@ -1834,6 +1893,7 @@ themes:
       - 分光光度計は、光源、モノクロメータ、試料セル、検出器の順。測定波長は吸収極大の波長で、吸収極大やモル吸光係数は、pH や呈色後の時間で変わる。
     challenge: [2019-08-yuki-17, 2021-08-yuki-15, 2022-08-yuki-15, 2023-08-yuki-15, 2024-08-yuki-16]
     rematch: [2015-08-yuki-15, 2016-08-yuki-15, 2017-08-yuki-16, 2018-08-yuki-16, 2020-08-yuki-17]
+    short: short-111-y-bunko
     round2: [2018-08-yuki-15, 2019-08-yuki-15, 2022-08-yuki-17, 2022-08-yuki-16, 2024-08-yuki-15]
   - id: y-hyojun
     area: y-teiryo
@@ -1847,6 +1907,7 @@ themes:
       - 標準液を容量で調製すると、濃度は温度の影響を受ける。高濃度の標準原液を冷暗所に保管し、検量線をつくる都度、希釈する。
     challenge: [2018-08-yuki-14, 2020-08-yuki-20, 2021-08-yuki-20, 2022-08-yuki-20, 2023-08-yuki-20]
     rematch: [2015-08-yuki-20, 2016-08-yuki-09, 2019-08-yuki-08, 2024-08-yuki-20]
+    short: short-112-y-hyojun
     round2: [2018-08-yuki-20, own-y-hyojun-01, 2025-08-yuki-15, own-y-hyojun-02, own-y-hyojun-03]
   - id: y-noudo
     area: y-teiryo
@@ -1860,6 +1921,7 @@ themes:
       - 活性炭管の問は、脱着液の全量を掛けて、捕集量を出す。真空捕集びんの問は、標準ガスとの面積の比を掛ける。
     challenge: [2018-08-yuki-19, 2019-08-yuki-18, 2021-08-yuki-18, 2022-08-yuki-19, 2023-08-yuki-18]
     rematch: [2015-08-yuki-19, 2016-08-yuki-18, 2017-08-yuki-19, 2024-08-yuki-19]
+    short: short-113-y-noudo
   - id: k-seishitsu
     area: k-kagaku
     title: 金属と酸化物の、酸への溶け方
@@ -1872,6 +1934,7 @@ themes:
       - カドミウムは典型元素（遷移元素ではない）。原子半径は、周期の左から右へ、しだいに小さくなる。
     challenge: [2024-08-kinzoku-01, 2022-08-kinzoku-01, 2022-08-kinzoku-02, 2019-08-kinzoku-02, 2016-08-kinzoku-02]
     rematch: [2020-08-kinzoku-01, 2018-08-kinzoku-02, 2023-08-kinzoku-02]
+    short: short-114-k-seishitsu
     round2: [2025-08-kinzoku-01, own-k-seishitsu-01, 2025-08-kinzoku-02, own-k-seishitsu-02, own-k-seishitsu-03]
   - id: k-shiyaku
     area: k-kagaku
@@ -1885,6 +1948,7 @@ themes:
       - 化学式と酸化数は、全体の電荷から確かめる。硝酸鉛は Pb(NO₃)₂、二クロム酸カリウムのクロムは ＋6。
     challenge: [2020-08-kinzoku-04, 2016-08-kinzoku-04, 2022-08-kinzoku-04, 2019-08-kinzoku-05, 2017-08-kinzoku-02]
     rematch: [2024-08-kinzoku-02, 2015-08-kinzoku-10, 2024-08-kinzoku-04]
+    short: short-115-k-shiyaku
     round2: [own-k-shiyaku-01, own-k-shiyaku-02, own-k-shiyaku-03, own-k-shiyaku-04, own-k-shiyaku-05]
   - id: k-teiryo-shiyaku
     area: k-kagaku
@@ -1898,6 +1962,7 @@ themes:
       - ジフェニルカルバジドが反応する相手は、クロム(Ⅵ)。クロム(Ⅲ)ではない。
     challenge: [2023-08-kinzoku-10, 2022-08-kinzoku-09, 2020-08-kinzoku-10, 2019-08-kinzoku-09, 2021-08-kinzoku-10]
     rematch: [2018-08-kinzoku-09, 2018-08-kinzoku-10, 2016-08-kinzoku-10]
+    short: short-116-k-teiryo-shiyaku
     round2: [2019-08-kinzoku-10, own-k-teiryo-shiyaku-01, 2015-08-kinzoku-04, own-k-teiryo-shiyaku-02, own-k-teiryo-shiyaku-03]
   - id: k-chushutsu
     area: k-kagaku
@@ -1911,6 +1976,7 @@ themes:
       - 水相に残る量 ＝ 全量 ÷（1 ＋ 分配係数 × 有機相の体積 ÷ 水相の体積）。
     challenge: [2020-08-kinzoku-05, 2022-08-kinzoku-08, 2023-08-kinzoku-04, 2024-08-kinzoku-19, 2017-08-kinzoku-10]
     rematch: [2018-08-kinzoku-20, 2015-08-kinzoku-20]
+    short: short-117-k-chushutsu
     round2: [2025-08-kinzoku-05, own-k-chushutsu-01, own-k-chushutsu-02, own-k-chushutsu-03, own-k-chushutsu-04]
   - id: k-kyuko
     area: k-kiki
@@ -1924,6 +1990,7 @@ themes:
       - 吸光度の読み取り誤差が最小になるのは、吸光度 0.4 付近。大きいほどよいわけではない。
     challenge: [2023-08-kinzoku-05, 2022-08-kinzoku-05, 2018-08-kinzoku-05, 2022-08-kinzoku-03, 2020-08-kinzoku-03]
     rematch: [2017-08-kinzoku-06, 2016-08-kinzoku-06, 2015-08-kinzoku-06]
+    short: short-118-k-kyuko
     round2: [2017-08-kinzoku-05, own-k-kyuko-01, own-k-kyuko-02, own-k-kyuko-03, own-k-kyuko-04]
   - id: k-genshi
     area: k-kiki
@@ -1937,6 +2004,7 @@ themes:
       - バックグラウンドは、重水素ランプで補正する（タングステンランプではない）。
     challenge: [2024-08-kinzoku-06, 2021-08-kinzoku-06, 2015-08-kinzoku-07, 2023-08-kinzoku-03, 2017-08-kinzoku-14]
     rematch: [2020-08-kinzoku-06, 2019-08-kinzoku-03, 2020-08-kinzoku-14]
+    short: short-119-k-genshi
     round2: [2016-08-kinzoku-03, 2018-08-kinzoku-06, 2019-08-kinzoku-14, 2021-08-kinzoku-03, 2025-08-kinzoku-04]
   - id: k-icp
     area: k-kiki
@@ -1950,6 +2018,7 @@ themes:
       - 最終の試料液は、硝酸酸性にする（硫酸酸性は誤り）。
     challenge: [2024-08-kinzoku-07, 2019-08-kinzoku-07, 2016-08-kinzoku-08, 2024-08-kinzoku-09, 2023-08-kinzoku-07]
     rematch: [2018-08-kinzoku-07, 2017-08-kinzoku-08]
+    short: short-120-k-icp
     round2: [2025-08-kinzoku-09, own-k-icp-01, own-k-icp-02, own-k-icp-03, own-k-icp-04]
   - id: k-keikou
     area: k-kiki
@@ -1963,6 +2032,7 @@ themes:
       - ベリリウムのモリン法は、アルカリの濃度の影響を強く受ける。塩化スズ(Ⅱ)は、モリンの酸化を防ぐ。
     challenge: [2024-08-kinzoku-08, 2021-08-kinzoku-08, 2020-08-kinzoku-08, 2021-08-kinzoku-11, 2022-08-kinzoku-11]
     rematch: [2019-08-kinzoku-08, 2017-08-kinzoku-09, 2016-08-kinzoku-09]
+    short: short-121-k-keikou
     round2: [2018-08-kinzoku-08, own-k-keikou-01, 2023-08-kinzoku-08, own-k-keikou-02, own-k-keikou-03]
   - id: k-be
     area: k-busshitsu
@@ -1976,6 +2046,7 @@ themes:
       - 標準液は、硫酸ベリリウム（四水和物）を、乾燥させずにそのままはかり取る。
     challenge: [2024-08-kinzoku-10, 2020-08-kinzoku-11, 2019-08-kinzoku-11, 2017-08-kinzoku-11, 2015-08-kinzoku-11]
     rematch: [2018-08-kinzoku-11, 2016-08-kinzoku-11]
+    short: short-122-k-be
     round2: [2025-08-kinzoku-11, own-k-be-01, own-k-be-02, own-k-be-03, own-k-be-04]
   - id: k-cd
     area: k-busshitsu
@@ -1989,6 +2060,7 @@ themes:
       - APDC は MIBK で処理して精製するが、長期保存はできない（用時調製）。
     challenge: [2021-08-kinzoku-12, 2022-08-kinzoku-12, 2024-08-kinzoku-11, 2023-08-kinzoku-12, 2018-08-kinzoku-12]
     rematch: [2020-08-kinzoku-12, 2019-08-kinzoku-12, 2017-08-kinzoku-12]
+    short: short-123-k-cd
     round2: [2025-08-kinzoku-12, own-k-cd-01, 2015-08-kinzoku-12, own-k-cd-02, own-k-cd-03]
   - id: k-cr
     area: k-busshitsu
@@ -2002,6 +2074,7 @@ themes:
       - 試料液の硫酸濃度は 0.025〜0.1 mol/L。発色は安定している。
     challenge: [2024-08-kinzoku-12, 2023-08-kinzoku-13, 2021-08-kinzoku-13, 2019-08-kinzoku-13, 2016-08-kinzoku-13]
     rematch: [2020-08-kinzoku-13, 2018-08-kinzoku-13, 2017-08-kinzoku-13]
+    short: short-124-k-cr
     round2: [2022-08-kinzoku-13, own-k-cr-01, 2025-08-kinzoku-06, own-k-cr-02, 2025-08-kinzoku-13]
   - id: k-vni
     area: k-busshitsu
@@ -2015,6 +2088,7 @@ themes:
       - 粉状ニッケル化合物は、硝酸、塩酸、又はその混酸で溶かす。硫酸は使わない。
     challenge: [2018-08-kinzoku-14, 2016-08-kinzoku-14, 2015-08-kinzoku-14, 2020-08-kinzoku-19, 2022-08-kinzoku-19]
     rematch: [2017-08-kinzoku-19, 2023-08-kinzoku-19]
+    short: short-125-k-vni
     round2: [2016-08-kinzoku-19, own-k-vni-01, 2025-08-kinzoku-14, own-k-vni-02, own-k-vni-03]
   - id: k-mn
     area: k-busshitsu
@@ -2028,6 +2102,7 @@ themes:
       - 試料液の調製は塩酸と硝酸の混酸。標準液は酸化マンガン(Ⅳ)から作る（過マンガン酸カリウムではない）。
     challenge: [2023-08-kinzoku-15, 2020-08-kinzoku-15, 2018-08-kinzoku-15, 2015-08-kinzoku-15, 2021-08-kinzoku-15]
     rematch: [2019-08-kinzoku-15, 2017-08-kinzoku-15, 2016-08-kinzoku-15]
+    short: short-126-k-mn
   - id: k-as
     area: k-busshitsu
     title: ヒ素（水素化物発生原子吸光）
@@ -2040,6 +2115,7 @@ themes:
       - 原子化は、水素-アルゴンフレームや加熱石英セル。標準原液は、三酸化二ヒ素をアルカリ溶液に溶かす（希硝酸ではない）。
     challenge: [2023-08-kinzoku-16, 2022-08-kinzoku-16, 2021-08-kinzoku-16, 2020-08-kinzoku-16, 2024-08-kinzoku-15]
     rematch: [2019-08-kinzoku-16, 2018-08-kinzoku-16, 2017-08-kinzoku-16]
+    short: short-127-k-as
     round2: [2015-08-kinzoku-16, own-k-as-01, 2016-08-kinzoku-16, own-k-as-02, own-k-as-03]
   - id: k-hg
     area: k-busshitsu
@@ -2053,6 +2129,7 @@ themes:
       - 水銀は容器の壁に吸着しやすい。標準液は硬質ガラス容器に入れ、冷暗所で保存する（ポリエチレン・テフロンは不可）。
     challenge: [2022-08-kinzoku-17, 2019-08-kinzoku-17, 2015-08-kinzoku-17, 2017-08-kinzoku-17, 2023-08-kinzoku-17]
     rematch: [2020-08-kinzoku-17, 2021-08-kinzoku-17, 2016-08-kinzoku-17]
+    short: short-128-k-hg
     round2: [2025-08-kinzoku-17, own-k-hg-01, own-k-hg-02, own-k-hg-03, own-k-hg-04]
   - id: k-pb
     area: k-busshitsu
@@ -2066,6 +2143,7 @@ themes:
       - DDTC とのキレートは、弱アルカリ性でつくって MIBK に抽出する。
     challenge: [2024-08-kinzoku-17, 2023-08-kinzoku-18, 2021-08-kinzoku-18, 2018-08-kinzoku-18, 2017-08-kinzoku-18]
     rematch: [2020-08-kinzoku-18, 2019-08-kinzoku-18, 2016-08-kinzoku-18]
+    short: short-129-k-pb
   - id: k-keisan
     area: k-keisan-a
     title: 濃度と標準液の計算
@@ -2078,6 +2156,7 @@ themes:
       - 標準液の計算は、化合物の質量に、金属の原子量 ÷ 化合物の式量を掛けて、金属の質量に直す。
     challenge: [2024-08-kinzoku-20, 2022-08-kinzoku-20, 2020-08-kinzoku-20, 2017-08-kinzoku-20, 2019-08-kinzoku-20]
     rematch: [2023-08-kinzoku-20, 2021-08-kinzoku-20, 2016-08-kinzoku-20]
+    short: short-130-k-keisan
     round2: [2025-08-kinzoku-19, own-k-keisan-01, 2025-08-kinzoku-20, own-k-keisan-02, own-k-keisan-03]
   - id: t-kyuko
     area: t-kyuko-a
@@ -2091,6 +2170,7 @@ themes:
       - ガラスは紫外部の光を吸収する。紫外部は石英セル、ガラスセルは可視部で使う。
     challenge: [2023-08-tokka-01, 2022-08-tokka-01, 2020-08-tokka-02, 2024-08-tokka-01, 2018-08-tokka-01]
     rematch: [2021-08-tokka-01, 2017-08-tokka-04, 2016-08-tokka-01]
+    short: short-131-t-kyuko
     round2: [2017-08-tokka-01, own-t-kyuko-01, 2025-08-tokka-01, 2015-08-tokka-02, 2022-08-tokka-03]
   - id: t-noudo
     area: t-kyuko-a
@@ -2104,6 +2184,7 @@ themes:
       - mg/m³ から ppm へは、24.47 ÷ モル質量を掛ける（25 ℃、1気圧）。
     challenge: [2024-08-tokka-02, 2023-08-tokka-02, 2021-08-tokka-12, 2020-08-tokka-04, 2018-08-tokka-10]
     rematch: [2019-08-tokka-03, 2017-08-tokka-02, 2016-08-tokka-02]
+    short: short-132-t-noudo
     round2: [2025-08-tokka-02, 2017-08-tokka-03, 2018-08-tokka-03, 2025-08-tokka-12, 2021-08-tokka-02]
   - id: t-hasshoku
     area: t-kyuko-a
@@ -2117,6 +2198,7 @@ themes:
       - 色素（マゼンタ、オーラミン）は、発色操作がいらない。芳香族アミンは、ジアゾカップリング反応で色素に変える。
     challenge: [2019-08-tokka-04, 2021-08-tokka-04, 2023-08-tokka-04, 2022-08-tokka-04, 2021-08-tokka-03]
     rematch: [2018-08-tokka-02, 2024-08-tokka-03, 2015-08-tokka-04]
+    short: short-133-t-hasshoku
     round2: [2025-08-tokka-03, own-t-hasshoku-01, 2025-08-tokka-04, own-t-hasshoku-02, own-t-hasshoku-03]
   - id: t-kenshutsu
     area: t-chroma
@@ -2130,6 +2212,7 @@ themes:
       - FPD は、リンや硫黄を含む化合物に選択性がある。
     challenge: [2024-08-tokka-06, 2021-08-tokka-05, 2019-08-tokka-08, 2018-08-tokka-07, 2015-08-tokka-08]
     rematch: [2020-08-tokka-06, 2017-08-tokka-08]
+    short: short-134-t-kenshutsu
     round2: [2015-08-tokka-06, own-t-kenshutsu-01, 2022-08-tokka-07, 2025-08-tokka-05, 2024-08-tokka-05]
   - id: t-gc
     area: t-chroma
@@ -2143,6 +2226,7 @@ themes:
       - 固定相液体は、蒸気圧が低く、試料成分をよく溶かすものを選ぶ。
     challenge: [2024-08-tokka-07, 2023-08-tokka-07, 2022-08-tokka-06, 2018-08-tokka-06, 2016-08-tokka-06]
     rematch: [2020-08-tokka-08, 2020-08-tokka-07, 2015-08-tokka-07]
+    short: short-135-t-gc
     round2: [2025-08-tokka-06, own-t-gc-01, 2025-08-tokka-08, own-t-gc-02, own-t-gc-03]
   - id: t-gc-busshitsu
     area: t-chroma
@@ -2156,6 +2240,7 @@ themes:
       - アクリルアミドは、粒子と蒸気を、ガラス繊維ろ紙と活性炭フェルトで捕集する。
     challenge: [2024-08-tokka-08, 2020-08-tokka-05, 2023-08-tokka-06, 2019-08-tokka-05, 2017-08-tokka-06]
     rematch: [2021-08-tokka-08, 2016-08-tokka-08, 2015-08-tokka-05]
+    short: short-136-t-gc-busshitsu
     round2: [2018-08-tokka-08, own-t-gc-busshitsu-01, own-t-gc-busshitsu-02, own-t-gc-busshitsu-03, own-t-gc-busshitsu-04]
   - id: t-kenchi
     area: t-hoshu
@@ -2169,6 +2254,7 @@ themes:
       - ベンゼン用の検知管の反応は、pH 指示薬の変色ではない。
     challenge: [2024-08-tokka-09, 2023-08-tokka-10, 2021-08-tokka-10, 2016-08-tokka-09, 2022-08-tokka-10]
     rematch: [2020-08-tokka-09, 2015-08-tokka-12]
+    short: short-137-t-kenchi
     round2: [2025-08-tokka-10, own-t-kenchi-01, own-t-kenchi-02, own-t-kenchi-03, own-t-kenchi-04]
   - id: t-kotai
     area: t-hoshu
@@ -2182,6 +2268,7 @@ themes:
       - 塩化ビニルのような気体は、ろ過捕集では捕れない。
     challenge: [2023-08-tokka-18, 2019-08-tokka-18, 2022-08-tokka-19, 2017-08-tokka-19, 2018-08-tokka-20]
     rematch: [2020-08-tokka-19, 2016-08-tokka-20, 2015-08-tokka-20]
+    short: short-138-t-kotai
     round2: [2024-08-tokka-19, own-t-kotai-01, 2025-08-tokka-19, own-t-kotai-02, own-t-kotai-03]
   - id: t-chokusetsu
     area: t-hoshu
@@ -2195,6 +2282,7 @@ themes:
       - 蒸気で存在する物質は、ろ過捕集法では捕れない。水にほとんど溶けない気体（塩化ビニル）は、液体捕集法に向かない。
     challenge: [2023-08-tokka-20, 2024-08-tokka-20, 2017-08-tokka-18, 2016-08-tokka-19, 2021-08-tokka-20]
     rematch: [2020-08-tokka-20, 2022-08-tokka-20, 2019-08-tokka-20]
+    short: short-139-t-chokusetsu
     round2: [2015-08-tokka-18, own-t-chokusetsu-01, 2025-08-tokka-20, own-t-chokusetsu-02, own-t-chokusetsu-03]
   - id: t-hyojun
     area: t-bussei-a
@@ -2208,6 +2296,7 @@ themes:
       - 標準物質の不適切な組合せは、塩素と塩化ナトリウム、硫酸ジメチルと硫酸ナトリウム、硫化水素と硫酸亜鉛。
     challenge: [2024-08-tokka-16, 2021-08-tokka-17, 2020-08-tokka-16, 2022-08-tokka-16, 2023-08-tokka-17]
     rematch: [2019-08-tokka-16, 2019-08-tokka-17, 2016-08-tokka-16]
+    short: short-140-t-hyojun
     round2: [2015-08-tokka-16, own-t-hyojun-01, 2025-08-tokka-16, own-t-hyojun-02, own-t-hyojun-03]
   - id: t-keisan
     area: t-bussei-a
@@ -2221,6 +2310,7 @@ themes:
       - 定量下限は標準偏差の10倍、検出下限は3倍。
     challenge: [2022-08-tokka-17, 2024-08-tokka-17, 2019-08-tokka-01, 2018-08-tokka-18, 2023-08-tokka-19]
     rematch: [2017-08-tokka-16, 2020-08-tokka-17, 2016-08-tokka-03, 2015-08-tokka-19]
+    short: short-141-t-keisan
     round2: [2015-08-tokka-17, own-t-keisan-01, 2018-08-tokka-16, own-t-keisan-02, own-t-keisan-03]
   - id: t-bussei
     area: t-bussei-a
@@ -2234,6 +2324,7 @@ themes:
       - 水の融点 0 ℃と沸点 100 ℃を物差しにして、大小を判断する。
     challenge: [2022-08-tokka-15, 2020-08-tokka-15, 2017-08-tokka-15, 2016-08-tokka-15, 2023-08-tokka-15]
     rematch: [2015-08-tokka-14, 2021-08-tokka-15, 2018-08-tokka-14]
+    short: short-142-t-bussei
     round2: [2016-08-tokka-13, own-t-bussei-01, 2020-08-tokka-14, own-t-bussei-02, own-t-bussei-03]
   - id: t-kouzou
     area: t-bussei-a
@@ -2247,4 +2338,5 @@ themes:
       - イソシアネート基は −N＝C＝O（−O−C≡N は誤り）。アミド基は −CONH₂。
     challenge: [2024-08-tokka-13, 2022-08-tokka-14, 2021-08-tokka-13, 2019-08-tokka-13, 2017-08-tokka-14]
     rematch: [2023-08-tokka-14, 2020-08-tokka-13, 2018-08-tokka-13, 2016-08-tokka-14]
+    short: short-143-t-kouzou
     round2: [2017-08-tokka-13, 2019-08-tokka-14, 2022-08-tokka-13, 2023-08-tokka-13, 2025-08-tokka-13]

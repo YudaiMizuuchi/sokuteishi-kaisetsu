@@ -1016,3 +1016,745 @@
   blurb: "ろ紙の圧力損失は、速さにほぼ比例。ダクトは、およそ2乗"
   chapters:
     - { id: bk-funjin-0017, after: "フィルターの2つの種類：多孔質と繊維層" }
+- id: normal-31-tani
+  kind: normal
+  title: "測る範囲は、考えて決める。なのに、測る点は好みで選べない。なぜ？単位作業場所と測定点"
+  youtube: "Az3loQ7JYbI"
+  seconds: 319
+  poster: normal-tani.webp
+  blurb: "測る範囲は何で決めるのか、どんなときに分けるのか、測定点はどう置くのか"
+  chapters:
+    - { id: bk-design-tp05, after: "単位作業場所とは" }
+- id: normal-32-b-genshi
+  kind: normal
+  title: "どちらも光で金属を測る。なのに、片方だけランプを金属ごとに替える。なぜ？原子吸光と ICP"
+  youtube: "uwjyTTmqImQ"
+  seconds: 323
+  poster: normal-b-genshi.webp
+  blurb: "原子吸光は何を測るのか、2つのランプをどう使い分けるのか、ICP は何がちがうのか"
+  chapters:
+    - { id: bk-bunseki-0008, after: "原子吸光は、基底状態の原子の光吸収" }
+- id: normal-33-b-keikou
+  kind: normal
+  title: "光を当てて測るのに、光が通り抜けた先では測らず、横から測る。なぜ？蛍光光度分析"
+  youtube: "cNBTZcyM-Kg"
+  seconds: 312
+  poster: normal-b-keikou.webp
+  blurb: "蛍光の波長はなぜ長くなるのか、どんな装置でどこから測るのか、蛍光の強さは何で変わるのか"
+  chapters:
+    - { id: bk-bunseki-0004, after: "蛍光は、励起光より長波長" }
+- id: normal-34-soutai
+  kind: normal
+  title: "1分測っても、10分測っても、粉じん計の値は同じ163。なぜ増えない？相対濃度計と質量濃度変換係数"
+  youtube: "BqlVbX-t-j8"
+  seconds: 364
+  poster: normal-soutai.webp
+  blurb: "粉じん計は何を測っているのか、どうやってmg/m³ に直すのか、測るときに何を守るのか"
+  chapters:
+    - { id: bk-design-tp06, after: "相対濃度と質量濃度：「目盛り」を「重さ」に直す" }
+- id: normal-35-ryuryo
+  kind: normal
+  title: "ポンプの前に付けると20、後ろに付けると19。流量計はどちらが正しい？流量計のしくみと校正"
+  youtube: "r5iKuwSYNko"
+  seconds: 322
+  poster: normal-ryuryo.webp
+  blurb: "流量計は何を見て流量を知るのか、なぜポンプの前では大きく出るのか、正しい流量にどう合わせるのか"
+  chapters:
+    - { id: bk-design-tp07, after: "面積式流量計（ロータメーター）のしくみ" }
+- id: normal-36-h-sanketsu
+  kind: normal
+  title: "硫化水素を作る作業場なのに、「第2種酸素欠乏危険作業」ではない。なぜ？酸素欠乏症等防止規則"
+  youtube: "GWUvM1mLsAc"
+  seconds: 330
+  poster: normal-h-sanketsu.webp
+  blurb: "第1種と第2種をどう見分けるのか、試験はどこで引っかけてくるのか、作業のとき何をするのか"
+  chapters:
+    - { id: bk-hourei-th16, after: "空気から酸素が減る3つの道すじ" }
+- id: normal-37-b-xrd
+  kind: normal
+  title: "石英の粉を、ていねいに溶かしてから測った。なのに、何も見つからない。なぜ？X線回折"
+  youtube: "VT2kqN_kGto"
+  seconds: 328
+  poster: normal-b-xrd.webp
+  blurb: "角度と強さで何が分かるのか、なぜ特性X線を使うのか、試料はどう用意するのか"
+  chapters:
+    - { id: bk-bunseki-0011, after: "ブラッグの条件" }
+- id: normal-38-d-kojin
+  kind: normal
+  title: "同じ部屋なのに、床の点で測ると第1管理区分、人に着けて測ると第3。なぜ？個人サンプリング法"
+  youtube: "7i0kdY5A8_Y"
+  seconds: 334
+  poster: normal-d-kojin.webp
+  blurb: "人に着けて何を測っているのか、C測定は何人に何時間着けるのか、D測定はいつどれだけ測るのか"
+  chapters:
+    - { id: bk-design-tp15, after: "測定点を、床から人へ移した測定" }
+- id: normal-39-rad-keisan
+  kind: normal
+  title: "計算して出た数字は644。「644時間」を選んだのに、不正解。なぜ？放射能濃度の計算"
+  youtube: "FBmVMGr4Uko"
+  seconds: 376
+  poster: normal-rad-keisan.webp
+  blurb: "空気中の濃度はどうやって計数率になるのか、単位はどうそろえるのか、求めるものが変わったらどう解くのか"
+  chapters:
+    - { id: bk-design-0013, after: "空気中の放射能が、計数率になるまで" }
+- id: normal-40-bunpu
+  kind: normal
+  title: "10か所の平均は30。なのに、8か所は30より低い。なぜ？対数正規分布と幾何標準偏差"
+  youtube: "__NvvYxFWUs"
+  seconds: 366
+  poster: normal-bunpu.webp
+  blurb: "濃度の分布はなぜ右に伸びるのか、幾何平均と幾何標準偏差は何を表すのか、試験はどこを入れ替えてくるのか"
+  chapters:
+    - { id: bk-design-tp02, after: "なぜ濃度は対数正規分布なのか" }
+- id: normal-41-h-kijun
+  kind: normal
+  title: "狭くて均一な部屋なら、粉じん計だけで測ってよい？23回で6回答えになった誤り。作業環境測定基準"
+  youtube: "Uyj7bwJnZMY"
+  seconds: 363
+  poster: normal-h-kijun.webp
+  blurb: "狭くて均一なら何を省けるのか、10分間より短くてよいのはいつか、試験はどの数字を入れ替えてくるのか"
+  chapters:
+    - { id: bk-hourei-th05, after: "粉じんの測定が、ひな形になっている" }
+- id: normal-42-b-hyojun-gas
+  kind: normal
+  title: "減った重さをはかるだけで、標準ガスの濃度が分かる。なぜ？拡散セルと袋の計算"
+  youtube: "cOqyzTnmhIE"
+  seconds: 370
+  poster: normal-b-hyojun-gas.webp
+  blurb: "減った重さからなぜ濃さが分かるのか、何を変えると濃くなるのか、袋で作るときはどう計算するのか"
+  chapters:
+    - { id: bk-bunseki-0033, after: "拡散セルのしくみ" }
+- id: normal-43-b-heikou
+  kind: normal
+  title: "何日待っても、5分の1が残ったまま。なぜ？化学平衡と溶解度積"
+  youtube: "O9x4wr39Y0E"
+  seconds: 349
+  poster: normal-b-heikou.webp
+  blurb: "なぜ途中で止まって見えるのか、平衡を動かすもの定数を変えるもの、溶解度積は何が変わると変わるのか"
+  chapters:
+    - { id: bk-bunseki-0018, after: "原理①　化学平衡と平衡定数：動いていないように見えて、両方向に動いている" }
+- id: normal-44-b-ph
+  kind: normal
+  title: "塩酸と酢酸、同じ濃さなのに、なぜ pH が2ちかくも違う？pH と酸・塩基"
+  youtube: "WXfJQA-cwX4"
+  seconds: 393
+  poster: normal-b-ph.webp
+  blurb: "濃さが同じでもなぜ pH が違うのか、薄めるとpH はいくつ動くのか、ちょうど中和したのになぜ中性にならないのか"
+  chapters:
+    - { id: bk-bunseki-0036, after: "原理1　似たものは似たものを溶かす（溶解度と極性）" }
+- id: normal-45-b-si
+  kind: normal
+  title: "粒を数えて出した濃度に、mg が付くと誤り。なぜ？単位と物理量"
+  youtube: "8Nt9YWa3gEo"
+  seconds: 388
+  poster: normal-b-si.webp
+  blurb: "単位を見るだけでなぜ誤りと分かるのか、圧力とエネルギーはどう見分けるのか、体積の換算はなぜ大きく変わるのか"
+  chapters:
+    - { id: bk-bunseki-tp11, after: "基本単位は7つ" }
+- id: normal-46-b-kitai
+  kind: normal
+  title: "重さは8倍違うのに、圧力は同じ。なぜ？気体の法則と分圧"
+  youtube: "z6DFgRpuvvg"
+  seconds: 370
+  poster: normal-b-kitai.webp
+  blurb: "重さが違うのになぜ圧力が同じなのか、温めたり縮めたりするといくつになるのか、圧力から分子量がなぜ分かるのか"
+  chapters:
+    - { id: bk-bunseki-0014, after: "PV ＝ nRT は、「粒が壁に当たる勢い」の式" }
+- id: normal-47-b-yukosuji
+  kind: normal
+  title: "電卓は 7.1875。なのに、答えは 7.2。なぜ？有効数字とばらつき"
+  youtube: "AXn6cXiRKRU"
+  seconds: 374
+  poster: normal-b-yukosuji.webp
+  blurb: "答えは何桁まで書けばよいのか、足し算ではなぜルールが変わるのか、ばらつきはどう数字にするのか"
+  chapters:
+    - { id: bk-bunseki-0024, after: "有効数字とは" }
+- id: normal-48-b-noudo
+  kind: normal
+  title: "30％の液に同じ量の水を足しても、15％にならない。なぜ？物質量と濃度の換算"
+  youtube: "2QlGBxKOOro"
+  seconds: 411
+  poster: normal-b-noudo.webp
+  blurb: "水を足すと濃さはいくつになるのか、％ と mol/L はどう行き来するのか、燃やすと何倍の mol が出るのか"
+  chapters:
+    - { id: bk-bunseki-0019, after: "物質量：「数える」代わりに「束で数える」" }
+- id: normal-49-b-houshanou
+  kind: normal
+  title: "半減期の5回分待っても、ゼロにならない。どれだけ残る？放射能と壊変"
+  youtube: "HWyUsyYK4Ok"
+  seconds: 381
+  poster: normal-b-houshanou.webp
+  blurb: "時間がたつとどれだけ残るのか、壊変すると原子はどう変わるのか、ベクレルは何を数えているのか"
+  chapters:
+    - { id: bk-bunseki-0026, after: "原理① 放射能は、半減期ごとに半分になる" }
+- id: normal-50-b-teiryo
+  kind: normal
+  title: "検量線が曲がった。標準添加法に変えれば測れる？定量の3つの方法"
+  youtube: "pbUP03GoKPo"
+  seconds: 364
+  poster: normal-b-teiryo.webp
+  blurb: "検量線からはみ出したらどうするのか、標準添加法は何を直す方法なのか、内標準法はなぜ別の物質を混ぜるのか"
+  chapters:
+    - { id: bk-bunseki-0032, after: "3つとも、「測定値を濃度に直すものさし」の作り方" }
+- id: normal-51-b-kigu
+  kind: normal
+  title: "ていねいに共洗いしたら、10％濃くなった。なぜ？体積計・標定・精製水"
+  youtube: "41T2t5FwyBc"
+  seconds: 403
+  poster: normal-b-kigu.webp
+  blurb: "体積をどう正しく量るのか、溶液の濃度を何で決めるのか、精製水に何が残るのか"
+  chapters:
+    - { id: bk-bunseki-tp06, after: "①② ピペットの許容誤差" }
+- id: normal-52-b-yukikagou
+  kind: normal
+  title: "ベンゼンと水を振り混ぜても、また分かれる。なぜ？有機化合物の溶け方と官能基"
+  youtube: "rmiiCpWt_3Q"
+  seconds: 373
+  poster: normal-b-yukikagou.webp
+  blurb: "何が何に溶けるのか、官能基をどう見分けるのか、酸化すると何に変わるのか"
+  chapters:
+    - { id: bk-bunseki-0036, after: "原理1　似たものは似たものを溶かす（溶解度と極性）" }
+- id: normal-53-h-shunin
+  kind: normal
+  title: "粉じんの職場。作業主任者は、だれ？作業主任者と製造の許可"
+  youtube: "b0QuJjzboJs"
+  seconds: 400
+  poster: normal-h-shunin.webp
+  blurb: "作業主任者はどの作業に要るのか、だれをどう選ぶのか、製造に許可が要るのはどの物質か"
+  chapters:
+    - { id: bk-hourei-th02, after: "作業主任者は、「その場で、まちがえるとすぐ事故になる作業」に置く" }
+- id: normal-54-ra
+  kind: normal
+  title: "10年間けが人ゼロ。だから、リスクは小さい？リスクアセスメント"
+  youtube: "YesVw91PK5c"
+  seconds: 373
+  poster: normal-ra.webp
+  blurb: "ハザードとリスクは何が違うのか、リスクをどう見積もるのか、対策をどの順に選ぶのか"
+  chapters:
+    - { id: bk-ippan-fr01, after: "リスクアセスメントの流れ" }
+- id: normal-55-ghs
+  kind: normal
+  title: "区分1と区分3。危ないのは、数字の大きいほう？GHS と絵表示"
+  youtube: "L6x2zVPxsCA"
+  seconds: 356
+  poster: normal-ghs.webp
+  blurb: "区分の数字は何と何を比べられるのか、「危険」と「警告」はどう使い分けるのか、絵表示はどれを付けどれを省くのか"
+  chapters:
+    - { id: bk-ippan-fr02, after: "分類は、3段の箱で考える" }
+- id: normal-56-kenkou
+  kind: normal
+  title: "フッ化水素酸が指に付いた。まだ痛くない。水で流せば、終わり？化学物質による健康障害"
+  youtube: "tbctTNOVHSE"
+  seconds: 340
+  poster: normal-kenkou.webp
+  blurb: "一酸化炭素は何をじゃましているのか、フッ化水素はなぜ骨と歯に出るのか、吸った物質は体のどこに届くのか"
+  chapters:
+    - { id: bk-ippan-fr06, after: "「どこに溜まるか・何を壊すか」で分ける" }
+- id: normal-57-kinzoku
+  kind: normal
+  title: "溶接した日の夜に、悪寒と発熱。かぜ？それとも金属熱？金属による健康障害"
+  youtube: "tHQ3vpbKKnk"
+  seconds: 345
+  poster: normal-kinzoku.webp
+  blurb: "金属熱はなぜ起こるのか、カドミウムはどこにたまるのか、似た症状をどう見分けるのか"
+  chapters:
+    - { id: bk-ippan-fr06, after: "「どこに溜まるか・何を壊すか」で分ける" }
+- id: normal-58-youtsu-joho
+  kind: normal
+  title: "全員に保護ベルト。それ、よい対策？腰痛予防と情報機器作業"
+  youtube: "rwCPIOFe3dU"
+  seconds: 340
+  poster: normal-youtsu-joho.webp
+  blurb: "人が持つ荷物は何 kg までか、画面はどこに置くのか、何分続けて何分休むのか"
+  chapters:
+    - { id: bk-ippan-fr17, after: "腰痛予防：荷物の重さが、腰にそのままかかる" }
+- id: normal-59-h-jouto
+  kind: normal
+  title: "硫化水素用の防毒マスクは、検定の対象に入る？譲渡の制限と型式検定"
+  youtube: "SLi0NcPXiIQ"
+  seconds: 310
+  poster: normal-h-jouto.webp
+  blurb: "この決まりはだれに向けたものか、対象の防毒マスクはどの5種類か、ほかに何が対象なのか"
+  chapters:
+    - { id: bk-hourei-tp07, after: "譲渡等の制限は、「つくる人・売る人」への決まり" }
+- id: normal-60-h-jimusho
+  kind: normal
+  title: "湯わかし器の点検、週に1回で足りる？事務所と作業場の衛生基準"
+  youtube: "LvSe1_BTNrQ"
+  seconds: 348
+  poster: normal-h-jimusho.webp
+  blurb: "空気の数字はなぜ2組あるのか、点検はどのくらいの間隔か、1人にどれだけの広さが要るのか"
+  chapters:
+    - { id: bk-hourei-th01, after: "基準は2段になっている" }
+- id: normal-61-hogogu
+  kind: normal
+  title: "洗って乾かした手袋。翌日も使える？耳栓と化学防護手袋の選び方"
+  youtube: "AzpCbmt-GyE"
+  seconds: 350
+  poster: normal-hogogu.webp
+  blurb: "耳栓は強いほどよいのか、手袋のクラスは何を表すのか、手袋はいつまで使えるのか"
+- id: normal-62-d-noudo
+  kind: normal
+  title: "メタノールもトルエンも、同じ10 ppm。重さも同じ？ppm と mg/m³ の換算"
+  youtube: "R3c8NKPdbjo"
+  seconds: 376
+  poster: normal-d-noudo.webp
+  blurb: "同じ ppm でなぜ重さが違うのか、ppm と mg/m³ をどう換算するのか、単位は何で決まるのか"
+  chapters:
+    - { id: bk-design-0001, after: "気体の体積は、温度と圧力で変わる" }
+- id: short-100-y-seishitsu
+  title: "どちらも水と混ざらない溶剤。片方は浮き、片方は底に沈む。見分け方は？"
+  youtube: "Itji6Mez-WI"
+  seconds: 48
+  poster: short-y-seishitsu.webp
+  blurb: "塩素や硫黄が付くと、水より重くなる"
+  chapters:
+    - { id: bk-yuki-0025, after: "水に溶けるかどうかは、「水と手をつなげるか」" }
+- id: short-101-y-chokusetsu
+  title: "真空にしたはずのびん。少し残った空気が、測る値を狂わせる？"
+  youtube: "Tr0zX5PV4po"
+  seconds: 47
+  poster: short-y-chokusetsu.webp
+  blurb: "真空びんに残った空気は、試料を薄める"
+  chapters:
+    - { id: bk-yuki-0021, after: "なぜ、吸引流量は一定でないのか" }
+- id: short-102-y-hoshu
+  title: "ぬるい炭酸は、すぐ気が抜ける。溶剤の蒸気を液に捕まえるときも、同じ？"
+  youtube: "JUjpO_7AWNc"
+  seconds: 45
+  poster: short-y-hoshu.webp
+  blurb: "気体は、冷たい液ほどよく溶ける。だから冷やして捕る"
+  chapters:
+    - { id: bk-yuki-0019, after: "気体が液に溶ける量は、「接触面積」「温度」「時間」で決まる" }
+- id: short-103-y-kotai
+  title: "活性炭管の、後ろの層からも溶剤が出てきた。足して計算してもよい？"
+  youtube: "o5e5HstUbxE"
+  seconds: 48
+  poster: short-y-kotai.webp
+  blurb: "活性炭管の後ろの層は、あふれを知らせる見張り役"
+  chapters:
+    - { id: bk-yuki-0018, after: "3つの捕集剤は、「表面」が違う" }
+- id: short-104-y-kenchi
+  title: "山の上で検知管を使ったら、本当の濃さより低く出た。なぜ？"
+  youtube: "4TBK6egnVOk"
+  seconds: 48
+  poster: short-y-kenchi.webp
+  blurb: "気圧が低いと、同じ体積でも溶剤の分子が少ない"
+  chapters:
+    - { id: bk-yuki-0022, after: "気圧：高気圧では、同じ空気を吸っても、ガスの量が多い" }
+- id: short-105-y-kotei
+  title: "カラムを熱くしたら、2つの山がくっついた。なぜ？"
+  youtube: "RmsDZ6b8Cdw"
+  seconds: 47
+  poster: short-y-kotei.webp
+  blurb: "カラムの温度を上げると、早く出るが、分かれにくい"
+  chapters:
+    - { id: bk-yuki-0009, after: "無極性カラムは、沸点の順" }
+- id: short-106-y-carrier
+  title: "キャリアガスをゆっくり流すほど、山は細くなる。そう思ったら、間違い？"
+  youtube: "9fL24rp357A"
+  seconds: 46
+  poster: short-y-carrier.webp
+  blurb: "キャリアガスには、山がいちばん細くなる速さがある"
+  chapters:
+    - { id: bk-yuki-0008, after: "成分の帯は、カラムを通るあいだに広がる" }
+- id: short-107-y-capillary
+  title: "せっかく集めた試料。装置に入れたら、ほとんどを捨てる？"
+  youtube: "d2hJcNhI_vA"
+  seconds: 46
+  poster: short-y-capillary.webp
+  blurb: "細いカラムには、一部だけを入れる（スプリット注入法）"
+  chapters:
+    - { id: bk-yuki-0013, after: "カラムのちがい" }
+- id: short-108-y-hoji
+  title: "カラムを2倍に長くした。分かれ方も、2倍になる？"
+  youtube: "Rybjx0nOPNQ"
+  seconds: 42
+  poster: short-y-hoji.webp
+  blurb: "カラムの長さが2倍なら、分離度は √2 倍"
+  chapters:
+    - { id: bk-yuki-0007, after: "理論段数：カラムを「小さな段」に分けて考える" }
+- id: short-109-y-kenshutsu
+  title: "成分が来ると、電流が「減る」。そんな検出器がある？"
+  youtube: "_-hiZGogm3c"
+  seconds: 47
+  poster: short-y-kenshutsu.webp
+  blurb: "電子をつかまえる物質を、電流の減りで見つける ECD"
+  chapters:
+    - { id: bk-yuki-0011, after: "検出器の役目：「出てきた成分」を電気信号にする" }
+- id: short-110-y-kyuko
+  title: "光が10％だけ通る液。吸光度は 0.1 でも 0.9 でもない？"
+  youtube: "AbJHFqI-MDA"
+  seconds: 52
+  poster: short-y-kyuko.webp
+  blurb: "吸光度は、光が何けた減ったかを表す"
+  chapters:
+    - { id: bk-yuki-0001, after: "吸光度の定義" }
+- id: short-111-y-bunko
+  title: "青い液の濃さを測るのに、青い光を当てても、うまくいかない。なぜ？"
+  youtube: "ii60KMfvjCI"
+  seconds: 48
+  poster: short-y-bunko.webp
+  blurb: "色のついた液には、よく吸われる光を当てる"
+  chapters:
+    - { id: bk-yuki-0004, after: "原理①　セル・光源の材質と波長：材質が光を吸収するなら、その波長は測れない" }
+- id: short-112-y-hyojun
+  title: "試料が濃すぎて、検量線の端をはみ出した。線をそのまま延ばしてもよい？"
+  youtube: "SmrfSxLbIjE"
+  seconds: 49
+  poster: short-y-hyojun.webp
+  blurb: "検量線は延ばさない。試料を薄めて、線の中で読む"
+  chapters:
+    - { id: bk-yuki-0015, after: "検量線法" }
+- id: short-113-y-noudo
+  title: "どちらの空気にも、溶剤が同じ重さだけ。なのに、ppm の数字は違う。なぜ？"
+  youtube: "tpgY46DcK50"
+  seconds: 50
+  poster: short-y-noudo.webp
+  blurb: "同じ重さなら、軽い分子ほど ppm は大きい"
+  chapters:
+    - { id: bk-yuki-0024, after: "ppm と mg/m³ の関係" }
+- id: short-114-k-seishitsu
+  title: "クロムは、うすい硝酸なら溶ける。濃い硝酸だと、溶けない。なぜ？"
+  youtube: "dB3fEj2nsWc"
+  seconds: 40
+  poster: short-k-seishitsu.webp
+  blurb: "濃い硝酸は、クロムの表面にち密な膜を作る（不動態）"
+  chapters:
+    - { id: bk-kinzoku-0014, after: "硝酸と塩酸のちがい" }
+- id: short-115-k-shiyaku
+  title: "ガラスを溶かす酸がある。なのに、強い酸ではない？"
+  youtube: "zlP-eCi5OMA"
+  seconds: 46
+  poster: short-k-shiyaku.webp
+  blurb: "強酸かどうかは、水の中での電離の割合で決まる"
+  chapters:
+    - { id: bk-kinzoku-tp02, after: "前処理の目的：金属を「溶液」にする" }
+- id: short-116-k-teiryo-shiyaku
+  title: "測りたい金属の、じゃまをする金属。取り除かずに、隠す方法がある？"
+  youtube: "IxoeFDxNhAk"
+  seconds: 46
+  poster: short-k-teiryo-shiyaku.webp
+  blurb: "じゃまな金属を包んで隠す、マスキング剤"
+  chapters:
+    - { id: bk-kinzoku-0018, after: "緩衝剤：pH を保つ（酢酸塩）" }
+- id: short-117-k-chushutsu
+  title: "溶媒の中は、水の100倍の濃さ。移った量も、100倍？"
+  youtube: "BLKThFXndFs"
+  seconds: 45
+  poster: short-k-chushutsu.webp
+  blurb: "濃さの比（分配比）と量の比は、体積の分だけ違う"
+  chapters:
+    - { id: bk-kinzoku-0013, after: "溶媒抽出とは：金属を「水」から「有機溶媒」に移す" }
+- id: short-118-k-kyuko
+  title: "色が濃く出た液。濃いほど、正確に測れる？"
+  youtube: "JXo-GeGkPJU"
+  seconds: 44
+  poster: short-k-kyuko.webp
+  blurb: "吸光度には、読みやすい範囲がある"
+  chapters:
+    - { id: bk-kinzoku-0001, after: "ランベルト・ベールの法則" }
+- id: short-119-k-genshi
+  title: "金属がほとんど入っていない液。なのに、原子吸光の値が高い。なぜ？"
+  youtube: "ka592UDlAUQ"
+  seconds: 46
+  poster: short-k-genshi.webp
+  blurb: "金属でないものがさえぎる光を差し引く、バックグラウンド補正"
+  chapters:
+    - { id: bk-kinzoku-0005, after: "原理1：光を吸うのは、基底状態の原子" }
+- id: short-120-k-icp
+  title: "同じ濃さの金属なのに、硫酸で仕上げた液だけ、光が弱い。なぜ？"
+  youtube: "aawTFRM-iwI"
+  seconds: 46
+  poster: short-k-icp.webp
+  blurb: "ねばる硫酸は、吸い上げにくく、ICP の光を弱くする"
+  chapters:
+    - { id: bk-kinzoku-0010, after: "ICP は、「高温の炎」で元素を光らせる" }
+- id: short-121-k-keikou
+  title: "光っている液を温めたら、光が弱くなった。なぜ？"
+  youtube: "SrEWV1DNi2E"
+  seconds: 42
+  poster: short-k-keikou.webp
+  blurb: "温度が上がると、蛍光は弱くなる"
+  chapters:
+    - { id: bk-kinzoku-0003, after: "蛍光とは：光を吸って、すぐ光を出す現象" }
+- id: short-122-k-be
+  title: "じゃまな有機物を焼いて飛ばしたら、測りたい金属まで減っていた？"
+  youtube: "-xjZagaDoOk"
+  seconds: 45
+  poster: short-k-be.webp
+  blurb: "電気加熱炉の灰化は、熱すぎると測りたい金属も失う"
+  chapters:
+    - { id: bk-kinzoku-tp06, after: "原子吸光と、吸光光度・蛍光光度" }
+- id: short-123-k-cd
+  title: "原子吸光の炎に、水のかわりに有機溶媒を入れる。燃料は、減らす？増やす？"
+  youtube: "Ixt08nJBhKM"
+  seconds: 48
+  poster: short-k-cd.webp
+  blurb: "有機溶媒も燃料になるので、アセチレンを減らす"
+  chapters:
+    - { id: bk-kinzoku-0013, after: "溶媒抽出とは：金属を「水」から「有機溶媒」に移す" }
+- id: short-124-k-cr
+  title: "ろ紙の金属は、酸で溶かすのがふつう。でも、クロム酸だと失敗する。なぜ？"
+  youtube: "ajVEHvpegNI"
+  seconds: 46
+  poster: short-k-cr.webp
+  blurb: "六価クロムは、酸の中で三価に変わりやすい"
+  chapters:
+    - { id: bk-kinzoku-tp04, after: "発色試薬は、「金属イオンと錯体をつくって、色を出す」" }
+- id: short-125-k-vni
+  title: "何も入れていない、空の炉を熱したら、バナジウムの信号が出た。なぜ？"
+  youtube: "b6alymFqn-I"
+  seconds: 42
+  poster: short-k-vni.webp
+  blurb: "前の試料が炉に残る、メモリー現象"
+  chapters:
+    - { id: bk-kinzoku-0008, after: "原子吸光は、「原子の状態」にしてから光を当てる" }
+- id: short-126-k-mn
+  title: "光をたくさん取り込もうと、窓を広げた。すると、感度が下がった。なぜ？"
+  youtube: "jWzbdTEiaeI"
+  seconds: 48
+  poster: short-k-mn.webp
+  blurb: "スリットを広げると近くの光が入り、マンガンの感度が下がる"
+  chapters:
+    - { id: bk-kinzoku-tp06, after: "原子吸光と、吸光光度・蛍光光度" }
+- id: short-127-k-as
+  title: "同じ名前の塩化スズ。なのに、片方はヒ素の還元に使えない。なぜ？"
+  youtube: "-2rBheFtfyc"
+  seconds: 43
+  poster: short-k-as.webp
+  blurb: "ヒ素を三価にするのは、電子を渡せる塩化スズ(Ⅱ)"
+  chapters:
+    - { id: bk-kinzoku-0011, after: "流れは「還元 → 発生 → 加熱して原子化」" }
+- id: short-128-k-hg
+  title: "きちんと作った水銀の標準液が、だんだん薄くなる。なぜ？"
+  youtube: "uSfz6AaqUHM"
+  seconds: 44
+  poster: short-k-hg.webp
+  blurb: "薄い水銀の標準液は、壁に付き、気体になって逃げる"
+  chapters:
+    - { id: bk-kinzoku-0012, after: "3つの段階" }
+- id: short-129-k-pb
+  title: "鉛がいちばん強く吸う光。原子吸光では、わざと使わないことがある。なぜ？"
+  youtube: "3EZ9dslyPwc"
+  seconds: 49
+  poster: short-k-pb.webp
+  blurb: "鉛の2つの波長は、感度と揺れの大きさで使い分ける"
+  chapters:
+    - { id: bk-kinzoku-tp06, after: "原子吸光と、吸光光度・蛍光光度" }
+- id: short-130-k-keisan
+  title: "10 mL の酸で溶かし、50 mL に薄めた。計算で掛けるのは、どっち？"
+  youtube: "cdfGzPeNJo0"
+  seconds: 45
+  poster: short-k-keisan.webp
+  blurb: "計算で掛けるのは、測った液の最後の量"
+  chapters:
+    - { id: bk-kinzoku-0020, after: "考え方：「ろ紙の上の量」を「吸った空気の量」で割る" }
+- id: short-131-t-kyuko
+  title: "ランプの明るさを2倍にした。吸光度は、どうなる？"
+  youtube: "jbxd6QgARGc"
+  seconds: 46
+  poster: short-t-kyuko.webp
+  blurb: "吸光度は、入る光と出る光の比で決まる"
+  chapters:
+    - { id: bk-tokka-0001, after: "吸光度は何で決まるか" }
+- id: short-132-t-noudo
+  title: "捕集びんを2本つないで、30 L 吸った。計算に使う空気は、60 L？"
+  youtube: "BjEUbiCShJE"
+  seconds: 47
+  poster: short-t-noudo.webp
+  blurb: "直列につないだ捕集びんは、吸った空気を足さない"
+  chapters:
+    - { id: bk-tokka-forms, after: "2. 空気中の濃度の計算" }
+- id: short-133-t-hasshoku
+  title: "シアン化水素を捕まえた液に、塩酸を入れたら、試料が逃げていく。なぜ？"
+  youtube: "b2yhXJJYAfc"
+  seconds: 47
+  poster: short-t-hasshoku.webp
+  blurb: "シアン化水素の捕集液は、酸性にすると逃げやすい"
+  chapters:
+    - { id: bk-tokka-tp01, after: "シアン化水素：酸性ガスだから、アルカリで捕まえる" }
+- id: short-134-t-kenshutsu
+  title: "ホルムアルデヒドをたっぷり入れたのに、FID で山が出ない。なぜ？"
+  youtube: "b5Bm2DtX-PA"
+  seconds: 44
+  poster: short-t-kenshutsu.webp
+  blurb: "FID で見えにくい、ホルムアルデヒドの理由"
+  chapters:
+    - { id: bk-tokka-0004, after: "検出器は、「反応のしかた」で、向く物質が決まる" }
+- id: short-135-t-gc
+  title: "新品のカラムを、使う前に熱する。しかも、検出器にはつながない。なぜ？"
+  youtube: "LEwHrZPyiEk"
+  seconds: 42
+  poster: short-t-gc.webp
+  blurb: "新しいカラムは、検出器につながずに空焼きする"
+  chapters:
+    - { id: bk-tokka-tp03, after: "吸光光度分析法：色をつけて、濃さを測る" }
+- id: short-136-t-gc-busshitsu
+  title: "エチレンオキシドは、活性炭に付けても逃げてしまう。どう捕まえる？"
+  youtube: "zQAKOyju_WM"
+  seconds: 47
+  poster: short-t-gc-busshitsu.webp
+  blurb: "エチレンオキシドは、別の物質に変えて捕まえる"
+  chapters:
+    - { id: bk-tokka-tp01, after: "シアン化水素：酸性ガスだから、アルカリで捕まえる" }
+- id: short-137-t-kenchi
+  title: "シアン化水素の検知管が、低い値。でも、近くでアンモニアのにおい。信じてよい？"
+  youtube: "sV1XLWXRhs0"
+  seconds: 46
+  poster: short-t-kenchi.webp
+  blurb: "アンモニアが検知管の酸を打ち消し、低く読ませる"
+  chapters:
+    - { id: bk-tokka-tp02, after: "必要最小吸引空気量 Q の式" }
+- id: short-138-t-kotai
+  title: "ろ紙できちんと捕ったはずの粒が、空気を吸い続けると減っていく。なぜ？"
+  youtube: "EhTA5VAqp9w"
+  seconds: 44
+  poster: short-t-kotai.webp
+  blurb: "ろ紙の上で蒸気になる物質は、後ろの捕集剤で受ける"
+  chapters:
+    - { id: bk-tokka-0006, after: "活性炭は、気体分子を「細孔に吸着」する" }
+- id: short-139-t-chokusetsu
+  title: "「検出されず」。その空気は、本当にきれい？"
+  youtube: "e6jjjF7A-O4"
+  seconds: 44
+  poster: short-t-chokusetsu.webp
+  blurb: "検出されなくても、空気の量が足りないだけのことがある"
+  chapters:
+    - { id: bk-tokka-tp02, after: "必要最小吸引空気量 Q の式" }
+- id: short-140-t-hyojun
+  title: "台所の漂白剤と同じ成分の標準液。作った日の濃さを、信じてはいけない。なぜ？"
+  youtube: "kSkDumaKrsY"
+  seconds: 48
+  poster: short-t-hyojun.webp
+  blurb: "次亜塩素酸ナトリウムは、使うたびに標定する"
+  chapters:
+    - { id: bk-tokka-0008, after: "なぜ、次亜塩素酸ナトリウムだけ「標定」が要るのか" }
+- id: short-141-t-keisan
+  title: "標準ガスを作る管を、2倍の太さにした。出てくる蒸気は、2倍？"
+  youtube: "ZjhJ0iisG40"
+  seconds: 47
+  poster: short-t-keisan.webp
+  blurb: "拡散管から出る量は、管の切り口の面積に比例する"
+  chapters:
+    - { id: bk-tokka-0005, after: "拡散セルは、「細い管を上る蒸気」でガスをつくる" }
+- id: short-142-t-bussei
+  title: "軽い水が液体で、5倍も重い臭化メチルが気体。なぜ？"
+  youtube: "i6zgDlcED7o"
+  seconds: 44
+  poster: short-t-bussei.webp
+  blurb: "水が液体でいられるのは、水素結合のおかげ"
+  chapters:
+    - { id: bk-tokka-0011, after: "分子間力：分子どうしを引き合う力" }
+- id: short-143-t-kouzou
+  title: "ベンゼンの環に、塩素が3つ。これは、ベンゾトリクロリドではない？"
+  youtube: "yuqLXsfLjZg"
+  seconds: 47
+  poster: short-t-kouzou.webp
+  blurb: "ベンゾトリクロリドの塩素は、環の外の炭素に付く"
+  chapters:
+    - { id: bk-tokka-forms, after: "2. 空気中の濃度の計算" }
+- id: short-87-f-ryuryo
+  title: "ろ紙を替えただけなのに、流量計の読みが上がった。なぜ？"
+  youtube: "TpxPw-WaKo8"
+  seconds: 47
+  poster: short-f-ryuryo.webp
+  blurb: "圧力が下がると空気がふくらみ、流量計の読みが大きくなる"
+  chapters:
+    - { id: bk-funjin-0009, after: "流量計は、何で校正するか" }
+- id: short-88-f-tenbin
+  title: "冷たい物を、そのまま天びんにのせると、本当の重さより重く出る。なぜ？"
+  youtube: "0jfBkwXczBI"
+  seconds: 45
+  poster: short-f-tenbin.webp
+  blurb: "冷たい物のまわりは、空気が下へ流れて皿を押す"
+  chapters:
+    - { id: bk-funjin-tp06, after: "① 流量計：圧力損失が大きいと、指示値が大きくなる" }
+- id: short-89-f-soutai
+  title: "粉じんの重さは同じ。なのに、粉じん計の値が違う。なぜ？"
+  youtube: "elPiFzrMX9c"
+  seconds: 48
+  poster: short-f-soutai.webp
+  blurb: "光で測る粉じん計は、小さい粒ほど、重さのわりに光が強い"
+  chapters:
+    - { id: bk-funjin-0007, after: "光散乱は、何で決まるか" }
+- id: short-90-f-kchi
+  title: "粉じん計に付いてくる、換算の数字。そのまま使っても大丈夫？"
+  youtube: "7hO4fcVHmq0"
+  seconds: 54
+  poster: short-f-kchi.webp
+  blurb: "K値は、その職場の粉じんで決め直す"
+  chapters:
+    - { id: bk-funjin-0008, after: "K とは：相対濃度を質量濃度に直す「換算係数」" }
+- id: short-91-f-atsuden
+  title: "光も、天びんの皿も使わない。震える板で、粉じんを量る機械"
+  youtube: "wQobuFmjTLY"
+  seconds: 48
+  poster: short-f-atsuden.webp
+  blurb: "粉じんが付くと、水晶の板の震えが遅くなる（圧電天秤）"
+  chapters:
+    - { id: bk-funjin-0007, after: "光散乱は、何で決まるか" }
+- id: short-92-f-keisan
+  title: "宝石のオパール。その粉は、遊離けい酸として測る？"
+  youtube: "GhDboNBF8As"
+  seconds: 48
+  poster: short-f-keisan.webp
+  blurb: "遊離けい酸は、金属と結び付いていないけい酸"
+  chapters:
+    - { id: bk-funjin-0014, after: "遊離けい酸と多形" }
+- id: short-93-f-shiryo
+  title: "分析に使う、積もった粉じん。床から採ってはいけない。なぜ？"
+  youtube: "_Gby2XycCn0"
+  seconds: 48
+  poster: short-f-shiryo.webp
+  blurb: "測りたいのは、一度空気に浮いた粉じん。床の粒は混ぜない"
+  chapters:
+    - { id: bk-funjin-tp03, after: "2. しくみ（原理）" }
+- id: short-94-f-rinsan
+  title: "石英だけを残すはずの熱いりん酸。じつは、石英も少し溶けている？"
+  youtube: "s5wf4TFhyOc"
+  seconds: 52
+  poster: short-f-rinsan.webp
+  blurb: "りん酸法では、石英も少し溶ける分を補正する"
+  chapters:
+    - { id: bk-funjin-0015, after: "石英だけが残る" }
+- id: short-95-f-xrd
+  title: "銅の管から出る X 線。余計な光を消すのは、なぜニッケル？"
+  youtube: "9Fx_BR85_wo"
+  seconds: 51
+  poster: short-f-xrd.webp
+  blurb: "Kβ だけを強く吸う、原子番号が1つ小さい金属"
+  chapters:
+    - { id: bk-funjin-0011, after: "ブラッグの条件と回折線" }
+- id: short-96-f-xrd-keisan
+  title: "粉じんの中の石英を測るのに、わざわざ、ろ紙の後ろの金属の板も測る。なぜ？"
+  youtube: "G5FnqbQ1ZRM"
+  seconds: 50
+  poster: short-f-xrd-keisan.webp
+  blurb: "粉じんが X 線を吸う分を、後ろの金属の板で確かめる"
+  chapters:
+    - { id: bk-funjin-0011, after: "ブラッグの条件と回折線" }
+- id: short-97-f-sekimen
+  title: "石綿の繊維の数え方には、「1/2本」がある。どんなとき？"
+  youtube: "jqSLZ71VMHk"
+  seconds: 52
+  poster: short-f-sekimen.webp
+  blurb: "繊維の両端が、円の中に入っているかで数える"
+  chapters:
+    - { id: bk-funjin-tp04, after: "数える範囲と、繊維の数え方" }
+- id: short-98-f-isousa
+  title: "透明で見えない繊維。光を少し遅らせるだけで、黒く浮かび上がる？"
+  youtube: "SH29lpgHKRc"
+  seconds: 51
+  poster: short-f-isousa.webp
+  blurb: "光を 1/4 波長遅らせ、打ち消し合わせて黒く見せる"
+  chapters:
+    - { id: bk-funjin-tp04, after: "数える範囲と、繊維の数え方" }
+- id: short-99-y-jouki
+  title: "炭素も水素も同じ数のアルコール。なのに、いつも片方が先に沸騰する。なぜ？"
+  youtube: "Sd4O9wbQgu4"
+  seconds: 49
+  poster: short-y-jouki.webp
+  blurb: "枝分かれすると触れ合う面が減り、沸点が下がる"
+  chapters:
+    - { id: bk-yuki-0023, after: "沸点と蒸気圧は、逆向きに動く" }
